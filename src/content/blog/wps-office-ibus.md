@@ -2,8 +2,8 @@
 title: "WPS Office không phù hợp với IBus"
 description: "Gõ tiếng Việt trong WPS Office qua IBus ra tieêngếng thay vì tiếng. Đây là một phần lý do Ngó Sen thôi làm bản IBus."
 pubDate: 2026-10-09
-updatedDate: 2026-11-09
-outdated: "Từ 27/10/2026 Ngó Sen lại có bản chạy trên IBus: Ngó Sen cho GNOME, version đầu tiên là 1.0.0-1."
+updatedDate: 2026-12-08
+outdated: "Từ 27/10/2026 Ngó Sen lại có bản chạy trên IBus: Ngó Sen cho GNOME, version đầu tiên là 1.0.0-1. Từ version 1.6.3-1 của bản IBus, gõ trong WPS Office 12 không còn giữ lại chữ cũ khi thêm dấu (“tiếng” ra “tieêngếng”) và dấu vừa thêm trong bảng tính không còn hay mất."
 outdatedLink: { href: "/ngo-sen-cho-gnome/", label: "Ngó Sen cho GNOME" }
 ---
 

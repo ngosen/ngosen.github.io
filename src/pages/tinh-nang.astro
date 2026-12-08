@@ -37,9 +37,9 @@ const toc = [
     ngay sau dấu cách để lấy lại chữ đã gõ.
   </p>
   <p>
-    Trang “Đoán chữ” có công tắc “Đoán dấu” và các mức sửa phím gõ nhầm. “Học từ chữ bạn gõ” bật sẵn để
+    Trang “Đoán chữ” có công tắc “Thêm dấu cho chữ gõ không dấu (Đoán dấu)” và các mức sửa phím gõ nhầm. “Học từ chữ bạn gõ” bật sẵn để
     Đoán dấu đoán sát cách bạn viết. Ngó Sen lưu những gì đã học trên máy. Trong nhóm “Học”, bấm
-    “Xem” để xem chữ đã học hoặc “Quên hết” để xoá.
+    “Xem” để xem chữ đã học hoặc “Quên hết…” để xoá.
   </p>
 
   <h3>Gợi ý chữ khi gõ</h3>
@@ -48,7 +48,7 @@ const toc = [
     hiện tối đa năm gợi ý, dựa vào những chữ đứng trước và cách bạn hay gõ. Mục “Gợi ý cụm chữ” ở trang “Đoán chữ”
     mặc định gợi ý cả cụm hai chữ, ví dụ <code>cong</code> có thể gợi <code>công ty</code> và <code>cộng hoà</code>.
     Bấm <kbd>;</kbd> lấy ô đầu, <kbd>Tab</kbd> lấy ô thứ hai, hoặc click vào chữ muốn chọn. Bấm <kbd>Backspace</kbd>
-    ngay sau khi chọn để lấy lại chữ đã gõ. Khung không hiện trong terminal, ô mật khẩu hoặc thanh địa chỉ.
+    ngay sau khi chọn để lấy lại chữ đã gõ, trừ Firefox trên KDE Wayland: ở đó Backspace chỉ xoá dấu cách. Khung không hiện trong terminal, ô mật khẩu hoặc thanh địa chỉ.
   </p>
   <p>
     Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều vào Gợi ý chữ. Nếu thích dùng và
@@ -104,7 +104,7 @@ const toc = [
     Đổi dấu thanh khi đã gõ phụ âm cuối vẫn ra đúng chữ khi bấm <kbd>Space</kbd>, dấu câu hoặc <kbd>Enter</kbd>, trong
     cả Gõ Sen lẫn Gạch chân: lúc đang gõ hiện nguyên phím, rồi Telex <code>dduoxwcj</code> (hay VNI
     <code>d9uo37c5</code>) thành <code>được</code>, <code>mooxtj</code> thành <code>một</code>. Từ tiếng Anh như
-    <code>parts</code>, <code>texts</code> giữ nguyên; muốn giữ phím đã gõ thì nhấp phím chốt chữ (mặc định
+    <code>parts</code>, <code>texts</code> giữ nguyên; muốn giữ phím đã gõ thì bấm phím chốt chữ (mặc định
     <kbd>Ctrl</kbd>) trước <kbd>Space</kbd>.
   </p>
   <TypedExample id="tone-after-final" label="Ví dụ gõ lại dấu thanh sau phụ âm cuối" />

@@ -707,8 +707,27 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     Fedora, Debian, openSUSE, Kali, Sway, Hyprland, terminals, VNI, fresh installs, the installer or Messenger.
   </p>
   <p>
+    The 1.15.0-1 packages built by CI from release PR #1216 were tested on 8 December 2026 on Linux
+    Mint 22.1 (Cinnamon X11, fcitx5 5.1.7, <code>noble</code> .deb), updated from 1.14.5-1; Đoán dấu
+    turned itself on after the update. Gõ Sen and Telex, 0.15 s between keys, two runs per sentence in
+    Firefox 157 and Chromium 154. The first run found a bug: in Firefox, a whole sentence typed without
+    marks got no marks at all, fixed in #1217. With the fix, Firefox was right 38 of 38:
+    <code>toi di hoc</code> gave <code>toi đi học</code>, <code>nam retne</code> gave
+    <code>nam trên</code> and Backspace right after the space gave back <code>nam retne</code>,
+    <code>ko biet dc</code> gave <code>không biết được</code>, and the 12 sentences with marks from
+    earlier versions still passed. Chromium was right 34 of 38: adding marks and the 12 old sentences
+    passed, but Backspace after the space only removed the space, because Chromium on X11 does not
+    report the field's text to the input method; <code>ko</code> did not expand because the earlier
+    Firefox run had taken it back twice in a row, as designed. Not tested this time: Wayland, GNOME,
+    KDE, Debian, Fedora, Arch, openSUSE, VNI, Gợi ý chữ, Cứu dấu and the one-line installer.
+  </p>
+  <p>
+    Test notes for the versions between 1.9.1-1 and 1.15.0-1 are in Vietnamese in
+    <a href={`${REPO}/blob/main/packaging/release-notes.md`}>packaging/release-notes.md</a>.
+  </p>
+  <p>
     NixOS uses the repository's flake instead of the one-line installer; the snippet is in the
-    <a href={`${REPO}#cài`}>README</a>. CI builds it, runs the tests and loads the addon into fcitx5 on Xvfb.
+    <a href={`${REPO}#nixos`}>README</a>. CI builds it, runs the tests and loads the addon into fcitx5 on Xvfb.
   </p>
 
   <h2 id="known-issues">Known issues</h2>
