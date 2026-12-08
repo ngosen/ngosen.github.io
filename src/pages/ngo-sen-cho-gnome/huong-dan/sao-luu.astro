@@ -12,12 +12,13 @@ const toc = [
 <Guide
   edition="gnome"
   title="Sao lưu và khôi phục cài đặt"
-  description="Sao lưu cài đặt, gõ tắt, bảng phím, từ điển, danh sách emoji và trạng thái Anh/Việt ra file JSON từ menu Ngó Sen; khôi phục file và chuyển cài đặt giữa hai bản."
+  description="Sao lưu cài đặt, gõ tắt, bảng phím, từ điển, danh sách emoji, chế độ gõ riêng của từng app và trạng thái Anh/Việt ra file JSON từ menu Ngó Sen; khôi phục file và chuyển cài đặt giữa hai bản."
   toc={toc}
 >
   <p slot="lede">
     Menu ☰ của cửa sổ “Ngó Sen” có “Sao lưu…” và “Khôi phục…”. File JSON chứa cài đặt, gõ tắt, bảng phím,
-    từ điển, danh sách emoji và trạng thái Anh/Việt, dùng chung định dạng với bản fcitx5.
+    từ điển, danh sách emoji, chế độ gõ riêng của từng app và trạng thái Anh/Việt, dùng chung định dạng với
+    bản fcitx5.
   </p>
 
   <h2 id="luu">Lưu ra file JSON</h2>
@@ -41,21 +42,18 @@ const toc = [
   <ol class="steps">
     <li>Click ☰ rồi chọn “Khôi phục…”.</li>
     <li>Trong hộp thoại “Khôi phục cài đặt”, chọn file JSON đã sao lưu rồi click “Open”.</li>
-    <li>Thông báo xác nhận file vừa khôi phục có nút “Hoàn tác”.</li>
+    <li>Thông báo “Đã khôi phục từ …” có nút “Hoàn tác”.</li>
   </ol>
   <p>
-    Ngó Sen kiểm tra file trước khi ghi và báo trước những gì bản IBus không giữ được: chế độ emoji,
-    tắt tiếng Việt theo app và phím chuyển chỉ một phím.
+    Ngó Sen kiểm tra cả file trước khi ghi. Khi có điều cần biết trước, cửa sổ hỏi “Khôi phục &lt;tên file&gt;?”
+    và liệt kê từng điều. Ví dụ: phím chuyển Anh/Việt chỉ có một phím, như Shift, bị bỏ qua và Ngó Sen giữ phím
+    đang dùng; file tạo lúc đang gõ tiếng Anh thì Ngó Sen chuyển sang gõ tiếng Anh. Click “Khôi phục” để ghi,
+    hoặc “Huỷ” để giữ nguyên.
   </p>
 
   <h2 id="hai-ban">Mang cài đặt giữa hai bản</h2>
   <p>
     Lần chạy đầu, bản IBus chép cài đặt từ bản fcitx5 nếu có. Việc này chỉ làm một lần; sau đó hai bản
     không đồng bộ. Muốn mang thay đổi sang bản kia thì dùng file sao lưu.
-  </p>
-  <p>
-    Trước khi khôi phục file của bản IBus vào bản fcitx5, hãy sao lưu cài đặt của bản fcitx5 trước.
-    Bản fcitx5 chưa có thay đổi trong <a href="https://github.com/ngosen/ngosen/pull/648">ngosen/ngosen#648</a> xoá
-    các lựa chọn riêng tiếng Việt hay tiếng Anh của app khi khôi phục file này.
   </p>
 </Guide>

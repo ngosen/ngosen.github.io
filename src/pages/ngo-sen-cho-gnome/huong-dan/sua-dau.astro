@@ -5,6 +5,7 @@ import Shot from '../../../components/Shot.astro';
 const toc = [
   { id: 'cuu-dau', label: 'Click sau chữ để sửa dấu' },
   { id: 'gioi-han', label: 'Khi Cứu dấu không chạy' },
+  { id: 'boi-den', label: 'Bôi đen chữ rồi gõ phím dấu' },
   { id: 'cuu-chu', label: 'Cứu chữ' },
 ];
 ---
@@ -12,7 +13,7 @@ const toc = [
 <Guide
   edition="gnome"
   title="Sửa dấu chữ vừa gõ"
-  description="Dùng Cứu dấu trong Ngó Sen bản IBus: click ngay sau chữ rồi gõ phím dấu khi dùng Gõ Sen; xem giới hạn khi chọn chữ và Cứu chữ."
+  description="Dùng Cứu dấu trong Ngó Sen bản IBus: click ngay sau chữ rồi gõ phím dấu khi dùng Gõ Sen, bôi đen chữ rồi gõ phím dấu, và Cứu chữ."
   toc={toc}
 >
   <p slot="lede">
@@ -21,7 +22,7 @@ const toc = [
   </p>
 
   <h2 id="cuu-dau">Click sau chữ để sửa dấu</h2>
-  <p>Trong Text Editor, với kiểu Telex và “Gõ Sen” đang bật:</p>
+  <p>Trong Text Editor, với kiểu Telex và “Chế độ gõ” là “Gõ Sen”:</p>
   <ol class="steps">
     <li>Gõ <code>nha cua</code> rồi bấm <kbd>Space</kbd>.</li>
     <li>Click ngay sau <code>nha</code>.</li>
@@ -38,10 +39,20 @@ const toc = [
 
   <h2 id="gioi-han">Khi Cứu dấu không chạy</h2>
   <p>
-    Vào “Ngó Sen › Gõ chữ” để xem “Gõ Sen”. Khi tắt mục này, Text Editor gõ có gạch chân
-    và Cứu dấu không chạy; bật lại thì Cứu dấu chạy ở ô này.
+    Vào “Ngó Sen › Gõ chữ” để xem hàng “Chế độ gõ”. Khi chọn “Gạch chân”, click sau chữ rồi bấm
+    <kbd>f</kbd> chỉ gõ thêm chữ <code>f</code> có gạch chân; chọn lại “Gõ Sen” thì Cứu dấu chạy ở ô này.
   </p>
-  <p>Chọn chữ rồi gõ phím dấu chỉ có tác dụng trong app X11.</p>
+
+  <h2 id="boi-den">Bôi đen chữ rồi gõ phím dấu</h2>
+  <p>
+    Trong Text Editor, bôi đen cả chữ <code>tiềng</code> rồi bấm <kbd>s</kbd>: chữ thành <code>tiếng</code>.
+    Cách này chạy ở cả “Gõ Sen” lẫn “Gạch chân”. Với “Gạch chân”, gợi ý ghi “Cứu dấu: gõ lại phím dấu để trả
+    lại phím vừa gõ”.
+  </p>
+  <p>
+    Text Editor là app GTK 4. Ngoài app GTK 4, bôi đen rồi gõ phím dấu còn chạy ở Chrome, và ở app X11 khi dùng
+    Gõ Sen. App khác thay chữ đang bôi đen bằng phím vừa gõ.
+  </p>
 
   <h2 id="cuu-chu">Cứu chữ</h2>
   <p>

@@ -3142,7 +3142,7 @@ export const GNOME_GUIDE = [
   {
     href: '/ngo-sen-cho-gnome/huong-dan/che-do-go/',
     label: 'Gõ Sen hay gạch chân cho từng app',
-    summary: 'Menu phím `, chế độ riêng cho app đang dùng, tuỳ chọn “Gõ Sen”.',
+    summary: 'Menu phím `, chọn Gõ Sen, Gạch chân hay Tắt cho app đang dùng, hàng “Chế độ gõ”.',
   },
   {
     href: '/ngo-sen-cho-gnome/huong-dan/sua-dau/',
