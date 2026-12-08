@@ -9,12 +9,16 @@ import { formatDay, getPosts } from '../lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
 const levels = Object.keys(LEVELS) as Level[];
+// A large release would push the rest of the page far down; /ban-phat-hanh/ lists every change.
+const SHOWN_CHANGES = 8;
+const shownChanges = RELEASE.changes.slice(0, SHOWN_CHANGES);
+const moreChanges = RELEASE.changes.length - shownChanges.length;
 
 // Every line is a user-visible change from CHANGELOG.md in the main repository; `pr` is its pull request.
 const notFixed = [
   'Khi chạy ngoài X11, game dùng SDL không nhận forward key nên gõ ra chữ không dấu.',
   'VS Code bản snap gõ ra Telex thô. Cách chữa tạm là cho nó gõ qua XIM, và khi đó khoảng một câu trong mười có một chữ sai dấu.',
-  'Ubuntu 26.04 cần bật một extension của Ngó Sen để sửa lỗi GNOME làm mất phím Backspace, cho tới khi Ubuntu đưa bản sửa của GNOME vào.',
+  'GNOME 50.0 đến 50.3 làm mất phím do bộ gõ gửi tới app. Extension của Ngó Sen đưa các phím đó tới app.',
   'Preedit: Chrome và app dựa trên Chromium trên GNOME Wayland, và app GTK dùng module ibus trên X11 như xed, mất chữ đang gõ khi click chuột, cho tới khi distro có fcitx5 5.1.20.',
   'Kiểu gõ được dùng và test hằng ngày là Telex. VNI và các kiểu khác dùng được nhưng chưa test kỹ.',
 ];
@@ -57,7 +61,7 @@ const jsonLd = {
       <article class="sheet edition" aria-labelledby="ban-fcitx5">
         <h3 id="ban-fcitx5">Ngó Sen bản fcitx5</h3>
         <p>
-          Chạy trên fcitx5, dùng được trên GNOME, KDE, Xfce, Sway và Hyprland. Tính năng mới có ở bản này
+          Chạy trên fcitx5, dùng được trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri. Tính năng mới có ở bản này
           trước.
         </p>
         <a class="key" href="/cai-dat/">Cài bản fcitx5</a>
@@ -65,8 +69,8 @@ const jsonLd = {
       <article class="sheet edition" aria-labelledby="ban-gnome">
         <h3 id="ban-gnome">Ngó Sen bản IBus</h3>
         <p>
-          Chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Chung lõi gõ nên
-          tính năng như bản fcitx5; tính năng mới đến chậm hơn một chút.
+          Chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Hai bản dùng chung lõi gõ
+          nên gần như mọi tính năng có ở cả hai. Tính năng mới đến bản IBus chậm hơn một chút.
         </p>
         <a class="key" href="/ngo-sen-cho-gnome/">Xem bản IBus</a>
       </article>
@@ -118,14 +122,15 @@ const jsonLd = {
     <div class="intro">
       <h2 id="cai-dat-tieu-de">Cửa sổ cài đặt</h2>
       <p>
-        Cửa sổ cài đặt có hai bản: Qt và GTK (giống app GNOME). GNOME và Linux Mint (Cinnamon) mở bản GTK,
+        Cửa sổ cài đặt có hai bản, Qt và GTK. GNOME, Linux Mint (Cinnamon) và Xfce mở bản GTK,
         các desktop khác mở bản Qt. Cửa sổ dùng giao diện sáng, tối của máy trên KDE và GNOME; đổi gì lưu
         ngay, có nút “Hoàn tác”. Ảnh bản GTK và cách đổi bản ở trang
         <a href="/huong-dan/cua-so-cai-dat/">Chọn cửa sổ cài đặt Qt hay GTK</a>.
       </p>
       <p>
-        Cửa sổ có 9 trang: “Gõ chữ”, “Gõ tắt &amp; Từ điển”, “Emoji”, “Phím”, “Chuyển mã”, “Giao diện”, “Có gì mới &amp; mẹo”, “Kiểm tra máy”,
-        “Giới thiệu”. Ô tìm ở đầu thanh bên tìm được cả khi gõ không dấu. “Sao lưu…” và “Khôi phục…” nằm ở
+        Cửa sổ có 10 trang gồm “Gõ chữ”, “Đoán chữ”, “Gõ tắt &amp; Từ điển”, “Emoji”, “Phím”, “Theo từng app”,
+        “Giao diện”, “Có gì mới &amp; mẹo”, “Kiểm tra máy” và “Giới thiệu”. “Chuyển mã” là một tab của trang “Phím”.
+        Ô tìm ở đầu thanh bên tìm được cả khi gõ không dấu. “Sao lưu…” và “Khôi phục…” nằm ở
         thanh dưới của bản Qt, trong menu của cửa sổ bản GTK.
       </p>
       <p>
@@ -134,8 +139,8 @@ const jsonLd = {
       </p>
       <p>
         Muốn một app dùng chế độ riêng thì chọn chế độ trong menu chế độ lúc đang gõ ở app đó; Ngó Sen nhớ
-        cho app đó. Chọn lại chế độ vốn có của app, thường là “Gõ Sen”, để app quay về chế độ chung. Đưa cài đặt về mặc định thì xoá mọi
-        chế độ đã nhớ.
+        cho app đó. Có thể bỏ chế độ đã chọn ở trang “Theo từng app”. Khi đưa cài đặt về mặc định, Ngó Sen xoá
+        các lựa chọn đã nhớ cho từng app và giữ lại Vim mode.
       </p>
     </div>
     <div class="shots">
@@ -290,8 +295,8 @@ const jsonLd = {
       </ol>
       <div class="install-notes">
         <p>
-          <strong>Ubuntu 26.04:</strong> lệnh cài tự bật extension sửa lỗi GNOME làm mất phím Backspace.
-          Cài gói bằng tay thì đăng xuất rồi đăng nhập lại, sau đó chạy một lần
+          Trên GNOME 46 đến 51, lệnh cài tự bật <a href="/cai-dat/#ubuntu-26-04">extension sửa lỗi gõ</a>.
+          Cài từ repo hoặc gói tải về thì đăng xuất rồi đăng nhập lại, sau đó chạy một lần
           <code>gnome-extensions enable forward-keys@ngosen.github.io</code>.
         </p>
         <p>
@@ -307,7 +312,7 @@ const jsonLd = {
       <h2 id="da-do-tieu-de">Version <span class="version">{RELEASE.version}</span> đổi gì</h2>
       <ul>
         {
-          RELEASE.changes.map((line) => (
+          shownChanges.map((line) => (
             <li>
               <p class="claim"><InlineCode text={line.claim} /></p>
               <p class="source">
@@ -318,6 +323,14 @@ const jsonLd = {
         }
       </ul>
       <p class="sheet-note">
+        {
+          moreChanges > 0 && (
+            <>
+              Còn {moreChanges} thay đổi khác của version này ở{' '}
+              <a href={`/ban-phat-hanh/#ban-${RELEASE.version}`}>trang Các release</a>.{' '}
+            </>
+          )
+        }
         Các version trước: xem trang <a href="/ban-phat-hanh/">Các release</a>.
       </p>
     </div>

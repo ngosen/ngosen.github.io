@@ -5,24 +5,26 @@ import Shot from '../../components/Shot.astro';
 const toc = [
   { id: 'cuu-chu', label: 'Sửa chữ quên bật tiếng Việt' },
   { id: 'cuu-dau', label: 'Sửa dấu chữ đang bôi đen' },
+  { id: 'ca-cau', label: 'Thêm dấu cho cả câu' },
 ];
 ---
 
 <Guide
   title="Sửa chữ quên bật tiếng Việt"
-  description="Dùng Cứu chữ để đổi chữ gõ khi quên bật tiếng Việt, và Cứu dấu để sửa dấu chữ đang bôi đen. Có thể trả lại chữ hoặc phím vừa gõ."
+  description="Dùng Cứu chữ để đổi chữ gõ khi quên bật tiếng Việt, và Cứu dấu để sửa dấu chữ đang bôi đen hay thêm dấu cho cả câu. Có thể trả lại chữ hoặc phím vừa gõ."
   toc={toc}
 >
   <p slot="lede">
-    Vào “Cài đặt Ngó Sen › Gõ chữ”, nhóm “Sửa chữ”. Hai mục “Cứu chữ: gõ lại có dấu khi quên bật tiếng Việt”
-    và “Cứu dấu: sửa dấu chữ đang bôi đen” bật sẵn, kể cả khi cập nhật từ version cũ.
+    Cứu chữ luôn bật và không có công tắc trong cửa sổ cài đặt. Nếu đã tắt Cứu chữ ở version trước 1.15, Cứu chữ
+    vẫn tắt. Cứu dấu có công tắc “Cứu dấu: sửa dấu chữ đang bôi đen”, bật sẵn, ở nhóm “Cứu dấu” cuối trang
+    “Cài đặt Ngó Sen › Đoán chữ”.
   </p>
   <Shot
     name="guide-rescue-options"
-    width={505}
-    height={117}
-    alt="Hai mục Cứu chữ: gõ lại có dấu khi quên bật tiếng Việt và Cứu dấu: sửa dấu chữ đang bôi đen đều được chọn."
-    caption="Hai mục Cứu chữ và Cứu dấu ở nhóm “Sửa chữ”. Linux Mint 22.1 Cinnamon, version 1.8.0-1."
+    width={560}
+    height={130}
+    alt="Nhóm Cứu dấu với công tắc Cứu dấu: sửa dấu chữ đang bôi đen đang bật."
+    caption="Nhóm “Cứu dấu” cuối trang “Đoán chữ”. Linux Mint 22.1 Cinnamon, version 1.15.0-1."
   />
 
   <h2 id="cuu-chu">Sửa chữ quên bật tiếng Việt</h2>
@@ -53,7 +55,7 @@ const toc = [
   <p>
     Cứu chữ cũng chạy khi chuyển sang Ngó Sen bằng phím của fcitx5. Ngó Sen không nhớ chữ trong ô mật khẩu;
     click chuột, bấm <kbd>Enter</kbd>, phím mũi tên hoặc chuyển sang ô khác thì quên chữ đã gõ. Cứu chữ
-    không hiện trong app không cho bộ gõ xoá chữ. Bỏ chọn mục này thì Ngó Sen không nhớ phím gõ khi tiếng Việt tắt.
+    không hiện trong app không cho bộ gõ xoá chữ.
   </p>
 
   <h2 id="cuu-dau">Sửa dấu chữ đang bôi đen</h2>
@@ -82,5 +84,25 @@ const toc = [
     lại thành chữ gạch chân <code>tiếng</code>, và được chốt khi bấm <kbd>Space</kbd> hay gõ tiếp như mọi chữ gạch
     chân. Gõ lại <kbd>s</kbd> thì trả lại phím <code>s</code>. Đã thử trong GNOME Text Editor và Chromium trên KDE
     Plasma Wayland; Chromium trên X11 không báo surrounding text nên phím dấu vẫn thay cả từ.
+  </p>
+
+  <h2 id="ca-cau">Thêm dấu cho cả câu</h2>
+  <p>
+    Từ version 1.15, ở chế độ “Gõ Sen”, Cứu dấu thêm dấu cho cả một câu gõ không dấu, ví dụ câu chép từ chỗ khác.
+  </p>
+  <ol class="steps">
+    <li>Trong xed, bôi đen câu <code>toi go phim</code> trên cùng một dòng.</li>
+    <li>
+      Bấm <kbd>w</kbd>. Câu đổi thành <code>tôi gõ phím</code>, ô cạnh con trỏ ghi
+      “Cứu dấu: Tab hoặc Esc để trả lại phím vừa gõ”.
+    </li>
+  </ol>
+  <p>
+    Phần bôi đen phải từ hai từ trở lên, trên cùng một dòng, tối đa 300 ký tự, với bảng mã Unicode, trong app báo
+    surrounding text. Ngoài các điều kiện đó, hay ở chế độ “Gạch chân”, phím vừa bấm gõ đè lên phần bôi đen như
+    thường. Với VNI, bấm <kbd>7</kbd> hoặc <kbd>8</kbd> thay cho <kbd>w</kbd>. Khi Ngó Sen chưa
+    chắc một từ, ô cạnh con trỏ hỏi từng từ một và cho chọn tối đa ba cách viết: bôi đen <code>toi ban go</code> rồi
+    bấm <kbd>w</kbd>, ô ghi <code>‹tôi› bán · 1/3</code>. Bấm <kbd>←</kbd> hoặc <kbd>→</kbd> để đổi chữ ngay trong
+    app, <kbd>Enter</kbd> để giữ và sang từ tiếp theo.
   </p>
 </Guide>

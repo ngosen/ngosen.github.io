@@ -15,7 +15,8 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   add numbers, tested systems or dates that are not there. "Builds" is not "works": keep the tested levels exact.
 - `src/data/site.ts` mirrors the release notes of the main repository. Change them together. On each
   release, add an entry at the top of `RELEASES` (user-visible changes only, picked from
-  `CHANGELOG.md`); the home page shows the first entry and `/ban-phat-hanh/` lists them all.
+  `CHANGELOG.md`); the home page shows the first eight changes of the first entry, so put the headline
+  changes first, and `/ban-phat-hanh/` lists them all.
 - Pull requests up to release 1.0.0-1 live in the archived fork `ngosen/ngosen-fork-archive`; the
   repository was recreated outside the old fork network and numbers its pull requests from #1
   again. Old entries carry `prRepo: ARCHIVE_REPO`; new release entries leave it out.
@@ -33,6 +34,9 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   edition choice, everything else on /cai-dat/ and /huong-dan/ describes the fcitx5 edition.
 - The site must not imply support or a team. The intro, highlights and the scope note (`SCOPE`) mirror
   the top of the README; the scope note's sentence on the GNOME edition comes from the top of its README. Do not mention vibecoding (dropped at the maintainer's request).
+- Wherever Gợi ý chữ (word suggestions) is introduced, say not to expect much from it, since typing on a
+  computer keyboard differs from a touch keyboard, and that people who find it useful can open an issue
+  to report bugs or suggest improvements (maintainer-approved exception, 8 December 2026).
 - The site has no roadmap page (removed at the maintainer's request). Nothing on the site promises
   future work or shows a date for it.
 - fcitx5-lotus appears once, in the footer credit line. No comparison page, no "forked from" lines,

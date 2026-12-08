@@ -24,8 +24,8 @@ const toc = [
 
   <h2 id="kiem-tra">Xem các bước cần sửa</h2>
   <p>
-    Đầu trang ghi “Máy đã sẵn sàng” khi các bước đã đạt; có vấn đề thì ghi “Còn N việc cần sửa”, với N là số
-    việc. Nút “Kiểm tra lại” nằm ở đầu trang.
+    Đầu trang ghi “Máy đã sẵn sàng” và “Gõ thử trong app bất kỳ.” khi các bước đã đạt; có vấn đề thì ghi
+    “Còn N việc cần sửa”, với N là số việc. Nút “Kiểm tra lại” nằm ở đầu trang.
   </p>
   <p>Trên máy đã sẵn sàng, nhóm “Các bước để gõ tiếng Việt” có dấu tích ở ba dòng:</p>
   <ul>
@@ -33,13 +33,16 @@ const toc = [
     <li>“Ngó Sen đã có trong nguồn nhập”</li>
     <li>“App X11 cũ gõ qua IBus”</li>
   </ul>
-  <p>“Test gõ ngay tại đây” có ô “Gõ vào đây để test” với hướng dẫn “Kiểu Telex: gõ vieetj sẽ ra việt.”</p>
+  <p>
+    Trên Ubuntu 26.04 (GNOME 50.1) còn có dòng thứ tư, “Extension Ngó Sen GNOME fixes cho GNOME 50.1 đang bật”.
+  </p>
+  <p>“Gõ thử ở đây” có ô “Gõ vào đây để thử” với hướng dẫn “Kiểu Telex: gõ vieetj sẽ ra việt.”</p>
   <Shot
     name="gnome-check"
-    width={600}
+    width={606}
     height={672}
-    alt="Trang Kiểm tra của Ngó Sen có trạng thái máy, nhóm Các bước để gõ tiếng Việt, ô test gõ và phần Gửi kết quả cho Ngó Sen."
-    caption="Trang “Kiểm tra” trong cửa sổ cài đặt. Ubuntu 24.04 GNOME, version 1.2.1-1."
+    alt="Trang Kiểm tra của Ngó Sen ghi Máy đã sẵn sàng, nhóm Các bước để gõ tiếng Việt có bốn dòng đã đạt, ô test gõ và phần Gửi kết quả cho Ngó Sen."
+    caption="Trang “Kiểm tra” trong cửa sổ cài đặt. Ubuntu 26.04 GNOME, version 1.6.5-1."
   />
 
   <h2 id="con-fcitx5">Còn cài đặt của bản fcitx5</h2>
@@ -52,6 +55,11 @@ const toc = [
     <li>Ở bước “Cài đặt fcitx5 chỉ bạn tự đổi được”, chạy lệnh được chỉ ra: <code>im-config -n REMOVE</code>.</li>
     <li>Đăng xuất rồi đăng nhập lại. IBus chạy và Ngó Sen có trong nguồn nhập.</li>
   </ol>
+  <p>
+    Trên máy Ubuntu 26.04 dùng để test version 1.6.5-1, bước “Cài đặt fcitx5 chỉ bạn tự đổi được” chỉ lệnh gỡ
+    extension Kimpanel mà bản fcitx5 để lại: <code>gnome-extensions uninstall kimpanel@kde.org</code>. Chạy lệnh rồi click
+    “Kiểm tra lại” thì đầu trang ghi “Máy đã sẵn sàng”.
+  </p>
 
   <h2 id="nhat-ky">Lưu nhật ký gõ</h2>
   <ol class="steps">
@@ -59,7 +67,7 @@ const toc = [
     <li>Click “Lưu nhật ký gõ”.</li>
     <li>
       Thông báo từ “Ngó Sen” hiện đường dẫn file, như
-      “Đã lưu nhật ký gõ: ~/.local/state/ngosen/typing-20261109-163706.log”.
+      “Đã lưu nhật ký gõ: /home/ubuntu/.local/state/ngosen/typing-20261208-125524.log”.
     </li>
   </ol>
   <p>
@@ -72,7 +80,7 @@ const toc = [
   <p>
     Trong tab “Kiểm tra”, click “Chép kết quả”. Thông báo “Đã chép kết quả.” hiện ra, và Ngó Sen chép version
     Ngó Sen và IBus, distro, desktop, phiên, các biến môi trường <code>GTK_IM_MODULE</code>,
-    <code>QT_IM_MODULE</code>, <code>XMODIFIERS</code>, version GNOME Shell, chế độ gõ và từng bước trong
+    <code>QT_IM_MODULE</code>, <code>XMODIFIERS</code>, version GNOME Shell, chế độ gõ, số app có chế độ gõ riêng và từng bước trong
     “Các bước để gõ tiếng Việt” kèm <code>[OK]</code>. Dán kết quả vào báo lỗi.
   </p>
   <p>
