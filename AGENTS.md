@@ -33,6 +33,9 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   edition choice, everything else on /cai-dat/ and /huong-dan/ describes the fcitx5 edition.
 - The site must not imply support or a team. The intro, highlights and the scope note (`SCOPE`) mirror
   the top of the README; the scope note's sentence on the GNOME edition comes from the top of its README. Do not mention vibecoding (dropped at the maintainer's request).
+- Wherever Gợi ý chữ (word suggestions) is introduced, say not to expect much from it, since typing on a
+  computer keyboard differs from a touch keyboard, and that people who find it useful can open an issue
+  to report bugs or suggest improvements (maintainer-approved exception, 8 December 2026).
 - The site has no roadmap page (removed at the maintainer's request). Nothing on the site promises
   future work or shows a date for it.
 - fcitx5-lotus appears once, in the footer credit line. No comparison page, no "forked from" lines,

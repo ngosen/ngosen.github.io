@@ -88,13 +88,12 @@ const toc = [
       Máy từng tự build Ngó Sen 1.0.0 trở về trước thì xoá các file cũ mà version đó cài, theo bước 1 trong
       <a href={buildGuide}>TU-DUNG.md</a>, vì <code>cmake --install</code> chỉ thêm file chứ không xoá.
     </li>
-    <li>Cài công cụ build: cmake, gcc, go, git, python, fcitx5 và vài gói khác, liệt kê trong <a href={buildGuide}>TU-DUNG.md</a>.</li>
+    <li>Cài công cụ build, gồm CMake, GCC, Rust, Git, Python, fcitx5 và các gói liệt kê trong <a href={buildGuide}>TU-DUNG.md</a>.</li>
     <li>
-      Tải source và build. Phải cài vào <code>/usr</code>, vì fcitx5 tìm bộ gõ ở đó, và nhớ
-      <code>--recurse-submodules</code>, vì lõi ghép dấu nằm ở repo con <code>bamboo-core</code>.
+      Tải source và build. Phải cài vào <code>/usr</code>, vì fcitx5 tìm bộ gõ ở đó.
     </li>
   </ol>
-  <pre tabindex="0"><code>{`git clone --recurse-submodules -b main https://github.com/ngosen/ngosen.git
+  <pre tabindex="0"><code>{`git clone -b main https://github.com/ngosen/ngosen.git
 cd ngosen
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=/usr/lib
 cmake --build build -j8
@@ -111,13 +110,19 @@ sudo cmake --install build`}</code></pre>
   </ol>
   <p>
     Muốn cập nhật về sau thì vào thư mục <code>ngosen</code>, chạy
-    <code>git pull --recurse-submodules</code>, lặp lại bước 3, rồi chạy <code>fcitx5 -rd</code>.
+    <code>git pull</code>, lặp lại bước 3, rồi chạy <code>fcitx5 -rd</code>.
     Trên KDE Wayland thì đăng xuất rồi đăng nhập lại thay cho lệnh đó.
   </p>
   <p>
-    Muốn chạy test thì build thêm một lần với <code>-DBUILD_TESTING=ON</code> rồi chạy
-    <code>unshare -Urn ctest</code>. Lệnh đầy đủ nằm ở mục “Chạy bộ kiểm” trong TU-DUNG.md.
+    Bản tự build cũ có thể để lại file <code>/usr/share/fcitx5/default/vi_VN</code>. Trên Arch, fcitx5 từ
+    version 5.1.25 có file này của riêng nó. Nếu cập nhật gặp lỗi <code>exists in filesystem</code>, chạy
+    <code>pacman -Qo /usr/share/fcitx5/default/vi_VN</code> để kiểm tra. Chỉ khi lệnh báo file không thuộc
+    gói nào thì mới xoá bằng <code>sudo rm /usr/share/fcitx5/default/vi_VN</code> rồi cập nhật lại.
   </p>
+  <p>Để chạy test, bật <code>BUILD_TESTING</code> trong thư mục build riêng như trong <a href={buildGuide}>TU-DUNG.md</a>.</p>
+  <pre tabindex="0"><code>{`cmake -B build-test -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build build-test -j8
+unshare -Urn ctest --test-dir build-test`}</code></pre>
 
   <h2 id="nixos">NixOS</h2>
   <p>
@@ -140,9 +145,8 @@ sudo cmake --install build`}</code></pre>
   <pre tabindex="0"><code>{nixLocal}</code></pre>
   <p>
     Flake chỉ thấy các file git đang theo dõi, nên file mới phải <code>git add</code> trước khi build.
-    Đang sửa code thì <code>nix develop</code> mở một shell có đủ công cụ build; build và chạy test như
-    trong <a href={`${buildGuide}#nixos`}>TU-DUNG.md</a>, thêm <code>-DNGOSEN_RUST_CORE=ON</code> vì gói
-    Nix dùng lõi Rust.
+    Đang sửa code thì <code>nix develop</code> mở một shell có đủ công cụ build. Dùng các lệnh build và chạy test
+    ở trên, hoặc xem <a href={`${buildGuide}#nixos`}>TU-DUNG.md</a>.
   </p>
 </Page>
 

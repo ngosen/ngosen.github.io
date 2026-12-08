@@ -94,11 +94,10 @@ const toc = [
     kiểm chứng từng trường hợp.
   </p>
   <p>
-    Mặc định, Ngó Sen không yêu cầu app xoá chữ quanh con trỏ theo cách chuẩn nêu trên. Thay vào đó,
-    Ngó Sen gửi phím Backspace giả qua fcitx5 (forward key), vì mọi frontend trừ XIM đều chuyển được
-    các sự kiện phím này và client xử lý chúng đúng thứ tự với các commit theo sau. Ngó Sen chỉ dùng
-    <code>deleteSurroundingText</code> ở những nơi đã biết forward key bị bỏ hoặc đảo thứ tự. Khi
-    client báo surrounding text, Ngó Sen đọc để kiểm tra chữ trước con trỏ, không dùng để xoá.
+    Ngó Sen mặc định dùng cách xoá theo chuẩn. Trên mọi frontend trừ XIM, nếu ô nhập báo surrounding
+    text, Ngó Sen kiểm tra xem bản sao có đúng từ đang sửa không rồi xoá từ đó bằng
+    <code>deleteSurroundingText</code>. Nếu chữ không khớp hoặc ô nhập không báo surrounding text,
+    Ngó Sen dùng một trong các cách bên dưới, thường là forward key Backspace.
   </p>
   <div class="table-scroll">
     <table>
@@ -111,14 +110,14 @@ const toc = [
       </thead>
       <tbody>
         <tr>
-          <th scope="row">Forward key Backspace</th>
-          <td>Mặc định: app GTK 3 và Qt qua các module fcitx5, app Chromium và Electron, app snap dùng module GTK của fcitx4, client của các frontend Wayland (KDE Plasma text-input; Sway và Hyprland input-method-v2), client XIM dưới Xwayland.</td>
-          <td>Ô có gợi ý tự điền ngay trong dòng: Backspace xoá phần gợi ý trước, nên gõ <code>cowf</code> trên thanh địa chỉ thành <code>coờ</code>. Các module IM của GTK 4 bỏ forward key. App GTK qua Wayland text-input thường xử lý commit trước sự kiện forward key Backspace được gửi ngay trước đó. LibreOffice xử lý Backspace bất đồng bộ, nên commit tiếp theo tới trước khi xoá.</td>
+          <th scope="row"><code>deleteSurroundingText</code></th>
+          <td>Cách mặc định khi ô nhập báo surrounding text và bản sao có đúng từ đang sửa. Dùng cho app GTK và Qt, trang web trong Chromium qua IBus hoặc Wayland text-input, và LibreOffice. Firefox qua module fcitx5 vẫn dùng cách này sau một lần xoá như vậy, kể cả khi bản sao chậm một lần sửa.</td>
+          <td>Bản sao có thể chậm hơn chữ trong app. Dựa vào bản sao cũ có thể xoá nhầm chữ, nên Ngó Sen chờ bản sao mới hơn hoặc forward key Backspace.</td>
         </tr>
         <tr>
-          <th scope="row"><code>deleteSurroundingText</code></th>
-          <td>Client gặp lỗi với forward key: app GTK 4 qua fcitx5-gtk4 hoặc IBus và LibreOffice.</td>
-          <td>Cần client báo surrounding text.</td>
+          <th scope="row">Forward key Backspace</th>
+          <td>Ô nhập không báo surrounding text (Chromium và Electron qua module IM của GTK, client XIM dưới Xwayland) hoặc không qua được bước kiểm tra. Chẳng hạn, ô chưa báo bản sao nào từ khi nhận focus, đang có chữ bôi đen, đã bấm Backspace khi gõ từ đó, hoặc ô nhập là thanh địa chỉ hay nằm trên trang có thể tự giữ chữ.</td>
+          <td>Ô có gợi ý tự điền ngay trong dòng: Backspace xoá phần gợi ý trước, nên gõ <code>cowf</code> trên thanh địa chỉ thành <code>coờ</code>. Các module IM của GTK 4 bỏ forward key. App GTK qua Wayland text-input thường xử lý commit trước sự kiện forward key Backspace được gửi ngay trước đó. LibreOffice xử lý Backspace bất đồng bộ, nên commit tiếp theo tới trước khi xoá.</td>
         </tr>
         <tr>
           <th scope="row">Chọn rồi ghi đè (Shift+Left, sau đó commit)</th>
@@ -139,9 +138,9 @@ const toc = [
     </table>
   </div>
   <p>
-    Mỗi dòng là một workaround cho cùng một thiếu sót: bộ gõ chưa thể tin cậy rằng mọi client Linux
-    đều triển khai <code>delete_surrounding_text</code> và xử lý đúng thứ tự với commit. Khi có thể
-    tin cậy như vậy, sẽ không cần giả lập phím nữa.
+    Từ dòng thứ hai, các cách xoá đều là workaround cho cùng một vấn đề. Bộ gõ chưa thể dựa vào việc
+    mọi client Linux đều triển khai <code>delete_surrounding_text</code> và xử lý nó đúng thứ tự với
+    commit. Nếu client làm được cả hai việc, bộ gõ có thể bỏ cách giả lập phím.
   </p>
 
   <h2 id="workarounds">Hành vi app mà Ngó Sen phải đi vòng, và cách sửa từng chỗ</h2>
@@ -178,9 +177,11 @@ const toc = [
     </li>
     <li>
       <strong>Các module IM của GTK 4</strong> (fcitx5-gtk4 và module GTK 4 của IBus) bỏ sự kiện
-      forward key và không chuyển tiếp mục đích nhập terminal mà VTE đã đặt, nên terminal GTK 4
-      không dùng được cả hai cách xoá. Cách sửa: chuyển forward key tới widget như các module GTK 3
-      và chuyển tiếp mục đích nhập.
+      forward key. Mục đích nhập terminal do VTE đặt cũng không tới được fcitx5. fcitx5-gtk chưa xử lý
+      mục đích nhập này, còn frontend IBus của fcitx5 bỏ qua dù module của IBus đã chuyển tiếp. Vì vậy,
+      terminal GTK 4 không dùng được cả hai cách xoá. Để sửa, các module GTK 4 cần chuyển forward key
+      tới widget như các module GTK 3, còn fcitx5-gtk và frontend IBus của fcitx5 cần ánh xạ mục đích
+      nhập terminal.
     </li>
     <li>
       <strong>SDL</strong> chỉ nhận commit và preedit từ bộ gõ, nên chỉ có thể xoá chữ trong game SDL

@@ -36,7 +36,7 @@ export const RELEASES: {
     version: '1.15.0-1',
     date: '08/12/2026',
     summary:
-      'Đoán dấu nay bật sẵn ở mức “Thận trọng”, tự thêm dấu, sửa phím gõ nhầm và học từ chữ bạn gõ. Ở hầu hết app, bấm Backspace ngay sau dấu cách để lấy lại đúng chữ đã gõ. Bấm “\\`” rồi “g” để bật gợi ý chữ cho từng app. Đoán dấu biết thêm tên người, nơi chốn và có công tắc “Biết ca dao, tục ngữ và thơ xưa”. Chữ viết tắt khi chat tự bung, như “ko” thành “không”. Trong Gõ Sen, bôi đen một câu không dấu rồi bấm phím Cứu dấu để thêm dấu cả câu. Trang “Theo từng app” gom các lựa chọn đã đặt riêng cho mỗi app.',
+      'Đoán dấu nay bật sẵn ở mức “Thận trọng”, tự thêm dấu, sửa phím gõ nhầm và học từ chữ bạn gõ. Ở hầu hết app, bấm Backspace ngay sau dấu cách để lấy lại đúng chữ đã gõ. Bấm “\\`” rồi “g” để bật Gợi ý chữ cho từng app. Vì gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng, đừng kỳ vọng nhiều vào Gợi ý chữ, và nếu thích dùng và thấy có ích, bạn có thể mở issue báo lỗi hoặc góp ý để gợi ý đúng hơn. Đoán dấu biết thêm tên người, nơi chốn và có công tắc “Biết ca dao, tục ngữ và thơ xưa”. Chữ viết tắt khi chat tự bung, như “ko” thành “không”. Trong Gõ Sen, bôi đen một câu không dấu rồi bấm phím Cứu dấu để thêm dấu cả câu. Trang “Theo từng app” gom các lựa chọn đã đặt riêng cho mỗi app.',
     changes: [
       {
         claim: 'Đoán dấu bật sẵn ở mức sửa “Thận trọng”. Lần đầu, Ngó Sen báo rằng ở hầu hết app, bấm Backspace ngay sau dấu cách sẽ lấy lại đúng chữ đã gõ. Có thể tắt ở trang “Đoán chữ”.',
@@ -2909,7 +2909,7 @@ export const DISTRIBUTIONS: Distribution[] = [
 ];
 
 // Mirrors the introduction and features in README.md in ngosen/ngosen.
-export const TAGLINE = 'Bộ gõ tiếng Việt cho Linux, gõ như UniKey trên Windows.';
+export const TAGLINE = 'Bộ gõ tiếng Việt cho Linux, gõ tự nhiên và mượt mà như UniKey trên Windows.';
 
 export const HIGHLIGHTS: { title: string; text: string }[] = [
   {
@@ -2921,8 +2921,12 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
     text: 'Bôi đen chữ rồi gõ phím dấu để thêm, đổi hoặc bỏ dấu thanh, như nhanh + s → nhánh. Ở Gõ Sen, click ngay sau từ rồi gõ phím dấu cũng sửa được, không cần bôi đen.',
   },
   {
+    title: 'Cứu dấu cả câu',
+    text: 'Ở chế độ Gõ Sen, bôi đen ít nhất hai từ trên cùng một dòng rồi bấm w (Telex), 7 hoặc 8 (VNI) để thêm dấu. Ví dụ, toi go phim thành tôi gõ phím.',
+  },
+  {
     title: 'Menu chế độ riêng cho từng app',
-    text: 'Bấm phím ` để mở menu cạnh con trỏ, chọn Gõ Sen (1), Gạch chân (q) hoặc Tắt (e), bật Gợi ý emoji (w) cho app muốn dùng, và bật Vim mode (v) cho app dùng phím Vim như nvim hay Claude Code. Ngó Sen nhớ lựa chọn riêng cho từng app.',
+    text: 'Bấm phím ` để mở menu cạnh con trỏ, chọn Gõ Sen (1), Gạch chân (q) hoặc Tắt (e), bật Gợi ý emoji (w), Gợi ý chữ (g) hay Vim mode (v). Ngó Sen nhớ lựa chọn riêng cho từng app.',
   },
   {
     title: 'Phím chuyển Anh/Việt riêng',
@@ -2931,6 +2935,10 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   {
     title: 'Gõ thẳng, không gạch chân',
     text: 'Chế độ Gõ Sen đưa chữ vào app ngay khi gõ. Gợi ý ở thanh địa chỉ hay ô tìm kiếm hiện ra theo từng phím gõ.',
+  },
+  {
+    title: 'Nhận ra tiếng Anh',
+    text: 'Chữ không thể thành tiếng Việt thì hiện lại đúng phím đã gõ. Muốn giữ từ tiếng Anh trùng cách gõ tiếng Việt thì bấm đúp phím dấu, như thiss ra this.',
   },
   {
     title: 'Một chế độ cho hầu hết app',
@@ -2949,8 +2957,32 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
     text: 'Tắt sẵn; bật cho từng app bằng Gợi ý emoji (w) trong menu `. Khi bật, gõ xong cười, con mèo hay haha là hiện Tab: 😂 … cạnh con trỏ; Tab để đánh số rồi chọn bằng số, Esc giữ nguyên chữ. Để yên 4 giây thì danh sách tự ẩn.',
   },
   {
+    title: 'Đoán dấu',
+    text: 'Bật sẵn. Gõ toi di hoc ra toi đi học. Đoán dấu cũng sửa phím gõ nhầm và học từ chữ bạn gõ. Ở hầu hết app, Backspace ngay sau dấu cách trả lại chữ đã gõ.',
+  },
+  {
+    title: 'Gợi ý chữ khi gõ',
+    text: 'Bật cho từng app bằng phím g trong menu `. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều. Nếu thích dùng và thấy có ích, bạn có thể mở issue báo lỗi hoặc góp ý để gợi ý đúng hơn.',
+  },
+  {
+    title: 'Phím chốt chữ',
+    text: 'Bấm rồi thả Ctrl để giữ từ đang gõ, không tự khôi phục hay bung gõ tắt. Ở chế độ Gõ Sen, bấm tiếp để đổi qua lại giữa chữ có dấu và đúng phím đã gõ.',
+  },
+  {
+    title: 'Gõ tắt',
+    text: 'Gõ tắt theo chữ hoa. Nếu đặt “ko” thành “không” thì gõ “Ko” sẽ ra “Không”.',
+  },
+  {
+    title: 'Chữ viết tắt khi chat',
+    text: 'Bật sẵn. Gõ ko, dc hoặc cviec rồi bấm Space hay dấu câu thì ra không, được hoặc công việc. Bấm Backspace ngay sau dấu cách để lấy lại chữ đã gõ.',
+  },
+  {
     title: 'Chuyển mã',
-    text: 'Bôi đen đoạn chữ gõ bằng bảng mã cũ (TCVN3, VNI…) rồi bấm phím chuyển mã, chữ được đổi sang Unicode; có thể đổi chữ hoa, chữ thường hoặc bỏ dấu cùng lúc. Đặt phím ở trang Chuyển mã trong cửa sổ cài đặt; không dùng được trong terminal.',
+    text: 'Bôi đen chữ gõ bằng bảng mã cũ rồi bấm phím chuyển mã để đổi sang bảng mã đã chọn (mặc định là Unicode). Có thể đổi chữ hoa, chữ thường hoặc bỏ dấu. Đặt phím và bảng mã, hoặc dán chữ để chuyển ngay, ở tab “Chuyển mã” của trang “Phím”.',
+  },
+  {
+    title: 'Kiểm tra máy',
+    text: 'Trang “Kiểm tra máy” tìm lỗi thiết lập desktop, cho biết còn mấy việc cần sửa và có nút sửa từng việc.',
   },
   {
     title: 'Cài bằng một dòng lệnh',
@@ -2966,7 +2998,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
 // Mirrors the top of the README on main.
 export const SCOPE = {
   title: 'fcitx5 và IBus',
-  text: 'Ngó Sen có hai bản. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Hai bản dùng chung lõi gõ nên tính năng hiện tương đương 1:1; chọn bản nào là tuỳ thích. Tính năng mới đến bản IBus chậm hơn một chút.',
+  text: 'Ngó Sen có hai bản dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Chọn bản nào là tuỳ thích.',
   ibusRepo: IBUS_REPO,
 };
 
@@ -3024,7 +3056,7 @@ export const GUIDE = [
       {
         href: '/huong-dan/chuyen-ma/',
         label: 'Chuyển chữ bảng mã cũ sang Unicode',
-        summary: 'Đổi chữ TCVN3, VNI sang Unicode bằng phím tắt hoặc dán vào trang Chuyển mã.',
+        summary: 'Đổi chữ TCVN3, VNI sang Unicode bằng phím tắt hoặc dán vào tab “Chuyển mã” của trang “Phím”.',
       },
       {
         href: '/huong-dan/kiem-tra-chinh-ta/',

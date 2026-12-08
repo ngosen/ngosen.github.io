@@ -51,8 +51,7 @@ const toc = [
       MATE (MX Linux, Linux Mint): đặt fcitx5 làm bộ gõ cho tài khoản và thêm Ngó Sen vào danh sách bộ gõ.
       Trên KDE Plasma, lệnh cài còn chọn fcitx5 làm bàn phím ảo của KDE (System Settings, mục Virtual
       Keyboard) để app Qt như Kate, Dolphin cũng gõ được. Trên KDE Plasma, lệnh cài còn đặt
-      <code>XMODIFIERS</code> để app X11 qua Xwayland, như Minecraft version cũ, gõ được tiếng Việt. Máy có
-      WPS Office thì lệnh cài đặt <code>QT_IM_MODULE=fcitx</code> riêng cho WPS.
+      <code>XMODIFIERS</code> để app X11 qua Xwayland, như Minecraft version cũ, gõ được tiếng Việt.
       Ngó Sen có phím riêng chuyển Anh/Việt. Cài mới bật sẵn tiếng Việt, dùng Ctrl+Shift như UniKey,
       danh sách bộ gõ chỉ có Ngó Sen. Máy đã cài Ngó Sen giữ phím cũ, thường là Ctrl+Space, và trạng thái
       đang dùng. Mặc định, phím chuyển đổi mọi app cùng lúc.
@@ -61,7 +60,7 @@ const toc = [
   </ol>
   <p>
     Trên GNOME, lệnh cài còn ẩn các icon fcitx5 thừa trong danh sách app và bật extension sửa lỗi gõ trên
-    GNOME 50.0 đến 50.3. Lệnh cài cũng thêm extension
+    GNOME 46 đến 51. Lệnh cài cũng thêm extension
     <a href="https://extensions.gnome.org/extension/261/">Input Method Panel</a> để bảng emoji nằm dưới dòng
     chữ (không có nó, app Wayland như Firefox thấy bảng che lên chữ đang gõ) và icon, menu bộ gõ hiện trên
     thanh trên cùng. Trên Debian và Ubuntu, lệnh cài luôn cài kèm <code>im-config</code> và các gói
@@ -85,8 +84,9 @@ const toc = [
   <p>
     Cài lần đầu trên GNOME, hoặc Xfce, Cinnamon, MATE dùng X11 ở Debian, Ubuntu, Linux Mint, lệnh hỏi
     chọn bản nếu distro có gói IBus. Bấm Enter chọn fcitx5; dùng <code>--yes</code> thì không hỏi và cài
-    fcitx5. Hai bản dùng chung lõi gõ nên tính năng như nhau, chọn bản nào là tuỳ thích; tính năng mới đến
-    bản IBus chậm hơn một chút. Xem chi tiết ở trang <a href="/ngo-sen-cho-gnome/">bản IBus</a>.
+    fcitx5. Hai bản dùng chung lõi gõ nên gần như mọi tính năng có ở cả hai. Chỉ bản fcitx5 có Cứu dấu trên chữ
+    bôi đen ngoài app X11 và Chuyển mã trong LibreOffice. Tính năng mới đến bản IBus chậm hơn một chút.
+    Xem chi tiết ở trang <a href="/ngo-sen-cho-gnome/">bản IBus</a>.
   </p>
   <p>Chọn thẳng bản IBus:</p>
   <pre tabindex="0"><code>{`curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash -s -- --ibus`}</code></pre>
@@ -176,9 +176,9 @@ const toc = [
     </li>
     <li>
       Mở “Cấu hình Fcitx 5” bằng <code>fcitx5-configtool</code>, vào tab bộ gõ và thêm “Ngó Sen” vào danh sách.
-      Từ version 1.6.1, máy có <code>LANG=vi_VN.UTF-8</code> thì fcitx5 tự thêm Ngó Sen ở lần chạy đầu sau khi
-      cài gói, không cần bước này. Linux Mint chọn tiếng Việt bằng <code>LANGUAGE</code> mà giữ
-      <code>LANG=en_US.UTF-8</code> thì vẫn phải thêm tay.
+      Máy có <code>LANG=vi_VN.UTF-8</code> thì fcitx5 thường tự thêm Ngó Sen ở lần chạy đầu. Trên Arch dùng
+      fcitx5 từ version 5.1.25, hoặc khi tự cài gói RPM trên Fedora hay openSUSE, vẫn phải thêm tay. Linux Mint
+      chọn tiếng Việt bằng <code>LANGUAGE</code> mà giữ <code>LANG=en_US.UTF-8</code> thì cũng phải thêm tay.
     </li>
     <li>
       Với GNOME, cài từ repo hoặc gói tải về chưa đặt fcitx5 thay IBus. Chạy khối lệnh sau để bật fcitx5 tự chạy
@@ -188,10 +188,9 @@ const toc = [
 printf 'GTK_IM_MODULE=fcitx\\nQT_IM_MODULE=fcitx\\nXMODIFIERS=@im=fcitx\\nSDL_IM_MODULE=fcitx\\n' > ~/.config/environment.d/90-ngosen.conf`}</code></pre>
       Cài thêm extension <a href="https://extensions.gnome.org/extension/261/">Input Method Panel</a> rồi
       đăng xuất, đăng nhập lại: không có nó, bảng emoji che lên chữ đang gõ trong app Wayland như Firefox, và
-      thanh trên cùng có thể không có icon bộ gõ. Chạy thêm
-      <code>gnome-extensions enable forward-keys@ngosen.github.io</code> nếu gặp một trong ba trường hợp: GNOME
-      version 50.0 đến 50.3; máy không có gói <code>xdg-desktop-portal-gnome</code>; cần nhớ chế độ gõ riêng cho
-      app không có file .desktop (xem mục <a href="#ubuntu-26-04">extension sửa lỗi gõ</a>).
+      thanh trên cùng có thể không có icon bộ gõ. Trên GNOME 46 đến 51, sau khi đăng nhập lại, chạy một lần
+      <code>gnome-extensions enable forward-keys@ngosen.github.io</code> để bật
+      <a href="#ubuntu-26-04">extension sửa lỗi gõ</a> kèm gói Ngó Sen.
     </li>
     <li>
       Với Xfce, Cinnamon, MATE trên Debian/Ubuntu/Mint, chạy <code>im-config -n fcitx5</code>, sau đó
@@ -205,9 +204,8 @@ printf 'GTK_IM_MODULE=fcitx\\nQT_IM_MODULE=fcitx\\nXMODIFIERS=@im=fcitx\\nSDL_IM
       thêm biến môi trường: chạy khối lệnh sau trước khi đăng xuất.
       <pre tabindex="0"><code>{`mkdir -p ~/.config/environment.d
 echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></pre>
-      WPS Office bản Flatpak cần <code>flatpak override --user --env=QT_IM_MODULE=fcitx com.wps.Office</code>;
-      bản cài từ package thì thêm <code>env QT_IM_MODULE=fcitx </code> vào đầu dòng <code>Exec=</code> của từng
-      lối tắt WPS.
+      Mỗi lần đăng nhập, Ngó Sen tự thiết lập để WPS Office (cả bản Flatpak) chạy với
+      <code>QT_IM_MODULE=fcitx</code>. Nếu cài WPS Office sau Ngó Sen, đăng xuất rồi đăng nhập lại.
     </li>
   </ol>
   <p>
@@ -232,24 +230,22 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
 
   <h3 id="ubuntu-26-04">Extension sửa lỗi gõ trên GNOME</h3>
   <p>
-    Gói Ngó Sen kèm extension <code>forward-keys@ngosen.github.io</code> cho GNOME 46 đến 50. fcitx5 version cũ
-    hơn 5.1.22 gọi mọi app trên GNOME là <code>gnome-shell</code>. Từ version 1.9, Ngó Sen lấy tên app từ gói
-    <code>xdg-desktop-portal-gnome</code> để vẫn nhớ chế độ gõ riêng cho từng app. Extension chỉ cần trong ba
-    trường hợp:
+    Gói Ngó Sen kèm extension <code>forward-keys@ngosen.github.io</code> cho GNOME 46 đến 51.
+    Extension báo cú click chuột để Gõ Sen bắt đầu từ mới, tránh sửa nhầm từ đã gõ trước đó. Extension cũng báo
+    tên app đang dùng, kể cả app không có file <code>.desktop</code>. Trên GNOME 50.0 đến 50.3, extension
+    đưa tới app những phím GNOME làm mất (<a href="https://bugs.launchpad.net/ubuntu/+source/mutter/+bug/2169784">báo lỗi trên Launchpad</a>).
   </p>
-  <ul>
-    <li>
-      GNOME 50.0 đến 50.3, như trên Ubuntu 26.04: GNOME làm mất phím bộ gõ gửi cho app (<a href="https://bugs.launchpad.net/ubuntu/+source/mutter/+bug/2169784"
-        >báo lỗi trên Launchpad</a
-      >). Khi Ubuntu vá lỗi này, chỉ cần cập nhật gói.
-    </li>
-    <li>Máy không có gói <code>xdg-desktop-portal-gnome</code>.</li>
-    <li>Muốn nhớ chế độ gõ riêng cho app không có file .desktop: portal không có tên cho các app này.</li>
-  </ul>
   <p>
-    Lệnh cài một dòng tự bật extension ở hai trường hợp đầu. Máy đã bật thì để nguyên. Trang “Kiểm tra máy”
-    trong cửa sổ cài đặt báo khi portal chưa cho Ngó Sen biết tên app và gợi ý bật extension. Để bật bằng tay,
-    đăng xuất rồi đăng nhập lại, sau đó chạy một lần:
+    Khi extension tắt, Ngó Sen có thể lấy tên app có file <code>.desktop</code> từ
+    <code>xdg-desktop-portal-gnome</code>. Trang “Kiểm tra máy” gợi ý bật extension khi portal chưa báo tên app
+    hoặc khi extension đang tắt trên GNOME 46 đến 51 (Wayland). Khi extension tắt trên GNOME Wayland, Firefox và
+    các trình duyệt dựa trên Firefox mặc định dùng Gạch chân vì báo cú click chuột quá muộn. Nếu chọn Gõ Sen
+    trong menu chế độ, Ngó Sen nhớ lựa chọn đó.
+  </p>
+  <p>
+    Lệnh cài một dòng tự bật extension trên GNOME 46 đến 51. Nếu bạn đã tự tắt, lệnh giữ nguyên lựa chọn đó,
+    trừ trên GNOME 50.0 đến 50.3. Khi cài từ repo hoặc gói tải về, đăng xuất rồi đăng nhập lại và chạy một lần
+    lệnh sau.
   </p>
   <pre tabindex="0"><code>gnome-extensions enable forward-keys@ngosen.github.io</code></pre>
 

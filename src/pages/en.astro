@@ -29,9 +29,9 @@ const levels: Record<Level, string> = {
   </p>
   <p><a href="/en/typing-without-preedit/">How Vietnamese people type, and how to help.</a></p>
   <p>
-    Use Gõ Sen as the main typing mode: open the Ngó Sen settings window, go to Gõ chữ and select
-    Gõ Sen in the Chế độ gõ row. Browsers, terminals, Zalo and LibreOffice all use this mode;
-    Ngó Sen detects how each app accepts text, so there is no need to switch modes. All packages,
+    To use Gõ Sen as the main typing mode, open the Ngó Sen settings window, go to “Gõ chữ” and select
+    “Gõ Sen” in the “Chế độ gõ” row. Ngó Sen adapts how it sends text to browsers, terminals, Zalo
+    and LibreOffice. All packages,
     including Debian 12, use the Rust composition core; the Go core was dropped in 1.6.0.
     The core is the Rust <a href="https://github.com/bamboo-vi/bamboo-core">bamboo-core</a> by
     <a href="https://github.com/nguyen10t2">@nguyen10t2</a>, ported from the Go
@@ -39,10 +39,12 @@ const levels: Record<Level, string> = {
     <a href="https://github.com/t1ld3x">@t1ld3x</a>. Both projects are MIT licensed.
   </p>
   <p>
-    Ngó Sen includes Cứu chữ to retype what was typed before switching to Vietnamese, and Cứu dấu to
-    change the tone mark of a selected word. A convert hotkey turns selected TCVN3 or VNI text into
-    Unicode. Emoji suggestions are off by default; turn them on for each app with <code>w</code> in the
-    <code>`</code> menu. Ngó Sen has its own English/Vietnamese key: new installs use Ctrl+Shift, like UniKey, and it switches every app at once.
+    Ngó Sen includes Cứu chữ to retype what was typed before switching to Vietnamese. Cứu dấu can
+    change the tone mark of a selected word or add marks to a multi-word selection in Gõ Sen.
+    Đoán dấu and chat abbreviation expansion are both on by default. A convert hotkey turns
+    selected TCVN3 or VNI text into Unicode by default. Emoji suggestions are off by default.
+    Turn them on for each app with <code>w</code> in the <code>`</code> menu. New installs use
+    Ctrl+Shift to switch between English and Vietnamese across apps, like UniKey.
   </p>
   <p>
     To ask an AI assistant how to use Ngó Sen, such as the <code>`</code> menu, give it this link:
@@ -51,116 +53,32 @@ const levels: Record<Level, string> = {
 
   <h2 id="release">Version {RELEASE.version}</h2>
   <p>
-    Version 1.14.1-1 fixes typing in Brave on voz.vn, Firefox and terminals using Combining Unicode.
-    Emoji suggestions are now off until enabled for each app, require Tab before a digit selects an emoji,
-    and hide after 4 seconds without a keypress. Drawn-out words keep the tone mark on the first letter only.
+    Đoán dấu (diacritic guessing) is on by default. It adds marks to words typed without them,
+    corrects some typing slips and learns from what you type. In most apps, press Backspace right
+    after Space to get back exactly what you typed. You can turn Đoán dấu off on the “Đoán chữ” page
+    (<a href={`${REPO}/pull/1213`}>#1213</a>).
   </p>
   <p>
-    Version 1.14.0-1 lets the tray show <code>vi</code> / <code>en</code> or a picture of your own instead of
-    the icon. In Preedit, a selected word can be retoned with the tone key, as in Sen, in GTK 4 apps and
-    Chromium. A guide for AI assistants and the <code>ngosen-check</code> command help find typing bugs. The
-    Spell Check option is gone: automatic restoration of invalid words always checks the dictionary.
-    Versions 1.13.1-1 and 1.13.2-1 before it were bug-fix releases on top of 1.13.0-1, which made the
-    English/Vietnamese key switch every app at once, like UniKey.
+    Gợi ý chữ (word suggestions) uses preceding words to suggest completions and likely next words.
+    It’s off by default. With Đoán dấu on, press <code>`</code> and then <code>g</code> to enable it
+    for the current app. Keep your expectations modest. Typing on a computer keyboard differs from
+    typing on a touch keyboard. If you like the feature and find it useful, you can report bugs or
+    suggest ways to make the suggestions better and more accurate in <a href={`${REPO}/issues`}>Issues</a>.
   </p>
-  <ul>
-    <li>
-      Version 1.14.1-1: fixes misplaced or lost letters, raw keys when replacing selected text, and excess
-      deletion on voz.vn in Brave on KDE Wayland
-      (<a href={`${REPO}/pull/964`}>#964</a>, <a href={`${REPO}/pull/967`}>#967</a>,
-      <a href={`${REPO}/pull/971`}>#971</a>, <a href={`${REPO}/pull/972`}>#972</a>,
-      <a href={`${REPO}/pull/977`}>#977</a>). Firefox keeps letters typed before a link
-      (<a href={`${REPO}/pull/970`}>#970</a>), and Firefox Flatpak on GNOME Wayland keeps tone marks when
-      typing fast after a correction (<a href={`${REPO}/pull/975`}>#975</a>). Combining Unicode no longer
-      loses letters before tone marks in bash/fish terminals (<a href={`${REPO}/pull/952`}>#952</a>).
-    </li>
-    <li>
-      Version 1.14.1-1 also fixes Telex <code>booots</code> → <code>boots</code>
-      (<a href={`${REPO}/pull/976`}>#976</a>), the first emoji keyword in the VS Code X11 terminal
-      (<a href={`${REPO}/pull/960`}>#960</a>), words restarting midway in Antigravity on a busy machine
-      (<a href={`${REPO}/pull/974`}>#974</a>), and tone marks on the first letter of a Gnumeric cell on
-      KDE Wayland (<a href={`${REPO}/pull/978`}>#978</a>). Ctrl+Shift still switches English/Vietnamese when
-      held for up to a second (<a href={`${REPO}/pull/966`}>#966</a>). Typing logs retain about half a minute
-      of recent browser typing instead of 7 seconds (<a href={`${REPO}/pull/953`}>#953</a>). A new guide
-      helps AI assistants explain how to use Ngó Sen (<a href={`${REPO}/pull/983`}>#983</a>).
-    </li>
-    <li>
-      Version 1.14.0-1 also fixes: a first install on KDE keeps the keyboard layout set in System Settings
-      (<a href={`${REPO}/pull/942`}>#942</a>); single letters, numbers and chat shorthand such as
-      <code>t</code>, <code>ng</code>, <code>vs</code> no longer offer emoji
-      (<a href={`${REPO}/pull/945`}>#945</a>); the KDE tray letters are drawn on the pixel grid
-      (<a href={`${REPO}/pull/946`}>#946</a>); Vim mode switched on in an unnamed window no longer carries over
-      to a later window (<a href={`${REPO}/pull/949`}>#949</a>).
-    </li>
-    <li>
-      Version 1.13.2-1: on GNOME with fcitx5 5.1.22 or later, Sen keeps its edit protection: Firefox no longer
-      stalls on a second tone change, busy machines lose fewer corrected letters, and one failed correction no
-      longer switches the whole app to Backspace deletion (<a href={`${REPO}/pull/920`}>#920</a>,
-      <a href={`${REPO}/pull/922`}>#922</a>). Firefox snap keeps the word when clicking back into it
-      (<a href={`${REPO}/pull/919`}>#919</a>). Orca IDE's terminal no longer repeats words
-      (<a href={`${REPO}/pull/927`}>#927</a>); xterm.js terminals in other apps are learned after the first words
-      and remembered across restarts (<a href={`${REPO}/pull/930`}>#930</a>), and coming back to one from another
-      window no longer garbles the next word (<a href={`${REPO}/pull/936`}>#936</a>).
-    </li>
-    <li>
-      Version 1.13.1-1: WPS Office types Vietnamese on KDE Plasma Wayland; the installer sets
-      <code>QT_IM_MODULE=fcitx</code> for WPS alone (<a href={`${REPO}/pull/897`}>#897</a>). Backspace in a
-      drawn-out or teencode word no longer drops the tone mark (<a href={`${REPO}/pull/898`}>#898</a>), and
-      importing emoji words skips a word with a NUL character instead of failing
-      (<a href={`${REPO}/pull/899`}>#899</a>).
-    </li>
-    <li>
-      The English/Vietnamese key now switches every app at once by default, also after an update. New
-      installs start with Vietnamese on; existing users keep their current state. Apps set to Tắt in the
-      <code>`</code> menu still type English, and pressing the key there opens the menu. To have each app
-      remember its own choice as before, pick “Từng app” under “Phím chuyển áp dụng cho” on the Phím tắt
-      page (<a href={`${REPO}/pull/825`}>#825</a>).
-    </li>
-    <li>
-      Since 1.14.1-1, emoji suggestions are off by default in every app. Press <code>`</code>, then
-      <code>w</code> to enable them for the current app; the Emoji page lists “App đã bật emoji” (apps with
-      emoji enabled), with a “Tắt” (turn off) button for each app (<a href={`${REPO}/pull/969`}>#969</a>).
-      When enabled, typing <code>cười quá.</code> shows <code>Tab: 😂 🤣 😄 😆 😁</code> near the cursor.
-      A digit still types a digit; press Tab first to number the list, then pick with a digit, or press Esc
-      to keep the text (<a href={`${REPO}/pull/968`}>#968</a>). Left alone for 4 seconds, the list goes away
-      (<a href={`${REPO}/pull/973`}>#973</a>). On GNOME without the Input Method Panel extension,
-      suggestions show inside the text field (<a href={`${REPO}/pull/821`}>#821</a>). English words such as
-      <code>cat</code> and <code>thumbs up</code> are suggested too (<a href={`${REPO}/pull/830`}>#830</a>),
-      and the Emoji page can export and import suggestion words (<a href={`${REPO}/pull/832`}>#832</a>).
-    </li>
-    <li>
-      Since 1.14.1-1, drawn-out words keep the mark on the first letter only: <code>afaaa</code> gives
-      <code>àaaa</code>, like UniKey (<a href={`${REPO}/pull/852`}>#852</a>,
-      <a href={`${REPO}/pull/980`}>#980</a>). Teencode, turned on per app with
-      <code>t</code> in the <code>`</code> menu, keeps marks on words such as <code>zậy</code> and
-      <code>nhưg</code> (<a href={`${REPO}/pull/829`}>#829</a>). The <code>ngosen-toggle</code> command
-      switches English/Vietnamese from a desktop shortcut (<a href={`${REPO}/pull/828`}>#828</a>). Arch
-      users can install from the AUR: <code>yay -S fcitx5-ngosen</code>, or <code>yay -S ibus-ngosen</code>
-      for the IBus edition (<a href={`${REPO}/pull/873`}>#873</a>).
-    </li>
-    <li>
-      Fixes for xterm.js terminals: the IBus edition no longer doubles a letter
-      (<a href={`${REPO}/pull/878`}>#878</a>), and Gõ Sen no longer drops letters when typing fast in the
-      terminal of Electron code editors (<a href={`${REPO}/pull/880`}>#880</a>). Kiểm tra máy now warns
-      when the charset is not Unicode and when another keyboard sits before Ngó Sen in the input method
-      list (<a href={`${REPO}/pull/839`}>#839</a>, <a href={`${REPO}/pull/872`}>#872</a>).
-    </li>
-    <li>
-      Version 1.12.2-1: retyping a tone mark after a final consonant gives the right word again, such as
-      <code>mooxtj</code> → <code>một</code> (<a href={`${REPO}/pull/835`}>#835</a>). Fixes for mixed-up
-      letters in Firefox on GNOME (<a href={`${REPO}/pull/831`}>#831</a>) and in Brave on Fedora GNOME
-      (<a href={`${REPO}/pull/842`}>#842</a>), and for xterm.js terminals right after fcitx5 starts
-      (<a href={`${REPO}/pull/864`}>#864</a>). The mode menu closes on a click outside it
-      (<a href={`${REPO}/pull/836`}>#836</a>).
-    </li>
-    <li>
-      Version 1.12.1-1: Yahoo codes such as <code>:)</code> show emoji suggestions in Firefox
-      (<a href={`${REPO}/pull/819`}>#819</a>), Backspace fixes in Firefox on GNOME
-      (<a href={`${REPO}/pull/813`}>#813</a>, <a href={`${REPO}/pull/815`}>#815</a>,
-      <a href={`${REPO}/pull/818`}>#818</a>), and the mode menu closes on a key it does not list or after
-      5 seconds (<a href={`${REPO}/pull/814`}>#814</a>).
-    </li>
-  </ul>
+  <p>
+    Ngó Sen expands chat abbreviations by default, so <code>ko</code> becomes <code>không</code> when
+    you type a space or punctuation. In Gõ Sen, Cứu dấu can add marks to a whole selected sentence
+    on one line. For example, select <code>toi go phim</code> and press <code>w</code> in Telex, or
+    <code>7</code> or <code>8</code> in VNI, to get <code>tôi gõ phím</code>. This works with Unicode
+    output in apps that report surrounding text (<a href={`${REPO}/pull/1150`}>#1150</a>,
+    <a href={`${REPO}/pull/1151`}>#1151</a>).
+  </p>
+  <p>
+    The new “Theo từng app” settings page shows which apps have their own typing settings and lets
+    you clear individual choices (<a href={`${REPO}/pull/1163`}>#1163</a>). “Chuyển mã” is now the
+    third tab on the “Phím” page (<a href={`${REPO}/pull/1166`}>#1166</a>). See the
+    <a href={`${REPO}/blob/main/CHANGELOG.md`}>changelog</a> for earlier versions and the full list of changes.
+  </p>
   <h2 id="install">Install</h2>
   <p>
     One command for Fedora, Ubuntu (24.04 and later, including 26.10), Debian (12 and later), Kali, deepin, LMDE, Devuan, Parrot, Arch,
@@ -188,14 +106,17 @@ const levels: Record<Level, string> = {
     Log out and back in, then press and release Ctrl+Shift, like UniKey, to switch between English
     and Vietnamese; the tray icon shows V while typing Vietnamese. Since 1.13.0 the key switches every
     app at once; pick “Từng app” under “Phím chuyển áp dụng cho” to have each app remember its own
-    choice. An existing install keeps its old key, usually Ctrl+Space, and its current state. Change it in the settings window under “Phím”, tab “Phím tắt”,
-    in “Phím chuyển Anh/Việt”. On GNOME the script also hides the fcitx5 launchers you do not need, and
-    adds the Input Method Panel extension, so the emoji list sits below the line of text and the input
-    method icon and menu show in the top bar. These steps apply to
-    the account that runs the script; add <code>--no-setup</code> to install the package only. On KDE
-    Plasma it selects fcitx5 as KDE's virtual keyboard (System Settings, Virtual Keyboard), so Qt apps
-    such as Kate and Dolphin can type too, and sets <code>QT_IM_MODULE=fcitx</code> for WPS Office alone
-    when it is installed.
+    choice. An existing install keeps its key and language setting. To change the key, open “Phím”,
+    select the “Phím tắt” tab and find “Phím chuyển Anh/Việt”. On GNOME, the script adds the Input
+    Method Panel extension so the emoji list sits below the line of text and the input method icon
+    and menu show in the top bar. On KDE Plasma it selects fcitx5 as KDE's virtual keyboard (System
+    Settings, Virtual Keyboard), so Qt apps such as Kate and Dolphin can type too. These steps
+    apply to the account that runs the script. Add <code>--no-setup</code> to skip desktop setup.
+  </p>
+  <p>
+    On Sway, Hyprland or niri, run the one-line installer from a terminal in that desktop session.
+    It adds Ngó Sen and starts fcitx5. To start fcitx5 at your next login, paste the line the script
+    prints into your desktop configuration.
   </p>
   <p id="after-install">
     On other desktops, or after installing from a repo, with <code>--no-setup</code> or a package
@@ -211,9 +132,9 @@ const levels: Record<Level, string> = {
     <li>
       Open “Fcitx5 Configuration” with <code>fcitx5-configtool</code>, go to the input method tab
       and add “Ngó Sen” to the list. Since 1.6.1, on a machine with <code>LANG=vi_VN.UTF-8</code>,
-      fcitx5 adds Ngó Sen by itself the first time it runs after a package install, so this step is
-      not needed. Linux Mint set to Vietnamese through <code>LANGUAGE</code> while keeping
-      <code>LANG=en_US.UTF-8</code> still needs it.
+      fcitx5 normally adds Ngó Sen on its first run after a package install. Add it by hand on Arch
+      with fcitx5 5.1.25 or later, after installing an RPM on Fedora or openSUSE, or on Linux Mint
+      with Vietnamese set through <code>LANGUAGE</code> and <code>LANG=en_US.UTF-8</code>.
     </li>
     <li>
       On GNOME, a repo or downloaded package does not replace IBus with fcitx5. Run these commands to start
@@ -223,9 +144,9 @@ const levels: Record<Level, string> = {
 printf 'GTK_IM_MODULE=fcitx\\nQT_IM_MODULE=fcitx\\nXMODIFIERS=@im=fcitx\\nSDL_IM_MODULE=fcitx\\n' > ~/.config/environment.d/90-ngosen.conf`}</code></pre>
       Install the <a href="https://extensions.gnome.org/extension/261/">Input Method Panel</a> extension,
       then log out and back in: without it the emoji list covers the text being typed in Wayland apps such
-      as Firefox, and the top bar may have no input method icon. On GNOME 50.0 to 50.3,
-      on a machine without the <code>xdg-desktop-portal-gnome</code> package, or to keep a separate typing mode for
-      apps without a .desktop file, also run <code>gnome-extensions enable forward-keys@ngosen.github.io</code>.
+      as Firefox, and the top bar may have no input method icon. On GNOME 46 to 51, after logging in
+      again, run <code>gnome-extensions enable forward-keys@ngosen.github.io</code> once so Gõ Sen
+      can detect mouse clicks.
     </li>
     <li>
       On Xfce, Cinnamon or MATE on Debian/Ubuntu/Mint, run <code>im-config -n fcitx5</code>, then log
@@ -238,9 +159,9 @@ printf 'GTK_IM_MODULE=fcitx\\nQT_IM_MODULE=fcitx\\nXMODIFIERS=@im=fcitx\\nSDL_IM
       as older Minecraft versions, also need an environment variable: run these commands before logging out.
       <pre tabindex="0"><code>{`mkdir -p ~/.config/environment.d
 echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></pre>
-      The WPS Office Flatpak needs <code>flatpak override --user --env=QT_IM_MODULE=fcitx com.wps.Office</code>;
-      for WPS installed from a package, add <code>env QT_IM_MODULE=fcitx </code> to the start of the
-      <code>Exec=</code> line of each WPS launcher.
+      At each login Ngó Sen configures the WPS Office launchers, including the Flatpak, to start
+      WPS with <code>QT_IM_MODULE=fcitx</code>. If you install WPS after Ngó Sen, log out and back in
+      (<a href={`${REPO}/pull/1032`}>#1032</a>).
     </li>
   </ol>
   <p>
@@ -261,26 +182,27 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     follow the cleanup steps in <a href={`${REPO}/blob/main/TU-DUNG.md`}>TU-DUNG.md</a>.
   </p>
   <p>
-    Since version 1.5.3, each release is available through signed repositories for dnf (COPR), APT,
-    pacman and zypper. See the <a href="/cai-dat/#repo-goi">repository commands</a> to add one.
+    Each release is available through signed repositories for dnf (COPR), APT, pacman and zypper.
+    The one-line installer adds the APT repository on Debian, Ubuntu and distributions based on them.
+    If you used the installer before it added the repo, run it again. On Fedora, Arch and openSUSE,
+    use the <a href="/cai-dat/#repo-goi">repository commands</a> to add the repo for system updates.
     On Arch, the AUR packages build on your machine: <code>yay -S fcitx5-ngosen</code>, or
     <code>yay -S ibus-ngosen</code> for the IBus edition.
-    Machines that used the one-line install command only need to add the repo. The package install
-    command in each block is for machines without Ngó Sen; after installing, follow the
-    <a href="#after-install">post-install steps</a>.
-    The shared key fingerprint is <code>6D4A 2075 F985 3BE8 F6B6 FE7E 7550 1858 158B 36CD</code>;
-    compare it with what the package manager shows.
+    If you install Ngó Sen directly from a repository, follow the
+    <a href="#after-install">post-install steps</a>. APT, pacman and zypper share the signing key
+    with fingerprint <code>6D4A 2075 F985 3BE8 F6B6 FE7E 7550 1858 158B 36CD</code>. Fedora uses the
+    COPR key.
   </p>
   <p>
     After updating through a package manager, restart fcitx5 with <code>fcitx5 -rd</code>;
     on KDE Wayland, log out and back in. Package-manager updates do not run install.sh.
   </p>
   <p>
-    Since 1.7.0 the settings window comes in two editions, Qt and GTK (like GNOME apps). GNOME and Linux
-    Mint (Cinnamon) open the GTK one, other desktops the Qt one; a button at the bottom of the “Giao diện”
-    page switches to the other. On KDE and GNOME it follows the desktop's light or dark look. Every change
-    is saved at once, with an Undo button (Hoàn tác). It has six sidebar pages: “Gõ chữ”, “Gõ tắt &amp; Từ
-    điển”, “Phím”, “Giao diện”, “Có gì mới &amp; mẹo” (What's new and tips) and “Giới thiệu”.
+    The settings window opens in GTK on GNOME, Linux Mint Cinnamon and Xfce, and in Qt on KDE Plasma
+    and other desktops. A button at the bottom of “Giao diện” switches the toolkit. The window
+    follows the system’s light or dark setting and saves changes immediately, with a “Hoàn tác”
+    (Undo) button. Its ten sidebar pages are “Gõ chữ”, “Đoán chữ”, “Gõ tắt &amp; Từ điển”, “Emoji”,
+    “Phím”, “Theo từng app”, “Giao diện”, “Có gì mới &amp; mẹo”, “Kiểm tra máy” and “Giới thiệu”.
   </p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="/screenshots/settings-dark.png" />
@@ -293,12 +215,19 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     />
   </picture>
   <p>
-    The package ships the <code>forward-keys@ngosen.github.io</code> extension for GNOME 46 to 50. Since 1.9,
-    Ngó Sen gets app names from the <code>xdg-desktop-portal-gnome</code> package, so it is needed only on GNOME
-    50.0 to 50.3 (as on Ubuntu 26.04), where it works around a GNOME bug that drops the keys the input method
-    sends; on machines without that portal package; and for apps without a .desktop file. The script turns it
-    on in the first two cases. To turn it on by hand, log out and back in, then run
-    <code>gnome-extensions enable forward-keys@ngosen.github.io</code> once.
+    The package includes <code>forward-keys@ngosen.github.io</code> for GNOME 46 to 51. It reports
+    mouse clicks so Gõ Sen can start a new word after a click. It also reports app names, including
+    for apps without a <code>.desktop</code> file, and delivers keys that GNOME 50.0 to 50.3 would
+    otherwise drop. With the extension off, Ngó Sen can get names for apps that have a
+    <code>.desktop</code> file through <code>xdg-desktop-portal-gnome</code> if it’s installed.
+    On GNOME 46 to 51 with Wayland, “Kiểm tra máy” suggests enabling the extension when it’s off.
+    The one-line installer enables it on these GNOME versions. If you turned it off yourself, the
+    installer leaves it off except on GNOME 50.0 to 50.3.
+  </p>
+  <p>
+    On GNOME Wayland with the extension off, Firefox and browsers based on it default to Preedit
+    because Firefox reports clicks too late. You can select Gõ Sen in the mode menu and Ngó Sen
+    remembers that choice for Firefox (<a href={`${REPO}/pull/1178`}>#1178</a>).
   </p>
   <p>
     To uninstall, run the script with <code>--uninstall</code>. On GNOME it also undoes what the script
@@ -794,13 +723,14 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     work but have not been tested closely.
   </p>
   <p>
-    Ngó Sen has two editions. The fcitx5 edition runs on GNOME, KDE and Xfce as well as Sway and Hyprland,
-    and is light on RAM. The <a href="https://github.com/ngosen/ibus-ngosen">IBus edition</a> runs on
-    GNOME’s built-in IBus, and on Cinnamon, Xfce and KDE Plasma set up with IBus. Both share the typing core,
-    so they currently have the same features; pick whichever you prefer. New features reach the IBus edition
-    a little later. Source, releases and the
-    changelog are at
-    <a href={REPO}>github.com/ngosen/ngosen</a>.
+    Ngó Sen has two editions. The fcitx5 edition runs on GNOME, KDE Plasma, Xfce, Sway, Hyprland
+    and niri, and is light on RAM. The <a href="https://github.com/ngosen/ibus-ngosen">IBus edition</a>
+    runs on GNOME’s built-in IBus, and on Cinnamon, Xfce and KDE Plasma set up with IBus. They share
+    a typing core and almost all features. Two differences concern Cứu dấu and Chuyển mã. Cứu dấu
+    on selected text works across apps in the fcitx5 edition and is limited to X11 apps in the IBus
+    edition. Chuyển mã in LibreOffice is available only in the fcitx5 edition. New features reach
+    IBus a little later. Pick whichever edition you prefer. Source, releases and the changelog are
+    at <a href={REPO}>github.com/ngosen/ngosen</a>.
   </p>
 </Page>
 
