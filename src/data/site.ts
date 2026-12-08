@@ -33,6 +33,600 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.15.0-1',
+    date: '08/12/2026',
+    summary:
+      'Đoán dấu nay bật sẵn ở mức “Thận trọng”, tự thêm dấu, sửa phím gõ nhầm và học từ chữ bạn gõ. Ở hầu hết app, bấm Backspace ngay sau dấu cách để lấy lại đúng chữ đã gõ. Bấm “\\`” rồi “g” để bật gợi ý chữ cho từng app. Đoán dấu biết thêm tên người, nơi chốn và có công tắc “Biết ca dao, tục ngữ và thơ xưa”. Chữ viết tắt khi chat tự bung, như “ko” thành “không”. Trong Gõ Sen, bôi đen một câu không dấu rồi bấm phím Cứu dấu để thêm dấu cả câu. Trang “Theo từng app” gom các lựa chọn đã đặt riêng cho mỗi app.',
+    changes: [
+      {
+        claim: 'Đoán dấu bật sẵn ở mức sửa “Thận trọng”. Lần đầu, Ngó Sen báo rằng ở hầu hết app, bấm Backspace ngay sau dấu cách sẽ lấy lại đúng chữ đã gõ. Có thể tắt ở trang “Đoán chữ”.',
+        source: '',
+        pr: 1213,
+      },
+      {
+        claim: 'Trang “Đoán chữ” có phần thêm dấu và sửa phím gõ nhầm với ba mức sửa. Gõ “toi di hoc” ra “toi đi học”, gõ “tôi khong biet” ra “tôi không biết”. Nếu câu đã có chữ bạn tự gõ dấu, chữ không dấu hợp lệ như “thay” trong “tôi thay pin” được giữ nguyên. Việc học bật sẵn, có thông báo một lần và có nút “Xem”, “Quên hết”. Ngó Sen không học chữ bung ra từ gõ tắt. Muốn dùng Đoán dấu trong terminal thì bật “Đoán cả trong terminal”. Gói cài có sẵn bảng đoán dấu 12 MB, dùng được khi không có mạng.',
+        source: 'Gồm #1062, #1068, #1153, #1172.',
+        pr: 1034,
+      },
+      {
+        claim: 'Gợi ý chữ cần bật Đoán dấu và được bật riêng cho từng app bằng “\\`” rồi “g”. Khung dưới con trỏ xếp tối đa năm gợi ý trên một hàng. Bấm “;” lấy ô đầu, Tab lấy ô thứ hai, “1”, “2”, “3” lấy ba ô sau, hoặc click vào chữ. Phím số chỉ chọn sau khi đã gõ ít nhất hai chữ cái và không chọn nếu kiểu gõ dùng phím đó để bỏ dấu. Bấm nhanh Ctrl trước để gõ số. Bấm Backspace ngay sau khi chọn để lấy lại chữ đã gõ. Dấu câu như “.”, “,”, “!”, “?” hay “)” thay dấu cách có sẵn sau chữ chọn, còn Space không thêm dấu cách thứ hai. Khung không hiện trong terminal, ô mật khẩu và thanh địa chỉ. Trang “Đoán chữ” liệt kê các app đã bật để tắt từng app. Khung ưu tiên chữ bạn hay gõ trong cùng cụm, lọc chữ viết sai và chỉ hiện một cách viết trong 19 cặp như “lý” và “lí”. Bấm “Quên hết” để khung quên chữ đã học.',
+        source: 'Gồm #1073, #1076, #1077, #1078, #1079, #1080, #1092, #1095, #1099, #1116, #1117, #1119, #1122, #1124, #1133.',
+        pr: 1072,
+      },
+      {
+        claim: 'Mục “Gợi ý cụm chữ” ở trang “Đoán chữ” thay cho “Số gợi ý”. Mặc định gợi ý cụm 2 chữ, như “cong” gợi “công ty” và “cộng hoà”. Chọn “3 chữ (thử nghiệm)” để thêm chữ thứ ba khi đủ chắc, hoặc chọn “Tắt” để bỏ gợi ý cụm. Khung luôn có tối đa năm ô.',
+        source: '',
+        pr: 1209,
+      },
+      {
+        claim: 'Trên GNOME, khung gợi ý chữ hiện cả trong Chrome, Chromium và app Electron như VS Code.',
+        source: '',
+        pr: 1177,
+      },
+      {
+        claim: 'Chữ viết tắt khi chat mặc định tự bung, như “ko” thành “không”, “dc” thành “được” và “cviec” thành “công việc”. Lần đầu bung có thông báo. Bấm Backspace ngay sau dấu cách để lấy lại chữ đã gõ. Nếu lấy lại hai lần liền, Ngó Sen sẽ giữ nguyên chữ tắt đó cho đến khi bấm “Bung lại”. Trang “Gõ tắt” có danh sách chữ tắt và công tắc “Bung chữ viết tắt khi chat”. Mặc định chữ tắt không bung trong terminal, ô mật khẩu, ô địa chỉ và ở kiểu Gạch chân trong app không gửi surrounding text. Trong VS Code và các editor cùng họ, chữ tắt bung ở ô soạn thảo, còn Gõ Sen nhận ra terminal gắn sẵn từ chữ thứ hai.',
+        source: 'Gồm #1040, #1042, #1043, #1045, #1046, #1048, #1049, #1051.',
+        pr: 1039,
+      },
+      {
+        claim: 'Cứu dấu thêm dấu cho cả câu đang bôi đen. Bôi đen “toi go phim” rồi bấm “w” với Telex, hoặc “7” hay “8” với VNI, để ra “tôi gõ phím”. Dùng được với phần bôi đen từ hai từ trở lên trên cùng một dòng, tối đa 300 ký tự, ở kiểu Gõ Sen với bảng mã Unicode và app có surrounding text. Tắt Đoán dấu vẫn dùng được.',
+        source: '',
+        pr: 1150,
+      },
+      {
+        claim: 'Cứu dấu cả câu hiện tối đa ba cách viết cho từng từ chưa chắc, kèm các từ bên cạnh và vị trí trong danh sách cần chọn. Nếu chỉ thêm dấu, Ngó Sen điền trước cách đoán tốt nhất. Bấm “←” hoặc “→” để đổi cách viết, Enter để giữ và sang từ tiếp theo, hoặc click vào cách viết muốn chọn. Sau một trong các thao tác đó, gõ tiếp sẽ bắt đầu từ mới sau câu. Tab, Esc hoặc phím Cứu dấu vừa dùng sẽ thay phần bôi đen bằng ký tự của phím đó.',
+        source: '',
+        pr: 1151,
+      },
+      {
+        claim: 'Trang “Theo từng app” liệt kê app có chế độ gõ riêng, Emoji, Teencode, “Gợi ý chữ” hoặc ngôn ngữ đã nhớ khi đặt “Phím chuyển áp dụng cho” thành “Từng app”. Có thể bỏ từng mục rồi bấm “Hoàn tác” để khôi phục. Vim mode chỉ hiển thị trên trang này. Muốn thêm app thì dùng menu chế độ trong app.',
+        source: '',
+        pr: 1163,
+      },
+      {
+        claim: 'Công tắc “Cả trong terminal, kèm sửa phím gõ nhầm” sửa chữ đảo hai phím hoặc thừa một phím khi bấm dấu cách và Ngó Sen đủ chắc, như “xin hcaof” thành “xin chào”. Dùng với bảng mã Unicode, kể cả khi tắt Đoán dấu. Ngó Sen chỉ đặt dấu bạn đã gõ và giữ nguyên phím gõ đôi. Bấm Backspace ngay sau dấu cách để lấy lại chữ đã gõ. Test lại 30.935 dòng lệnh của tldr-pages, không chữ nào bị sửa.',
+        source: 'Gồm #1194, #1198.',
+        pr: 1193,
+      },
+      {
+        claim: 'Trong Gõ Sen, có thể bật bung chữ viết tắt ở trang “Gõ tắt” cho các terminal mà Ngó Sen nhận ra ở dấu nhắc mật khẩu. Công tắc tắt sẵn và không áp dụng cho terminal trong VS Code hay trình duyệt. Khi bật, cả chữ trong lệnh cũng có thể bung, như “cd ko” thành “cd không”.',
+        source: '',
+        pr: 1173,
+      },
+      {
+        claim: 'Trong terminal, chữ viết tắt chỉ bung khi gõ dấu cách. Dấu chấm, “/”, “|” và Enter giữ nguyên chữ tắt. Những chữ trùng tên lệnh như “dc”, “vd”, “ns” cũng được giữ nguyên.',
+        source: '',
+        pr: 1184,
+      },
+      {
+        claim: 'Trong terminal, nếu đã bật Đoán dấu, học và “Cả trong terminal, kèm sửa phím gõ nhầm”, Ngó Sen học từ chữ có dấu bạn xoá bằng Backspace rồi gõ lại. Sửa “cvaif” thành “cái” hai lần thì lần sau tự ra “cái”. Chữ gõ lại không dấu, như tên lệnh, không được học.',
+        source: '',
+        pr: 1196,
+      },
+      {
+        claim: 'Ngó Sen sửa được cả chữ có một phím gõ lệch hai chỗ, như “retne” thành “trên”. Test trên 2.000 câu, tỉ lệ sửa đúng lỗi này tăng từ 46% lên 93% ở ô gõ thường và từ 30% lên 43% trong terminal, không chữ nào bị sửa sai. Test lại 30.935 dòng lệnh của tldr-pages, không chữ nào bị đổi.',
+        source: '',
+        pr: 1208,
+      },
+      {
+        claim: 'Công tắc “Biết ca dao, tục ngữ và thơ xưa” ở trang “Đoán chữ” mặc định tắt. Bật lên để Đoán dấu thêm dấu khi khớp từ bốn chữ liền nhau trong khoảng 41.000 câu từ Wikiquote, Wiktionary và Wikisource. Danh sách giữ các dòng thơ 4–8 chữ. Khi bật, Ngó Sen dùng thêm khoảng 8 MB bộ nhớ.',
+        source: 'Gồm #1204.',
+        pr: 1192,
+      },
+      {
+        claim: 'Khi bật gợi ý chữ và “Biết ca dao, tục ngữ và thơ xưa”, gõ xong bốn chữ khớp thì khung gợi ý phần còn lại, như “mot con sau lam” gợi “rầu nồi canh”. Có thể chọn trong tối đa ba dị bản, như “thái sơn” và “ngất trời” sau “cong cha nhu nui”. Sau chín cụm thường gặp trong văn thường, như “có thể thay đổi”, khung chờ gõ thêm chữ mới hiện gợi ý.',
+        source: 'Gồm #1203, #1207.',
+        pr: 1197,
+      },
+      {
+        claim: 'Đoán dấu biết 15.170 tên người và nơi chốn từ Wikidata. Tên từ hai chữ trở lên gõ giữa câu được thêm dấu khi viết hoa từng chữ. Test trên 3.125 tên không dấu, tỉ lệ đúng trọn tên tăng từ 86,8% lên 97,0%. Danh sách dùng thêm khoảng 2 MB bộ nhớ.',
+        source: '',
+        pr: 1189,
+      },
+      {
+        claim: 'Đoán dấu thêm dấu cả cho tên có trong danh sách khi gõ ở đầu câu, như “Ha Noi” ra “Hà Nội”.',
+        source: '',
+        pr: 1190,
+      },
+      {
+        claim: 'Khung gợi ý có thể đưa tên riêng từ chữ đầu câu gõ không dấu, như “viet” gợi “Việt Nam”, khi chữ tiếp theo gần như chắc chắn. Sau một chữ viết hoa, chữ gợi ý ghép với nó thành tên riêng cũng được viết hoa.',
+        source: '',
+        pr: 1191,
+      },
+      {
+        claim: 'Gõ xong một chữ và dấu cách, hoặc vừa chọn một chữ, khung có thể gợi ý ngay chữ hay đi sau. Bấm “;” hoặc Tab để lấy, Esc để ẩn. Phím số lúc này vẫn gõ ra số.',
+        source: '',
+        pr: 1188,
+      },
+      {
+        claim: 'Gõ chữ đầu câu không dấu, khung có thể gợi ý chữ đó có dấu, như “viet” gợi “Việt” và “toi” gợi “tôi”. Ngó Sen nhớ chữ bạn chọn.',
+        source: '',
+        pr: 1183,
+      },
+      {
+        claim: 'Đoán dấu học khi bạn bấm Backspace ngay sau một chữ sai rồi xoá và gõ lại đúng theo cùng một cách hai lần liền, như sửa “cvais” thành “cái”. Chỉ học khi chữ cũ không phải chữ tiếng Việt hay tiếng Anh và hai chữ khác nhau một hai chữ cái. Cách này không áp dụng ở ô địa chỉ. Bấm Backspace ngay sau lần thay để thôi thay. Danh sách còn sau khi khởi động lại fcitx5 và được xoá khi bấm “Quên hết”.',
+        source: 'Gồm #1181.',
+        pr: 1171,
+      },
+      {
+        claim: 'Trang “Đoán chữ” có nút “Xem chữ được thay” để xem danh sách và nút “Thôi thay” cho từng chữ.',
+        source: '',
+        pr: 1182,
+      },
+      {
+        claim: 'Bảng đoán dấu còn 6.815 chữ có dấu, trước đây có 30.812. Ngó Sen không tự thêm những chữ gõ sai hoặc viết tắt đã bỏ khỏi bảng, như “đuờng” và “đc”, và giữ được một số chữ như “andre”. Tỉ lệ đoán đúng gần như trước trên Wikipedia và diễn đàn, giảm khoảng 0,4 điểm phần trăm trên một tập bình luận mạng xã hội có nhiều chữ tắt.',
+        source: '',
+        pr: 1137,
+      },
+      {
+        claim: 'Đoán dấu sửa được chữ gõ nhầm phím bên cạnh, đảo hai phím, gõ đúp hoặc thừa một phím. Chẳng hạn, sau “mọi”, các cách gõ “mguoifw”, “nguoiwff” và “nguwowpif” có thể ra “người”. Mỗi từ chỉ sửa một lỗi trượt phím khi đủ chắc. Bấm Backspace ngay sau khi sửa để lấy lại chữ đã gõ.',
+        source: '',
+        pr: 1036,
+      },
+      {
+        claim: 'Từ gõ trượt chưa đủ chắc được xét lại khi gõ xong từ kế tiếp, như “tieegns” thành “tiếng” sau khi gõ xong “việt”. Cách này chỉ chạy ở app có surrounding text. Bấm Backspace ngay sau từ kế tiếp để lấy lại chữ đã gõ. Lấy lại đủ ba lần thì từ đó được giữ nguyên về sau.',
+        source: 'Gồm #1038, #1054.',
+        pr: 1037,
+      },
+      {
+        claim: 'Sau ba lần gõ một chữ không dấu chưa biết rồi gõ tiếp, Ngó Sen có thể nhớ chữ đó và giữ nguyên, như “gemini”. Chỉ học chữ dài 2 đến 10 chữ cái, ngoài terminal và ô mật khẩu. Nút “Xem” hiện chữ đã học, nút “Quên hết” xoá được.',
+        source: '',
+        pr: 1047,
+      },
+      {
+        claim: 'Nếu Ctrl là phím chốt chữ và app báo surrounding text kịp, bấm nhanh Ctrl ngay sau dấu cách để lấy lại các chữ Đoán dấu đã đổi trong câu. Bấm lần nữa để lấy lại cách Đoán dấu đã chọn. Với câu gõ toàn không dấu, lần bấm đầu chỉ trả lại chữ bị sửa lỗi gõ. Nếu không có chữ nào bị sửa lỗi gõ thì bỏ dấu Ngó Sen đã thêm.',
+        source: 'Gồm #1064.',
+        pr: 1060,
+      },
+      {
+        claim: 'Bấm Backspace ngay sau dấu cách để lấy lại chữ trước khi Đoán dấu thêm dấu, như “còn” về “con”. Nếu chữ vừa gõ làm Ngó Sen sửa chữ đứng trước thì Backspace trả lại chữ đứng trước.',
+        source: '',
+        pr: 1071,
+      },
+      {
+        claim: 'Chữ đã học mà không có trong bảng đoán dấu, như “gemini”, có thể bị quên dần dù có dấu hay không. Chữ vẫn hay gõ được học lại nên giữ lâu hơn chữ gõ nhầm. Chữ có sẵn trong bảng không bị quên theo cách này.',
+        source: '',
+        pr: 1095,
+      },
+      {
+        claim: 'Khi bấm Backspace ngay sau dấu cách để mở lại một chữ, Ngó Sen chờ tới lúc bạn gõ xong mới học. Nhờ vậy chữ gõ nhầm được mở lại để sửa không bị học ngay lúc mở.',
+        source: '',
+        pr: 1097,
+      },
+      {
+        claim: 'Đoán dấu học cả chữ được tự thêm dấu mà bạn giữ lại, như gõ “di” ra “đi”. Ngó Sen chờ tới dấu chấm hoặc Enter của đợt gõ kế tiếp để bạn còn sửa. Chữ đã tự sửa lỗi gõ hoặc đã được bạn sửa lại trong lúc chờ sẽ không được học theo cách này. Trên tập tin nhắn chat dùng để test, khi mô phỏng gõ không dấu và giữ lại một phần tư số chữ đoán sai, tỉ lệ phím tiết kiệm tăng khoảng 1,5 điểm phần trăm và tỉ lệ chữ đoán đúng tăng khoảng 1,2 điểm phần trăm so với chỉ học chữ đã sửa.',
+        source: '',
+        pr: 1099,
+      },
+      {
+        claim: 'Đoán dấu học chữ bạn chọn từ khung gợi ý như chữ bạn tự gõ có dấu, kể cả khi chữ chọn không có dấu. Nếu bấm Backspace để lấy lại chữ đã gõ hoặc rời ô ngay sau khi chọn, chữ đó không được học. Test trên tin nhắn chat chưa dùng để chỉnh, khi mô phỏng chọn một nửa số lần có thể, tỉ lệ chữ đoán đúng tăng khoảng 0,5 điểm phần trăm khi gõ không dấu và 1,2 điểm phần trăm khi gõ Telex. Tỉ lệ phím tiết kiệm tăng khoảng 0,5 đến 0,6 điểm phần trăm.',
+        source: '',
+        pr: 1127,
+      },
+      {
+        claim: 'Đoán dấu giữ nguyên chữ không dấu ở đầu câu hoặc ngay sau khi click sang chỗ khác, như “toi đi học”. Chữ đầu gõ trượt vẫn có thể được sửa và tên riêng có trong danh sách vẫn có thể được thêm dấu.',
+        source: '',
+        pr: 1074,
+      },
+      {
+        claim: 'Ngó Sen sửa được nhiều chữ đảo hai phím liền nhau hơn, kể cả chữ đầu câu, như “lmaf” ra “làm” và “toi tahyas” ra “toi thấy”. Phím thừa ở xa phím đúng ít được coi là gõ trượt hơn. Bấm Backspace ngay sau khi sửa để lấy lại chữ đã gõ.',
+        source: '',
+        pr: 1086,
+      },
+      {
+        claim: 'Ở mức sửa “vừa”, chữ thừa một phím nằm cạnh phím đúng có thể được sửa khi gõ xong từ kế tiếp, nếu từ đó giúp xác định chữ muốn gõ. Ví dụ “tôi cvais này” thành “tôi cái này”. Phím gõ đúp và phím dấu “s”, “f”, “r”, “x”, “j”, “w” không tính.',
+        source: '',
+        pr: 1087,
+      },
+      {
+        claim: 'Khi các chữ đứng trước cho thấy rõ bạn đang gõ tiếng Anh, Đoán dấu giữ tiếng Anh ngay trong lúc gõ. Sau “viết”, gõ “test” sẽ hiện “tes”, “test” mà không cần chờ Space.',
+        source: '',
+        pr: 1089,
+      },
+      {
+        claim: 'Khung gợi ý ưu tiên chữ mới dùng, tính theo số chữ đã gõ kể từ lần dùng gần nhất. Bấm “Quên hết” để xoá cả thông tin này. Trên tập tin nhắn chat dùng để test, tỉ lệ phím tiết kiệm tăng khoảng 0,9 điểm phần trăm.',
+        source: '',
+        pr: 1129,
+      },
+      {
+        claim: 'Danh sách app đã bật Teencode ở “Gõ chữ”, Gợi ý chữ ở “Đoán chữ” và Emoji ở “Emoji” thu gọn thành một dòng. Dòng này hiện tên khi có tối đa 3 app, hiện số lượng nếu có nhiều hơn, hoặc hiện “Chưa bật ở app nào.” Click “Xem”, hoặc click vào dòng ở version GTK, để mở “Theo từng app”.',
+        source: '',
+        pr: 1164,
+      },
+      {
+        claim: 'Công tắc “Cứu dấu” chuyển từ nhóm “Sửa chữ” ở trang “Gõ chữ” sang nhóm “Cứu dấu” ở cuối trang “Đoán chữ”. Cứu dấu dùng được cả khi tắt Đoán dấu. Cửa sổ cài đặt bỏ công tắc “Cứu chữ”. Cứu chữ bật sẵn, trừ khi bạn đã tắt từ trước.',
+        source: '',
+        pr: 1142,
+      },
+      {
+        claim: 'Cửa sổ cài đặt ẩn các mục phụ thuộc vào công tắc đang tắt và hiện lại đúng giá trị đã chọn khi bật công tắc. Chẳng hạn, tắt “Bật gõ tắt” thì các ô định dạng giờ, ngày được ẩn. Ô tìm kiếm vẫn tìm được mục đang ẩn và đưa tới công tắc cần bật. Ở trang “Phím tắt”, phím của chế độ đã bỏ khỏi menu vẫn hiện mờ.',
+        source: '',
+        pr: 1159,
+      },
+      {
+        claim: 'Ở trang “Giao diện”, mục “Hiện trong menu khay” thu gọn thành một dòng đếm số mục đang bật, như “6/7 mục”. Click vào dòng để xem các ô chọn. Khi mở một kết quả tìm kiếm trong nhóm này, nhóm tự mở.',
+        source: '',
+        pr: 1160,
+      },
+      {
+        claim: '“Chuyển mã” chuyển vào tab thứ ba của trang “Phím”, sau “Phím tắt” và “Keymap”. Tab có phím tắt chuyển mã, các bảng mã và ô dán văn bản. Thẻ “Chuyển mã chữ bôi đen” ở trang “Có gì mới & mẹo” có nút “Mở cài đặt” đi thẳng tới phím tắt chuyển mã.',
+        source: '',
+        pr: 1166,
+      },
+      {
+        claim: 'Icon khay khi tắt tiếng Việt nay là lát ngó sen màu xanh và kem. Hai trạng thái gõ Anh/Việt vẫn có hình khác nhau.',
+        source: '',
+        pr: 1170,
+      },
+      {
+        claim: 'Trong Firefox trên X11, Đoán dấu thêm dấu khi gõ cả câu không dấu, như “toi di hoc” ra “toi đi học”. Bấm Backspace ngay sau dấu cách lại lấy được chữ đã gõ.',
+        source: '',
+        pr: 1217,
+      },
+      {
+        claim: 'Sửa 17 lỗi chép ca dao và thơ trong danh sách Đoán dấu. Gõ “hai duong la ngon” nay ra “hải đường lả ngọn” và khung gợi ý “đông lân”. Số cụm bốn chữ bị chặn vì có hai cách đọc giảm từ 98 xuống 77.',
+        source: '',
+        pr: 1212,
+      },
+      {
+        claim: 'Gõ trọn một chữ thông dụng thì khung không còn gợi chữ dài hơn mà hiếm hơn cả nghìn lần, như “nhân” gợi “nhâng”. Chữ dài hơn hay dùng vẫn hiện, như “dân” gợi “dâng” và “xin” gợi “xinh”.',
+        source: '',
+        pr: 1186,
+      },
+      {
+        claim: 'Khi gõ riêng “test”, “best” hay “here” bằng Telex, Đoán dấu giữ tiếng Anh nếu bảng đoán dấu cho thấy cách đó hay gặp hơn. Trước đây phải chắc tới 99% mới giữ, nên “test” có thể ra “tét”. Có chữ Việt đứng trước thì vẫn xét theo câu tiếng Việt, như “cái rét này”.',
+        source: '',
+        pr: 1180,
+      },
+      {
+        claim: 'Gõ đúp chữ cái cuối rồi bấm Space, như “khoongg” hay “nguwowfii”, nay ra “không” và “người”. Gõ chữ cái từ ba lần trở lên, như “khônggg”, thì giữ nguyên. Bấm Backspace ngay sau Space để lấy lại chữ đã gõ.',
+        source: '',
+        pr: 1138,
+      },
+      {
+        claim: 'Bấm Enter ngay sau chữ cuối, như khi gửi tin nhắn, vẫn cho Đoán dấu thêm dấu cho chữ đó và sửa chữ đứng trước nếu cần. Trên Messenger, câu “được bao nhiêu” không còn gửi thành “được bảo nhiêu” vì bỏ qua bước này.',
+        source: '',
+        pr: 1058,
+      },
+      {
+        claim: 'Xoá lùi vào chữ trước để sửa rồi gõ tiếp thì phần gõ thêm được giữ như đã gõ. Sửa “dấy” thành “dấu” không còn ra “dấừ”.',
+        source: '',
+        pr: 1059,
+      },
+      {
+        claim: 'Ngó Sen nhận ra xfce4-terminal như Konsole. Ở dấu nhắc mật khẩu, phím vào đúng như gõ, và Backspace xoá đúng chữ có dấu tách rời.',
+        source: '',
+        pr: 1034,
+      },
+      {
+        claim: 'Trong Gõ Sen, bấm nhanh phím chốt chữ, mặc định là Ctrl, để đóng hẳn khung gợi ý chữ. Tab và phím số bấm ngay sau đó không còn bị nuốt.',
+        source: '',
+        pr: 1125,
+      },
+      {
+        claim: 'Trong app bật Teencode, chữ gõ tắt tự đặt vẫn bung khi bấm dấu cách hay dấu câu dù trùng cách gõ một chữ Teencode. Chẳng hạn, chữ gõ tắt “was” với Telex không còn bị đổi thành “wá”.',
+        source: '',
+        pr: 1141,
+      },
+      {
+        claim: 'Nếu cửa sổ cài đặt không đọc được danh sách app đã bật Teencode, Gợi ý chữ hoặc emoji, bấm “Tắt” cạnh tên app sẽ báo lỗi và giữ danh sách. “Sao lưu” báo lỗi nếu không đọc được bảng cần lưu. “Khôi phục” chỉ chạy khi lưu được trạng thái cũ để “Hoàn tác”. Nếu đã tắt emoji trong app, bấm “Tắt” cho app đó không còn hiện nút “Hoàn tác” để bật lại.',
+        source: '',
+        pr: 1158,
+      },
+      {
+        claim: '“Đưa về mặc định” bỏ chế độ gõ riêng và tắt Teencode, “Gợi ý chữ” ở các app đã bật riêng. Hộp xác nhận ghi rõ Vim mode từng app vẫn được giữ. Trong cửa sổ Qt trên KDE, nút dùng được cả khi chỉ các lựa chọn riêng này khác mặc định. Bấm “Hoàn tác” ngay sau đó để khôi phục.',
+        source: '',
+        pr: 1161,
+      },
+    ],
+  },
+  {
+    version: '1.14.8-1',
+    date: '07/12/2026',
+    summary:
+      'Gõ Sen trong LibreOffice chạy giao diện X11 trên GNOME Wayland không còn để sót chữ cũ khi thêm dấu. Trên GNOME Wayland, Firefox và các trình duyệt dựa trên Firefox mặc định dùng Gạch chân khi extension Ngó Sen đang tắt.',
+    changes: [
+      {
+        claim: 'Gõ Sen trong LibreOffice chạy giao diện X11 với VCL “gen” trên GNOME Wayland không còn để sót chữ cũ khi thêm dấu, như “chungs” ra “Chunúng”. Đăng nhập lại sau khi cập nhật để GNOME nạp extension mới.',
+        source: '',
+        pr: 1167,
+      },
+      {
+        claim: 'Trên GNOME Wayland, Firefox và các trình duyệt dựa trên Firefox mặc định dùng Gạch chân khi extension Ngó Sen tắt. Bật extension thì mặc định trở về Gõ Sen. Kiểu gõ đã chọn riêng trong menu chế độ vẫn được giữ.',
+        source: '',
+        pr: 1178,
+      },
+    ],
+  },
+  {
+    version: '1.14.7-1',
+    date: '04/12/2026',
+    summary:
+      'Fedora và openSUSE cập nhật được khi fcitx5 5.1.25 và Ngó Sen từng có chung file “default/vi_VN”. Gạch chân không còn chốt chữ giữa chừng khi bấm một số phím lúc Caps Lock hoặc Num Lock đang bật. Gõ Sen nhận ra terminal xterm.js trong trường hợp này và chuyển sang Gạch chân ở ô Froala trên Chrome khi ô liên tục rời focus. Trên GNOME Wayland, “Kiểm tra máy” có nút bật extension Ngó Sen. Trên KDE Plasma, menu khay và thông báo hiện đúng icon Ngó Sen khi dùng bộ icon như Papirus.',
+    changes: [
+      {
+        claim: 'Trên GNOME 46 đến 51 chạy Wayland, trang “Kiểm tra máy” gợi ý và có nút bật extension Ngó Sen nếu extension đang tắt. Extension giúp Gõ Sen bắt đầu từ mới sau khi click, như trong Firefox và Chromium.',
+        source: '',
+        pr: 1143,
+      },
+      {
+        claim: 'Trên Fedora và openSUSE, cập nhật máy không còn dừng vì file “/usr/share/fcitx5/default/vi_VN” trùng giữa fcitx5 5.1.25 và fcitx5-ngosen. Ai cài trực tiếp bằng gói RPM cần tự thêm Ngó Sen trong “Fcitx5 Configuration”.',
+        source: '',
+        pr: 1140,
+      },
+      {
+        claim: 'Các gói Ngó Sen dùng bamboo-core của distro nay yêu cầu bamboo-core 0.6, từ 0.6.1 trở lên, để tránh lỗi gõ lại sau Backspace với 0.5. Chẳng hạn, gõ “tieesng”, xoá hai chữ cái rồi gõ “nf” có thể ra “tiếnf” thay vì “tiền” trên 0.5.',
+        source: '',
+        pr: 1146,
+      },
+      {
+        claim: 'Trên KDE Plasma với bộ icon có sẵn icon fcitx, như Papirus, menu ở khay và thông báo nay hiện đúng icon Ngó Sen.',
+        source: '',
+        pr: 1152,
+      },
+      {
+        claim: 'Ở kiểu Gạch chân (Preedit) khi bật gợi ý emoji, bấm nhanh phím chốt chữ, mặc định là Ctrl, hoặc Alt sẽ đóng hẳn gợi ý hay bảng emoji. Tab và phím số bấm ngay sau đó không còn chèn emoji đã ẩn hoặc bị nuốt.',
+        source: '',
+        pr: 1126,
+      },
+      {
+        claim: 'Ở kiểu Gạch chân (Preedit), bấm Shift khi Num Lock hoặc Caps Lock đang bật không còn chốt chữ giữa chừng. Bấm Caps Lock, Num Lock hay AltGr cũng không chốt chữ, dù đèn khoá đang bật hay tắt. Gõ “vieet”, bấm Caps Lock rồi gõ “j” nay ra “việt”.',
+        source: '',
+        pr: 1128,
+      },
+      {
+        claim: 'Gõ Sen theo dõi chữ gõ khi bật Num Lock hoặc Caps Lock, nên nhận ra terminal xterm.js như trong VS Code và các app Electron, tránh lặp chữ kiểu “đây” thành “đaây”. Trên GNOME, việc này cũng tránh lỗi chữ mới vào trang web đang bận trước khi chữ cũ được xoá, như “ngữ” thành “ngưx”. Bấm Delete ở ô trống rồi gõ không còn làm ô thường bị nhận nhầm là terminal.',
+        source: '',
+        pr: 1132,
+      },
+      {
+        claim: 'Trong ô Froala trên Chrome, như loại ô voz.vn dùng, Ngó Sen chuyển sang Gạch chân nếu ô rời focus hai lần cho mỗi chữ bị xoá. Gõ nhanh sau khi chuyển không còn đảo hay tách chữ. Một hai chữ đầu sau khi click vào ô vẫn có thể sai trước khi kịp chuyển.',
+        source: '',
+        pr: 1134,
+      },
+    ],
+  },
+  {
+    version: '1.14.6-1',
+    date: '03/12/2026',
+    summary:
+      'Trong Lark trên Brave, chọn tên để tag rồi gõ tiếp không còn làm mất thẻ tag. Arch Linux cập nhật được khi fcitx5 và Ngó Sen từng có chung file “default/vi_VN”. Trên GNOME Wayland, extension Ngó Sen gửi thông báo click chuột cho từng chương trình đăng ký nhận, kể cả IBus. README có thêm cách bật gợi ý ở thanh địa chỉ Firefox khi gõ Gạch chân.',
+    changes: [
+      {
+        claim: 'Trong Lark trên Brave, chọn tên từ danh sách gợi ý để tag rồi gõ tiếp không còn xoá mất thẻ tag, như lỗi “@Anh Thư xử” thành “ãnh ử”.',
+        source: '',
+        pr: 1114,
+      },
+      {
+        claim: 'Trên GNOME Wayland, extension Ngó Sen gửi thông báo click chuột cho từng chương trình đăng ký nhận, kể cả IBus. Chương trình đăng ký lại mỗi 30 giây. Tắt hoặc khởi động lại fcitx5 không làm chương trình khác mất thông báo. Thông báo không kèm vị trí chuột. Click trong app X11 qua Xwayland không bị tính hai lần nếu X server đã báo.',
+        source: '',
+        pr: 1107,
+      },
+      {
+        claim: 'Trên Arch Linux, cập nhật máy không còn dừng vì file “/usr/share/fcitx5/default/vi_VN” trùng giữa fcitx5 và fcitx5-ngosen. Khi fcitx5 đã có file này, ai cài Ngó Sen trực tiếp bằng gói cần tự thêm bộ gõ trong “Fcitx5 Configuration”.',
+        source: '',
+        pr: 1120,
+      },
+      {
+        claim: 'README có thêm hướng dẫn bật gợi ý trên thanh địa chỉ Firefox khi gõ Gạch chân (Preedit).',
+        source: '',
+        pr: 1108,
+      },
+    ],
+  },
+  {
+    version: '1.14.5-1',
+    date: '02/12/2026',
+    summary:
+      'Gõ Sen sửa dấu nhanh hơn trong Firefox, ô chat Messenger và ô bình luận Facebook. Chữ sửa dở thường hiện khoảng 15–30 ms thay vì 40–50 ms. VS Code trên GNOME hết chờ khoảng 100 ms khi sửa chữ bằng Backspace. WPS Office chỉ chờ lâu ở lần sửa dấu đầu sau khi copy hoặc xoá đoạn bôi đen. Google Docs và Lark vẫn chờ 40 ms. Gõ Sen cũng ít lỗi hơn trong Firefox và các trang Chromium trên GNOME, cũng như LibreOffice Writer trên X11. Extension Ngó Sen chạy được trên GNOME 51 và thanh trên cùng hiện được chữ “vi” hoặc “en” khi dùng Input Method Panel.',
+    changes: [
+      {
+        claim: 'Lệnh cài một dòng tự bật extension Ngó Sen trên GNOME 46 đến 51 để Gõ Sen nhận ra click chuột và nhớ chế độ gõ theo app. Nếu bạn đã tắt extension, lệnh giữ lựa chọn đó, trừ trên GNOME 50.0–50.3, nơi thiếu extension có thể làm mất phím.',
+        source: '',
+        pr: 1066,
+      },
+      {
+        claim: 'Trong app đi qua GNOME Shell, khi Gõ Sen gửi Backspace để sửa chữ, chữ đã sửa hiện ngay khi app báo đã xoá. Đo trong Firefox qua GNOME Shell, chữ sửa dở hiện khoảng 16 ms thay vì 41 ms.',
+        source: '',
+        pr: 1075,
+      },
+      {
+        claim: 'Trong ô chat Messenger và ô bình luận Facebook, Gõ Sen hiện chữ đã sửa ngay khi trang xoá xong. Trước đây phải chờ thêm 40 ms, hoặc 60 ms với chữ đầu tin nhắn.',
+        source: '',
+        pr: 1083,
+      },
+      {
+        claim: 'Trên GNOME, trong các trang Chromium, Gõ Sen hiện chữ đã sửa ngay khi trang báo đã xoá. Chữ sửa dở hiện khoảng 22 ms thay vì 41 ms ở ô chat Messenger và 29 ms thay vì 41 ms ở ô bình luận Facebook. Google Docs và Lark vẫn chờ 40 ms vì không báo đã xoá.',
+        source: '',
+        pr: 1084,
+      },
+      {
+        claim: 'Trong Firefox bản snap, khi Gõ Sen gửi Backspace để sửa chữ, chữ đã sửa thường hiện sau khoảng 15 ms thay vì chờ tới 50 ms. Nếu trang xử lý Backspace muộn hơn 15 ms và chữ bị lỗi, ô đó quay lại chờ 50 ms cho đến khi click sang ô khác.',
+        source: '',
+        pr: 1088,
+      },
+      {
+        claim: 'Sau khi bấm Backspace giữa chữ, nếu app đã báo xoá, Gõ Sen sửa ngay phần còn lại để chữ sửa dở hiện trong thời gian ngắn hơn.',
+        source: '',
+        pr: 1091,
+      },
+      {
+        claim: 'Trong WPS Office, sau khi copy hoặc xoá đoạn bôi đen, Gõ Sen chỉ chờ khoảng 100 ms ở lần sửa dấu đầu tiên. Các lần sau trở lại khoảng 16 ms. Đo trên KDE Plasma với WPS 11.1.0.11723, sau khi WPS rời focus theo cách gây lỗi, trước đây có 11/11 lần sửa dấu mất 99–103 ms. Nay chỉ lần đầu chờ lâu.',
+        source: '',
+        pr: 1094,
+      },
+      {
+        claim: 'Trang cài file “.deb” trong App Center của Ubuntu hiện tên “NgoSen” thay cho “Ng? Sen”.',
+        source: '',
+        pr: 1057,
+      },
+      {
+        claim: 'Trên GNOME, khi bật Input Method Panel và đặt “Prefer Text Icon” trong fcitx5, thanh trên cùng hiện “vi” hoặc “en” thay cho ô trống.',
+        source: '',
+        pr: 1103,
+      },
+      {
+        claim: 'Gõ Sen trong Firefox trên GNOME bắt đầu từ mới ở chỗ con trỏ sau khi click sang dòng hay ô khác, nên phím dấu không còn sửa nhầm chữ ở chỗ mới.',
+        source: 'Gồm #1067.',
+        pr: 1061,
+      },
+      {
+        claim: 'Gõ Sen trong Firefox trên GNOME không còn thỉnh thoảng để phím dấu ra phím thô, như “vieetj” ra “viêtj” hay “chaamj” ra “châmj”.',
+        source: 'Gồm #1065.',
+        pr: 1061,
+      },
+      {
+        claim: 'Trong Firefox qua GNOME Shell, khi trang đang bận, gõ thêm chữ ngay sau khi sửa dấu không còn khiến phím dấu tiếp theo ra phím thô, như “vieetj” ra “viêtj”.',
+        source: '',
+        pr: 1082,
+      },
+      {
+        claim: 'Trên GNOME Wayland, khi bật extension Ngó Sen, click rồi gõ phím dấu trong Gõ Sen không còn đôi khi sửa nhầm chữ vừa gõ trước cú click. Extension báo cú click mà không gửi vị trí con trỏ và ngừng theo dõi chuột sau 30 giây kể từ phím cuối.',
+        source: '',
+        pr: 1063,
+      },
+      {
+        claim: 'Extension Ngó Sen chạy được trên GNOME 51. Trước đây GNOME 51 coi extension là lỗi thời và không nạp.',
+        source: '',
+        pr: 1063,
+      },
+      {
+        claim: 'Trong VS Code qua GNOME Shell, khi bật extension Ngó Sen và gõ kiểu Gõ Sen, chữ sửa bằng Backspace hiện ngay khi app báo đã xoá. Trước đây phải chờ khoảng 100 ms.',
+        source: '',
+        pr: 1081,
+      },
+      {
+        claim: 'Gõ Sen trong các trang Chromium qua GNOME Shell không còn thỉnh thoảng mất dấu thanh khi gõ nhanh ngay sau Backspace giữa chữ. Gõ “qua”, bấm Backspace rồi gõ “a”, “s” sẽ ra “quá”. Test trên máy ảo có 0/60 câu sai, trước đây có 4/60.',
+        source: '',
+        pr: 1093,
+      },
+      {
+        claim: 'Trong LibreOffice, gặp ở Writer trên Linux Mint X11, lỗi gõ nhanh làm hiện phím thô như “Tieengs vieetj” không còn lan sang mọi cửa sổ. Chuyển tài liệu hoặc rời focus rồi quay lại là gõ được tiếng Việt.',
+        source: '',
+        pr: 1098,
+      },
+      {
+        claim: 'Trong LibreOffice Writer trên X11, khi Writer chưa kịp hiện chữ vừa gõ, Gõ Sen chờ trước khi sửa, thường khoảng 130–200 ms và tối đa 700 ms. Test 24 câu trên máy ảo Linux Mint 22.1 X11 có 6 câu sai và không câu nào ra phím thô. Trước đây có 16 câu sai, trong đó 8 câu ra phím thô. Gõ rất nhanh và bấm Backspace nhiều lần vẫn có thể ra sai chữ.',
+        source: '',
+        pr: 1101,
+      },
+    ],
+  },
+  {
+    version: '1.14.4-1',
+    date: '27/11/2026',
+    summary:
+      'Trên KDE Plasma Wayland, WPS Office gõ được tiếng Việt mà không cần tự đặt “QT_IM_MODULE=fcitx”, kể cả khi cài Ngó Sen từ kho gói hay AUR hoặc cài WPS sau.',
+    changes: [
+      {
+        claim: 'Trên KDE Plasma Wayland, mỗi lần đăng nhập, Ngó Sen cho lối tắt WPS Office, cả bản Flatpak, chạy với fcitx5. WPS gõ được tiếng Việt mà không cần tự đặt “QT_IM_MODULE=fcitx”, kể cả khi cài Ngó Sen từ kho gói hay AUR hoặc cài WPS sau.',
+        source: '',
+        pr: 1032,
+      },
+    ],
+  },
+  {
+    version: '1.14.3-1',
+    date: '26/11/2026',
+    summary:
+      'Gõ Sen trong ô soạn thảo của Chrome trên GNOME, như ô viết bài voz.vn, không còn thỉnh thoảng mất chữ vừa sửa dấu. Trong WPS Office 12 qua IBus, thêm dấu không còn để sót chữ cũ và dấu vừa thêm trong bảng tính không còn hay mất.',
+    changes: [
+      {
+        claim: 'Gõ Sen trong ô soạn thảo của Chrome trên GNOME, như ô viết bài voz.vn, chờ ô lấy lại focus ổn định rồi mới gửi chữ đã sửa. Chữ vừa sửa dấu không còn thỉnh thoảng mất, như “người” ra “ời”.',
+        source: '',
+        pr: 1025,
+      },
+      {
+        claim: 'Trong WPS Office 12 qua IBus, Gõ Sen nhận ra WPS theo tên cửa sổ. Thêm dấu không còn để sót chữ cũ như “tiếng” ra “tieêngếng”, và dấu vừa thêm trong bảng tính không còn hay mất như “thử” ra “thu”.',
+        source: '',
+        pr: 1027,
+      },
+    ],
+  },
+  {
+    version: '1.14.2-1',
+    date: '26/11/2026',
+    summary:
+      'Gõ Sen sửa các lỗi mất chữ, dính chữ cũ và ra phím thô trong Antigravity, ô soạn thảo của Chrome trên GNOME và một số ô gõ trên Sway, Hyprland. Chữ có dấu hiện sớm hơn trong ô viết bài voz.vn và khi bắt đầu gõ ở ô soạn thảo trống trên web. Trên KDE Wayland, “Kiểm tra máy” có nút bật lại bàn phím ảo của KDE. Chạy lại lệnh cài cũng bật lại được. Lệnh “ngosen-check --settings” in các cài đặt đang dùng. bamboo-core 0.6.1 sửa cách đặt dấu khi gõ, như “cuow” ra “cươ”.',
+    changes: [
+      {
+        claim: 'Lệnh “ngosen-check --settings” in các cài đặt đang dùng, gồm kiểu gõ và các công tắc emoji, Teencode, Vim mode đã đặt riêng cho từng app. Lệnh chỉ in số lượng mục gõ tắt và từ điển, không in nội dung hay sửa cấu hình.',
+        source: '',
+        pr: 984,
+      },
+      {
+        claim: 'Hai trang hướng dẫn cho AI, “docs/ai-guide.md” và “docs/ai-help.md”, có thêm cách đổi kiểu gõ, đổi bảng mã, phân biệt bản IBus và xử lý các lỗi gõ thường gặp.',
+        source: '',
+        pr: 991,
+      },
+      {
+        claim: 'bamboo-core từ 0.6.0 lên 0.6.1. Với kiểu bỏ dấu mặc định, gõ “tieesng” hiện ngay “tiế” rồi ra “tiến”, không còn thoáng hiện “tíê”. Gõ “cuow” ra “cươ” thay cho “cuơ”, còn “ruowifo” ra “ruồi”.',
+        source: '',
+        pr: 1009,
+      },
+      {
+        claim: 'Gõ Sen trong editor của Antigravity không còn khựng khoảng 0,2 giây khi sửa chữ lúc máy bận. Những chữ như “ddaay” và “dduowcj” không còn bị giữ ở dạng phím thô mà ra “đây” và “được”.',
+        source: '',
+        pr: 987,
+      },
+      {
+        claim: 'Gõ Sen trong editor của Antigravity trên GNOME không còn dính phần chữ cũ với phần vừa sửa khi máy bận, như “tiêngếng”, “viêtệt” hay “đuoược”.',
+        source: '',
+        pr: 990,
+      },
+      {
+        claim: 'Trang “Có gì mới & mẹo” trong cửa sổ cài đặt ghi đúng cách gõ từ version 1.14.1. Emoji tắt sẵn, bấm “\\`” rồi “w” để bật cho từng app, bấm Tab trước khi chọn bằng số. Ví dụ gõ kéo dài “afaaa” ra “àaaa”.',
+        source: '',
+        pr: 992,
+      },
+      {
+        claim: 'Trang “Kiểm tra máy” trên KDE Wayland báo khi bàn phím ảo của KDE đang tắt và có nút bật lại. Có thể dùng nút ngay cả khi chưa gõ được chữ nào.',
+        source: '',
+        pr: 982,
+      },
+      {
+        claim: 'Chạy lại lệnh cài trên KDE bật lại bàn phím ảo của KDE nếu nó đang tắt, chẳng hạn do bấm Win+Ctrl+O trên WildOS, để gõ được tiếng Việt trở lại.',
+        source: '',
+        pr: 1001,
+      },
+      {
+        claim: 'Trong ô soạn thảo có định dạng của Chrome trên GNOME, như ô viết bài voz.vn, Gõ Sen nhớ từ vừa gõ khi ô lấy lại focus sau dấu cách. Gõ “toan”, bấm dấu cách, xoá dấu cách rồi gõ “s” nay ra “toán”.',
+        source: '',
+        pr: 1004,
+      },
+      {
+        claim: 'Gõ nhanh trong ô viết bài voz.vn trên Chrome qua IBus của GNOME không còn mất chữ hay ra phím thô như “trươngf” và “vieetj”. Gõ Sen chờ ô lấy lại focus và xoá xong mới gửi chữ đã sửa.',
+        source: '',
+        pr: 1004,
+      },
+      {
+        claim: 'Trên Hyprland, trong ô tự lấy lại focus như ô soạn bài voz.vn, chữ có dấu đầu tiên sau khi bấm Backspace không còn dính chữ cũ, như “dd” ra “dđ”.',
+        source: '',
+        pr: 996,
+      },
+      {
+        claim: 'Trong ô soạn bài voz.vn, Gõ Sen hiện chữ có dấu sớm hơn khoảng 40 ms mỗi lần sửa, hoặc 60 ms ở từ đầu tiên.',
+        source: '',
+        pr: 995,
+      },
+      {
+        claim: 'Trong ô soạn thảo trống trên web, như ô bình luận hay ô soạn bài, chữ có dấu đầu tiên hiện sớm hơn khoảng 60 ms. Phần chờ thêm chỉ áp dụng cho ô có dáng ô chat Messenger.',
+        source: '',
+        pr: 999,
+      },
+      {
+        claim: 'Trên Sway, trong VS Code và các trang web không gửi surrounding text, Gõ Sen không còn thỉnh thoảng làm mất chữ có dấu, như “đây l” hay “đư không”. Mỗi lần sửa dấu ở các ô này chậm hơn khoảng 25 ms.',
+        source: '',
+        pr: 997,
+      },
+      {
+        claim: 'Trong ô nhập trống của Chromium trên Sway, chữ có dấu đầu tiên không còn thỉnh thoảng mất một phần, như “đây” ra “ây”.',
+        source: '',
+        pr: 998,
+      },
+    ],
+  },
+  {
     version: '1.14.1-1',
     date: '24/11/2026',
     summary:
@@ -2534,6 +3128,36 @@ export const GNOME_GUIDE = [
 // Releases of the IBus edition, newest first: the opening paragraph of each CHANGELOG.md entry in
 // ngosen/ibus-ngosen, without its download link. Add an entry here when that repository releases.
 export const IBUS_RELEASES: { version: string; date: string; summary: string }[] = [
+  {
+    version: '1.6.5-1',
+    date: '05/12/2026',
+    summary:
+      'Ba lệnh của bản IBus đổi tên thành `ibus-ngosen-toggle`, `ibus-ngosen-check` và `ibus-ngosen-save-log`; tên cũ vẫn chạy. Bản phân phối có thể dựng gói không kèm tiện ích GNOME. Dùng lõi Ngó Sen `ngosen-1.14.6-1`.',
+  },
+  {
+    version: '1.6.4-1',
+    date: '03/12/2026',
+    summary:
+      'Trên GNOME, chữ sửa dấu trong Firefox và các trang Chromium ít khi phải chờ lâu; tag người khác trong Lark không còn bị xoá khi gõ tiếp. Dùng lõi Ngó Sen `ngosen-1.14.6-1`.',
+  },
+  {
+    version: '1.6.3-1',
+    date: '26/11/2026',
+    summary:
+      'Trong ô soạn thảo của Chrome trên GNOME (như ô viết bài voz), chữ vừa sửa dấu không còn thỉnh thoảng mất; trong WPS Office 12, thêm dấu không còn giữ lại chữ cũ. Dùng lõi Ngó Sen `ngosen-1.14.3-1`.',
+  },
+  {
+    version: '1.6.2-1',
+    date: '26/11/2026',
+    summary:
+      'Gõ trong ô soạn thảo của Chrome trên GNOME (như ô viết bài voz) không còn mất dấu sau Backspace hay mất chữ khi gõ nhanh. Dùng lõi Ngó Sen `ngosen-1.14.2-1`.',
+  },
+  {
+    version: '1.6.1-1',
+    date: '25/11/2026',
+    summary:
+      'Gợi ý emoji tắt sẵn, bật cho từng app; bấm Ctrl+Shift chậm vẫn đổi Anh/Việt; cài được trên Fedora 45. Dùng lõi Ngó Sen `ngosen-1.14.1-1`.',
+  },
   {
     version: '1.6.0-1',
     date: '22/11/2026',
