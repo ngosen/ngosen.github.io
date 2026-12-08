@@ -2808,7 +2808,7 @@ export const LEVELS: Record<Level, { label: string; meaning: string }> = {
   },
   vm: {
     label: 'Đã test',
-    meaning: 'Đã gõ thử trong một số app trên máy ảo. Chưa ai dùng hằng ngày.',
+    meaning: 'Đã gõ thử trong một số app, thường trên máy ảo.',
   },
   built: {
     label: 'Chỉ build',
@@ -2830,9 +2830,16 @@ export interface Distribution {
 // Mirrors packaging/release-notes.md in ngosen/ngosen; the asterisk in a file name stands for the version.
 export const DISTRIBUTIONS: Distribution[] = [
   {
-    name: 'Fedora 44',
+    name: 'Ubuntu 26.04',
     level: 'daily',
-    basis: 'KDE Plasma, Wayland',
+    basis: 'Kubuntu (KDE Plasma, Wayland); GNOME đã test 9 app trên máy ảo',
+    file: 'fcitx5-ngosen_*_resolute_amd64.deb',
+    core: 'Rust',
+  },
+  {
+    name: 'Fedora 44',
+    level: 'vm',
+    basis: 'máy dùng chính trước khi chuyển sang Kubuntu (KDE Plasma, Wayland)',
     file: 'fcitx5-ngosen-*.fc44.x86_64.rpm',
     core: 'Rust',
   },
@@ -2841,13 +2848,6 @@ export const DISTRIBUTIONS: Distribution[] = [
     level: 'vm',
     basis: '5 app ở chế độ Gõ Sen trên máy ảo CachyOS (Hyprland)',
     file: 'fcitx5-ngosen-*-x86_64.pkg.tar.zst',
-    core: 'Rust',
-  },
-  {
-    name: 'Ubuntu 26.04',
-    level: 'vm',
-    basis: '9 app trên máy ảo (GNOME, Wayland), với bản tự build',
-    file: 'fcitx5-ngosen_*_resolute_amd64.deb',
     core: 'Rust',
   },
   {
