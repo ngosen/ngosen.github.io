@@ -70,13 +70,14 @@ const toc = [
   <Shot
     name="guide-menu"
     width={420}
-    height={340}
-    alt="Menu chế độ hiện dưới con trỏ trong xed: dòng App: xed, rồi [1] Gõ Sen, [q] Gạch chân, [w] Gợi ý emoji: bật, [e] Tắt, [t] Teencode: tắt, [v] Vim mode: tắt, [`] Gõ `."
-    caption="Menu chế độ trong xed. Dấu >> đánh dấu chế độ đang dùng. Linux Mint 22.1 Cinnamon, version 1.13.0-1."
+    height={345}
+    alt="Menu chế độ hiện dưới con trỏ trong xed: dòng App: xed, rồi [1] Gõ Sen, [q] Gạch chân, [w] Gợi ý emoji: tắt, [e] Tắt, [g] Gợi ý chữ: tắt, [t] Teencode: tắt, [v] Vim mode: tắt, [`] Gõ `."
+    caption="Menu chế độ trong xed. Dấu >> đánh dấu chế độ đang dùng. Linux Mint 22.1 Cinnamon, version 1.15.0-1."
   />
   <p>
-    Muốn app quay về chế độ chung, mở lại menu và chọn lại chế độ vốn có của app, thường là “Gõ Sen”. Muốn gõ ra
-    chính dấu <code>`</code>, bấm <kbd>`</kbd> hai lần.
+    Muốn app quay về chế độ chung, mở lại menu và chọn lại chế độ vốn có của app, thường là “Gõ Sen”, hoặc bỏ lựa
+    chọn của app đó ở trang “Cài đặt Ngó Sen › Theo từng app”. Muốn gõ ra chính dấu <code>`</code>, bấm <kbd>`</kbd>
+    hai lần.
   </p>
   <p>
     Dòng “[v] Vim mode” không phải một chế độ: bấm <kbd>v</kbd> để bật hoặc tắt Vim mode cho app đó, dòng này đổi
@@ -90,21 +91,27 @@ const toc = [
     chế độ “Chọn Emoji” cũ không còn; ai đang dùng chế độ đó, chung hay riêng cho một app, được chuyển sang “Gõ Sen”.
   </p>
   <p>
+    Dòng “[g] Gợi ý chữ”, có từ version 1.15, bật hoặc tắt Gợi ý chữ cho app đó: khi gõ, khung dưới con trỏ gợi ý
+    chữ đang gõ có thể thành. Gợi ý chữ cần Đoán dấu đang bật và tắt sẵn ở mọi app. Gõ trên bàn phím máy tính khác
+    gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều vào Gợi ý chữ. Nếu thích dùng và thấy có ích, bạn có thể
+    <a href="https://github.com/ngosen/ngosen/issues">mở issue</a> báo lỗi hoặc góp ý để gợi ý đúng hơn.
+  </p>
+  <p>
     Dòng “[t] Teencode” cũng không phải một chế độ: bấm <kbd>t</kbd> để bật hoặc tắt Teencode cho riêng app đó, mặc
     định tắt. Teencode giữ dấu cho chữ viết kiểu teencode. Khi tắt, Telex <code>zaayj</code> giữ nguyên
     <code>zaayj</code>, <code>ddag</code> thành <code>đang</code>, <code>nhuwg</code> thành <code>nhưng</code>. Bấm
     <kbd>`</kbd> rồi <kbd>t</kbd> thì cùng các phím đó ra <code>zậy</code>, <code>đag</code>, <code>nhưg</code>.
   </p>
   <p>
-    Nhóm “Teencode” ở cuối trang “Cài đặt Ngó Sen › Gõ chữ” liệt kê các app đang bật Teencode, mỗi app có nút
-    “Tắt”. Click “Tắt” để tắt cho app đó; khi không còn app nào, nhóm ghi “Chưa bật ở app nào.”
+    Nhóm “Teencode” ở cuối trang “Cài đặt Ngó Sen › Gõ chữ” gom các app đang bật Teencode vào một dòng, ghi tên app
+    hoặc “Chưa bật ở app nào.” Click dòng đó để mở trang “Theo từng app” và tắt Teencode cho từng app ở đó.
   </p>
   <Shot
     name="guide-teencode"
-    width={505}
-    height={100}
-    alt="Nhóm Teencode ở cuối trang Gõ chữ với dòng Chưa bật ở app nào."
-    caption="Nhóm “Teencode” ở cuối trang “Gõ chữ”. Linux Mint 22.1 Cinnamon, version 1.13.0-1."
+    width={560}
+    height={145}
+    alt="Nhóm Teencode ở cuối trang Gõ chữ với dòng Đang bật ở xed."
+    caption="Nhóm “Teencode” ở cuối trang “Gõ chữ”, sau khi bật Teencode cho xed. Linux Mint 22.1 Cinnamon, version 1.15.0-1."
   />
   <p>
     Menu chỉ mở khi tiếng Việt đang bật. Nếu đang gõ tiếng Anh, bấm
@@ -112,7 +119,7 @@ const toc = [
     <kbd>`</kbd> gõ ra dấu <code>`</code> như thường.
   </p>
   <p>
-    Nút “Đưa về mặc định…” ở góc dưới cửa sổ cài đặt xoá mọi chế độ đã nhớ cho từng app, đồng thời đưa mọi cài
-    đặt khác về mặc định. Cửa sổ hỏi lại trước khi làm.
+    Nút “Đưa về mặc định…” ở góc dưới cửa sổ cài đặt xoá những gì đã nhớ cho từng app, trừ Vim mode, đồng thời đưa
+    mọi cài đặt khác về mặc định. Cửa sổ hỏi lại trước khi làm.
   </p>
 </Guide>

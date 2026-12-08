@@ -3051,7 +3051,7 @@ export const GUIDE = [
       {
         href: '/huong-dan/cuu-chu-cuu-dau/',
         label: 'Sửa chữ quên bật tiếng Việt',
-        summary: 'Cứu chữ gõ khi quên bật tiếng Việt, Cứu dấu cho chữ đang bôi đen.',
+        summary: 'Cứu chữ gõ khi quên bật tiếng Việt, Cứu dấu cho chữ đang bôi đen hay cả câu.',
       },
       {
         href: '/huong-dan/chuyen-ma/',

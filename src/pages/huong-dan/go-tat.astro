@@ -20,22 +20,32 @@ const toc = [
     Gõ tắt đổi một từ viết tắt thành cụm từ đầy đủ khi bấm <kbd>Space</kbd>. “Bật gõ tắt” bật sẵn.
     Chữ viết tắt khi chat cũng bật sẵn, ví dụ <code>ko</code> bung thành <code>không</code>.
   </p>
+  <p>
+    Trang “Gõ tắt” có danh sách các chữ viết tắt khi chat và công tắc “Bung chữ viết tắt khi chat” để tắt. Backspace
+    ngay sau dấu cách trả lại chữ đã gõ; chữ nào trả lại hai lần liền thì từ đó giữ nguyên như gõ, và đứng đầu danh
+    sách kèm nút “Bung lại”. Trong terminal, chữ viết tắt không bung, trừ khi bật “Cả trong terminal, kèm sửa phím
+    gõ nhầm” (tắt sẵn, chỉ ở chế độ Gõ Sen); khi bật, lệnh gõ ra cũng bị bung, ví dụ <code>cd ko</code> thành
+    <code>cd không</code>.
+  </p>
 
   <h2 id="them">Thêm một gõ tắt</h2>
   <p>Vào “Cài đặt Ngó Sen › Gõ tắt &amp; Từ điển › Gõ tắt”.</p>
   <ol class="steps">
-    <li>Click vào ô “Từ viết tắt:”, gõ từ viết tắt, ví dụ <code>kg</code>.</li>
-    <li>Click vào ô “Từ đầy đủ:”, gõ cụm từ đầy đủ, ví dụ <code>Khô gà</code>. Ô này gõ tiếng Việt được như mọi app.</li>
+    <li>Click vào ô “Từ viết tắt (ví dụ: kg)”, gõ từ viết tắt, ví dụ <code>kg</code>.</li>
+    <li>
+      Click vào ô “Từ đầy đủ (ví dụ: khô gà)”, gõ cụm từ đầy đủ, ví dụ <code>Khô gà</code>. Ô này gõ tiếng Việt được
+      như mọi app.
+    </li>
     <li>
       Click “Thêm”. Gõ tắt có tác dụng ngay: gõ <code>kg</code> rồi bấm <kbd>Space</kbd> ra <code>khô gà</code>.
     </li>
   </ol>
   <Shot
     name="guide-macro"
-    width={500}
-    height={400}
-    alt="Tab Gõ tắt: Định dạng giờ 15:04 (24h), Định dạng ngày dd/MM/yyyy, ô Từ viết tắt có kg, ô Từ đầy đủ có Khô gà, nút Thêm bên phải; danh sách bên dưới có vn Việt Nam, hnay $DATE, bgio $TIME."
-    caption="Tab “Gõ tắt” với “kg” và “Khô gà” vừa gõ, chưa click “Thêm”. Linux Mint 22.1 Cinnamon, version 1.8.0-1."
+    width={560}
+    height={167}
+    alt="Tab Gõ tắt: ô Từ viết tắt có kg, ô Từ đầy đủ có Khô gà, nút Thêm bên phải; bên dưới là ô Tìm từ gõ tắt."
+    caption="Tab “Gõ tắt” với “kg” và “Khô gà” vừa gõ, chưa click “Thêm”. Linux Mint 22.1 Cinnamon, version 1.15.0-1."
   />
 
   <h2 id="chu-hoa">Chữ hoa</h2>

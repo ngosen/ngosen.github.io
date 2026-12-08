@@ -16,7 +16,8 @@ const toc = [
   toc={toc}
 >
   <p slot="lede">
-    Cửa sổ cài đặt lưu ngay mỗi khi đổi. Ô tìm ở đầu thanh bên, các nút sao lưu ở thanh dưới cùng.
+    Cửa sổ cài đặt lưu ngay mỗi khi đổi. Ô tìm ở đầu thanh bên. Ở bản GTK, các lệnh sao lưu nằm trong menu ở thanh
+    tiêu đề; ở bản Qt, chúng là các nút ở thanh dưới cùng.
   </p>
 
   <h2 id="tim">Tìm một cài đặt</h2>
@@ -41,13 +42,16 @@ const toc = [
   </p>
 
   <h2 id="sao-luu">Sao lưu và khôi phục</h2>
-  <p>Hai nút “Sao lưu…” và “Khôi phục…” nằm ở góc dưới bên phải cửa sổ.</p>
+  <p>
+    Ở bản GTK, click nút menu ở góc trên bên phải cửa sổ để thấy “Sao lưu…”, “Khôi phục…” và “Đưa về mặc định…”. Ở
+    bản Qt, hai nút “Sao lưu…” và “Khôi phục…” nằm ở góc dưới bên phải cửa sổ.
+  </p>
   <Shot
     name="guide-bar"
     width={565}
     height={42}
-    alt="Thanh dưới cùng của cửa sổ cài đặt: nút Đưa về mặc định… bên trái, nút Sao lưu… và Khôi phục… bên phải."
-    caption="Thanh dưới cùng với “Đưa về mặc định…”, “Sao lưu…” và “Khôi phục…”. Linux Mint 22.1 Cinnamon, version 1.8.0-1."
+    alt="Thanh dưới cùng của cửa sổ cài đặt bản Qt: nút Đưa về mặc định… bên trái, nút Sao lưu… và Khôi phục… bên phải."
+    caption="Thanh dưới cùng của bản Qt với “Đưa về mặc định…”, “Sao lưu…” và “Khôi phục…”. Linux Mint 22.1 Cinnamon, version 1.8.0-1."
   />
   <ol class="steps">
     <li>
@@ -65,11 +69,12 @@ const toc = [
 
   <h2 id="mac-dinh">Đưa mọi thứ về mặc định</h2>
   <p>
-    “Đưa về mặc định…” xoá cả gõ tắt, keymap, từ điển riêng và chế độ đã nhớ cho từng app, và đưa phím chuyển
-    Anh/Việt về Ctrl+Shift, nên sao lưu trước khi click.
+    “Đưa về mặc định…” xoá cả gõ tắt, từ đã thêm vào từ điển, phím tự đặt trong keymap, từ gợi ý emoji và những gì
+    đã nhớ cho từng app, trừ Vim mode, và đưa phím chuyển Anh/Việt về Ctrl+Shift, nên sao lưu trước khi click.
   </p>
   <p>
-    Click “Đưa về mặc định…”, rồi click “Khôi phục mặc định”. Cửa sổ báo “Đã đưa về mặc định.” kèm nút “Hoàn tác”.
-    Khi mọi thứ đã ở mặc định, nút này mờ đi.
+    Click “Đưa về mặc định…”. Cửa sổ hỏi “Bạn có chắc chắn muốn khôi phục tất cả cài đặt về giá trị mặc định?”;
+    click “Mặc định” ở bản GTK, hay “Khôi phục mặc định” ở bản Qt. Cửa sổ báo “Đã đưa về mặc định.” kèm nút
+    “Hoàn tác”.
   </p>
 </Guide>
