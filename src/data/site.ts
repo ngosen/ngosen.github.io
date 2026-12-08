@@ -2832,7 +2832,7 @@ export const DISTRIBUTIONS: Distribution[] = [
   {
     name: 'Ubuntu 26.04',
     level: 'daily',
-    basis: 'Kubuntu (KDE Plasma, Wayland); GNOME đã test 9 app trên máy ảo',
+    basis: 'Kubuntu (KDE Plasma, Wayland); trên máy ảo GNOME đã test 9 app với bản tự build',
     file: 'fcitx5-ngosen_*_resolute_amd64.deb',
     core: 'Rust',
   },
