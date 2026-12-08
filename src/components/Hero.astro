@@ -7,6 +7,23 @@ import InstallStrip from './InstallStrip.astro';
 const first = demoSteps[0];
 const firstKeys = first ? [...first.keys] : [];
 const firstText = first?.steps.at(-1) ?? '';
+
+// The hero shows a few highlights so the list stays about as tall as the sheet beside it;
+// /tinh-nang/ lists every feature. Titles must match HIGHLIGHTS, which mirrors the README.
+const HERO_HIGHLIGHTS = [
+  'Gõ thẳng, không gạch chân',
+  'Một chế độ cho hầu hết app',
+  'Đoán dấu',
+  'Cứu chữ',
+  'Cứu dấu',
+  'Cứu dấu cả câu',
+  'Nhận ra tiếng Anh',
+];
+const shownHighlights = HERO_HIGHLIGHTS.map((title) => {
+  const item = HIGHLIGHTS.find((h) => h.title === title);
+  if (!item) throw new Error(`Hero highlight not in HIGHLIGHTS: ${title}`);
+  return item;
+});
 ---
 
 <section class="hero" aria-labelledby="ten">
@@ -44,7 +61,7 @@ const firstText = first?.steps.at(-1) ?? '';
       <h2 id="diem-noi-bat">Ngó Sen làm được gì</h2>
       <ul>
         {
-          HIGHLIGHTS.map((item) => (
+          shownHighlights.map((item) => (
             <li>
               <span class="point">{item.title}</span>
               <span class="point-text">{item.text}</span>
@@ -53,7 +70,7 @@ const firstText = first?.steps.at(-1) ?? '';
         }
       </ul>
       <p class="more">
-        <a href="/tinh-nang/">Xem mọi tính năng</a>.
+        <a href="/tinh-nang/">Xem mọi tính năng</a>, như gõ tắt, gợi ý emoji, Chuyển mã và Kiểm tra máy.
         Gặp lỗi thì báo ở <a href={`${REPO}/issues`}>Issues</a>.
         <a href="#may-nao">Distro nào đã test</a>
       </p>
