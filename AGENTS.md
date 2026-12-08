@@ -15,7 +15,8 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   add numbers, tested systems or dates that are not there. "Builds" is not "works": keep the tested levels exact.
 - `src/data/site.ts` mirrors the release notes of the main repository. Change them together. On each
   release, add an entry at the top of `RELEASES` (user-visible changes only, picked from
-  `CHANGELOG.md`); the home page shows the first entry and `/ban-phat-hanh/` lists them all.
+  `CHANGELOG.md`); the home page shows the first eight changes of the first entry, so put the headline
+  changes first, and `/ban-phat-hanh/` lists them all.
 - Pull requests up to release 1.0.0-1 live in the archived fork `ngosen/ngosen-fork-archive`; the
   repository was recreated outside the old fork network and numbers its pull requests from #1
   again. Old entries carry `prRepo: ARCHIVE_REPO`; new release entries leave it out.

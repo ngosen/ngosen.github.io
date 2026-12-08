@@ -9,6 +9,10 @@ import { formatDay, getPosts } from '../lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
 const levels = Object.keys(LEVELS) as Level[];
+// A large release would push the rest of the page far down; /ban-phat-hanh/ lists every change.
+const SHOWN_CHANGES = 8;
+const shownChanges = RELEASE.changes.slice(0, SHOWN_CHANGES);
+const moreChanges = RELEASE.changes.length - shownChanges.length;
 
 // Every line is a user-visible change from CHANGELOG.md in the main repository; `pr` is its pull request.
 const notFixed = [
@@ -308,7 +312,7 @@ const jsonLd = {
       <h2 id="da-do-tieu-de">Version <span class="version">{RELEASE.version}</span> đổi gì</h2>
       <ul>
         {
-          RELEASE.changes.map((line) => (
+          shownChanges.map((line) => (
             <li>
               <p class="claim"><InlineCode text={line.claim} /></p>
               <p class="source">
@@ -319,6 +323,14 @@ const jsonLd = {
         }
       </ul>
       <p class="sheet-note">
+        {
+          moreChanges > 0 && (
+            <>
+              Còn {moreChanges} thay đổi khác của version này ở{' '}
+              <a href={`/ban-phat-hanh/#ban-${RELEASE.version}`}>trang Các release</a>.{' '}
+            </>
+          )
+        }
         Các version trước: xem trang <a href="/ban-phat-hanh/">Các release</a>.
       </p>
     </div>
