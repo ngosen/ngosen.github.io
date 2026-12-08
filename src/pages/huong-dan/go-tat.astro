@@ -24,8 +24,10 @@ const toc = [
     Trang “Gõ tắt” có danh sách các chữ viết tắt khi chat và công tắc “Bung chữ viết tắt khi chat” để tắt. Backspace
     ngay sau dấu cách trả lại chữ đã gõ; chữ nào trả lại hai lần liền thì từ đó giữ nguyên như gõ, và đứng đầu danh
     sách kèm nút “Bung lại”. Trong terminal, chữ viết tắt không bung, trừ khi bật “Cả trong terminal, kèm sửa phím
-    gõ nhầm” (tắt sẵn, chỉ ở chế độ Gõ Sen); khi bật, lệnh gõ ra cũng bị bung, ví dụ <code>cd ko</code> thành
-    <code>cd không</code>.
+    gõ nhầm” (tắt sẵn). Công tắc này chỉ có tác dụng ở chế độ Gõ Sen, trong các terminal mà Ngó Sen nhận ra lúc hỏi
+    mật khẩu (như GNOME Terminal, Konsole, xfce4-terminal), không có tác dụng ở terminal trong VS Code hay trình
+    duyệt. Khi bật, chữ viết tắt bung lúc gõ dấu cách, cả trong lệnh: <code>cd ko</code> rồi
+    <kbd>Space</kbd> thành <code>cd không</code>.
   </p>
 
   <h2 id="them">Thêm một gõ tắt</h2>
