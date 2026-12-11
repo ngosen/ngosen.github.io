@@ -32,18 +32,6 @@ const toc = [
     <li>Bấm <kbd>w</kbd> để bật gợi ý cho app đó.</li>
   </ol>
   <p>Bấm <kbd>`</kbd> rồi <kbd>w</kbd> lần nữa để tắt.</p>
-  <p>
-    Trên trang “Emoji”, dưới các công tắc có ví dụ hai bước “1. Kết thúc câu” và “2. Bấm phím của 🤣”.
-    Sau khi bật gợi ý cho xed, nhóm “App đã bật emoji” hiện dòng “Đang bật ở xed”.
-  </p>
-  <Shot
-    name="guide-emoji-page"
-    width={556}
-    height={287}
-    alt="Ví dụ “1. Kết thúc câu”, “2. Bấm phím của 🤣” và nhóm “App đã bật emoji” có dòng “Đang bật ở xed”."
-    caption="Trang “Emoji” trong cửa sổ GTK sau khi bật gợi ý cho xed. Linux Mint 22.1 Cinnamon, version 1.15.3-1."
-  />
-
   <h2 id="bat-tu-khoa">Bật từ khoá có sẵn</h2>
   <p>
     Khi “Từ khoá có sẵn” đang tắt, gõ <code>cuwowif quas.</code> bằng Telex trong xed cho ra <code>cười quá.</code>
@@ -83,11 +71,11 @@ const toc = [
     <code>cười quá.</code>. Để yên 4 giây không bấm phím, hàng gợi ý tự ẩn.
   </p>
   <p>
-    Từ tiếng Anh cũng có gợi ý. Gõ <code>cat</code> thì hiện các emoji mèo. Tuỳ chọn “Từ khoá tiếng Anh” trên trang Emoji
+    Từ tiếng Anh cũng có gợi ý. Khi bật “Từ khoá có sẵn”, gõ <code>cat</code> thì hiện các emoji mèo. Tuỳ chọn “Từ khoá tiếng Anh” trên trang Emoji
     bật sẵn. Từ trùng chữ Việt như <code>can</code> thì không gợi ý.
   </p>
   <p>
-    Muốn danh sách hiện ngay sau mỗi từ thay vì cuối câu, chọn “Sau mỗi từ” ở tuỳ chọn “Gợi ý emoji” trên trang Emoji.
+    Muốn danh sách hiện ngay khi gõ xong một từ khoá thay vì cuối câu, chọn “Sau mỗi từ” ở tuỳ chọn “Gợi ý emoji” trên trang Emoji.
   </p>
   <p>
     Gợi ý hiện với giao diện fcitx5 mặc định và extension Input Method Panel trên GNOME.
@@ -99,14 +87,16 @@ const toc = [
   <ol class="steps">
     <li>Vào “Cài đặt Ngó Sen › Emoji”. Ở “Phím chọn emoji”, chọn “Tab mở danh sách, rồi bấm số”.</li>
     <li>
-      Gõ <code>cười quá.</code>. Hàng gợi ý hiện <code>Tab: 😂 🤣 😄 😆 😁</code>.
-      Bấm <kbd>1</kbd> ngay lúc này thì ra <code>cười quá.1</code>.
+      Gõ <code>cười quá.</code> (Telex <code>cuwowif quas.</code>). Hàng gợi ý hiện <code>Tab: 😂 🤣 😄 😆 😁</code>.
     </li>
     <li>
       Khi hàng gợi ý đang hiện, bấm <kbd>Tab</kbd> để mở danh sách đánh số dưới dòng
       “1–5: chọn · hoặc mũi tên rồi Enter · Esc: giữ chữ”. Bấm <kbd>1</kbd> thì ra <code>cười quá. 😂</code>.
     </li>
   </ol>
+  <p>
+    Ở cách này, bấm số khi chưa bấm <kbd>Tab</kbd> thì ra chữ số như thường: <code>cười quá.1</code>.
+  </p>
   <p>“Số emoji hiện ra” mặc định là 5. Mô tả của tuỳ chọn ghi “Mỗi từ khoá có tối đa 5 emoji.”</p>
   <Shot
     name="guide-emoji-keys"
@@ -167,6 +157,6 @@ const toc = [
     <li>Chọn file trong hộp thoại “Nhập từ gợi ý emoji”, click “Open”. Cửa sổ báo “Đã lưu “1 từ trong file”.” kèm nút “Hoàn tác”.</li>
   </ol>
   <p>
-    Nút “Khôi phục…” ở góc dưới cửa sổ không nhận file này, để khỏi xoá mất từ đang có.
+    Nút “Khôi phục…” (bản GTK: trong menu ☰ ở góc trên cửa sổ; bản Qt: góc dưới cửa sổ) không nhận file này, để khỏi xoá mất từ đang có.
   </p>
 </Guide>
