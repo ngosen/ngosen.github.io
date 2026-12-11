@@ -44,7 +44,7 @@ const levels: Record<Level, string> = {
   <p>
     Ngó Sen includes Cứu chữ to retype what was typed before switching to Vietnamese. Cứu dấu can
     change the tone mark of a selected word or add marks to a multi-word selection in Gõ Sen.
-    Sửa chữ gõ sai (fixing typing slips) and chat abbreviation expansion are on by default; Đoán dấu
+    Sửa chữ gõ sai (fixing typing slips) is on for new installs and chat abbreviation expansion is on by default; Đoán dấu
     (diacritic guessing) is off by default. A convert hotkey turns
     selected TCVN3 or VNI text into Unicode by default. Emoji suggestions are off by default.
     Turn them on for each app with <code>w</code> in the <code>`</code> menu. New installs use
@@ -59,18 +59,18 @@ const levels: Record<Level, string> = {
   <p>
     Đoán dấu (diacritic guessing) is now off by default, because it can also change words you meant
     to type without marks (<code>mac</code> to <code>mạc</code> or <code>mắc</code>). Updating turns it
-    off even if you had turned it on. A new switch, “Sửa chữ gõ sai”, is on by default: it fixes typing
+    off even if you had turned it on. A new switch, “Sửa chữ gõ sai”, fixes typing
     slips and keeps the marks you typed, so <code>xem phmi</code> becomes <code>xem phim</code>
-    (<a href={`${REPO}/pull/1278`}>#1278</a>). When Đoán dấu is on, in most apps a word typed without
+    (<a href={`${REPO}/pull/1278`}>#1278</a>). It is on for new installs; on update it is on if you had Đoán dấu on. When Đoán dấu is on, in most apps a word typed without
     marks only gets marks at Space or the key right after it; typing on leaves it as typed
     (<a href={`${REPO}/pull/1300`}>#1300</a>). In most apps, press Backspace right after Space to get
     back exactly what you typed.
   </p>
   <p>
     Packages no longer require Qt or GTK for the settings window; add <code>--no-settings-window</code>
-    to the install command to leave the window out (<a href="#no-settings-window">see above</a>,
+    to the install command to leave the window out (<a href="#no-settings-window">see below</a>,
     <a href={`${REPO}/pull/1296`}>#1296</a>). The “Đoán chữ” page can now search and forget single
-    learned words (<a href={`${REPO}/pull/1299`}>#1299</a>). The changes below came with 1.15.0-1.
+    learned words that are not in the built-in word table, such as names, foreign words and learned slips (<a href={`${REPO}/pull/1299`}>#1299</a>). The changes below came with 1.15.0-1.
   </p>
   <p>
     Gợi ý chữ (word suggestions) uses preceding words to suggest completions and likely next words.
@@ -81,7 +81,7 @@ const levels: Record<Level, string> = {
   </p>
   <p>
     Ngó Sen expands chat abbreviations by default, so <code>ko</code> becomes <code>không</code> when
-    you type a space or punctuation. In Gõ Sen, Cứu dấu can add marks to a whole selected sentence
+    you type a space, Enter or common punctuation; <code>ae@gmail.com</code> stays as typed. In Gõ Sen, Cứu dấu can add marks to a whole selected sentence
     on one line. For example, select <code>toi go phim</code> and press <code>w</code> in Telex, or
     <code>7</code> or <code>8</code> in VNI, to get <code>tôi gõ phím</code>. This works with Unicode
     output in apps that report surrounding text (<a href={`${REPO}/pull/1150`}>#1150</a>,
@@ -114,7 +114,10 @@ const levels: Record<Level, string> = {
   <pre tabindex="0"><code>{`${INSTALL_COMMAND} -s -- --no-settings-window`}</code></pre>
   <p>
     The script still installs the packages that let GTK and Qt apps type through fcitx5, so Qt and GTK libraries stay
-    on the machine; only the settings window and the fcitx5 configuration tool are left out. Settings live in
+    on the machine; only the settings window and the fcitx5 configuration tool are left out. If you install from the package
+    repository or the AUR and skip the suggested or optional packages, the setup steps lack <code>fcitx5-configtool</code>
+    (and <code>im-config</code> on Debian and Ubuntu X11); run the one-line installer with <code>--no-settings-window</code>
+    once so it does those steps. Settings live in
     <code>~/.config/fcitx5/conf/ngosen.conf</code>, macros in <code>ngosen-macro-table.conf</code> next to it.
     <code>ngosen-check --settings</code> prints each option with its key in the file and its current value. After
     editing the file, run the command below so Ngó Sen reads it again; otherwise the next time Vietnamese is
@@ -124,7 +127,7 @@ const levels: Record<Level, string> = {
   <p>
     The script picks the prebuilt package for your distribution from the latest GitHub release, asks
     before it downloads the package, checks the file against <code>SHA256SUMS</code> and installs it
-    with your package manager. Your configuration is kept. Its prompts are in Vietnamese; answer <kbd>y</kbd> at “Tiếp tục? [y/N]” to continue. The source is
+    with your package manager. Your configuration is kept, except that updating to 1.15.3 turns Đoán dấu off even if you had it on. Its prompts are in Vietnamese; answer <kbd>y</kbd> at “Tiếp tục? [y/N]” to continue. The source is
     <a href={`${REPO}/blob/main/install.sh`}>install.sh</a>.
   </p>
   <p>
