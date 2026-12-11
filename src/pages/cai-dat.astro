@@ -59,6 +59,10 @@ const toc = [
     </li>
   </ol>
   <p>
+    Không cần cửa sổ cài đặt (Sway, i3, máy chỉnh bằng file)? Với bản fcitx5, thêm <code>--no-settings-window</code>
+    để không cài Qt, GTK cho nó; xem <a href="/cai-dat/nang-cao/#khong-cua-so-cai-dat">Không cài cửa sổ cài đặt</a>.
+  </p>
+  <p>
     Trên GNOME, lệnh cài còn ẩn các icon fcitx5 thừa trong danh sách app và bật extension sửa lỗi gõ trên
     GNOME 46 đến 51. Lệnh cài cũng thêm extension
     <a href="https://extensions.gnome.org/extension/261/">Input Method Panel</a> để bảng emoji nằm dưới dòng
@@ -73,7 +77,7 @@ const toc = [
   <pre
     tabindex="0"><code>{`curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash -s -- --no-setup`}</code></pre>
   <p>
-    Cập nhật từ version cũ thì cấu hình giữ nguyên. Script làm gì thì đọc được trong
+    Cập nhật từ version cũ thì cấu hình giữ nguyên. Riêng version 1.15.3 tắt Đoán dấu khi cập nhật, kể cả khi bạn đã bật. Script làm gì thì đọc được trong
     <a href={`${REPO}/blob/main/install.sh`}>install.sh</a>.
   </p>
   <p>
