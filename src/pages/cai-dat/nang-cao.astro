@@ -21,9 +21,12 @@ const nixBuild = [
   'nix flake check    # thêm bước nạp addon vào fcitx5 trên màn hình X ảo',
 ].join('\n');
 const nixLocal = 'inputs.ngosen.url = "git+file:///home/ten-ban/ngosen";';
+const reloadConfig =
+  'dbus-send --session --type=method_call --dest=org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1.ReloadAddonConfig string:ngosen';
 
 const toc = [
   { id: 'tai-tay', label: 'Không muốn chạy script tải từ mạng' },
+  { id: 'khong-cua-so-cai-dat', label: 'Không cài cửa sổ cài đặt' },
   { id: 'ban-thu', label: 'Version thử' },
   { id: 'tu-ban-cu', label: 'Cập nhật từ version trước 0.5.0' },
   { id: 'tu-build', label: 'Tự build từ source' },
@@ -41,7 +44,7 @@ const toc = [
 >
   <p slot="lede">
     Phần lớn máy chỉ cần lệnh cài một dòng ở trang <a href="/cai-dat/">Cài đặt</a>. Trang này dành cho
-    lúc muốn tự tải gói, test version thử, tự build hoặc cài trên NixOS.
+    lúc muốn tự tải gói, cài không kèm cửa sổ cài đặt, test version thử, tự build hoặc cài trên NixOS.
   </p>
 
   <h2 id="tai-tay">Không muốn chạy script tải từ mạng</h2>
@@ -55,10 +58,31 @@ const toc = [
     Cài gói bằng tay trên Ubuntu 26.04 còn cần bật <a href="/cai-dat/#ubuntu-26-04">extension sửa lỗi gõ</a>.
   </p>
 
+  <h2 id="khong-cua-so-cai-dat">Không cài cửa sổ cài đặt (Sway, i3, headless)</h2>
+  <p>
+    Cửa sổ cài đặt cần Qt hoặc GTK. Máy không cần cửa sổ này, như máy dùng Sway, i3 hay chỉnh mọi thứ bằng file
+    (thường gọi là “headless”), thì thêm <code>--no-settings-window</code> vào lệnh cài một dòng của bản fcitx5:
+  </p>
+  <pre
+    tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/main/install.sh | bash -s -- --no-settings-window</code></pre>
+  <p>
+    Lệnh vẫn cài các gói giúp app GTK, Qt gõ qua fcitx5, nên máy vẫn có thư viện Qt, GTK; thứ được bỏ là cửa sổ cài
+    đặt và công cụ cấu hình của fcitx5. Cài từ repo hay AUR mà bỏ các gói gợi ý hay tuỳ chọn thì các bước thiết lập
+    thiếu <code>fcitx5-configtool</code> (và <code>im-config</code> trên Debian, Ubuntu X11); chạy lệnh cài một dòng
+    với <code>--no-settings-window</code> một lần để nó làm các bước đó.
+  </p>
+  <p>
+    Cài đặt nằm trong <code>~/.config/fcitx5/conf/ngosen.conf</code>, gõ tắt trong
+    <code>ngosen-macro-table.conf</code> cạnh đó. <code>ngosen-check --settings</code> in từng mục kèm tên trong file
+    và giá trị đang dùng. Sửa file xong thì chạy lệnh dưới để Ngó Sen đọc lại; không thì lần bật tắt tiếng Việt sau
+    sẽ ghi đè chỗ vừa sửa:
+  </p>
+  <pre tabindex="0"><code>{reloadConfig}</code></pre>
+
   <h2 id="ban-thu">Version thử</h2>
   <p>
     Muốn test những thay đổi chưa có trong release thì cài <a href={`${REPO}/releases/tag/next-build`}>version thử</a>,
-    build tự động mỗi khi nhánh <code>next</code> thay đổi:
+    build từ nhánh <code>next</code> khi có tính năng cần test:
   </p>
   <pre
     tabindex="0"><code>{`curl -fsSL https://raw.githubusercontent.com/ngosen/ngosen/next/install.sh | NGOSEN_RELEASE_URL=https://github.com/ngosen/ngosen/releases/download/next-build bash`}</code></pre>

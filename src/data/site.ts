@@ -33,6 +33,230 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.15.3-1',
+    date: '11/12/2026',
+    summary:
+      'Đoán dấu nay tắt sẵn. Công tắc mới “Sửa chữ gõ sai” bật sẵn và sửa được lỗi như “xem phmi” thành “xem phim”. Lệnh cài có tuỳ chọn bỏ qua cửa sổ cài đặt. Trên GNOME, lệnh cài và trang “Kiểm tra máy” sửa lỗi app Qt và X11 còn dùng IBus. Trang “Đoán chữ” cho tìm và quên từng chữ đã học.',
+    changes: [
+      {
+        claim: 'Đoán dấu nay tắt sẵn vì có thể đổi cả chữ cố ý gõ không dấu, như “mac” thành “mạc”. Khi cập nhật, Ngó Sen tắt Đoán dấu cả khi bạn đã bật. Công tắc mới “Sửa chữ gõ sai” bật sẵn, sửa được lỗi trượt phím như “xem phmi” thành “xem phim”.',
+        source: '',
+        pr: 1278,
+      },
+      {
+        claim: 'Gói cài chỉ gợi ý Qt hoặc GTK cho cửa sổ cài đặt. Lệnh cài mặc định vẫn cài cửa sổ này. Thêm `--no-settings-window` nếu muốn chỉnh bằng file. Trên Arch, các gói của cửa sổ cài đặt và `fcitx5-configtool` là tuỳ chọn khi cài trực tiếp từ AUR.',
+        source: '',
+        pr: 1296,
+      },
+      {
+        claim: 'Khi bật Đoán dấu, ở đa số app, chữ không dấu chỉ được thêm dấu lúc bấm Space hoặc ở phím ngay sau đó. Chữ có dấu vẫn có thể được sửa theo các chữ sau. Gõ tiếp thì chữ giữ nguyên. Tên gõ đủ như Hàn Quốc vẫn được thêm dấu.',
+        source: '',
+        pr: 1300,
+      },
+      {
+        claim: 'Trên GNOME, lệnh cài và nút thiết lập ở trang “Kiểm tra máy” nay đặt fcitx cho app Qt và X11 ngay trong phiên đang chạy.',
+        source: '',
+        pr: 1291,
+      },
+      {
+        claim: 'Nếu app Qt hoặc X11 trên GNOME vẫn dùng IBus sau khi từng cài Ngó Sen, bấm “Đặt lại” ở trang “Kiểm tra máy”, rồi đăng xuất và đăng nhập lại.',
+        source: '',
+        pr: 1294,
+      },
+      {
+        claim: 'Trên GNOME 48 trở lên, extension GNOME Shell của Ngó Sen giữ chữ đang gạch chân khi bạn click sang cửa sổ khác. Chữ được điền khi bạn quay lại đúng cửa sổ đó.',
+        source: '',
+        pr: 1286,
+      },
+      {
+        claim: 'Trong Firefox trên GNOME Wayland, ở chế độ preedit, bấm Backspace ngay sau Space nay mở lại chữ vừa gõ.',
+        source: '',
+        pr: 1293,
+      },
+      {
+        claim: 'Trang “Đoán chữ” có mục “Chữ mới đã học” để tìm và quên từng chữ cùng các cụm chứa chữ đó. Mục “Chữ của tôi” cho thêm chữ hoặc cụm chữ giữ lâu dài. Có thể lưu chữ đã học ra file hoặc thêm từ file.',
+        source: '',
+        pr: 1299,
+      },
+      {
+        claim: '“Sửa chữ gõ sai” giữ nguyên chữ tiếng Anh như “scar”, “bite” và “going”, trừ khi bàn phím cảm ứng báo bạn định bấm phím khác. Với VNI, Ngó Sen tạm giữ nguyên chữ chưa biết khi bạn gõ kèm số để thêm dấu.',
+        source: '',
+        pr: 1281,
+      },
+      {
+        claim: 'Khi bật học, Ngó Sen học cả chữ gõ trượt mà bạn xoá hết trước khi bấm Space. Xoá “chweir” rồi gõ lại “chửi” hai lần thì lần sau gõ “chweir” ra “chửi”. Việc học bỏ qua terminal và lượt sửa có Ctrl+Backspace ngay sau chữ gõ lại.',
+        source: '',
+        pr: 1287,
+      },
+      {
+        claim: '“Xuất sao lưu” có thêm ô “Kèm chữ Đoán dấu đã học”, mặc định bỏ trống. File sao lưu nay chỉ bạn đọc được.',
+        source: '',
+        pr: 1299,
+      },
+      {
+        claim: 'Trên máy thiếu cả Qt lẫn GTK, mở Cài đặt từ khay sẽ báo đường dẫn file cấu hình và lệnh cài Qt để mở cửa sổ cài đặt.',
+        source: '',
+        pr: 1295,
+      },
+      {
+        claim: 'Trên GNOME có bản sửa lỗi mất chữ của Mutter, chữ đang gạch chân chỉ được điền một lần khi quay lại cửa sổ.',
+        source: '',
+        pr: 1302,
+      },
+      {
+        claim: 'Ở mức “Mạnh”, “Sửa chữ gõ sai” nay sửa cả chữ thừa một phím nằm cạnh phím đúng, như “chweir” thành “chửi”.',
+        source: '',
+        pr: 1283,
+      },
+      {
+        claim: 'Ngó Sen bỏ qua khi học chữ gõ trượt mà bỏ dấu đi sẽ trùng chữ tiếng Anh, như “ápps”. Chữ đã học nhầm từ trước vẫn còn cho tới khi bạn quên nó.',
+        source: '',
+        pr: 1280,
+      },
+    ],
+  },
+  {
+    version: '1.15.2-1',
+    date: '10/12/2026',
+    summary:
+      'Có thể chọn emoji bằng một phím. Khi bật học, Đoán dấu nhớ các lượt sửa chữ và những chữ cần giữ nguyên qua lần khởi động lại. Gõ “ae@gmail.com” ra đúng như đã gõ. Cửa sổ cài đặt giữ dữ liệu khi fcitx5 chưa trả lời. Ở kiểu icon màu, icon tiếng Anh là chữ E vẽ bằng mầm ngó sen, còn icon tiếng Việt có chót mầm ửng hồng đào.',
+    changes: [
+      {
+        claim: 'Bấm “;” lấy emoji đầu, Tab lấy ô thứ hai, phím số lấy các ô sau. Khi chỉ có một emoji, “;” và Tab đều chọn ô đó. Backspace ngay sau khi chọn lấy lại chữ. Trang “Emoji” có “Phím chọn emoji”, gồm cách “Tab mở danh sách rồi bấm số” cho VNI, và “Số emoji hiện ra”.',
+        source: '',
+        pr: 1252,
+      },
+      {
+        claim: 'Khi bật học, trả chữ đã đổi về đúng như gõ đủ số lần bằng Backspace hoặc Ctrl thì Đoán dấu giữ nguyên chữ đó ở mọi ô, kể cả sau khi khởi động lại. Bấm “Quên hết…” để xoá danh sách này.',
+        source: '',
+        pr: 1256,
+      },
+      {
+        claim: '“Giữ chữ như đã gõ khi trả về” có ba mức “Một lần”, “Hai lần” và “Ba lần”, mặc định “Hai lần”. Khi cập nhật, “Một lần” giữ nguyên, “Ba lần” chuyển sang “Hai lần”, còn “Năm lần” và “Không bao giờ” chuyển sang “Ba lần”.',
+        source: '',
+        pr: 1258,
+      },
+      {
+        claim: 'Khi bật học, Đoán dấu tính cả lượt bạn bấm Backspace vào chữ sai rồi chọn chữ đúng trong khung gợi ý. Ngó Sen học sau hai lượt sửa liền và nhớ lượt đầu qua lần khởi động lại.',
+        source: '',
+        pr: 1268,
+      },
+      {
+        claim: 'Gõ `ae@gmail.com`, `ko_x` hay `ko/x` nay ra đúng như gõ. Chữ tắt có sẵn khi chat chỉ bung sau Space, Enter hoặc một trong các dấu `, . ! ? ; : ( ) ] } " \' * ~ |`. Chữ tắt tự thêm vẫn bung sau mọi dấu.',
+        source: '',
+        pr: 1267,
+      },
+      {
+        claim: 'Khi fcitx5 chưa trả lời, cửa sổ cài đặt báo lỗi đọc và giữ nguyên gõ tắt, keymap tuỳ chỉnh và từ khoá emoji. Các trang “Gõ chữ”, “Đoán chữ” và “Emoji” chỉ báo “Chưa bật ở app nào” khi đọc được danh sách app trống.',
+        source: '',
+        pr: 1262,
+      },
+      {
+        claim: 'Sau lỗi đọc gõ tắt, keymap hoặc từ khoá emoji, cửa sổ cài đặt tự đọc lại khi fcitx5 trả lời, lúc bạn click vào cửa sổ hoặc sau một lần lưu. Trong lúc chờ, “Xuất từ khoá emoji” giữ nguyên file đã chọn.',
+        source: '',
+        pr: 1266,
+      },
+      {
+        claim: 'Ở kiểu icon màu, icon trên khay khi tắt tiếng Việt nay là chữ E xanh và kem vẽ bằng mầm ngó sen.',
+        source: '',
+        pr: 1274,
+      },
+      {
+        claim: 'Ở kiểu icon màu, hai chót mầm trên icon tiếng Việt nay ửng hồng đào, giống icon cửa sổ cài đặt.',
+        source: '',
+        pr: 1275,
+      },
+      {
+        claim: 'Trang “Emoji” có công tắc “Từ khoá có sẵn” và nút “Bật hết / Tắt hết” cho từng emoji. Công tắc tắt sẵn khi cài mới và giữ bật khi cập nhật.',
+        source: '',
+        pr: 1252,
+      },
+      {
+        claim: 'Bấm Backspace ngay sau khi Đoán dấu đổi chữ nay lấy lại chữ đã gõ cả khi có số theo sau, như “chặt1” về “chat1”. Khi bật học, lượt trả lại này cũng được tính vào số lần cần để giữ nguyên chữ.',
+        source: '',
+        pr: 1257,
+      },
+      {
+        claim: 'Nếu bạn đã bấm Backspace trả “không” về “ko” hai lần liền trong một app, Ngó Sen giữ “ko” cả khi gõ ở app khác, kể cả khi có lượt lưu file thất bại.',
+        source: '',
+        pr: 1264,
+      },
+      {
+        claim: 'App đi qua IBus, như Firefox Flatpak, dùng chung tên và lựa chọn theo app với khi đi đường khác. Luật đã lưu dưới tên cũ vẫn có hiệu lực. Trang “Theo từng app” gộp hai tên thành một app.',
+        source: '',
+        pr: 1261,
+      },
+      {
+        claim: 'Trang “Theo từng app” hiện ngôn ngữ đã nhớ cho từng app cả khi fcitx5 còn chạy Ngó Sen cũ hơn version 1.13.',
+        source: '',
+        pr: 1262,
+      },
+      {
+        claim: 'Ngó Sen giữ lại các lựa chọn theo từng app nếu máy hết chỗ trống hoặc fcitx5 bị tắt ngang lúc lưu.',
+        source: '',
+        pr: 1259,
+      },
+      {
+        claim: 'Gõ “gieefgs” rồi bấm Space ra “giếng”. Bấm Backspace lấy lại “giềgs” rồi bấm Space lần nữa thì chữ vẫn là “giềgs”.',
+        source: '',
+        pr: 1240,
+      },
+      {
+        claim: 'Trong Gõ Sen với Telex, nếu “mess” hiện đúng như gõ, bấm Backspace còn “mes” rồi gõ “c” nay ra “mesc”.',
+        source: '',
+        pr: 1245,
+      },
+      {
+        claim: 'Với Telex, gõ “isS”, bấm Backspace rồi gõ “h” nay ra “ih”, như khi gõ “iss”.',
+        source: '',
+        pr: 1235,
+      },
+      {
+        claim: 'Với Telex, gõ tắt nay bung khi bấm Enter, hoặc Tab ở chế độ Preedit, cả với chữ tắt mà Telex sẽ thêm dấu khi gõ. Ví dụ, nếu đặt “rose” thành “X”, gõ “rose” rồi bấm Enter sẽ ra “X”.',
+        source: '',
+        pr: 1246,
+      },
+      {
+        claim: 'Đoán dấu không còn học lại chữ đang gõ dở lúc bấm “Quên hết…”.',
+        source: '',
+        pr: 1234,
+      },
+      {
+        claim: 'Nếu bấm “Quên hết…” khi khung gợi ý đang hiện, phím “;” hoặc phím số bấm tiếp theo nay gõ ra trong ô.',
+        source: '',
+        pr: 1260,
+      },
+      {
+        claim: 'Ngó Sen nhớ terminal trong trang dùng xterm.js cả khi app chuyển từ đường IBus sang đường khác, nên gõ đúng ngay từ những chữ đầu.',
+        source: '',
+        pr: 1265,
+      },
+    ],
+  },
+  {
+    version: '1.15.1-1',
+    date: '08/12/2026',
+    summary:
+      'Ngó Sen nay nhận cú click trong app X11 trên máy big-endian (s390x). Extension GNOME Shell có phần cần thiết để bản IBus đã sửa engine gõ đúng trong LibreOffice giao diện X11 trên GNOME Wayland. Gõ Sen với Telex sửa lỗi chữ “s” đã xoá hiện lại khi gõ tiếp.',
+    changes: [
+      {
+        claim: 'Trên máy big-endian (s390x), Ngó Sen nay nhận cú click trong app X11. Click ra ngoài nay đóng menu “\\`”, và gõ tiếp sau khi click sang chỗ khác không còn xoá nhầm chữ.',
+        source: '',
+        pr: 1225,
+      },
+      {
+        claim: 'Extension GNOME Shell của `fcitx5-ngosen` 1.15.1 nay cho bản IBus nhờ bấm Backspace. Để hết lỗi gõ “chungs” ra “Chunúng” trong LibreOffice giao diện X11 trên GNOME Wayland, cần cả extension này và engine IBus đã sửa.',
+        source: '',
+        pr: 1229,
+      },
+      {
+        claim: 'Trong Gõ Sen với Telex, nếu gõ “iss” hiện “í” rồi “is”, bấm Backspace còn “i” rồi gõ “h” nay ra “ih”.',
+        source: '',
+        pr: 1232,
+      },
+    ],
+  },
+  {
     version: '1.15.0-1',
     date: '08/12/2026',
     summary:
@@ -2957,12 +3181,16 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
     text: 'Tắt sẵn; bật cho từng app bằng Gợi ý emoji (w) trong menu `. Khi bật, gõ xong cười, con mèo hay haha là hiện Tab: 😂 … cạnh con trỏ; Tab để đánh số rồi chọn bằng số, Esc giữ nguyên chữ. Để yên 4 giây thì danh sách tự ẩn.',
   },
   {
+    title: 'Sửa chữ gõ sai',
+    text: 'Bật sẵn. Sửa chữ gõ trượt phím và giữ đúng dấu bạn gõ: xem phmi ra xem phim, mọi mguoifw ra mọi người. Backspace ngay sau dấu cách trả lại chữ đã gõ.',
+  },
+  {
     title: 'Đoán dấu',
-    text: 'Bật sẵn. Gõ toi di hoc ra toi đi học. Đoán dấu cũng sửa phím gõ nhầm và học từ chữ bạn gõ. Ở hầu hết app, Backspace ngay sau dấu cách trả lại chữ đã gõ.',
+    text: 'Tắt sẵn, vì có thể đổi cả chữ bạn cố ý gõ không dấu (mac thành mạc hay mắc). Bật ở trang “Đoán chữ” trong cửa sổ cài đặt; khi bật, gõ toi di hoc ra toi đi học.',
   },
   {
     title: 'Gợi ý chữ khi gõ',
-    text: 'Bật cho từng app bằng phím g trong menu `. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều. Nếu thích dùng và thấy có ích, bạn có thể mở issue báo lỗi hoặc góp ý để gợi ý đúng hơn.',
+    text: 'Cần bật Đoán dấu. Bật cho từng app bằng phím g trong menu `. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều. Nếu thích dùng và thấy có ích, bạn có thể mở issue báo lỗi hoặc góp ý để gợi ý đúng hơn.',
   },
   {
     title: 'Phím chốt chữ',

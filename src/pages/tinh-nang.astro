@@ -29,22 +29,33 @@ const toc = [
 
   <h2 id="doan-chu">Đoán chữ</h2>
 
+  <h3>Sửa chữ gõ sai</h3>
+  <p>
+    “Sửa chữ gõ sai” bật sẵn, nằm trong nhóm “Sửa lỗi gõ” ở trang “Đoán chữ”, ngay trên mục “Sửa mạnh tay đến đâu”.
+    Ngó Sen sửa chữ gõ trượt phím và giữ đúng dấu bạn gõ: <code>xem phmi</code> ra <code>xem phim</code>,
+    <code>mọi mguoifw</code> ra <code>mọi người</code>, <code>retne</code> ra <code>trên</code>. Chữ đầu câu gõ trượt
+    phím cũng được sửa. Từ chưa đủ chắc được xét lại khi gõ xong từ kế tiếp. Bấm <kbd>Backspace</kbd> ngay sau dấu
+    cách để lấy lại chữ đã gõ.
+  </p>
+
   <h3>Đoán dấu</h3>
   <p>
-    Đoán dấu bật sẵn ở mức “Thận trọng”. Khi gõ <code>toi di hoc</code>, Ngó Sen cho ra <code>toi đi học</code>.
-    Chữ đầu câu gõ không dấu thường được giữ nguyên như đã gõ vì chưa có chữ đứng trước. Đoán dấu cũng sửa phím gõ nhầm, như
-    <code>retne</code> thành <code>trên</code> khi các chữ đứng trước đủ rõ. Ở hầu hết app, bấm <kbd>Backspace</kbd>
-    ngay sau dấu cách để lấy lại chữ đã gõ.
+    Đoán dấu tắt sẵn vì có thể đổi cả chữ bạn cố ý gõ không dấu (<code>mac</code> thành <code>mạc</code> hay
+    <code>mắc</code>). Bật “Thêm dấu cho chữ gõ không dấu (Đoán dấu)” ở trang “Đoán chữ”. Khi bật, gõ
+    <code>toi di hoc</code> ra <code>toi đi học</code>. Chữ đầu câu giữ dấu như bạn gõ, vì chưa có chữ nào trước nó.
+    Câu đã có chữ bạn tự gõ dấu thì chữ không dấu mà vẫn là một chữ đúng được giữ nguyên: <code>tôi thay pin</code>
+    vẫn là <code>thay</code>. Bật thêm Đoán dấu thì chữ được sửa gõ sai cũng được thêm dấu
+    (<code>bàn phmi</code> ra <code>bàn phím</code>).
   </p>
   <p>
-    Trang “Đoán chữ” có công tắc “Thêm dấu cho chữ gõ không dấu (Đoán dấu)” và các mức sửa phím gõ nhầm. “Học từ chữ bạn gõ” bật sẵn để
-    Đoán dấu đoán sát cách bạn viết. Ngó Sen lưu những gì đã học trên máy. Trong nhóm “Học”, bấm
-    “Xem” để xem chữ đã học hoặc “Quên hết…” để xoá.
+    “Học từ chữ bạn gõ” bật sẵn để Đoán dấu và Sửa chữ gõ sai đoán sát cách bạn viết. Ngó Sen lưu những gì đã học
+    trên máy. Mục “Chữ mới đã học” ở trang “Đoán chữ” cho tìm và quên từng chữ học nhầm, mục “Chữ của tôi” để tự thêm
+    chữ hoặc cụm chữ không bao giờ phai. Trong nhóm “Học”, bấm “Xem” để xem chữ đã học hoặc “Quên hết…” để xoá.
   </p>
 
   <h3>Gợi ý chữ khi gõ</h3>
   <p>
-    Gợi ý chữ cần Đoán dấu và tắt sẵn. Bấm <kbd>`</kbd> rồi <kbd>g</kbd> để bật cho từng app. Khung dưới con trỏ
+    Gợi ý chữ tắt sẵn và cần bật Đoán dấu. Bấm <kbd>`</kbd> rồi <kbd>g</kbd> để bật cho từng app. Khung dưới con trỏ
     hiện tối đa năm gợi ý, dựa vào những chữ đứng trước và cách bạn hay gõ. Mục “Gợi ý cụm chữ” ở trang “Đoán chữ”
     mặc định gợi ý cả cụm hai chữ, ví dụ <code>cong</code> có thể gợi <code>công ty</code> và <code>cộng hoà</code>.
     Bấm <kbd>;</kbd> lấy ô đầu, <kbd>Tab</kbd> lấy ô thứ hai, hoặc click vào chữ muốn chọn. Bấm <kbd>Backspace</kbd>
@@ -681,15 +692,17 @@ const toc = [
   </p>
   <p>
     Mặc định gợi ý hiện “Ở cuối câu”: danh sách hiện suốt lúc gõ, và sau dấu <code>.</code>, <code>!</code>,
-    <code>?</code> hoặc khi dừng tay thì bấm <kbd>Tab</kbd> rồi số để chọn, emoji chèn vào chỗ con trỏ;
-    <kbd>Esc</kbd> ẩn tới hết câu, hoặc đổi sang “Sau mỗi từ” ở “Emoji › “Gợi ý emoji””.
-    Bấm <kbd>Tab</kbd> để đánh số rồi bấm <kbd>1</kbd>–<kbd>5</kbd> (hoặc <kbd>1</kbd>–<kbd>9</kbd> ở cuối câu), hoặc
-    dùng phím mũi tên và <kbd>Enter</kbd>/<kbd>Space</kbd>/<kbd>Tab</kbd>; số gõ lúc chưa bấm <kbd>Tab</kbd> vẫn ra
-    chữ số như thường, và để yên 4 giây danh sách tự ẩn. Trên GNOME không có extension Input Method Panel, gợi ý hiện
+    <code>?</code> hoặc khi dừng tay thì chọn bằng một phím, emoji chèn vào chỗ con trỏ; <kbd>Esc</kbd> ẩn tới hết
+    câu, hoặc đổi sang “Sau mỗi từ” ở “Emoji › “Gợi ý emoji””. Từ version 1.15.2, <kbd>;</kbd> chèn emoji đầu,
+    <kbd>Tab</kbd> emoji thứ hai, phím số các emoji sau; chỉ có một emoji thì <kbd>;</kbd> hay <kbd>Tab</kbd> đều chèn
+    nó. Bấm <kbd>Backspace</kbd> ngay sau thì lấy lại chữ. Ô “Phím chọn emoji” cho đảo <kbd>;</kbd> và <kbd>Tab</kbd>,
+    chỉ dùng một phím, hoặc giữ cách cũ “Tab mở danh sách rồi bấm số”, hợp với VNI; ô “Số emoji hiện ra” chọn từ 1 đến
+    5. Để yên 4 giây danh sách tự ẩn. Trên GNOME không có extension Input Method Panel, gợi ý hiện
     ngay trong ô với gạch chân sau khi dừng gõ chừng nửa giây. Trên trang “Emoji”, “App đã bật emoji” thu gọn thành
     một dòng dẫn tới “Theo từng app”. Cùng trang có tuỳ chọn “Khi chọn emoji” (“Đặt sau từ” mặc định
     hoặc “Thay luôn từ”; riêng <code>haha</code> và <code>:)</code> luôn
-    được thay), “Mã emoji Yahoo Messenger” (bật), “Từ khoá tiếng Anh” (bật), bảng mọi emoji kèm từ gợi ý (bật/tắt từ,
+    được thay), “Mã emoji Yahoo Messenger” (bật), “Từ khoá tiếng Anh” (bật), công tắc “Từ khoá có sẵn” (cài mới thì
+    tắt, máy cập nhật lên vẫn giữ bật), bảng mọi emoji kèm từ gợi ý (bật/tắt từ, “Bật hết / Tắt hết” cho từng emoji,
     thêm từ, “Như cũ”) và nút “Xuất…” / “Nhập…”. Xem thêm bài <a href="/huong-dan/go-emoji/">Gõ emoji</a>.
   </p>
   <Shot
