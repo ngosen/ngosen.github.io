@@ -3267,7 +3267,7 @@ export const GUIDE = [
       {
         href: '/huong-dan/go-emoji/',
         label: 'Gõ emoji',
-        summary: 'Gõ hết câu rồi bấm số để chọn emoji gợi ý; chia sẻ từ gợi ý.',
+        summary: 'Bật từ khoá có sẵn, chọn emoji bằng ; hoặc Tab; chia sẻ từ gợi ý.',
       },
     ],
   },

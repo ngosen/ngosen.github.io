@@ -4,7 +4,9 @@ import Shot from '../../components/Shot.astro';
 
 const toc = [
   { id: 'bat-mot-app', label: 'Bật gợi ý cho một app' },
+  { id: 'bat-tu-khoa', label: 'Bật từ khoá có sẵn' },
   { id: 'chon-emoji', label: 'Chọn emoji gợi ý' },
+  { id: 'chon-emoji-bang-tab', label: 'Mở danh sách emoji bằng Tab' },
   { id: 'khi-chon', label: 'Đặt emoji sau từ hay thay từ' },
   { id: 'doi-tu', label: 'Đổi từ gợi ý' },
   { id: 'xuat-nhap', label: 'Chia sẻ từ gợi ý' },
@@ -13,12 +15,14 @@ const toc = [
 
 <Guide
   title="Gõ emoji"
-  description="Bật gợi ý emoji cho từng app trong Ngó Sen, bấm Tab rồi bấm số để chọn emoji, thêm và chia sẻ từ gợi ý."
+  description="Bật gợi ý emoji cho từng app và bật từ khoá có sẵn trong Ngó Sen. Chọn emoji bằng phím chấm phẩy, Tab hoặc phím số."
   toc={toc}
+  qtNote={false}
 >
   <p slot="lede">
-    Từ version 1.14.1, gợi ý emoji tắt sẵn. Bật cho app muốn dùng bằng <kbd>`</kbd> rồi <kbd>w</kbd>;
-    khi gõ xong <code>cười quá.</code>, hàng gợi ý hiện cạnh con trỏ. Bấm <kbd>Tab</kbd> rồi bấm số để chọn.
+    Bật gợi ý emoji cho app đang gõ bằng <kbd>`</kbd> rồi <kbd>w</kbd>. Với thiết lập mặc định của “Phím chọn emoji”,
+    bấm phím ghi cạnh emoji để chọn ngay. Từ version 1.15.2, “Từ khoá có sẵn” tắt sẵn khi cài mới.
+    Máy cập nhật từ version trước vẫn giữ tuỳ chọn này ở trạng thái bật.
   </p>
 
   <h2 id="bat-mot-app">Bật gợi ý cho một app</h2>
@@ -28,66 +32,115 @@ const toc = [
     <li>Bấm <kbd>w</kbd> để bật gợi ý cho app đó.</li>
   </ol>
   <p>Bấm <kbd>`</kbd> rồi <kbd>w</kbd> lần nữa để tắt.</p>
+  <p>
+    Trên trang “Emoji”, dưới các công tắc có ví dụ hai bước “1. Kết thúc câu” và “2. Bấm phím của 🤣”.
+    Sau khi bật gợi ý cho xed, nhóm “App đã bật emoji” hiện dòng “Đang bật ở xed”.
+  </p>
+  <Shot
+    name="guide-emoji-page"
+    width={556}
+    height={287}
+    alt="Ví dụ “1. Kết thúc câu”, “2. Bấm phím của 🤣” và nhóm “App đã bật emoji” có dòng “Đang bật ở xed”."
+    caption="Trang “Emoji” trong cửa sổ GTK sau khi bật gợi ý cho xed. Linux Mint 22.1 Cinnamon, version 1.15.3-1."
+  />
+
+  <h2 id="bat-tu-khoa">Bật từ khoá có sẵn</h2>
+  <p>
+    Khi “Từ khoá có sẵn” đang tắt, gõ <code>cuwowif quas.</code> bằng Telex trong xed cho ra <code>cười quá.</code>
+    mà không hiện hàng gợi ý. Bấm tiếp <kbd>1</kbd> thì ra <code>cười quá.1</code>.
+  </p>
+  <ol class="steps">
+    <li>Vào “Cài đặt Ngó Sen › Emoji”.</li>
+    <li>Click công tắc “Từ khoá có sẵn” để bật. Cửa sổ hiện “Đã lưu “Từ khoá có sẵn”.” kèm nút “Hoàn tác”.</li>
+  </ol>
+  <p>
+    Mô tả dưới công tắc ghi “Tắt: chỉ những từ bạn bật bên dưới mới gợi ý emoji. Bấm một từ để bật nó,
+    hoặc Bật hết để bật mọi từ của emoji đó.”
+  </p>
 
   <h2 id="chon-emoji">Chọn emoji gợi ý</h2>
+  <p>Thiết lập mặc định của “Phím chọn emoji” là “; chọn emoji đầu, Tab emoji thứ hai”.</p>
   <ol class="steps">
-    <li>Sau khi bật gợi ý cho app, gõ <code>cười quá.</code> (Telex <code>cuwowif quas.</code>).</li>
-    <li>Gõ xong câu, hàng <code>Tab: 😂 🤣 😄 😆 😁</code> hiện cạnh con trỏ, chưa đánh số. Bấm <kbd>1</kbd> lúc này thì ra <code>cười quá.1</code>.</li>
     <li>
-      Để chọn emoji, bấm <kbd>Tab</kbd> khi hàng gợi ý hiện. Danh sách đánh số hiện dưới dòng
-      “1–5: chọn · hoặc mũi tên rồi Enter · Esc: giữ chữ”. Bấm <kbd>1</kbd> thì ra <code>cười quá. 😂</code>.
+      Sau khi bật gợi ý cho xed và bật “Từ khoá có sẵn”, gõ <code>cuwowif quas.</code> bằng Telex.
+      Khi gõ xong <code>cười quá.</code>, hàng <code>; 😂 Tab 🤣 1. 😄 2. 😆 3. 😁</code> hiện cạnh con trỏ.
+    </li>
+    <li>
+      Bấm <kbd>;</kbd> để được <code>cười quá. 😂</code>, <kbd>Tab</kbd> để được <code>cười quá. 🤣</code>
+      hoặc <kbd>1</kbd> để được <code>cười quá. 😄</code>.
     </li>
   </ol>
   <Shot
     name="guide-emoji"
     width={650}
     height={260}
-    alt="Trong xed có câu “cười quá.” và hàng gợi ý “Tab: 😂 🤣 😄 😆 😁”."
-    caption="Gõ “cười quá.” trong xed. Linux Mint 22.1 Cinnamon, version 1.14.1-1."
+    alt="Trong xed có câu “cười quá.” và hàng gợi ý “; 😂 Tab 🤣 1. 😄 2. 😆 3. 😁” cạnh con trỏ."
+    caption="Gõ “cười quá.” trong xed. Linux Mint 22.1 Cinnamon, version 1.15.3-1."
   />
   <p>
-    Để yên 4 giây không bấm phím, hàng gợi ý tự ẩn. Hàng emoji hiện suốt lúc gõ câu, chưa cần tới dấu chấm; bấm
-    <kbd>Esc</kbd> để ẩn hàng đó tới hết câu.
+    Nếu vừa chọn emoji bằng <kbd>;</kbd>, bấm ngay <kbd>Backspace</kbd> để bỏ emoji và lấy lại dấu chấm phẩy.
+    Chữ còn lại là <code>cười quá.;</code>. Khi hàng gợi ý đang hiện, bấm <kbd>Esc</kbd> để ẩn hàng và giữ nguyên
+    <code>cười quá.</code>. Để yên 4 giây không bấm phím, hàng gợi ý tự ẩn.
   </p>
   <p>
-    Từ tiếng Anh cũng có gợi ý: gõ <code>cat</code> thì hiện các emoji mèo. Tuỳ chọn “Từ khoá tiếng Anh” trên trang Emoji
-    bật sẵn; từ trùng chữ Việt như <code>can</code> thì không gợi ý.
+    Từ tiếng Anh cũng có gợi ý. Gõ <code>cat</code> thì hiện các emoji mèo. Tuỳ chọn “Từ khoá tiếng Anh” trên trang Emoji
+    bật sẵn. Từ trùng chữ Việt như <code>can</code> thì không gợi ý.
   </p>
   <p>
     Muốn danh sách hiện ngay sau mỗi từ thay vì cuối câu, chọn “Sau mỗi từ” ở tuỳ chọn “Gợi ý emoji” trên trang Emoji.
   </p>
   <p>
-    Gợi ý hiện với giao diện fcitx5 mặc định và extension Input Method Panel trên GNOME; không hiện ở ô mật khẩu, terminal, thanh địa chỉ.
+    Gợi ý hiện với giao diện fcitx5 mặc định và extension Input Method Panel trên GNOME.
+    Gợi ý không hiện ở ô mật khẩu, terminal hay thanh địa chỉ.
   </p>
+
+  <h2 id="chon-emoji-bang-tab">Mở danh sách emoji bằng Tab</h2>
+  <p>Cách này hợp với VNI vì VNI dùng phím số để gõ dấu.</p>
+  <ol class="steps">
+    <li>Vào “Cài đặt Ngó Sen › Emoji”. Ở “Phím chọn emoji”, chọn “Tab mở danh sách, rồi bấm số”.</li>
+    <li>
+      Gõ <code>cười quá.</code>. Hàng gợi ý hiện <code>Tab: 😂 🤣 😄 😆 😁</code>.
+      Bấm <kbd>1</kbd> ngay lúc này thì ra <code>cười quá.1</code>.
+    </li>
+    <li>
+      Khi hàng gợi ý đang hiện, bấm <kbd>Tab</kbd> để mở danh sách đánh số dưới dòng
+      “1–5: chọn · hoặc mũi tên rồi Enter · Esc: giữ chữ”. Bấm <kbd>1</kbd> thì ra <code>cười quá. 😂</code>.
+    </li>
+  </ol>
+  <p>“Số emoji hiện ra” mặc định là 5. Mô tả của tuỳ chọn ghi “Mỗi từ khoá có tối đa 5 emoji.”</p>
+  <Shot
+    name="guide-emoji-keys"
+    width={556}
+    height={281}
+    alt="Trang Emoji với “Phím chọn emoji” ở “; chọn emoji đầu, Tab emoji thứ hai”, “Số emoji hiện ra” là 5, “Khi chọn emoji” ở “Đặt sau từ” và “Từ khoá có sẵn” đang bật."
+    caption="Các tuỳ chọn trên trang “Emoji” trong cửa sổ GTK. Linux Mint 22.1 Cinnamon, version 1.15.3-1."
+  />
 
   <h2 id="khi-chon">Đặt emoji sau từ hay thay từ</h2>
   <p>Vào “Cài đặt Ngó Sen › Emoji”.</p>
   <p>
     Nhóm đầu trang có ô “Gợi ý emoji khi gõ”, tuỳ chọn “Gợi ý emoji” (“Ở cuối câu” hoặc “Sau mỗi từ”), tuỳ chọn “Khi chọn
-    emoji”, ô “Mã emoji Yahoo Messenger” và ô “Từ khoá tiếng Anh”, đều bật sẵn. Ô “Gợi ý emoji khi gõ” phải bật thì menu
-    <kbd>`</kbd> mới có dòng “[w] Gợi ý emoji”.
+    emoji”, ô “Mã emoji Yahoo Messenger” và ô “Từ khoá tiếng Anh”. Ô “Gợi ý emoji khi gõ”, ô “Mã emoji Yahoo Messenger”
+    và ô “Từ khoá tiếng Anh” đều bật sẵn. Ô “Gợi ý emoji khi gõ” phải bật thì menu <kbd>`</kbd> mới có dòng “[w] Gợi ý emoji”.
   </p>
   <p>
-    Mục “Khi chọn emoji” có hai lựa chọn: “Đặt sau từ” (mặc định) và “Thay luôn từ”. Chọn “Thay luôn từ” thì emoji thay chữ: <code>cười</code> thành <code>😂</code>; <code>máy bay</code> ra <code>✈️</code>, thay cả hai chữ. Riêng <code>haha</code> và <code>:)</code> luôn được thay dù chọn gì.
+    Mục “Khi chọn emoji” có hai lựa chọn là “Đặt sau từ” (mặc định) và “Thay luôn từ”. Chọn “Thay luôn từ” thì
+    <code>cười</code> thành <code>😂</code> và <code>máy bay</code> ra <code>✈️</code>, thay cả hai chữ.
+    Riêng <code>haha</code> và <code>:)</code> luôn được thay dù chọn gì.
   </p>
-  <Shot
-    name="guide-emoji-page"
-    width={564}
-    height={355}
-    alt="Trang Emoji trong cửa sổ GTK: ví dụ ba bước “Kết thúc câu”, “Bấm Tab”, “Bấm 2”, và nhóm “App đã bật emoji” với dòng “Đang bật ở xed”."
-    caption="Trang “Emoji”, cửa sổ GTK, sau khi bật gợi ý cho xed. Linux Mint 22.1 Cinnamon, version 1.15.0-1."
-  />
   <p>
     Nhóm “App đã bật emoji” gom các app đã bật gợi ý vào một dòng, ghi tên app hoặc “Chưa bật ở app nào.” Click
-    dòng đó (bản Qt: nút “Xem”) để mở trang “Theo từng app” và tắt gợi ý cho từng app ở đó. Bên dưới là nhóm “Emoji và từ gợi ý”. Đổi gì cũng lưu ngay; cửa sổ hiện dòng “Đã lưu …” kèm nút “Hoàn tác”.
+    dòng đó (nút “Xem” trên bản Qt) để mở trang “Theo từng app” và tắt gợi ý cho từng app ở đó. Bên dưới là nhóm
+    “Emoji và từ gợi ý”. Đổi gì cũng lưu ngay. Cửa sổ hiện dòng “Đã lưu …” kèm nút “Hoàn tác”.
   </p>
 
   <h2 id="doi-tu">Đổi từ gợi ý</h2>
   <p>
-    Ở nhóm “Emoji và từ gợi ý”, gõ vào ô “Tìm emoji hoặc từ, vd. tiền” để lọc bảng: gõ <code>mèo</code> thì chỉ còn các emoji có từ đó.
+    Ở nhóm “Emoji và từ gợi ý”, gõ vào ô “Tìm emoji hoặc từ, vd. tiền” để lọc bảng. Gõ <code>mèo</code> thì chỉ còn các emoji có từ đó.
   </p>
   <p>
-    Mỗi hàng là một emoji kèm các từ gợi ý. Từ viền nét đứt, gạch ngang là từ đang tắt; từ nền màu là đang bật. Click một từ để tắt hay bật: click <code>mèo</code> ở hàng 😺 thì từ đó chuyển sang nét đứt.
+    Mỗi hàng là một emoji kèm các từ gợi ý. Từ viền nét đứt, gạch ngang là từ đang tắt. Từ nền màu là đang bật.
+    Click một từ để tắt hay bật. Click <code>mèo</code> ở hàng 😺 thì từ đó chuyển sang nét đứt.
   </p>
   <p>Để thêm từ gợi ý cho một emoji:</p>
   <ol class="steps">
@@ -95,13 +148,13 @@ const toc = [
     <li>Gõ từ mới (ví dụ <code>vui</code> ở hàng 😸), bấm <kbd>Enter</kbd>.</li>
   </ol>
   <p>
-    Từ vừa thêm hiện trong hàng như các từ đang bật. Hàng nào đã đổi thì có nút “Như cũ” bên phải; click để trả về từ có sẵn.
+    Từ vừa thêm hiện trong hàng như các từ đang bật. Hàng nào đã đổi thì có nút “Như cũ” bên phải để trả về từ có sẵn.
   </p>
 
   <h2 id="xuat-nhap">Chia sẻ từ gợi ý</h2>
   <p>
     Nhóm “Emoji và từ gợi ý” có nút “Xuất…” và “Nhập…”. Xuất lưu các từ mình đã thêm hay bật ra một file nhỏ để gửi
-    cho người khác. Nhập thêm từ của file vào mà giữ nguyên từ của mình; từ mình đã tắt vẫn tắt.
+    cho người khác. Nhập thêm từ của file vào mà giữ nguyên từ của mình. Từ mình đã tắt vẫn tắt.
   </p>
   <p>Để xuất từ gợi ý:</p>
   <ol class="steps">
