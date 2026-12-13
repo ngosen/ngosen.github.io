@@ -5,6 +5,8 @@ import Shot from '../../components/Shot.astro';
 const toc = [
   { id: 'them', label: 'Thêm một gõ tắt' },
   { id: 'chu-hoa', label: 'Chữ hoa' },
+  { id: 'tep', label: 'Thêm và lưu gõ tắt bằng file' },
+  { id: 'chat', label: 'Chữ viết tắt khi chat' },
   { id: 'ngay-gio', label: 'Ngày và giờ hôm nay' },
   { id: 'che-do-tat', label: 'Gõ tắt trong chế độ “Tắt”' },
   { id: 'giu-nguyen', label: 'Phím chốt chữ' },
@@ -13,17 +15,16 @@ const toc = [
 
 <Guide
   title="Gõ tắt một cụm từ hay dùng"
-  description="Thêm từ viết tắt trong Ngó Sen để đổi thành cụm từ khi bấm Space. Xem cách gõ chữ hoa, chèn ngày giờ bằng $DATE và $TIME, giữ nguyên một từ."
+  description="Cách thêm gõ tắt, giữ chữ hoa đã lưu, mang gõ tắt từ Unikey, EVKey hay ibus-bamboo sang Ngó Sen và giữ nguyên từng chữ viết tắt khi chat."
   toc={toc}
+  qtNote={false}
 >
   <p slot="lede">
     Gõ tắt đổi một từ viết tắt thành cụm từ đầy đủ khi bấm <kbd>Space</kbd>. “Bật gõ tắt” bật sẵn.
     Chữ viết tắt khi chat cũng bật sẵn, ví dụ <code>ko</code> bung thành <code>không</code>.
   </p>
   <p>
-    Trang “Gõ tắt” có danh sách các chữ viết tắt khi chat và công tắc “Bung chữ viết tắt khi chat” để tắt. Backspace
-    ngay sau dấu cách trả lại chữ đã gõ; chữ nào trả lại hai lần liền thì từ đó giữ nguyên như gõ, và đứng đầu danh
-    sách kèm nút “Bung lại”. Trong terminal, chữ viết tắt không bung, trừ khi bật “Cả trong terminal, kèm sửa phím
+    Trong terminal, chữ viết tắt không bung, trừ khi bật “Cả trong terminal, kèm sửa phím
     gõ nhầm” (tắt sẵn). Công tắc này chỉ có tác dụng ở chế độ Gõ Sen, trong các terminal mà Ngó Sen nhận ra lúc hỏi
     mật khẩu (như GNOME Terminal, Konsole, xfce4-terminal), không có tác dụng ở terminal trong VS Code hay trình
     duyệt. Khi bật, chữ viết tắt bung lúc gõ dấu cách, cả trong lệnh: <code>cd ko</code> rồi
@@ -33,37 +34,105 @@ const toc = [
   <h2 id="them">Thêm một gõ tắt</h2>
   <p>Vào “Cài đặt Ngó Sen › Gõ tắt &amp; Từ điển › Gõ tắt”.</p>
   <ol class="steps">
-    <li>Click vào ô “Từ viết tắt (ví dụ: kg)”, gõ từ viết tắt, ví dụ <code>kg</code>.</li>
+    <li>Click vào ô “Từ viết tắt (ví dụ: kg)” rồi gõ <code>kg</code>.</li>
     <li>
-      Click vào ô “Từ đầy đủ (ví dụ: khô gà)”, gõ cụm từ đầy đủ, ví dụ <code>Khô gà</code>. Ô này gõ tiếng Việt được
-      như mọi app.
+      Click vào ô “Từ đầy đủ (ví dụ: khô gà)” rồi gõ <code>khô gà</code>. Ô này gõ tiếng Việt được như mọi app.
     </li>
     <li>
-      Click “Thêm”. Gõ tắt có tác dụng ngay: gõ <code>kg</code> rồi bấm <kbd>Space</kbd> ra <code>khô gà</code>.
+      Click “Thêm”. Cửa sổ hiện “Đã lưu “Gõ tắt”.” kèm nút “Hoàn tác”. Gõ tắt dùng được ngay.
+      Gõ <code>kg</code> rồi bấm <kbd>Space</kbd> sẽ ra <code>khô gà</code>.
     </li>
   </ol>
   <Shot
     name="guide-macro"
     width={560}
-    height={167}
-    alt="Tab Gõ tắt: ô Từ viết tắt có kg, ô Từ đầy đủ có Khô gà, nút Thêm bên phải; bên dưới là ô Tìm từ gõ tắt."
-    caption="Tab “Gõ tắt” với “kg” và “Khô gà” vừa gõ, chưa click “Thêm”. Linux Mint 22.1 Cinnamon, version 1.15.0-1."
+    height={125}
+    alt="Ô Từ viết tắt có kg, ô Từ đầy đủ có khô gà và nút Thêm đã sáng."
+    caption="Hai ô thêm gõ tắt trong cửa sổ GTK đã điền “kg” và “khô gà”, chưa click “Thêm”. Linux Mint 22.1 Cinnamon, version 1.16.0-1."
   />
 
   <h2 id="chu-hoa">Chữ hoa</h2>
-  <p>“Gõ tắt chữ hoa” bật sẵn. Cách gõ từ viết tắt quyết định cụm từ ra chữ hoa hay thường:</p>
-  <ul>
-    <li>Toàn chữ thường thì ra chữ thường: <code>kg</code> ra <code>khô gà</code>.</li>
-    <li>Viết hoa chữ đầu thì ra chữ đầu viết hoa: <code>Kg</code> ra <code>Khô gà</code>.</li>
-    <li>Toàn chữ hoa thì ra chữ hoa: <code>KG</code> ra <code>KHÔ GÀ</code>.</li>
-  </ul>
   <p>
-    Nội dung đã có chữ hoa giữ như đã lưu: với <code>ip</code> thành <code>iPhone</code>, gõ
-    <code>Ip</code> vẫn ra <code>iPhone</code>.
+    “Gõ tắt chữ hoa” bật sẵn. Nếu lưu <code>kg</code> thành <code>khô gà</code>, gõ <code>kg</code> ra
+    <code>khô gà</code>, <code>Kg</code> ra <code>Khô gà</code> và <code>KG</code> ra <code>KHÔ GÀ</code>.
+  </p>
+  <p>
+    Từ version 1.16, gõ từ viết tắt bằng chữ thường giữ cách viết hoa đã lưu. Nếu lưu <code>kg</code> thành
+    <code>Khô gà</code>, cả <code>kg</code> lẫn <code>Kg</code> đều ra <code>Khô gà</code>, còn
+    <code>KG</code> ra <code>KHÔ GÀ</code>. Với <code>blackpink</code> lưu thành <code>BLACKPINK</code>,
+    gõ <code>blackpink</code> ra <code>BLACKPINK</code>. Nếu lưu <code>ip</code> thành <code>iPhone</code>,
+    gõ <code>ip</code> hay <code>Ip</code> đều ra <code>iPhone</code>.
   </p>
   <p>
     Tắt mục này thì gõ kiểu nào cũng ra đúng như đã lưu: <code>kg</code>, <code>Kg</code>, <code>KG</code> đều ra
     <code>Khô gà</code>.
+  </p>
+
+  <h2 id="tep">Thêm và lưu gõ tắt bằng file</h2>
+  <p>
+    Dưới các ô thêm từ có nhóm “Tệp gõ tắt”. Hàng “Mang gõ tắt sang hoặc đem đi” có hai nút “Lưu…” và “Thêm…”.
+    Bạn có thể mang gõ tắt từ Unikey, EVKey hay ibus-bamboo sang Ngó Sen hoặc lưu để đem sang máy khác.
+  </p>
+  <p>
+    Click “Lưu…” để mở hộp thoại “Lưu gõ tắt ra tệp”. Tên mặc định là <code>ngosen-macros.txt</code>.
+    Khi lưu, Ngó Sen ghi riêng các từ gõ tắt của bạn vào file văn bản theo định dạng Unikey.
+    Dòng đầu là <code>;DO NOT DELETE THIS LINE*** version=1 ***</code>. Nếu đã lưu <code>kg</code> thành
+    <code>Khô gà</code>, file ghi <code>kg:Khô gà</code>. Unikey, EVKey và ibus-bamboo đều mở được file này.
+  </p>
+  <ol class="steps">
+    <li>
+      Click “Thêm…” rồi chọn file gõ tắt. File của Unikey có tên <code>ukmacro.txt</code>, của EVKey là
+      <code>evkmacro.txt</code>.
+    </li>
+    <li>
+      Nếu đã lưu <code>kg</code> thành <code>khô gà</code> rồi thêm file <code>ukmacro.txt</code> có hai dòng
+      <code>kg:kem gừng</code> và <code>ip:iPhone</code>, cửa sổ hiện “Đã thêm 1 từ gõ tắt từ “ukmacro.txt”.”
+      và dòng “Chữ bạn đã có mà tệp ghi khác thì giữ nghĩa của bạn: kg.”. <code>ip</code> bung thành
+      <code>iPhone</code>, còn <code>kg</code> vẫn bung thành <code>khô gà</code>.
+    </li>
+    <li>
+      Muốn <code>kg</code> bung thành <code>kem gừng</code>, click “Dùng nghĩa trong tệp”. Cửa sổ hiện
+      “Đã dùng nghĩa trong tệp cho: kg.”. Click “Hoàn tác” để lấy lại <code>khô gà</code>.
+    </li>
+  </ol>
+  <p>
+    Bảng bên dưới có ô “Tìm từ gõ tắt...”, dòng đếm như “3 của bạn · 47 có sẵn” và các nút lọc “Tất cả”,
+    “Của bạn”, “Có sẵn” và “Đang tắt”. Trong ảnh, dòng <code>kg</code> hiện “khô gà · Của bạn” và dòng
+    <code>ae</code> hiện “anh em · Có sẵn” kèm công tắc. Cửa sổ Qt bày bảng thành cột “Bung” và “Nguồn”, và chọn
+    bộ lọc ở “Hiện:”.
+  </p>
+  <Shot
+    name="guide-macro-table"
+    width={560}
+    height={425}
+    alt="Hàng Mang gõ tắt sang hoặc đem đi, thông báo giữ nghĩa của kg và nút Dùng nghĩa trong tệp. Bảng bên dưới có các dòng kg, blackpink, ip, ae và bme."
+    caption="Bảng gõ tắt ngay sau khi click “Thêm…” và chọn ukmacro.txt. Linux Mint 22.1 Cinnamon, version 1.16.0-1."
+  />
+
+  <h2 id="chat">Chữ viết tắt khi chat</h2>
+  <p>
+    “Bung chữ viết tắt khi chat” bật sẵn. Trong xed, gõ <code>ok ko</code> rồi bấm <kbd>Space</kbd> ra
+    <code>ok không</code>. Bấm <kbd>Backspace</kbd> ngay sau dấu cách để lấy lại <code>ok ko</code>.
+    Ở lần gõ sau, <code>ko</code> vẫn bung thành <code>không</code>.
+  </p>
+  <ol class="steps">
+    <li>
+      Để giữ riêng <code>ko</code> như gõ, gõ <code>ko</code> vào ô “Tìm từ gõ tắt...”. Dòng <code>ko</code>
+      hiện “không · Có sẵn”.
+    </li>
+    <li>
+      Click công tắc ở dòng đó. Cửa sổ hiện “Đã lưu “ko”: giữ nguyên như gõ.” và dòng đếm có thêm “1 đang tắt”.
+      Trong bộ lọc “Đang tắt”, dòng này hiện “không · Có sẵn · đang giữ nguyên như gõ”.
+    </li>
+    <li>
+      Trong xed, gõ <code>ok ko</code> rồi bấm <kbd>Space</kbd> thì <code>ok ko</code> giữ nguyên. Gõ
+      <code>ok dc</code> rồi bấm <kbd>Space</kbd> vẫn ra <code>ok được</code>.
+    </li>
+  </ol>
+  <p>Muốn đổi lại, bật lại công tắc.</p>
+  <p>
+    Nếu từ viết tắt bạn thêm trùng với một chữ có sẵn, Ngó Sen dùng nghĩa bạn đã lưu và làm mờ công tắc của chữ
+    có sẵn. Chữ viết tắt khi chat đã đặt giữ nguyên như gõ trước version 1.16 vẫn giữ nguyên sau khi cập nhật.
   </p>
 
   <h2 id="ngay-gio">Ngày và giờ hôm nay</h2>
