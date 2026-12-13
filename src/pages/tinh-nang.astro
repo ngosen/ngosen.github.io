@@ -57,7 +57,7 @@ const toc = [
 
   <h3>Gợi ý chữ khi gõ</h3>
   <p>
-    Gợi ý chữ tắt sẵn và cần bật Đoán dấu. Bấm <kbd>`</kbd> rồi <kbd>g</kbd> để bật cho từng app. Khung dưới con trỏ
+    Gợi ý chữ tắt sẵn và cần bật Đoán dấu hoặc “Sửa chữ gõ sai”. Bấm <kbd>`</kbd> rồi <kbd>g</kbd> để bật cho từng app. Khung dưới con trỏ
     hiện tối đa năm gợi ý, dựa vào những chữ đứng trước và cách bạn hay gõ. Mục “Gợi ý cụm chữ” ở trang “Đoán chữ”
     mặc định gợi ý cả cụm hai chữ, ví dụ <code>cong</code> có thể gợi <code>công ty</code> và <code>cộng hoà</code>.
     Bấm <kbd>;</kbd> lấy ô đầu, <kbd>Tab</kbd> lấy ô thứ hai, hoặc click vào chữ muốn chọn. Bấm <kbd>Backspace</kbd>
@@ -91,14 +91,18 @@ const toc = [
   </p>
   <TypedExample id="extra-key" label="Ví dụ gõ thừa phím vẫn giữ dấu" />
 
-  <h3>Space tách từ dính liền hoặc bỏ phím thừa</h3>
+  <h3>Space, dấu câu và Enter tách từ dính liền hoặc bỏ phím thừa</h3>
   <p>
     Bấm <kbd>Space</kbd> ngay sau từ có phím thừa thì tách thành hai từ nếu phần thừa là từ tiếng Việt
     (<code>coongty</code> thành <code>công ty</code>), hoặc bỏ phần thừa (<code>đượcd</code> thành
     <code>được</code>); bấm <kbd>Backspace</kbd> ngay sau đó khôi phục đúng nội dung đã gõ. Telex giữ chữ số phía sau
     (<code>đượcd2</code>), còn VNI bỏ cả chữ số vì số là phím dấu; các từ thường viết liền như <code>lênin</code>,
-    <code>mômen</code> giữ nguyên. Luật này chỉ chạy khi bấm <kbd>Space</kbd>, không chạy với <kbd>Enter</kbd>, dấu
-    câu, ô mật khẩu, bảng mã khác Unicode hoặc chế độ Gạch chân khi app không báo <code>surrounding text</code>.
+    <code>mômen</code> giữ nguyên. Từ version 1.16, dấu câu như dấu chấm, dấu phẩy cũng làm vậy (<code>đượcd,</code> thành <code>được,</code>,
+    <code>côngty.</code> thành <code>công ty.</code>), trừ trong terminal và thanh địa chỉ; <kbd>Backspace</kbd> ngay
+    sau dấu câu chỉ xoá dấu đó. <kbd>Enter</kbd> cũng làm vậy ở Gạch chân, và ở Gõ Sen trừ các app nhận chữ qua
+    D-Bus hay IBus (phần lớn app trên GNOME), terminal, thanh địa chỉ và ô vừa nhảy focus khi đang sửa chữ. Luật
+    này không chạy trong ô mật khẩu, với bảng mã khác Unicode hoặc ở Gạch chân khi app không báo
+    <code>surrounding text</code>.
   </p>
   <TypedExample id="split-space" label="Ví dụ Space tách từ dính liền" />
 
@@ -745,13 +749,13 @@ const toc = [
     “Gõ tắt chữ hoa” (bật sẵn) đổi chữ hoa theo cách gõ từ viết tắt: <code>Kg</code> ra <code>Khô gà</code>,
     <code>KG</code> ra <code>KHÔ GÀ</code>. Từ version 1.16, gõ chữ thường thì giữ nguyên chữ hoa bạn đã lưu:
     <code>blackpink</code> ra <code>BLACKPINK</code>, <code>vn</code> ra <code>Việt Nam</code>. Từ đầy đủ hỗ trợ <code>$DATE</code> (mặc định <code>%d/%m/%Y</code>) và
-    <code>$TIME</code> (mặc định <code>%H:%M</code>). Mục “Cho phép gõ tắt trong chế độ "Tắt"” mặc định tắt. Xem thêm
+    <code>$TIME</code> (mặc định <code>%H:%M</code>). Mục “Gõ tắt trong chế độ "Tắt"” mặc định tắt. Xem thêm
     bài <a href="/huong-dan/go-tat/">Gõ tắt một cụm từ hay dùng</a>.
   </p>
   <p>
     Trang “Gõ tắt” có “Thêm từ tệp…” (cửa sổ GTK: “Thêm…”) để mang danh sách gõ tắt từ Unikey, EVKey hoặc
     ibus-bamboo sang (<code>ukmacro.txt</code>, <code>evkmacro.txt</code>), và “Lưu ra tệp…” (“Lưu…”) để lưu danh sách
-    thành tệp mà cả ba bộ gõ đó mở được. Chữ bạn đã có mà tệp ghi khác thì giữ nghĩa của bạn, trừ khi bạn chọn
+    thành file mà cả ba bộ gõ đó mở được. Chữ bạn đã có mà file ghi khác thì giữ nghĩa của bạn, trừ khi bạn chọn
     “Dùng nghĩa trong tệp”; “Hoàn tác” trả bảng về như trước.
   </p>
   <figure class="ex-card" aria-label="Ví dụ gõ tắt, chữ hoa và ngày giờ">
@@ -780,8 +784,8 @@ const toc = [
   <p>
     Từ version 1.16, chữ viết tắt khi chat nằm chung bảng với gõ tắt của bạn ở tab “Gõ tắt”. Mỗi chữ có sẵn có
     công tắc “Bung” để bật hoặc tắt riêng, mỗi dòng ghi “Của bạn” hay “Có sẵn”, và bộ lọc cho xem tất cả, chỉ chữ
-    của bạn, chữ có sẵn hoặc chữ đang tắt. Muốn chữ nào luôn để nguyên như gõ thì tắt “Bung” ở chữ đó. Gõ tắt của
-    bạn trùng chữ có sẵn thì “Bung” của chữ có sẵn bị mờ, vì gõ tắt của bạn được dùng. Công tắc “Bung chữ viết tắt
+    của bạn, chữ có sẵn hoặc chữ đang tắt. Muốn chữ nào luôn để nguyên như gõ thì tắt “Bung” ở chữ đó. Khi gõ tắt
+    đang bật, gõ tắt của bạn trùng chữ có sẵn thì “Bung” của chữ có sẵn bị mờ, vì gõ tắt của bạn được dùng. Công tắc “Bung chữ viết tắt
     khi chat” ở cùng tab tắt hẳn tính năng.
   </p>
   <p>
@@ -877,7 +881,7 @@ $ ngosen-save-log          # lưu nhật ký gõ khi menu khay không mở đư�
     Lệnh cài một dòng <code>install.sh</code> tải gói đúng distro từ release mới nhất, kiểm SHA-256, tự thiết lập theo
     desktop và chạy lại được để cập nhật (<code>--uninstall</code> để gỡ), hỗ trợ Fedora, Ubuntu (từ 24.04), Debian (từ
     12), Kali, deepin, LMDE, Devuan, Parrot, Arch, Artix, CachyOS và openSUSE Tumbleweed trên <code>x86_64</code>,
-    cùng gói <code>aarch64</code> cho Fedora, Ubuntu, Debian và Kali, repo có chữ ký, AUR, NixOS flake và bản thử
+    cùng gói <code>aarch64</code> cho Fedora, Ubuntu, Debian và Kali, repo có chữ ký, AUR, NixOS flake và version thử
     <code>next-build</code>. Ngó Sen có bản fcitx5 (<code>fcitx5-ngosen</code>), bản IBus (<code>ibus-ngosen</code>,
     thiếu Cứu dấu trên chữ bôi đen ngoài app X11 và Chuyển mã trong LibreOffice, tính năng mới đến chậm hơn một chút)
     và <code>wl-ngosen</code> cho niri, Sway, Hyprland; xem chi tiết ở trang <a href="/cai-dat/">Cài đặt</a> và{' '}

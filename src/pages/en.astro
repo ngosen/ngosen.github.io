@@ -72,7 +72,7 @@ const levels: Record<Level, string> = {
   </p>
   <p>
     Since 1.15.3-1, Đoán dấu (diacritic guessing) is off by default, because it can also change words you meant
-    to type without marks (<code>mac</code> to <code>mạc</code> or <code>mắc</code>). Updating turns it
+    to type without marks (<code>mac</code> to <code>mạc</code> or <code>mắc</code>). Updating to 1.15.3-1 turned it
     off even if you had turned it on. A new switch, “Sửa chữ gõ sai”, fixes typing
     slips and keeps the marks you typed, so <code>xem phmi</code> becomes <code>xem phim</code>
     (<a href={`${REPO}/pull/1278`}>#1278</a>). It is on for new installs; on update it is on if you had Đoán dấu on. When Đoán dấu is on, in most apps a word typed without
@@ -88,7 +88,7 @@ const levels: Record<Level, string> = {
   </p>
   <p>
     Gợi ý chữ (word suggestions) uses preceding words to suggest completions and likely next words.
-    It’s off by default. Turn Đoán dấu on, then press <code>`</code> followed by <code>g</code> to enable it
+    It’s off by default. Turn on Đoán dấu or “Sửa chữ gõ sai” (fixing mistyped words), then press <code>`</code> followed by <code>g</code> to enable it
     for the current app. Keep your expectations modest. Typing on a computer keyboard differs from
     typing on a touch keyboard. If you like the feature and find it useful, you can report bugs or
     suggest ways to make the suggestions better and more accurate in <a href={`${REPO}/issues`}>Issues</a>.
@@ -186,7 +186,9 @@ const levels: Record<Level, string> = {
       and add “Ngó Sen” to the list. Since 1.6.1, on a machine with <code>LANG=vi_VN.UTF-8</code>,
       fcitx5 normally adds Ngó Sen on its first run after a package install. Add it by hand on Arch
       with fcitx5 5.1.25 or later, after installing an RPM on Fedora or openSUSE, or on Linux Mint
-      with Vietnamese set through <code>LANGUAGE</code> and <code>LANG=en_US.UTF-8</code>.
+      with Vietnamese set through <code>LANGUAGE</code> and <code>LANG=en_US.UTF-8</code>. Without
+      <code>fcitx5-configtool</code>, or if it does not open the input method window, add it by hand as in
+      <a href={`${REPO}#them-bang-tay`}>Thêm Ngó Sen vào danh sách bộ gõ bằng tay</a>.
     </li>
     <li>
       On GNOME, a repo or downloaded package does not replace IBus with fcitx5. Run these commands to start

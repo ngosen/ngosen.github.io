@@ -80,7 +80,7 @@ const toc = [
   <pre tabindex="0"><code>{reloadConfig}</code></pre>
   <p>
     <a href={`${REPO}/blob/main/docs/ngosen.conf.example`}>docs/ngosen.conf.example</a> liệt kê mọi khoá kèm giá trị
-    mặc định. Máy thiếu <code>fcitx5-configtool</code> thì thêm Ngó Sen vào danh sách bộ gõ bằng cách sửa
+    mặc định. Máy thiếu <code>fcitx5-configtool</code>, hoặc lệnh này không mở được cửa sổ chọn bộ gõ, thì thêm Ngó Sen vào danh sách bộ gõ bằng cách sửa
     <code>~/.config/fcitx5/profile</code>, theo mục
     <a href={`${REPO}#them-bang-tay`}>Thêm Ngó Sen vào danh sách bộ gõ bằng tay</a> trong README.
   </p>
@@ -130,6 +130,9 @@ cmake --build build -j8
 sudo cmake --install build`}</code></pre>
   <p>
     Trên Fedora và openSUSE dùng <code>-DCMAKE_INSTALL_LIBDIR=lib64</code> thay cho <code>/usr/lib</code>.
+    Trên Debian và Ubuntu, bỏ hẳn <code>-DCMAKE_INSTALL_LIBDIR=...</code>: CMake tự chọn thư mục multiarch như
+    <code>/usr/lib/x86_64-linux-gnu</code>, nơi fcitx5 tìm addon. Nếu đã chạy <code>cmake</code> với thư mục
+    <code>build</code> này, thêm <code>-U CMAKE_INSTALL_LIBDIR</code> để xoá giá trị cũ CMake đã lưu.
   </p>
   <ol start="4">
     <li>

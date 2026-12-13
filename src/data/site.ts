@@ -44,7 +44,7 @@ export const RELEASES: {
         pr: 1321,
       },
       {
-        claim: 'Trang “Gõ tắt” gộp chữ viết tắt khi chat và gõ tắt của bạn vào một bảng. Cột “Bung” bật hoặc tắt từng chữ. Cột “Nguồn” ghi “Của bạn” hoặc “Có sẵn”. Lọc bằng “Hiện” để xem tất cả, chữ của bạn, chữ có sẵn hoặc chữ đang tắt. Mục có sẵn hiện mờ nếu trùng gõ tắt của bạn.',
+        claim: 'Trang “Gõ tắt” gộp chữ viết tắt khi chat và gõ tắt của bạn vào một bảng. Cột “Bung” bật hoặc tắt từng chữ. Cột “Nguồn” ghi “Của bạn” hoặc “Có sẵn”. Lọc bằng “Hiện:” để xem tất cả, chữ của bạn, chữ có sẵn hoặc chữ đang tắt. Khi gõ tắt đang bật, mục có sẵn hiện mờ nếu trùng gõ tắt của bạn.',
         source: '',
         pr: 1315,
       },
@@ -109,7 +109,7 @@ export const RELEASES: {
         pr: 1341,
       },
     ],
-  },,
+  },
   {
     version: '1.15.3-1',
     date: '11/12/2026',
@@ -3277,7 +3277,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   },
   {
     title: 'Gợi ý chữ khi gõ',
-    text: 'Cần bật Đoán dấu. Bật cho từng app bằng phím g trong menu `. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều. Nếu thích dùng và thấy có ích, bạn có thể mở issue báo lỗi hoặc góp ý để gợi ý đúng hơn.',
+    text: 'Cần bật Đoán dấu hoặc “Sửa chữ gõ sai”. Bật cho từng app bằng phím g trong menu `. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều. Nếu thích dùng và thấy có ích, bạn có thể mở issue báo lỗi hoặc góp ý để gợi ý đúng hơn.',
   },
   {
     title: 'Phím chốt chữ',
