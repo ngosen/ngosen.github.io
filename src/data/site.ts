@@ -89,6 +89,16 @@ export const RELEASES: {
         pr: 1387,
       },
       {
+        claim: 'Chạm nhầm phím cạnh phím dấu giữa chữ, như `huowang` (a thay cho s), nay ra `hướng` thay vì tách thành `huơ ang`.',
+        source: '',
+        pr: 1381,
+      },
+      {
+        claim: 'Khi Đoán dấu không thêm dấu, chữ gõ lệch được sửa giữ lại dấu mà chính các phím gõ ra: `ueng` chạm sát `r` thành `ủng` (không còn ra `ung`), `khoong` gõ lệch thành `không` thay vì `khong`.',
+        source: '',
+        pr: 1361,
+      },
+      {
         claim: 'Gõ `duaanr` ra `duẩn` (như Lê Duẩn), không còn trả về phím vì từ điển thiếu chữ này.',
         source: '',
         pr: 1380,
