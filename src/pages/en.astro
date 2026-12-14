@@ -57,7 +57,22 @@ const levels: Record<Level, string> = {
 
   <h2 id="release">Version {RELEASE.version}</h2>
   <p>
-    The “Gõ tắt” (macros) page can now import macro lists from Unikey, EVKey or ibus-bamboo
+    With “Sửa chữ gõ sai” (fixing mistyped words) on and Telex, a space pressed one key too early or too late is
+    put right once you type the next word: <code>truowc sddi</code> becomes <code>trước đi</code> and
+    <code>lamfv ieecj</code> becomes <code>làm việc</code>. Words typed without marks, such as <code>biet sao</code>,
+    stay as typed, and Backspace right after puts both words back (<a href={`${REPO}/pull/1363`}>#1363</a>,
+    <a href={`${REPO}/pull/1365`}>#1365</a>, <a href={`${REPO}/pull/1368`}>#1368</a>). This runs only in fields that
+    report their text in time; fields reached through IBus keep what you typed. A macro key on the “Gõ tắt” page
+    can now be keyboard symbols, such as <code>&gt;=</code> for <code>≥</code> or <code>+-</code> for <code>±</code>.
+    Type it at the start of a word and press Space; it works in apps that let Ngó Sen read the text in the field,
+    which is most apps, while terminals and password fields keep what you typed
+    (<a href={`${REPO}/pull/1384`}>#1384</a>). The word table has 135 more words common in chat, such as
+    <code>gòi</code> and <code>zậy</code> (<a href={`${REPO}/pull/1376`}>#1376</a>). “Học từ chữ bạn gõ” (learn from
+    what you type) now works with both Đoán dấu and “Sửa chữ gõ sai” off: it keeps the words you type with marks
+    and changes none (<a href={`${REPO}/pull/1375`}>#1375</a>).
+  </p>
+  <p>
+    Since 1.16.0-1, the “Gõ tắt” (macros) page can import macro lists from Unikey, EVKey or ibus-bamboo
     (<code>ukmacro.txt</code>, <code>evkmacro.txt</code>) with “Thêm từ tệp…” (“Thêm…” in the GTK window) and save
     a file all three can open with “Lưu ra tệp…” (“Lưu…”). If the file gives a different expansion for a word you
     already have, yours is kept unless you choose “Dùng nghĩa trong tệp” (<a href={`${REPO}/pull/1321`}>#1321</a>).
