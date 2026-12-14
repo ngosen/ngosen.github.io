@@ -37,6 +37,17 @@ const toc = [
     phím cũng được sửa. Từ chưa đủ chắc được xét lại khi gõ xong từ kế tiếp. Bấm <kbd>Backspace</kbd> ngay sau dấu
     cách để lấy lại chữ đã gõ, ở hầu hết app.
   </p>
+  <p>
+    Từ version 1.17, khi gõ Telex, Sửa chữ gõ sai còn sửa dấu cách bấm lệch một phím. Bấm cách sớm làm phím dấu
+    lọt sang chữ sau: <code>truowc sddi</code> ra <code>trước đi</code>, <code>nguoif wddi</code> ra
+    <code>người đi</code>. Bấm trễ làm phím đầu của chữ sau dính vào chữ trước: <code>lamfv ieecj</code> ra
+    <code>làm việc</code>. Chữ đổi khi gõ xong chữ sau, và chỉ khi dời phím làm cả hai thành chữ; gõ không dấu như
+    <code>biet sao</code> vẫn giữ nguyên. Chữ trước còn thiếu dấu mà chữ sau bắt đầu bằng phím dấu hoặc phụ
+    âm cuối thì cả hai chữ đều được sửa:
+    <code>hieeu rooif</code> ra <code>hiểu rồi</code>. Trên Wayland, phím dấu hoặc phụ âm cuối gõ ngay sau dấu cách
+    về chữ trước liền (<code>dduowc j</code> ra <code>được </code>), trừ phím mở đầu một chữ viết tắt khi chat; trên
+    X11 và GNOME, phím chờ chữ sau. Bấm <kbd>Backspace</kbd> ngay sau đó để lấy lại chữ đã gõ.
+  </p>
 
   <h3>Đoán dấu</h3>
   <p>
@@ -50,7 +61,8 @@ const toc = [
   </p>
   <p>
     “Học từ chữ bạn gõ” bật sẵn để Đoán dấu và Sửa chữ gõ sai đoán sát cách bạn viết. Ngó Sen lưu những gì đã học
-    trên máy. Mục “Chữ mới đã học” ở trang “Đoán chữ” liệt kê những chữ đã học mà bảng chữ không có (tên riêng,
+    trên máy. Từ version 1.17, công tắc này chạy riêng: tắt cả Đoán dấu lẫn Sửa chữ gõ sai thì Ngó Sen vẫn học chữ
+    có dấu bạn gõ nhưng không đổi chữ nào; muốn ngừng học thì tắt công tắc này. Mục “Chữ mới đã học” ở trang “Đoán chữ” liệt kê những chữ đã học mà bảng chữ không có (tên riêng,
     chữ nước ngoài, chữ gõ trượt bị học nhầm), cho tìm và quên từng chữ, mục “Chữ của tôi” để tự thêm
     chữ hoặc cụm chữ không bao giờ phai. Trong nhóm “Học”, bấm “Xem” để xem chữ đã học hoặc “Quên hết…” để xoá.
   </p>
@@ -176,7 +188,8 @@ const toc = [
     tiếng Anh trùng cách gõ (<code>thiss</code> thành <code>this</code>, <code>tesst</code> thành <code>test</code>,
     <code>booots</code> thành <code>boots</code>); từ không phải tiếng Việt liền chữ số như <code>Sose2026</code> trả
     về đúng phím, còn từ tiếng Việt liền số như <code>tôi2</code> giữ nguyên dấu. Từ điển khớp cả hai kiểu đặt dấu
-    (<code>chói lóa</code> lẫn <code>nhoé</code>).
+    (<code>chói lóa</code> lẫn <code>nhoé</code>). Từ version 1.17, từ điển có thêm 135 chữ hay gặp khi chat, như
+    <code>gòi</code>, <code>chời</code>, <code>zậy</code>, trước đây gõ ra nguyên phím.
   </p>
   <p>
     “Tự khôi phục từ gõ sai” mặc định bật ở “Cài đặt Ngó Sen › Gõ chữ › Sửa chữ”, kèm công tắc trong menu khay. Cùng
@@ -757,6 +770,14 @@ const toc = [
     ibus-bamboo sang (<code>ukmacro.txt</code>, <code>evkmacro.txt</code>), và “Lưu ra tệp…” (“Lưu…”) để lưu danh sách
     thành file mà cả ba bộ gõ đó mở được. Chữ bạn đã có mà file ghi khác thì giữ nghĩa của bạn, trừ khi bạn chọn
     “Dùng nghĩa trong tệp”; “Hoàn tác” trả bảng về như trước.
+  </p>
+  <p>
+    Từ version 1.17, từ viết tắt có thể là ký hiệu trên bàn phím, như <code>&gt;=</code> ra <code>≥</code>,
+    <code>+-</code> ra <code>±</code>, <code>!=</code> ra <code>≠</code>, kể cả khi thêm từ tệp. Từ viết tắt hoặc
+    chỉ gồm chữ và số, hoặc chỉ gồm ký hiệu, không có dấu cách hay dấu hai chấm, và không bắt đầu bằng
+    <code>#</code> hoặc <code>;</code>. Gõ tắt ký hiệu chỉ đổi khi đứng đầu chữ và có dấu cách ngay sau, ở những app
+    Ngó Sen đọc được chữ trong ô (hầu hết app). Gõ <code>a&gt;=b</code> liền chữ, gõ trong terminal hay ô mật khẩu
+    thì giữ nguyên.
   </p>
   <figure class="ex-card" aria-label="Ví dụ gõ tắt, chữ hoa và ngày giờ">
     <div class="ex-row">

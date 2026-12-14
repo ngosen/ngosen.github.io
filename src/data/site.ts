@@ -33,6 +33,85 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.17.0-1',
+    date: '14/12/2026',
+    summary:
+      'Khi bật Sửa chữ gõ sai và gõ Telex, Ngó Sen sửa dấu cách bấm sớm hoặc trễ một phím sau khi bạn gõ xong chữ sau: “truowc sddi” ra “trước đi”, “lamfv ieecj” ra “làm việc”. Trang Gõ tắt nhận ký hiệu trên bàn phím, như “>=” ra “≥”, trong những app Ngó Sen đọc được chữ trong ô. Từ điển thêm 135 chữ hay gặp khi chat, như “gòi”, “chời” và “zậy”. Khi tắt cả Đoán dấu lẫn Sửa chữ gõ sai, Ngó Sen vẫn học chữ có dấu bạn gõ nhưng không đổi chữ nào.',
+    changes: [
+      {
+        claim: 'Khi gõ Telex, “Sửa chữ gõ sai” sửa được dấu cách bấm lệch một phím. Bấm cách sớm làm phím dấu lọt sang chữ sau: `truowc sddi` thành `trước đi`, `nguoif wddi` thành `người đi`. Bấm trễ làm phím đầu của chữ sau dính vào chữ trước: `lamfv ieecj` thành `làm việc`. Chữ đổi khi gõ xong chữ sau, và chỉ khi dời phím làm cả hai thành chữ; gõ không dấu như `biet sao` vẫn giữ nguyên. Bấm Backspace ngay sau đó thì cả hai chữ về như đã gõ. Việc sửa này chỉ chạy ở ô báo chữ kịp lúc; ô đi qua IBus thì giữ nguyên chữ đã gõ.',
+        source: '',
+        pr: 1363,
+      },
+      {
+        claim: 'Trên Wayland, phím dấu hoặc phụ âm cuối gõ ngay sau dấu cách về chữ trước liền, không chờ chữ sau: `dduowc j` thành `được `. Phím mở đầu một chữ viết tắt khi chat (`s`, `c`, `m`, `n`, `t` với bảng có sẵn) vẫn chờ chữ sau. Trên X11 và GNOME, phím cũng chờ chữ sau. Bấm Backspace ngay sau đó thì phím về chỗ đã gõ.',
+        source: '',
+        pr: 1365,
+      },
+      {
+        claim: 'Chữ trước dấu cách còn thiếu dấu mà chữ sau bắt đầu bằng phím dấu hoặc phụ âm cuối thì cả hai chữ đều được sửa: `hieeu rooif` thành `hiểu rồi`, `truowc sao` thành `trước sao`, không còn ra `hiểu ồi` hay `trước ao`.',
+        source: '',
+        pr: 1368,
+      },
+      {
+        claim: 'Gõ tắt đặt được bằng ký hiệu trên bàn phím, như `>=` thành `≥`, `+-` thành `±`, `!=` thành `≠`, cả khi thêm từ tệp. Gõ tắt ký hiệu chỉ đổi khi đứng đầu chữ và có dấu cách ngay sau, ở những app Ngó Sen đọc được chữ trong ô (hầu hết app). Gõ `a>=b` liền chữ, gõ trong terminal hay ô mật khẩu thì vẫn giữ nguyên.',
+        source: '',
+        pr: 1384,
+      },
+      {
+        claim: 'Từ điển thêm 135 chữ hay gặp khi chat mà trước đây gõ ra nguyên phím: kiểu nói (`gòi`, `chời`, `hèng`, `mềnh`, `ngừi`, `moá`), teencode (`zị`, `zậy`, `pạn`, `kím`) và vài chữ lóng (`sịp`, `zú`, `chừi`).',
+        source: '',
+        pr: 1376,
+      },
+      {
+        claim: 'Công tắc “Học từ chữ bạn gõ” nay chạy riêng: tắt cả Đoán dấu lẫn Sửa chữ gõ sai thì Ngó Sen vẫn học chữ có dấu bạn gõ, chỉ không đổi chữ nào và không tự thay chữ đã học. Ai chưa từng nhận thông báo học chữ sẽ được báo một lần khi bắt đầu học. Muốn thôi thì tắt công tắc này ở trang “Đoán chữ”.',
+        source: '',
+        pr: 1375,
+      },
+      {
+        claim: 'Ở trang “Gõ tắt”, từ viết tắt hoặc chỉ gồm chữ và số, hoặc chỉ gồm ký hiệu như `>=`, không có dấu cách hay dấu hai chấm, và không bắt đầu bằng `#` hoặc `;`.',
+        source: '',
+        pr: 1385,
+      },
+      {
+        claim: 'Gõ Sen trong Firefox không còn làm hỏng chữ khi bấm dồn hai phím: ở khung trả lời của voz.vn, gõ `bieenr` nhanh từng ra `bển n` thay vì `biển`. Firefox có thể xoá chữ trước khi phím vừa gõ tới ô, nên Ngó Sen nay dùng Backspace thay vì xoá theo bản chữ Firefox báo trễ.',
+        source: '',
+        pr: 1366,
+      },
+      {
+        claim: 'Gõ `xinhj` ra `xịnh` ngay từ lần đầu, không còn trả về phím như trước khi chữ này vào từ điển.',
+        source: '',
+        pr: 1377,
+      },
+      {
+        claim: 'Chữ gõ phím dấu sớm mà bảng sửa lỗi lại coi là chữ có thật, như `cso`, nay được sửa thành `có` (cả `Cso` đầu câu thành `Có`); chữ tiếng Anh như `bro` và chữ viết hoa toàn bộ như `CSO` vẫn giữ nguyên.',
+        source: '',
+        pr: 1387,
+      },
+      {
+        claim: 'Gõ `duaanr` ra `duẩn` (như Lê Duẩn), không còn trả về phím vì từ điển thiếu chữ này.',
+        source: '',
+        pr: 1380,
+      },
+      {
+        claim: '`ngosen-check`, `ngosen-save-log`, `ngosen-toggle` và cửa sổ cài đặt nay chạy bằng Python của hệ thống, không còn lỗi `No module named \'dbus\'` khi máy có Python khác (như của Homebrew) đứng trước trong `PATH`.',
+        source: '',
+        pr: 1382,
+      },
+      {
+        claim: 'Bản IBus: trong Hylki trên GNOME, gõ `ddaafu` nay ra `đầu` ngay cả khi chữ ký bên dưới con trỏ có chữ `d`.',
+        source: '',
+        pr: 248,
+        repo: IBUS_REPO,
+      },
+      {
+        claim: 'README và trang Gợi ý chữ trong cửa sổ cài đặt ghi đúng là Gợi ý chữ chạy khi bật Đoán dấu hoặc “Sửa chữ gõ sai”, thay vì chỉ ghi “cần bật Đoán dấu”.',
+        source: '',
+        pr: 1353,
+      },
+    ],
+  },
+  {
     version: '1.16.0-1',
     date: '13/12/2026',
     summary:
@@ -3098,7 +3177,8 @@ export const LEVELS_NOTE =
   ' Gói 1.15.1-1 do CI dựng từ PR phát hành #1233 đã được thử ngày 08/12/2026 trên Linux Mint 22.1 (Cinnamon X11, fcitx5 5.1.7, gói deb “noble”), cập nhật từ 1.15.0-1. Gõ Sen, Telex, phím cách nhau 0,15 giây, 4 câu, mỗi câu 2 lượt trong mỗi app, xed 3.8.2 và Firefox 157 đúng 16/16 lượt. Gạch chân (Preedit) trong xed đúng 4/4 lượt. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra "Việt Nam có nhiều cảnh đẹp", “cx ns dc” ra "cũng nói được", “chaoss” rồi Backspace rồi “h” ra "chaoh". Với “iss”, sau khi bấm Backspace, gõ “h” thêm đúng chữ “h” vào phần còn trong ô. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”), gõ lại 4 câu đó, mỗi câu 2 lượt trong GNOME Text Editor 50.1 và 2 lượt trong Firefox 162 (snap), đúng 16/16 lượt. Gõ “iss”, bấm Backspace rồi gõ “h” ra "ih". Với gói 1.15.0-1, câu đó ra "ish" và 3 câu còn lại đúng. Lần này chưa thử #1225 (cần máy s390x), #1229 (bản IBus với LibreOffice), KDE, Debian, Fedora, Arch, openSUSE, lệnh cài một dòng và VNI.' +
   ' Gói 1.15.2-1 do CI dựng từ PR phát hành #1271 (trước khi cập nhật hai icon tray #1274, #1275, chỉ đổi hình vẽ) đã được thử ngày 10/12/2026 trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7, gói deb “noble”) với xed và Firefox 157, và trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”) với GNOME Text Editor và Firefox 162, Gõ Sen, Telex, phím thật cách nhau 0,15 giây, mỗi câu 2 lượt trong mỗi app: câu thường đúng 8/8, “ae@x” giữ nguyên như gõ 8/8 (1.15.1 ra "anh em@x"), “mess”, Backspace, “c” ra đúng chữ trên màn hình 8/8 (trên Mint ra "mesc", 1.15.1 ra "méc"). Backspace sau khi Đoán dấu đổi chữ có số dính sau (#1257) chưa thấy được trong app thật: xed không lấy lại chữ đã gõ, cả ở 1.15.1, Firefox trên Mint chỉ xoá, và máy Ubuntu đang tắt Đoán dấu.' +
   ' Gói 1.15.3-1 do CI dựng từ PR phát hành #1304 đã được thử ngày 11/12/2026 trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7, gói deb “noble” cài đè lên 1.15.2-1) với xed 3.8.2 và Firefox 157, và trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”) với GNOME Text Editor 50.1 và Firefox 162, Gõ Sen, Telex, phím thật cách nhau 0,15 giây, mỗi câu 2 lượt trong mỗi app. Trên Mint, cập nhật tắt Đoán dấu và đúng 16/16 lượt: “Vieejt Nam cos nhieeuf canhr ddepj” ra "Việt Nam có nhiều cảnh đẹp", “van con” giữ nguyên "van con", “xem phmi” ra "xem phim", “scar” giữ nguyên "scar"; cùng máy, gói 1.15.2-1 ra "van còn" và "cả". Máy Ubuntu đã tắt Đoán dấu từ trước, nên cập nhật cũng tắt Sửa chữ gõ sai và “xem phmi” giữ nguyên như đã định; ba câu còn lại đúng 12/12 lượt. Gói deb “noble” và “resolute” không còn bắt cài Qt hay GTK, chỉ gợi ý. Chưa thử trên KDE, Debian, Fedora, Arch, openSUSE, với VNI, lệnh cài một dòng và việc đổi cửa sổ khi còn chữ gạch chân.' +
-  ' Gói deb version 1.16.0-1 do CI build từ PR phát hành #1351 được test ngày 13/12/2026. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài đè gói “noble” lên version 1.15.3-1 rồi test trong xed 3.8.2 và Firefox 157. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), dùng gói “resolute” và test trong GNOME Text Editor 50.1 và Firefox snap. Mỗi câu được gõ hai lần trong mỗi app ở chế độ Gõ Sen, kiểu Telex, bấm phím thật cách nhau 0,15 giây. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp”, gõ “blackpink” với macro “blackpink” → “BLACKPINK” ra “BLACKPINK” và gõ “dduowcjd,” ra “được,”. Gõ “rhyws” vẫn ra “rhyws” vì thử nghiệm sửa chữ gõ trượt vẫn tắt sau khi cập nhật. Trên cùng máy Mint, version 1.15.3-1 cho ra “blackpink” và “đượcd,” ở hai lượt tương ứng. Mint đúng 16/16 lượt, Ubuntu đúng 15/16 lượt. Có một lượt trên Ubuntu mà Firefox báo con trỏ đã di chuyển giữa chữ, sau đó “dduowcjd,” ra “duocjd,”. Gõ lại câu đó thêm 8 lượt thì cả 8 đều ra “được,”. Ca này chưa được test lại với version 1.15.3-1 trên Ubuntu, nên chưa biết lỗi đã có từ version cũ hay chưa.';
+  ' Gói deb version 1.16.0-1 do CI build từ PR phát hành #1351 được test ngày 13/12/2026. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài đè gói “noble” lên version 1.15.3-1 rồi test trong xed 3.8.2 và Firefox 157. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), dùng gói “resolute” và test trong GNOME Text Editor 50.1 và Firefox snap. Mỗi câu được gõ hai lần trong mỗi app ở chế độ Gõ Sen, kiểu Telex, bấm phím thật cách nhau 0,15 giây. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp”, gõ “blackpink” với macro “blackpink” → “BLACKPINK” ra “BLACKPINK” và gõ “dduowcjd,” ra “được,”. Gõ “rhyws” vẫn ra “rhyws” vì thử nghiệm sửa chữ gõ trượt vẫn tắt sau khi cập nhật. Trên cùng máy Mint, version 1.15.3-1 cho ra “blackpink” và “đượcd,” ở hai lượt tương ứng. Mint đúng 16/16 lượt, Ubuntu đúng 15/16 lượt. Có một lượt trên Ubuntu mà Firefox báo con trỏ đã di chuyển giữa chữ, sau đó “dduowcjd,” ra “duocjd,”. Gõ lại câu đó thêm 8 lượt thì cả 8 đều ra “được,”. Ca này chưa được test lại với version 1.15.3-1 trên Ubuntu, nên chưa biết lỗi đã có từ version cũ hay chưa.' +
+  ' Gói deb version 1.17.0-1 do CI build từ lần đẩy b5806536 của PR phát hành #1390 được test ngày 14/12/2026. Lần đẩy sau chỉ bỏ ô ví dụ của một thẻ trong trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt. Thêm gõ tắt “>=” để ra “≥”. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.16.0-1 và test trong xed 3.8.2. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), cài gói “resolute” đè lên version 1.16.0-1 và test trong GNOME Text Editor 50.1, bật Sửa chữ gõ sai. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” để ra “Việt Nam có nhiều cảnh đẹp”, “truowc sddi” để ra “trước đi”, “lamfv ieecj” để ra “làm việc” và “a >= b” để ra “a ≥ b”. Trên Ubuntu, đúng 8/8 lượt. Trên Mint, mở app với “GTK_IM_MODULE=fcitx” như lệnh cài đặt sẵn thì đúng cả bốn câu (1 lượt mỗi câu). Khi cài gói bằng tay trên Mint và mở xed qua IBus (thiếu biến đó), gõ tắt “>=” vẫn đúng, còn “truowc sddi” và “lamfv ieecj” giữ nguyên như đã gõ. Sửa dấu cách chỉ chạy ở ô báo chữ kịp lúc, mà Ngó Sen coi ô đi qua IBus là báo chữ trễ. Cùng máy Mint, gói 1.16.0-1 cho ra “truowc sddi”, “làm v ieecj” và “a >= b”. Chưa test KDE, Debian, Fedora, Arch, openSUSE, VNI, Firefox, cửa sổ cài đặt và các mục sửa khác trong version này.';
 
 // Mirrors the "Máy ARM 64-bit" row of packaging/release-notes.md, which spans several distros and cores.
 export const ARM_NOTE = {
