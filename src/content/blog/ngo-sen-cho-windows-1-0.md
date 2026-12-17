@@ -21,7 +21,7 @@ Trong trang “Đoán chữ”, “Sửa chữ gõ sai” bật sẵn. Gõ `xem 
 
 ## Gõ tắt và chuyển mã
 
-Trong trang “Gõ tắt”, bạn có thể đặt `vn` thành `Việt Nam`, rồi gõ `vn` và bấm `Space` để bung cụm từ. Chữ viết tắt khi chat bật sẵn. Ở ô gõ mà `Backspace` có thể lấy lại chữ, `ko` thành `không` và `dc` thành `được` khi bấm dấu cách.
+Trong trang “Gõ tắt”, bạn có thể đặt `vn` thành `Việt Nam`, rồi gõ `vn` và bấm `Space` để bung cụm từ. Gõ tắt không chạy trong ô tìm kiếm của Start và các app chạy cách ly (app-container). Chữ viết tắt khi chat bật sẵn. Ở ô gõ mà `Backspace` có thể lấy lại chữ, `ko` thành `không` và `dc` thành `được` khi bấm dấu cách.
 
 Nếu cần gõ vào tài liệu dùng phông `.VnTime` hoặc `VNI-Times`, chọn TCVN3 (ABC) hoặc VNI Windows trong menu “Bảng mã”. Muốn đổi chữ có sẵn sang Unicode, dán đoạn chữ vào trang “Chuyển mã”, chọn bảng mã nguồn rồi sao chép kết quả.
 

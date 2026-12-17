@@ -32,12 +32,15 @@ const levels: Record<Level, string> = {
     Download <code>NgoSen-Setup-&lt;version&gt;.exe</code> from the
     <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and open it from the Windows account you
     will type in. The installer is unsigned, so if SmartScreen warns you, choose “More info” and then
-    “Run anyway”. Windows asks for administrator permission to install the machine-wide part.
+    “Run anyway”. Windows asks for administrator permission to install the machine-wide part. If Vietnamese
+    was not in the Windows language list before, restart or sign out and back in once after installing;
+    until then the number row types Vietnamese letters.
     Select Ngó Sen to type Vietnamese or the Windows English keyboard (ENG) to type English. The installer
     sets <kbd>Ctrl</kbd>+<kbd>Shift</kbd> as the Windows language shortcut and the uninstaller restores
     the previous setting. You can also use <kbd>Win</kbd>+<kbd>Space</kbd> or click the
     <code>V</code>/<code>E</code> icon next to the clock. See
-    <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary). The rest of this page covers Linux.
+    <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary) and report bugs in
+    <a href={`${WIN_REPO}/issues/new/choose`}>its issue tracker</a>. The rest of this page covers Linux.
   </p>
 
   <p>

@@ -3405,7 +3405,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
 // Mirrors the top of the README on main.
 export const SCOPE = {
   title: 'Linux (fcitx5, IBus) và Windows',
-  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và có các version thử cho Windows 10 (1903 trở lên) và Windows 11, đều là bản 64-bit. Chọn bản nào là tuỳ máy và tuỳ thích.',
+  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và có các version thử cho Windows 10 (1903 trở lên) và Windows 11, đều là bản x64. Chọn bản nào là tuỳ máy và tuỳ thích.',
   ibusRepo: IBUS_REPO,
 };
 
@@ -3552,7 +3552,7 @@ export const WIN_RELEASES: { version: string; date: string; summary: string }[] 
     version: '1.0.0',
     date: '17/12/2026',
     summary:
-      'Ngó Sen cho Windows có version đầu tiên cho Windows 10 và 11 (x64), gõ tiếng Việt qua Text Services Framework (TSF). Bộ gõ tự chọn cách sửa chữ theo app, có phím chốt chữ, khôi phục từ tiếng Anh, sửa chữ gõ sai và tuỳ chọn Đoán dấu. Version này có gõ tắt, tự bung chữ viết tắt khi chat, gõ theo bảng mã TCVN3 (ABC) hoặc VNI Windows và công cụ chuyển mã.',
+      'Version 1.0.0 là version đầu tiên của Ngó Sen cho Windows, cho Windows 10 từ version 1903 và Windows 11 (đều là x64), gõ tiếng Việt qua Text Services Framework (TSF). Bộ gõ tự chọn cách sửa chữ theo app, có phím chốt chữ, khôi phục từ tiếng Anh, sửa chữ gõ sai và tuỳ chọn Đoán dấu. Version này có gõ tắt, tự bung chữ viết tắt khi chat, gõ theo bảng mã TCVN3 (ABC) hoặc VNI Windows và công cụ chuyển mã.',
   },
 ];
 
