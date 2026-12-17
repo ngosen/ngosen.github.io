@@ -28,7 +28,7 @@ const notFixed = [
 const app = {
   '@type': 'SoftwareApplication',
   name: 'Ngó Sen',
-  description: 'Bộ gõ tiếng Việt cho fcitx5 trên Linux.',
+  description: 'Bộ gõ tiếng Việt cho Linux, có bản fcitx5 và bản IBus.',
   applicationCategory: 'UtilitiesApplication',
   operatingSystem: 'Linux',
   softwareVersion: RELEASE.version,
@@ -97,10 +97,18 @@ const jsonLd = {
     </div>
   </section>
 
+  <section class="linux-band wrap" id="tren-linux" aria-labelledby="tren-linux-tieu-de">
+    <h2 id="tren-linux-tieu-de">Trên Linux</h2>
+    <p>
+      Các mục từ đây tới hết phần cài đặt dành cho Linux; lệnh cài và cửa sổ cài đặt là của bản fcitx5. Ngó Sen
+      cho Windows có <a href="/ngo-sen-cho-windows/">các trang riêng</a>.
+    </p>
+  </section>
+
   <section class="telex" aria-labelledby="telex-tieu-de">
     <div class="wrap">
       <div class="telex-head">
-        <h2 id="telex-tieu-de">Nên dùng chế độ nào trên Linux</h2>
+        <h2 id="telex-tieu-de">Nên dùng chế độ nào</h2>
         <p>
           Dùng <strong>Gõ Sen</strong> làm chế độ gõ chính: trong cửa sổ cài đặt Ngó Sen, trang “Gõ chữ”, chọn
           “Gõ Sen” ở hàng “Chế độ gõ”. Gõ Sen dùng được cho hầu hết app: gõ nhanh không mất chữ, gõ đúng trong
@@ -140,7 +148,7 @@ const jsonLd = {
 
   <section class="settings wrap" id="cua-so-cai-dat" aria-labelledby="cai-dat-tieu-de">
     <div class="intro">
-      <h2 id="cai-dat-tieu-de">Cửa sổ cài đặt trên Linux</h2>
+      <h2 id="cai-dat-tieu-de">Cửa sổ cài đặt</h2>
       <p>
         Cửa sổ cài đặt có hai bản, Qt và GTK. GNOME, Linux Mint (Cinnamon) và Xfce mở bản GTK,
         các desktop khác mở bản Qt. Cửa sổ dùng giao diện sáng, tối của máy trên KDE và GNOME; đổi gì lưu
@@ -388,6 +396,14 @@ const jsonLd = {
 
   h2 {
     font-size: var(--step-3);
+  }
+
+  .linux-band {
+    padding-block: 0 clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .linux-band p {
+    max-width: 44rem;
   }
 
   .sheet-note {

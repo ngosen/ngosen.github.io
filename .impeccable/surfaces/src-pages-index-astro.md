@@ -9,7 +9,7 @@ related_targets: []
 
 Scope: the whole first version of the site (home, install guide, what differs, blog, English page). Visitor mode: Persuade on the home page, Read on every other page.
 
-Audience and job: a Linux user whose Vietnamese typing is broken arrives mid-frustration and needs three answers: what is this, will it work on my machine, how do I install it. Primary action: copy the one-line install command. Proof on hand: tested-level labels per distribution, measured results from the README, the project's own typing core running in the page.
+Audience and job: a Linux or Windows user whose Vietnamese typing is broken arrives mid-frustration and needs three answers: what is this, will it work on my machine, how do I install it. Primary action: copy the one-line install command on Linux, or open the Windows install page; both sit in the hero strip, Linux first in the tagline's order, and only the Linux copy key is ribbon red. The hero lists only features both platforms have; the Linux-only sections follow under "Trên Linux". Proof on hand: tested-level labels per distribution, measured results from the README, the project's own typing core running in the page.
 
 Constraints: Vietnamese first with one English page; no screenshots, user counts, testimonials or support channel; internal names stay `lotus`; static output for GitHub Pages; the site goes live only after the first package release exists.
 
