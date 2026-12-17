@@ -21,7 +21,8 @@ const english = Astro.url.pathname.startsWith('/en/');
       <li><a href={`${REPO}/blob/main/CHANGELOG.md`}>Changelog</a></li>
       <li><a href="/ban-phat-hanh/">Các release</a></li>
       <li><a href="/go-khong-gach-chan/">Cách người Việt gõ</a></li>
-      <li><a href={`${REPO}/issues`}>Báo lỗi</a></li>
+      <li><a href={`${REPO}/issues`}>Báo lỗi bản Linux</a></li>
+      <li><a href={`${WIN_REPO}/issues/new/choose`}>Báo lỗi bản Windows</a></li>
       <li>
         <a href={`${REPO}/discussions`} lang={english ? 'en' : 'vi'}>
           {english ? 'Discussions (in Vietnamese)' : 'Thảo luận'}

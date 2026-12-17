@@ -20,18 +20,21 @@ const toc = [
   tocPages={WIN_PAGES.map((page) => ({ ...page, current: page.href === '/ngo-sen-cho-windows/cai-dat/' }))}
 >
   <p slot="lede">
-    Trình cài đặt cần Windows 10 hoặc Windows 11 bản 64-bit. Cửa sổ cài đặt dùng .NET Framework 4.8, có sẵn từ
-    Windows 10 version 1903, nên không cần cài thêm gì.
+    Trình cài đặt dành cho Windows 10 từ version 1903 và Windows 11 (x64). Cửa sổ cài đặt dùng
+    .NET Framework 4.8 có sẵn trong Windows.
   </p>
 
   <h2 id="tai">Tải và chạy file cài</h2>
   <p>
-    Tải <code>{installer}</code> từ <a href={`${WIN_REPO}/releases/tag/v${WIN_RELEASES[0].version}`}>trang release {WIN_RELEASES[0].version}</a> và chạy
-    từ chính tài khoản sẽ dùng để gõ. Không cần chạy file với quyền quản trị viên. Windows hỏi quyền khi cài
-    phần dùng chung cho máy. Nếu nhập mật khẩu của một tài khoản quản trị khác ở hộp thoại đó, Ngó Sen vẫn được
-    thêm vào tài khoản của bạn.
+    Tải <code>{installer}</code> từ <a href={`${WIN_REPO}/releases/tag/v${WIN_RELEASES[0].version}`}>trang release {WIN_RELEASES[0].version}</a>.
+    Mở file như bình thường từ chính tài khoản Windows sẽ dùng để gõ. File cài chưa có chữ ký số nên
+    Windows SmartScreen có thể hiện cảnh báo. Nếu gặp cảnh báo, chọn “Thông tin thêm” rồi “Vẫn chạy”.
   </p>
-  <p>Chạy <code>{`${installer} /S`}</code> để cài không hiện cửa sổ. Trình cài đặt trả về các mã sau.</p>
+  <p>
+    Windows hỏi quyền quản trị viên khi cài phần dùng chung cho máy. Nếu nhập mật khẩu của một tài khoản quản trị
+    khác trong hộp thoại đó, Ngó Sen vẫn được thêm vào tài khoản bạn đang dùng.
+  </p>
+  <p>Chạy <code>{`${installer} /S`}</code> để cài không hiện cửa sổ. Các mã thoát gồm</p>
   <ul>
     <li><code>0</code> nếu cài xong.</li>
     <li><code>3010</code> nếu cần đăng xuất hoặc khởi động lại.</li>
@@ -47,50 +50,52 @@ const toc = [
       và đăng ký các DLL.
     </li>
     <li>
-      Phần của tài khoản thêm Ngó Sen vào danh sách bộ gõ tiếng Việt, thêm mục “Ngó Sen” trong Start menu
-      và đặt <kbd>Ctrl</kbd>+<kbd>Shift</kbd> làm phím chuyển Anh/Việt. Phím tắt đổi bố cục dùng cùng
-      tổ hợp của Windows được tắt.
+      Phần của tài khoản thêm Ngó Sen vào danh sách bộ gõ tiếng Việt và menu Start, áp dụng cài đặt,
+      đặt <kbd>Ctrl</kbd>+<kbd>Shift</kbd> làm phím đổi ngôn ngữ của Windows và bật chương trình nền
+      hiện biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ.
     </li>
   </ul>
   <p>
-    Trình cài đặt bỏ các bàn phím khác dưới mục tiếng Việt khỏi danh sách của tài khoản. Nếu một trong số đó
-    là bộ gõ mặc định, Ngó Sen thay vào vị trí đó.
-  </p>
-  <p>
-    Các chương trình tự móc bàn phím như UniKey hay EVKey vẫn chạy nếu đang mở lúc cài.
-    Trang “Kiểm tra máy” cảnh báo khi phát hiện một chương trình như vậy đang chạy.
+    Trình cài đặt bỏ các bàn phím tiếng Việt khác khỏi danh sách để <kbd>Win</kbd>+<kbd>Space</kbd> không
+    chuyển nhầm. Nếu một trong số đó là bàn phím mặc định, Ngó Sen trở thành mặc định.
+    Trang “Kiểm tra máy” cảnh báo khi phát hiện chương trình tự móc bàn phím đang chạy.
   </p>
 
   <h2 id="sau-khi-cai">Sau khi cài</h2>
   <p>
-    Nếu trước khi cài máy chưa có tiếng Việt trong danh sách ngôn ngữ, hãy khởi động lại Windows hoặc
-    đăng xuất rồi đăng nhập lại một lần. Trước lúc đó, hàng phím số vẫn gõ ra chữ cái tiếng Việt.
+    Nếu máy chưa từng có tiếng Việt trong danh sách ngôn ngữ, hãy khởi động lại hoặc đăng xuất rồi đăng nhập lại
+    một lần sau khi cài. Trước lúc đó, hàng phím số sẽ gõ ra chữ cái tiếng Việt.
   </p>
   <p>
-    Dùng <kbd>Win</kbd>+<kbd>Space</kbd> để chọn Ngó Sen. Bấm rồi thả <kbd>Ctrl</kbd>+<kbd>Shift</kbd>
-    hoặc click biểu tượng “V” / “E” trên thanh tác vụ để chuyển Anh/Việt. Muốn đổi sang
-    <kbd>Alt</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Space</kbd> hoặc tắt phím chuyển, mở “Ngó Sen”
-    trong Start menu và vào trang “Phím”. App đang mở phía trước sẽ không
-    còn nhận phím đã chọn làm phím chuyển.
+    Chọn Ngó Sen (VIE) để gõ tiếng Việt và bàn phím tiếng Anh (ENG) của Windows để gõ tiếng Anh.
+    Để chuyển, bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, chọn bàn phím bằng <kbd>Win</kbd>+<kbd>Space</kbd>
+    hoặc click biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ.
+  </p>
+  <p>
+    Trên Windows 10, <kbd>Win</kbd>+<kbd>Space</kbd> có thể dừng ở mục “Vietnamese – US keyboard”.
+    Chương trình nền tự đưa về Ngó Sen ngay sau đó.
   </p>
 
   <h2 id="tai-khoan">Tài khoản khác trên cùng máy</h2>
   <p>
-    Phần của tài khoản chỉ thêm Ngó Sen cho tài khoản đang chạy trình cài đặt. Tài khoản khác trên cùng máy
-    đăng nhập vào tài khoản đó rồi chạy trình cài đặt một lần nữa.
+    Đăng nhập vào tài khoản muốn thêm Ngó Sen rồi chạy trình cài đặt từ tài khoản đó. Nếu cùng bản build
+    đã được cài trên máy, Windows không hỏi lại quyền quản trị viên.
   </p>
 
   <h2 id="go">Gỡ cài đặt</h2>
   <p>
-    Gỡ “Ngó Sen” trong “Settings &gt; Apps” để giữ lại các từ Ngó Sen đã học cho lần cài sau.
-    Chạy <code>uninstall.cmd</code> nếu muốn xoá cả các từ đó. Cả hai cách đều gỡ phần của tài khoản trước,
-    rồi tới phần của máy.
+    Gỡ Ngó Sen trong <code>Settings &gt; Apps</code> hoặc chạy <code>uninstall.cmd</code>. Trình gỡ trả lại
+    các bàn phím tiếng Việt đã bỏ, khôi phục bộ gõ mặc định trước đó và trả thiết lập
+    <kbd>Ctrl</kbd>+<kbd>Shift</kbd> của Windows về như trước khi cài.
   </p>
+  <ul>
+    <li>
+      Gỡ trong <code>Settings &gt; Apps</code> giữ lại dữ liệu Ngó Sen đã học cho lần cài sau.
+      Muốn xoá dữ liệu đó, bấm “Quên hết” ở trang “Đoán chữ” trước khi gỡ.
+    </li>
+    <li>Gỡ bằng <code>uninstall.cmd</code> xoá cả dữ liệu đã học.</li>
+  </ul>
   <p>
-    Khi gỡ, Ngó Sen trả lại các bàn phím tiếng Việt đã bỏ lúc cài, khôi phục bộ gõ mặc định trước đó
-    và bật lại phím tắt đổi bố cục <kbd>Ctrl</kbd>+<kbd>Shift</kbd> của Windows.
-  </p>
-  <p>
-    Nếu cài lại ngay sau khi gỡ, trình cài đặt sẽ chờ Windows khởi động lại để xoá các file mà DLL cũ còn giữ mở.
+    Muốn cài lại ngay sau khi gỡ, hãy khởi động lại máy trước để Windows xoá các file DLL cũ còn đang mở.
   </p>
 </Page>

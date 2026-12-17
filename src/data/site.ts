@@ -3547,13 +3547,12 @@ export const WIN_PAGES = [
 ];
 
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
-// TODO(release): set the real date and summary from the published v1.0.0 release.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
     version: '1.0.0',
     date: '17/12/2026',
     summary:
-      'Version đầu tiên của Ngó Sen cho Windows, cho Windows 10 (1903 trở lên) và Windows 11 bản 64-bit.',
+      'Ngó Sen cho Windows có version đầu tiên cho Windows 10 và 11 (x64), gõ tiếng Việt qua Text Services Framework (TSF). Bộ gõ tự chọn cách sửa chữ theo app, có phím chốt chữ, khôi phục từ tiếng Anh, sửa chữ gõ sai và tuỳ chọn Đoán dấu. Version này có gõ tắt, tự bung chữ viết tắt khi chat, gõ theo bảng mã TCVN3 (ABC) hoặc VNI Windows và công cụ chuyển mã.',
   },
 ];
 

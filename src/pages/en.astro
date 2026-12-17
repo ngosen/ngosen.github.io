@@ -27,14 +27,17 @@ const levels: Record<Level, string> = {
   </p>
 
   <p>
-    Ngó Sen for Windows shares the typing core and types through Text Services Framework (TSF), the
-    input-method system built into Windows. These are test releases for 64-bit Windows 10 (version 1903 or
-    later) and Windows 11. Download <code>NgoSen-Setup-&lt;version&gt;.exe</code> from the
-    <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and run it from the account you will type in,
-    without administrator rights; Windows asks for permission to install the machine-wide part. Press and
-    release <kbd>Ctrl</kbd>+<kbd>Shift</kbd> to switch between English and Vietnamese. See
-    <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary). The rest of this page is about
-    the Linux edition.
+    Ngó Sen for Windows shares its typing core with Ngó Sen for Linux and uses Windows Text Services
+    Framework (TSF). These are test releases for x64 Windows 10 (version 1903 or later) and Windows 11.
+    Download <code>NgoSen-Setup-&lt;version&gt;.exe</code> from the
+    <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and open it from the Windows account you
+    will type in. The installer is unsigned, so if SmartScreen warns you, choose “More info” and then
+    “Run anyway”. Windows asks for administrator permission to install the machine-wide part.
+    Select Ngó Sen to type Vietnamese or the Windows English keyboard (ENG) to type English. The installer
+    sets <kbd>Ctrl</kbd>+<kbd>Shift</kbd> as the Windows language shortcut and the uninstaller restores
+    the previous setting. You can also use <kbd>Win</kbd>+<kbd>Space</kbd> or click the
+    <code>V</code>/<code>E</code> icon next to the clock. See
+    <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary). The rest of this page covers Linux.
   </p>
 
   <p>
