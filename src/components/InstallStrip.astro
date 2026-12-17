@@ -1,14 +1,17 @@
 ---
-import { INSTALL_COMMAND } from '../data/site';
+import { INSTALL_COMMAND, WIN_RELEASES } from '../data/site';
 
 interface Props {
   lang?: 'vi' | 'en';
   // Inside a page sheet the strip is a block of the text column, not a full-width band.
   inset?: boolean;
   command?: string;
+  // The hero strip also offers the Windows edition, as a row of its own under the Linux command.
+  windows?: boolean;
 }
 
-const { lang = 'vi', inset = false, command = INSTALL_COMMAND } = Astro.props;
+const { lang = 'vi', inset = false, command = INSTALL_COMMAND, windows = false } = Astro.props;
+const winVersion = WIN_RELEASES[0].version;
 const text =
   lang === 'en'
     ? { label: 'Install command', copy: 'Copy', copied: 'Copied', manual: 'Selected. Press Ctrl+C.' }
@@ -17,10 +20,20 @@ const text =
 
 <div class:list={['strip', { inset }]} data-install data-copied={text.copied} data-manual={text.manual}>
   <div class="inner">
+    {windows && <span class="platform">Linux</span>}
     <code class="command" aria-label={text.label} tabindex="0">{command}</code>
     <button type="button" class="key key--ribbon">{text.copy}</button>
     <span class="note" role="status"></span>
   </div>
+  {
+    windows && (
+      <div class="inner inner--windows">
+        <span class="platform">Windows · version thử</span>
+        <span class="file">NgoSen-Setup-{winVersion}.exe · Windows 10 (1903 trở lên), Windows 11, x64</span>
+        <a class="key" href="/ngo-sen-cho-windows/cai-dat/">Cài trên Windows</a>
+      </div>
+    )
+  }
 </div>
 
 <style>
@@ -71,6 +84,28 @@ const text =
     flex: none;
     font-size: 1.05rem;
     padding-inline: 1.1em;
+  }
+
+  .platform {
+    flex: 0 0 11rem;
+    font-family: var(--font-legend);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--on-strip-muted);
+  }
+
+  .inner--windows {
+    padding-top: 0;
+  }
+
+  .file {
+    flex: 1 1 28rem;
+    min-width: 0;
+    font-family: var(--font-typed);
+    font-size: clamp(0.9rem, 0.75rem + 0.6vw, 1.1rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
   }
 
   .note {

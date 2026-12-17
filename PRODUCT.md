@@ -13,11 +13,12 @@ A custom domain is undecided; nothing may assume one.
 
 ## Users
 
-People who type Vietnamese on Linux desktops through fcitx5 and keep hitting broken input: letters
-eaten, tone marks landing on the wrong word, text duplicated in chat apps and browser address bars.
-Most are on KDE Plasma or GNOME, increasingly on Wayland. They arrive from a search, a forum thread
-or the upstream project, usually mid-frustration, and want three answers fast: what is this, will it
-work on my machine, how do I install it.
+People who type Vietnamese on Linux or Windows and keep hitting broken input: letters eaten, tone
+marks landing on the wrong word, text duplicated in chat apps and browser address bars. On Linux
+most are on KDE Plasma or GNOME, increasingly on Wayland, and use fcitx5 or IBus. On Windows they
+use Windows 10 or 11 and the Windows edition is a test release. They arrive from a search, a forum
+thread or the upstream project, usually mid-frustration, and want three answers fast: what is this,
+will it work on my machine, how do I install it.
 
 A second, smaller audience reads the blog: people who build or debug input methods and want to see
 how a problem was measured and fixed.
@@ -39,7 +40,7 @@ is, they have it installed and typing without opening the source repository.
 - Changes are measured before they are merged: predictions are written down first, then checked.
 - Since 0.5.0 there is no background server: the input method deletes old text with keys forwarded
   through fcitx5, or XTEST on X11, so nothing runs with special device permissions.
-- Tagline, from the README: "Bộ gõ tiếng Việt tối ưu cho Linux." The site no longer mentions how the
+- Tagline: "Bộ gõ tiếng Việt cho Linux và Windows." The site no longer mentions how the
   code is written (the maintainer asked to drop the vibecode wording on 2026-10-08).
 
 ## Operating Context

@@ -1,6 +1,6 @@
 ---
 import demoSteps from '../data/demo-steps.json';
-import { HIGHLIGHTS, REPO, TAGLINE } from '../data/site';
+import { SHARED_HIGHLIGHTS, TAGLINE } from '../data/site';
 import InstallStrip from './InstallStrip.astro';
 
 // Without scripting the sheet shows the first phrase fully typed.
@@ -8,22 +8,8 @@ const first = demoSteps[0];
 const firstKeys = first ? [...first.keys] : [];
 const firstText = first?.steps.at(-1) ?? '';
 
-// The hero shows a few highlights so the list stays about as tall as the sheet beside it;
-// /tinh-nang/ lists every feature. Titles must match HIGHLIGHTS, which mirrors the README.
-const HERO_HIGHLIGHTS = [
-  'Gõ thẳng, không gạch chân',
-  'Một chế độ cho hầu hết app',
-  'Sửa chữ gõ sai',
-  'Cứu chữ',
-  'Cứu dấu',
-  'Cứu dấu cả câu',
-  'Nhận ra tiếng Anh',
-];
-const shownHighlights = HERO_HIGHLIGHTS.map((title) => {
-  const item = HIGHLIGHTS.find((h) => h.title === title);
-  if (!item) throw new Error(`Hero highlight not in HIGHLIGHTS: ${title}`);
-  return item;
-});
+// The hero lists only what both platforms do; /tinh-nang/ lists every Linux feature.
+const shownHighlights = SHARED_HIGHLIGHTS;
 ---
 
 <section class="hero" aria-labelledby="ten">
@@ -58,7 +44,7 @@ const shownHighlights = HERO_HIGHLIGHTS.map((title) => {
     </div>
 
     <aside class="tested" aria-labelledby="diem-noi-bat">
-      <h2 id="diem-noi-bat">Ngó Sen trên Linux làm được gì</h2>
+      <h2 id="diem-noi-bat">Ngó Sen làm được gì</h2>
       <ul>
         {
           shownHighlights.map((item) => (
@@ -70,12 +56,9 @@ const shownHighlights = HERO_HIGHLIGHTS.map((title) => {
         }
       </ul>
       <p class="more">
-        <a href="/tinh-nang/">Xem mọi tính năng</a>, như gõ tắt, gợi ý emoji, Chuyển mã và Kiểm tra máy.
-        Gặp lỗi thì báo ở <a href={`${REPO}/issues`}>Issues</a>.
+        Các tính năng trên dùng được ở cả bản Linux và Ngó Sen cho Windows. Xem
+        <a href="/tinh-nang/">mọi tính năng bản Linux</a> hoặc <a href="/ngo-sen-cho-windows/">Ngó Sen cho Windows</a>.
         <a href="#may-nao">Distro nào đã test</a>
-      </p>
-      <p class="more">
-        Lệnh cài bên dưới dành cho Linux. Dùng Windows thì xem <a href="/ngo-sen-cho-windows/">Ngó Sen cho Windows</a>.
       </p>
     </aside>
 
@@ -94,7 +77,7 @@ const shownHighlights = HERO_HIGHLIGHTS.map((title) => {
       <button type="button" class="key toggle" data-demo-toggle hidden>Dừng</button>
     </div>
   </div>
-  <InstallStrip />
+  <InstallStrip windows />
 </section>
 
 <style>
