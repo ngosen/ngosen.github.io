@@ -86,6 +86,11 @@ const text =
     padding-inline: 1.1em;
   }
 
+  /* On the ink strip the focus ring is on-strip; the global strip rule uses ribbon-text. */
+  .key:focus-visible {
+    outline-color: var(--on-strip);
+  }
+
   .platform {
     flex: 0 0 11rem;
     font-family: var(--font-legend);

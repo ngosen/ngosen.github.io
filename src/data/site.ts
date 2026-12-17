@@ -3406,7 +3406,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
 export const SHARED_HIGHLIGHTS: { title: string; text: string }[] = [
   {
     title: 'Gõ thẳng, không gạch chân',
-    text: 'Ở nơi app cho phép, chữ hiện ngay khi gõ và được sửa ngay tại chỗ.',
+    text: 'Ở nơi app cho phép, chữ hiện ngay khi gõ và được sửa ngay tại chỗ. Trên Linux, đó là chế độ Gõ Sen.',
   }, // linux:89,271–272 win:25
   {
     title: 'Giữ từ tiếng Anh',
@@ -3414,19 +3414,19 @@ export const SHARED_HIGHLIGHTS: { title: string; text: string }[] = [
   }, // linux:91–92 win:60
   {
     title: 'Sửa chữ gõ sai',
-    text: 'Ở nhiều app, Ngó Sen sửa chữ gõ trượt phím, như xem phmi thành xem phim.',
+    text: 'Ngó Sen sửa chữ gõ trượt phím, như xem phmi thành xem phim.',
   }, // linux:156–162 win:63–66
   {
     title: 'Bỏ phím thừa',
-    text: 'Ở nơi Backspace lấy lại được chữ, bấm Space để bỏ phím thừa hoặc tách từ dính, như dduowjcd thành được và coongty thành công ty.',
+    text: 'Bấm Space để bỏ phím thừa hoặc tách từ dính, như dduowjcd thành được và coongty thành công ty.',
   }, // linux:95–96 win:61
   {
     title: 'Phím chốt chữ',
-    text: 'Bấm rồi thả Ctrl để giữ nguyên từ đang gõ như đang thấy.',
+    text: 'Bấm rồi thả Ctrl để chốt từ đang gõ.',
   }, // linux:133 win:58
   {
     title: 'Gõ tắt và chữ viết tắt khi chat',
-    text: 'Đặt chữ gõ tắt cho cụm từ hay dùng. Ở nhiều app, gõ ko hoặc dc rồi bấm Space sẽ ra không hoặc được.',
+    text: 'Đặt chữ gõ tắt cho cụm từ hay dùng. Gõ ko hoặc dc rồi bấm Space sẽ ra không hoặc được.',
   }, // linux:172–177,183–187 win:67–68
   {
     title: 'Chuyển mã',
