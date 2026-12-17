@@ -3438,7 +3438,7 @@ export const SHARED_HIGHLIGHTS: { title: string; text: string }[] = [
 // Mirrors the top of the README on main.
 export const SCOPE = {
   title: 'Linux (fcitx5, IBus) và Windows',
-  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và có các version thử cho Windows 10 (1903 trở lên) và Windows 11, đều là bản x64. Chọn bản nào là tuỳ máy và tuỳ thích.',
+  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và chạy trên Windows 10 (1903 trở lên) và Windows 11, đều là bản x64. Chọn bản nào là tuỳ máy và tuỳ thích.',
   ibusRepo: IBUS_REPO,
 };
 
@@ -3581,6 +3581,12 @@ export const WIN_PAGES = [
 
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
+  {
+    version: '1.0.1',
+    date: '17/12/2026',
+    summary:
+      'Version sửa lỗi cho Windows, tập trung vào việc chuyển bàn phím và biểu tượng ở khay hệ thống. Click biểu tượng V/E ở khay giờ chuyển qua lại giữa tiếng Việt và tiếng Anh cả trong Notepad trên Windows 11, và biểu tượng hiện V khi gõ tiếng Việt, E khi chuyển sang tiếng Anh. Trên Windows 11, Ngó Sen dùng một biểu tượng ở khay: click chuột trái để đổi tiếng, click chuột phải để mở menu. Khi đăng nhập, Ngó Sen bỏ bàn phím Vietnamese – US khỏi danh sách, trừ khi bạn đặt bàn phím đó làm mặc định.',
+  },
   {
     version: '1.0.0',
     date: '17/12/2026',

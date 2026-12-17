@@ -16,7 +16,7 @@ A custom domain is undecided; nothing may assume one.
 People who type Vietnamese on Linux or Windows and keep hitting broken input: letters eaten, tone
 marks landing on the wrong word, text duplicated in chat apps and browser address bars. On Linux
 most are on KDE Plasma or GNOME, increasingly on Wayland, and use fcitx5 or IBus. On Windows they
-use Windows 10 or 11 and the Windows edition is a test release. They arrive from a search, a forum
+use Windows 10 or 11. They arrive from a search, a forum
 thread or the upstream project, usually mid-frustration, and want three answers fast: what is this,
 will it work on my machine, how do I install it.
 
