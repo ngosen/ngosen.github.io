@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import InstallStrip from '../components/InstallStrip.astro';
 import InlineCode from '../components/InlineCode.astro';
 import TelexBoard from '../components/TelexBoard.astro';
-import { DISTRIBUTIONS, LEVELS, LEVELS_NOTE, RELEASE, REPO, SCOPE, type Level } from '../data/site';
+import { DISTRIBUTIONS, LEVELS, LEVELS_NOTE, RELEASE, REPO, SCOPE, WIN_RELEASES, WIN_REPO, type Level } from '../data/site';
 import { formatDay, getPosts } from '../lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
@@ -38,14 +38,26 @@ const app = {
   inLanguage: 'vi',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
 };
+const winApp = {
+  '@type': 'SoftwareApplication',
+  name: 'Ngó Sen cho Windows',
+  description: 'Bộ gõ tiếng Việt cho Windows, gõ qua Text Services Framework (TSF).',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows 10 version 1903 or later (x64), Windows 11 (x64)',
+  softwareVersion: WIN_RELEASES[0].version,
+  url: 'https://ngosen.github.io/ngo-sen-cho-windows/',
+  downloadUrl: `${WIN_REPO}/releases/download/v${WIN_RELEASES[0].version}/NgoSen-Setup-${WIN_RELEASES[0].version}.exe`,
+  license: 'https://spdx.org/licenses/GPL-3.0-only.html',
+  inLanguage: 'vi',
+};
 const jsonLd = {
-  '@graph': [{ '@type': 'WebSite', name: 'Ngó Sen', url: 'https://ngosen.github.io/', inLanguage: 'vi' }, app],
+  '@graph': [{ '@type': 'WebSite', name: 'Ngó Sen', url: 'https://ngosen.github.io/', inLanguage: 'vi' }, app, winApp],
 };
 ---
 
 <Base
-  title="Ngó Sen: bộ gõ tiếng Việt cho Linux"
-  description="Ngó Sen là bộ gõ tiếng Việt cho fcitx5 trên Linux, gõ như UniKey trên Windows. Chế độ Gõ Sen đưa chữ thẳng vào hầu hết app, không gạch chân."
+  title="Ngó Sen: bộ gõ tiếng Việt cho Linux và Windows"
+  description="Ngó Sen là bộ gõ tiếng Việt cho Linux (fcitx5, IBus) và Windows. Trên Linux, chế độ Gõ Sen đưa chữ thẳng vào hầu hết app, không gạch chân."
   wordmark={false}
   jsonLd={jsonLd}
 >
@@ -55,7 +67,7 @@ const jsonLd = {
     <div class="intro">
       <h2 id="scope-tieu-de">{SCOPE.title}</h2>
       <p>{SCOPE.text}</p>
-      <p><a href="/go-khong-gach-chan/">Cách người Việt gõ, và cách giúp.</a></p>
+      <p><a href="/ngo-sen-cho-windows/">Ngó Sen cho Windows</a> · <a href="/go-khong-gach-chan/">Cách người Việt gõ, và cách giúp.</a></p>
     </div>
     <div class="editions">
       <article class="sheet edition" aria-labelledby="ban-fcitx5">
@@ -74,13 +86,21 @@ const jsonLd = {
         </p>
         <a class="key" href="/ngo-sen-cho-gnome/">Xem bản IBus</a>
       </article>
+      <article class="sheet edition edition-wide" aria-labelledby="ban-windows">
+        <h3 id="ban-windows">Ngó Sen cho Windows</h3>
+        <p>
+          Gõ qua TSF có sẵn của Windows và dùng chung lõi gõ với bản Linux. Đây là các version thử cho Windows 10
+          (1903 trở lên) và Windows 11, đều là x64.
+        </p>
+        <a class="key" href="/ngo-sen-cho-windows/">Xem bản Windows</a>
+      </article>
     </div>
   </section>
 
   <section class="telex" aria-labelledby="telex-tieu-de">
     <div class="wrap">
       <div class="telex-head">
-        <h2 id="telex-tieu-de">Nên dùng chế độ nào</h2>
+        <h2 id="telex-tieu-de">Nên dùng chế độ nào trên Linux</h2>
         <p>
           Dùng <strong>Gõ Sen</strong> làm chế độ gõ chính: trong cửa sổ cài đặt Ngó Sen, trang “Gõ chữ”, chọn
           “Gõ Sen” ở hàng “Chế độ gõ”. Gõ Sen dùng được cho hầu hết app: gõ nhanh không mất chữ, gõ đúng trong
@@ -120,7 +140,7 @@ const jsonLd = {
 
   <section class="settings wrap" id="cua-so-cai-dat" aria-labelledby="cai-dat-tieu-de">
     <div class="intro">
-      <h2 id="cai-dat-tieu-de">Cửa sổ cài đặt</h2>
+      <h2 id="cai-dat-tieu-de">Cửa sổ cài đặt trên Linux</h2>
       <p>
         Cửa sổ cài đặt có hai bản, Qt và GTK. GNOME, Linux Mint (Cinnamon) và Xfce mở bản GTK,
         các desktop khác mở bản Qt. Cửa sổ dùng giao diện sáng, tối của máy trên KDE và GNOME; đổi gì lưu
@@ -245,7 +265,7 @@ const jsonLd = {
 
   <section class="install" id="cai" aria-labelledby="cai-tieu-de">
     <div class="wrap install-head">
-      <h2 id="cai-tieu-de">Cài bằng một dòng lệnh</h2>
+      <h2 id="cai-tieu-de">Cài trên Linux bằng một dòng lệnh</h2>
       <p>
         Lệnh này tìm gói build sẵn cho đúng distro của máy trong release mới nhất, hỏi lại rồi mới
         tải, so hash SHA-256 của file tải về, rồi cài bằng trình quản lý gói của máy. Cấu hình
@@ -754,7 +774,7 @@ const jsonLd = {
     margin-top: 0.8rem;
   }
 
-  /* The two editions side by side: same sheet, same key, neither ranked above the other. */
+  /* The two Linux editions side by side, Windows across the row below: same sheet, same key, none ranked above the others. */
   .editions {
     display: grid;
     gap: 1.25rem;
@@ -779,6 +799,10 @@ const jsonLd = {
   @media (min-width: 44rem) {
     .editions {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .edition-wide {
+      grid-column: 1 / -1;
     }
   }
 

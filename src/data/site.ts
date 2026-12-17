@@ -12,6 +12,8 @@ export const INSTALL_COMMAND =
 // The IBus edition lives in its own repository;
 // install.sh defaults to fcitx5 and can install IBus with --ibus.
 export const IBUS_REPO = 'https://github.com/ngosen/ibus-ngosen';
+// Ngó Sen for Windows; wingosen is only the repository name.
+export const WIN_REPO = 'https://github.com/ngosen/wingosen';
 export const UNINSTALL_COMMAND = `${INSTALL_COMMAND} -s -- --uninstall`;
 
 export interface Change {
@@ -3310,7 +3312,7 @@ export const DISTRIBUTIONS: Distribution[] = [
 ];
 
 // Mirrors the introduction and features in README.md in ngosen/ngosen.
-export const TAGLINE = 'Bộ gõ tiếng Việt cho Linux, gõ tự nhiên và mượt mà như UniKey trên Windows.';
+export const TAGLINE = 'Bộ gõ tiếng Việt cho Linux và Windows.';
 
 export const HIGHLIGHTS: { title: string; text: string }[] = [
   {
@@ -3402,8 +3404,8 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
 // Mirrors the opening paragraph of README.md; the IBus branch is linked on the home page.
 // Mirrors the top of the README on main.
 export const SCOPE = {
-  title: 'fcitx5 và IBus',
-  text: 'Ngó Sen có hai bản dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Chọn bản nào là tuỳ thích.',
+  title: 'Linux (fcitx5, IBus) và Windows',
+  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và có các version thử cho Windows 10 (1903 trở lên) và Windows 11, đều là bản x64. Chọn bản nào là tuỳ máy và tuỳ thích.',
   ibusRepo: IBUS_REPO,
 };
 
@@ -3535,6 +3537,23 @@ export const GNOME_PAGES = [
   { href: '/ngo-sen-cho-gnome/', label: 'Giới thiệu' },
   { href: '/ngo-sen-cho-gnome/cai-dat/', label: 'Cài và gỡ' },
   { href: '/ngo-sen-cho-gnome/ban-phat-hanh/', label: 'Các version' },
+];
+
+// The Windows edition's section; its facts come from README.md and the release notes of ngosen/wingosen.
+export const WIN_PAGES = [
+  { href: '/ngo-sen-cho-windows/', label: 'Giới thiệu' },
+  { href: '/ngo-sen-cho-windows/cai-dat/', label: 'Cài và gỡ' },
+  { href: '/ngo-sen-cho-windows/ban-phat-hanh/', label: 'Các version' },
+];
+
+// Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
+export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
+  {
+    version: '1.0.0',
+    date: '17/12/2026',
+    summary:
+      'Version 1.0.0 là version đầu tiên của Ngó Sen cho Windows, cho Windows 10 từ version 1903 và Windows 11 (đều là x64), gõ tiếng Việt qua Text Services Framework (TSF). Bộ gõ tự chọn cách sửa chữ theo app, có phím chốt chữ, khôi phục từ tiếng Anh, sửa chữ gõ sai và tuỳ chọn Đoán dấu. Version này có gõ tắt, tự bung chữ viết tắt khi chat, gõ theo bảng mã TCVN3 (ABC) hoặc VNI Windows và công cụ chuyển mã.',
+  },
 ];
 
 // The IBus edition's usage guide, in reading order; previous/next keys follow it.
@@ -3707,6 +3726,7 @@ export const NAV = [
   { href: '/cai-dat/', label: 'Cài đặt' },
   { href: '/huong-dan/', label: 'Hướng dẫn' },
   { href: '/ngo-sen-cho-gnome/', label: 'Bản IBus' },
+  { href: '/ngo-sen-cho-windows/', label: 'Windows' },
   { href: '/blog/', label: 'Blog' },
   { href: '/en/', label: 'English' },
 ];

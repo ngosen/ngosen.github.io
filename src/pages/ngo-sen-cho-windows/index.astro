@@ -1,0 +1,140 @@
+---
+import Page from '../../layouts/Page.astro';
+import InlineCode from '../../components/InlineCode.astro';
+import { WIN_PAGES, WIN_RELEASES, WIN_REPO } from '../../data/site';
+
+const latest = WIN_RELEASES[0];
+const toc = [
+  { id: 'gioi-thieu', label: 'Bộ gõ trên Windows' },
+  { id: 'go-chu', label: 'Gõ hằng ngày' },
+  { id: 'gioi-han', label: 'Giới hạn đã biết', level: 3 as const },
+  { id: 'cua-so', label: 'Cửa sổ cài đặt' },
+  { id: 'cai', label: 'Cài đặt' },
+  { id: 'version', label: 'Version mới nhất' },
+  { id: 'bao-loi', label: 'Báo lỗi' },
+];
+---
+
+<Page
+  title="Ngó Sen cho Windows"
+  description="Bộ gõ tiếng Việt qua TSF cho Windows 10 từ version 1903 và Windows 11 (x64). Có Telex, VNI, VIQR, sửa chữ gõ sai, gõ tắt và chuyển mã."
+  heading="Ngó Sen cho Windows"
+  toc={toc}
+  tocPages={WIN_PAGES.map((page) => ({ ...page, current: page.href === '/ngo-sen-cho-windows/' }))}
+>
+  <p slot="lede">
+    Đây là các version thử cho Windows 10 và 11 (64-bit).
+  </p>
+
+  <h2 id="gioi-thieu">Bộ gõ trên Windows</h2>
+  <p>
+    Ngó Sen cho Windows là bộ gõ tiếng Việt miễn phí, mã nguồn mở, dùng chung lõi gõ với Ngó Sen trên Linux.
+    Bộ gõ dùng Text Services Framework (TSF) có sẵn của Windows và chạy trên Windows 10 từ version 1903
+    hoặc Windows 11, đều là x64.
+  </p>
+  <p>
+    Ngó Sen tự chọn cách sửa chữ theo app. Trong Notepad, gõ <code>vieetj</code> thì <code>việt</code> hiện ngay
+    tại chỗ, không gạch chân. Telex là kiểu gõ mặc định. Bạn cũng có thể chọn VNI, VIQR, Telex + VNI,
+    Telex + VNI + VIQR hoặc bàn phím Microsoft.
+  </p>
+
+  <h2 id="go-chu">Gõ hằng ngày</h2>
+  <ul>
+    <li>
+      Ngó Sen luôn gõ tiếng Việt. Muốn gõ tiếng Anh, chuyển sang bàn phím tiếng Anh (ENG) của Windows.
+      Khi cài, Ngó Sen gán <kbd>Ctrl</kbd>+<kbd>Shift</kbd> làm phím đổi ngôn ngữ của Windows.
+      Bạn cũng có thể dùng <kbd>Win</kbd>+<kbd>Space</kbd> hoặc click biểu tượng <code>V</code>/<code>E</code>
+      cạnh đồng hồ. Biểu tượng hiện <code>V</code> khi gõ tiếng Việt và <code>E</code> khi gõ tiếng Anh.
+      Menu ở khay hệ thống hoặc thanh ngôn ngữ có “Kiểu gõ”, “Bảng mã”, “Gõ tắt” và “Cài đặt…”.
+    </li>
+    <li>
+      Bấm rồi thả riêng <kbd>Ctrl</kbd> để chốt từ đang gõ. Với Telex, gõ <code>d</code>, chốt chữ rồi gõ
+      thêm <code>d</code> thì ra <code>dd</code>.
+    </li>
+    <li>
+      <kbd>Space</kbd> hoặc dấu câu không dùng để tạo dấu trả từ tiếng Anh như <code>issue</code> về đúng chữ đã gõ.
+      Trong terminal, <kbd>Enter</kbd> cũng khôi phục từ tiếng Anh. Ở ô gõ mà <kbd>Backspace</kbd> có thể lấy lại chữ,
+      <kbd>Space</kbd> còn bỏ phím thừa trong <code>dduowjcd</code> để ra <code>được</code> và tách
+      <code>coongty</code> thành <code>công ty</code>. Bấm <kbd>Backspace</kbd> ngay sau <kbd>Space</kbd>
+      để lấy lại từ như trước khi bấm dấu cách.
+    </li>
+    <li>
+      Gõ tắt bung cụm chữ bằng <kbd>Space</kbd> hoặc dấu câu. <kbd>Enter</kbd> cũng bung gõ tắt ở nơi
+      sửa chữ tại chỗ hoặc dùng composition, nhưng không bung trong terminal, Notepad++ hay các app được
+      sửa qua cửa sổ của chúng. Gõ tắt không chạy trong ô tìm kiếm của Start và các app
+      chạy cách ly (app-container).
+    </li>
+    <li>
+      Chữ viết tắt khi chat bật sẵn. Các chữ như <code>ko</code> và <code>dc</code> tự bung khi bấm
+      <kbd>Space</kbd>, <kbd>Enter</kbd> hoặc dấu kết câu ở nơi <kbd>Backspace</kbd> có thể lấy lại chữ.
+      Terminal và Zalo giữ nguyên các chữ này. Bạn có thể chọn từng chữ muốn giữ nguyên trong trang “Gõ tắt”.
+    </li>
+    <li>
+      Trong menu “Bảng mã”, chọn TCVN3 (ABC) để gõ vào tài liệu dùng phông <code>.VnTime</code> hoặc
+      VNI Windows cho tài liệu dùng <code>VNI-Times</code>.
+    </li>
+    <li>
+      Trang “Chuyển mã” đổi đoạn chữ dán vào giữa Unicode và các bảng mã như TCVN3 (ABC), VNI Windows
+      hay VISCII. Phím tắt chuyển mã đoạn chữ đang chọn trong app được tắt sẵn.
+    </li>
+  </ul>
+
+  <h3 id="gioi-han">Giới hạn đã biết</h3>
+  <ul>
+    <li>
+      Với TCVN3 (ABC) hoặc VNI Windows, nếu click để quay lại một từ đã gõ rồi bấm phím thêm dấu,
+      phím đó sẽ ra chữ cái. Terminal trong VS Code dùng bảng mã đang chọn.
+    </li>
+    <li>Trong Telegram, nếu click ngay sau một từ rồi bấm phím thêm dấu, dấu sẽ không ghép vào từ đó.</li>
+    <li>Trong WPS, nếu bấm <kbd>Backspace</kbd> rồi bấm phím thêm dấu quá nhanh, dấu có thể rơi vào chữ cái khác.</li>
+  </ul>
+
+  <h2 id="cua-so">Cửa sổ cài đặt</h2>
+  <p>
+    Mở “Ngó Sen” từ menu Start hoặc click chuột phải vào biểu tượng cạnh đồng hồ rồi chọn “Cài đặt…”.
+    Thay đổi được lưu ngay và áp dụng cho các app đang chạy.
+  </p>
+  <ul>
+    <li>“Gõ chữ” có kiểu gõ, vị trí đặt dấu thanh, các tuỳ chọn khi gõ và ô gõ thử.</li>
+    <li>
+      “Đoán chữ” có “Sửa chữ gõ sai” bật sẵn, chẳng hạn <code>xem phmi</code> thành <code>xem phim</code>.
+      “Đoán dấu” tắt sẵn vì có thể đổi cả chữ bạn cố ý gõ không dấu, như <code>mac</code>. Khi bật,
+      <code>toi di hoc</code> có thể thành <code>toi đi học</code>. Bấm <kbd>Backspace</kbd> ngay sau dấu cách
+      để lấy lại chữ đã gõ. Ngó Sen có thể học từ chữ có dấu bạn gõ và lưu dữ liệu trên máy. Bấm “Quên hết”
+      để xoá dữ liệu đã học. Đoán chữ không chạy trong Word, PowerPoint, terminal (kể cả terminal trong VS Code),
+      Zalo, app Java và một số app khác.
+    </li>
+    <li>“Gõ tắt” có bảng gõ tắt để tìm, nhập và xuất file, cùng tuỳ chọn cho chữ viết tắt khi chat.</li>
+    <li>“Chuyển mã” còn có tuỳ chọn đổi chữ hoa/thường và bỏ dấu.</li>
+    <li>Trong “Phím”, bạn có thể đổi phím chốt chữ từ <kbd>Ctrl</kbd> sang <kbd>Shift</kbd> hoặc tắt phím này.</li>
+    <li>“Giao diện” cho chọn biểu tượng có màu hoặc chữ <code>V</code>/<code>E</code> đơn giản.</li>
+    <li>
+      “Kiểm tra máy” kiểm tra cài đặt, cảnh báo khi còn bàn phím tiếng Việt khác hoặc có chương trình
+      gõ tiếng Việt khác đang chạy, cho bật/tắt “Log” và sao chép báo cáo.
+    </li>
+    <li>“Giới thiệu” có version, trang web, nơi báo lỗi và ghi công.</li>
+  </ul>
+
+  <h2 id="cai">Cài đặt</h2>
+  <p>
+    Tải file cài và chạy từ tài khoản sẽ dùng để gõ. Xem <a href="/ngo-sen-cho-windows/cai-dat/">cách cài và gỡ</a>.
+  </p>
+
+  <h2 id="version">Version mới nhất</h2>
+  <p>
+    Version {latest.version}, ngày{' '}
+    <time datetime={latest.date.split('/').reverse().join('-')}>{latest.date}</time>.
+  </p>
+  <p><InlineCode text={latest.summary} /></p>
+  <p>
+    Xem <a href="/ngo-sen-cho-windows/ban-phat-hanh/">các version</a> hoặc
+    <a href={`${WIN_REPO}/releases/tag/v${latest.version}`}>tải trình cài đặt của version {latest.version}</a>.
+  </p>
+
+  <h2 id="bao-loi">Báo lỗi</h2>
+  <p>
+    Gửi các phím đã gõ và kết quả bạn thấy qua
+    <a href={`${WIN_REPO}/issues/new/choose`}>mẫu báo lỗi trên GitHub</a>.
+    Bạn có thể đính kèm báo cáo sao chép từ trang “Kiểm tra máy”.
+  </p>
+</Page>

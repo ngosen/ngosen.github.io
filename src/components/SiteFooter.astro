@@ -1,5 +1,5 @@
 ---
-import { FACEBOOK, REPO } from '../data/site';
+import { FACEBOOK, REPO, WIN_REPO } from '../data/site';
 
 const english = Astro.url.pathname.startsWith('/en/');
 ---
@@ -7,19 +7,22 @@ const english = Astro.url.pathname.startsWith('/en/');
 <footer class="site-footer" lang="vi">
   <div class="inner">
     <p class="origin">
-      Dựa trên mã của <a href="https://github.com/LotusInputMethod/fcitx5-lotus">fcitx5-lotus</a> và
+      Bản Linux dựa trên mã của <a href="https://github.com/LotusInputMethod/fcitx5-lotus">fcitx5-lotus</a> và
       <a href="https://github.com/thanhpy2009/VMK">VMK</a>. Giấy phép GPL-3.0-or-later.
       Lõi gõ là <a href="https://github.com/bamboo-vi/bamboo-core">bamboo-core</a> bản Rust của
       <a href="https://github.com/nguyen10t2">@nguyen10t2</a>, port từ
       <a href="https://github.com/BambooEngine/bamboo-core">bamboo-core</a> bản Go của
-      <a href="https://github.com/t1ld3x">@t1ld3x</a>, cả hai đều dùng giấy phép MIT.
+      <a href="https://github.com/t1ld3x">@t1ld3x</a>, cả hai đều dùng giấy phép MIT. Bản Windows dùng chung lõi gõ đó,
+      giấy phép GPL-3.0-only.
     </p>
     <ul>
       <li><a href={REPO}>Source code</a></li>
+      <li><a href={WIN_REPO}>Source bản Windows</a></li>
       <li><a href={`${REPO}/blob/main/CHANGELOG.md`}>Changelog</a></li>
       <li><a href="/ban-phat-hanh/">Các release</a></li>
       <li><a href="/go-khong-gach-chan/">Cách người Việt gõ</a></li>
-      <li><a href={`${REPO}/issues`}>Báo lỗi</a></li>
+      <li><a href={`${REPO}/issues`}>Báo lỗi bản Linux</a></li>
+      <li><a href={`${WIN_REPO}/issues/new/choose`}>Báo lỗi bản Windows</a></li>
       <li>
         <a href={`${REPO}/discussions`} lang={english ? 'en' : 'vi'}>
           {english ? 'Discussions (in Vietnamese)' : 'Thảo luận'}
