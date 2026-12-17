@@ -41,7 +41,9 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   and the ledes of `/cai-dat/` and `/huong-dan/` point to the section. No edition is presented as the better
   one, and the Windows pages do not compare Ngó Sen with other Windows input methods; stating that the
   installer removes other Vietnamese keyboards and that “Kiểm tra máy” warns about other running Vietnamese
-  input programs is fine. The usage guide pages describe the Linux fcitx5 edition.
+  input programs is fine. The SignPath credit line next to the download links is required by the SignPath
+  Foundation signing program; keep its English wording and do not say a setup file is signed unless its release
+  notes say so (maintainer-approved, 17 December 2026). The usage guide pages describe the Linux fcitx5 edition.
 - The site must not imply support or a team. The intro, highlights and the scope note (`SCOPE`) mirror
   the top of the README; the scope note's sentence on the GNOME edition comes from the top of its README. Do not mention vibecoding (dropped at the maintainer's request).
 - Wherever Gợi ý chữ (word suggestions) is introduced, say not to expect much from it, since typing on a
