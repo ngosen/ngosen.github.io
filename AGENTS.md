@@ -32,6 +32,16 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   point to the section. Neither edition is presented as the better one. install.sh installs the fcitx5
   edition by default and the IBus edition with --ibus (since 1.9.1); the install guide describes the
   edition choice, everything else on /cai-dat/ and /huong-dan/ describes the fcitx5 edition.
+- `/ngo-sen-cho-windows/` is the section for "Ngó Sen cho Windows" (repository `ngosen/wingosen`; never call
+  the product wingosen): an overview, an install page and a releases page, listed in `WIN_PAGES`
+  (`src/data/site.ts`) and reached from the "Windows" nav key. Its facts come only from `README.md` on `main` of
+  `ngosen/wingosen` and the notes of its published GitHub releases (maintainer-approved exception, 17 December
+  2026). `WIN_RELEASES` copies the summary of each release's notes; add one per release there, only after the
+  release is public. Say only what the README says about testing. The chooser on the home page, the scope note
+  and the ledes of `/cai-dat/` and `/huong-dan/` point to the section. No edition is presented as the better
+  one, and the Windows pages do not compare Ngó Sen with other Windows input methods; stating that the
+  installer removes other Vietnamese keyboards and that “Kiểm tra máy” warns about programs that hook the
+  keyboard is fine. The usage guide pages describe the Linux fcitx5 edition.
 - The site must not imply support or a team. The intro, highlights and the scope note (`SCOPE`) mirror
   the top of the README; the scope note's sentence on the GNOME edition comes from the top of its README. Do not mention vibecoding (dropped at the maintainer's request).
 - Wherever Gợi ý chữ (word suggestions) is introduced, say not to expect much from it, since typing on a
@@ -147,6 +157,10 @@ When a version is released, in this order:
 When the IBus edition (`ngosen/ibus-ngosen`) releases, once the release is public: add its entry at the
 top of `IBUS_RELEASES`, bring the `/ngo-sen-cho-gnome/` pages in line with its README, and if its settings
 window changed, check the GNOME guide pages that show it. Then build and ask for approval as above.
+
+When Ngó Sen cho Windows (`ngosen/wingosen`) releases, once the release is public: add its entry at the top
+of `WIN_RELEASES` from the release notes, bring the `/ngo-sen-cho-windows/` pages in line with its README, then
+build and ask for approval as above.
 
 ## Publishing
 

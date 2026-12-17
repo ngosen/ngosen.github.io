@@ -1,0 +1,109 @@
+---
+import Page from '../../layouts/Page.astro';
+import InlineCode from '../../components/InlineCode.astro';
+import { WIN_PAGES, WIN_RELEASES, WIN_REPO } from '../../data/site';
+
+const latest = WIN_RELEASES[0];
+const toc = [
+  { id: 'gioi-thieu', label: 'Bộ gõ trên Windows' },
+  { id: 'go-chu', label: 'Gõ hằng ngày' },
+  { id: 'cua-so', label: 'Cửa sổ cài đặt' },
+  { id: 'cai', label: 'Cài đặt' },
+  { id: 'version', label: 'Version mới nhất' },
+  { id: 'bao-loi', label: 'Báo lỗi' },
+];
+---
+
+<Page
+  title="Ngó Sen cho Windows"
+  description="Bộ gõ tiếng Việt qua TSF cho Windows 10 từ 1903 và Windows 11, đều là 64-bit. Có Telex, VNI, VIQR, Cứu chữ và gõ tắt."
+  heading="Ngó Sen cho Windows"
+  toc={toc}
+  tocPages={WIN_PAGES}
+>
+  <p slot="lede">
+    Đây là các version thử của Ngó Sen cho Windows 10 và 11 (64-bit).
+  </p>
+
+  <h2 id="gioi-thieu">Bộ gõ trên Windows</h2>
+  <p>
+    Ngó Sen dùng chung lõi gõ với bản Linux và gõ qua Text Services Framework (TSF), hệ thống bộ gõ có sẵn
+    của Windows. Bộ gõ cần Windows 10 từ version 1903 hoặc Windows 11, đều là 64-bit. Kiểu gõ có Telex,
+    VNI, VIQR và bàn phím Microsoft.
+  </p>
+  <p>
+    Ở nơi app cho phép, chữ hiện và sửa ngay tại chỗ, không gạch chân. Ở các app khác, Ngó Sen tự chọn cách sửa chữ.
+  </p>
+
+  <h2 id="go-chu">Gõ hằng ngày</h2>
+  <ul>
+    <li>
+      Bấm rồi thả <kbd>Ctrl</kbd>+<kbd>Shift</kbd> để chuyển Anh/Việt, hoặc click biểu tượng
+      “V” / “E” trên thanh tác vụ. Có thể đổi hoặc tắt phím chuyển ở trang “Phím”.
+    </li>
+    <li>
+      Cứu chữ đổi <code>tieengs vieetj</code> thành <code>tiếng việt</code> khi bấm phím chuyển sang tiếng Việt.
+      Bấm <kbd>Esc</kbd> trong 5 giây để lấy lại chữ cũ. Ngó Sen phải đọc lại được đoạn vừa gõ, mọi từ phải
+      nhận dấu và đoạn đó không được có từ tiếng Anh thông dụng. Click chuột hoặc bấm phím tắt, phím mũi tên
+      hay <kbd>Enter</kbd> sẽ ngắt đoạn có thể cứu. Cứu chữ không chạy trong terminal, trình soạn code, Zalo,
+      app Java, ô mật khẩu, ô số hay thanh địa chỉ. VIQR và thao tác chuyển bằng biểu tượng cũng bỏ qua Cứu chữ.
+    </li>
+    <li>
+      <kbd>Space</kbd> hoặc dấu câu kết thúc từ và trả từ tiếng Anh như <code>issue</code> về đúng chữ đã gõ.
+      Trong terminal, <kbd>Enter</kbd> cũng làm vậy. Ở nơi lấy lại được chữ bằng <kbd>Backspace</kbd>,
+      <kbd>Space</kbd> còn bỏ phím thừa (<code>dduowjcd</code> thành <code>được</code>) và tách từ dính
+      (<code>coongty</code> thành <code>công ty</code>). Bấm <kbd>Backspace</kbd> ngay sau đó để hoàn tác.
+    </li>
+    <li>
+      Gõ tắt bung cụm chữ bằng <kbd>Space</kbd> hoặc dấu câu. <kbd>Enter</kbd> chỉ bung gõ tắt ở nơi sửa chữ
+      tại chỗ hoặc dùng composition. Ô tìm kiếm Start và các app chạy trong app-container có thể không đọc
+      được bảng gõ tắt.
+    </li>
+    <li>
+      Chữ viết tắt khi chat như <code>ko</code> và <code>dc</code> tự bung khi bấm <kbd>Space</kbd>, <kbd>Enter</kbd> hoặc
+      dấu kết câu, ở nơi lấy lại được chữ bằng <kbd>Backspace</kbd>, nên không bung trong terminal hay Zalo.
+      Có thể chọn từng chữ muốn giữ nguyên trong trang “Gõ tắt”.
+    </li>
+    <li>
+      Chuyển mã đổi đoạn chữ dán vào từ TCVN3, VNI Windows và các bảng mã khác, mặc định sang Unicode.
+      Phím tắt đổi đoạn chữ đang chọn trong app được tắt sẵn.
+    </li>
+  </ul>
+
+  <h2 id="cua-so">Cửa sổ cài đặt</h2>
+  <p>
+    Mở “Ngó Sen” trong Start menu hoặc chọn “Cài đặt…” trong menu của biểu tượng trên thanh tác vụ.
+    Thay đổi được lưu ngay và áp dụng cho các app đang chạy.
+  </p>
+  <ul>
+    <li>“Gõ chữ” có kiểu gõ, vị trí đặt dấu thanh, các tuỳ chọn khi gõ và ô gõ thử.</li>
+    <li>“Gõ tắt” có bảng gõ tắt để tìm, nhập và xuất file, cùng tuỳ chọn cho chữ viết tắt khi chat.</li>
+    <li>“Chuyển mã” có thêm tuỳ chọn đổi chữ hoa/thường và bỏ dấu.</li>
+    <li>“Phím” có phím chốt chữ và phím chuyển Anh/Việt.</li>
+    <li>“Giao diện” cho chọn biểu tượng có màu hoặc chữ “V” / “E” đơn giản.</li>
+    <li>“Kiểm tra máy” kiểm tra cài đặt, có cảnh báo, công tắc “Log” và báo cáo có thể sao chép.</li>
+    <li>“Giới thiệu” có version, trang web, nơi báo lỗi và ghi công.</li>
+  </ul>
+
+  <h2 id="cai">Cài đặt</h2>
+  <p>
+    Tải file cài và chạy từ tài khoản sẽ dùng để gõ. Xem <a href="/ngo-sen-cho-windows/cai-dat/">cách cài và gỡ</a>.
+  </p>
+
+  <h2 id="version">Version mới nhất</h2>
+  <p>
+    Version {latest.version}, ngày{' '}
+    <time datetime={latest.date.split('/').reverse().join('-')}>{latest.date}</time>.
+  </p>
+  <p><InlineCode text={latest.summary} /></p>
+  <p>
+    Xem <a href="/ngo-sen-cho-windows/ban-phat-hanh/">các version</a> hoặc
+    <a href={`${WIN_REPO}/releases/latest`}>tải trình cài đặt của release mới nhất</a>.
+  </p>
+
+  <h2 id="bao-loi">Báo lỗi</h2>
+  <p>
+    Báo lỗi ở <a href={`${WIN_REPO}/issues`}>Issues của <code>ngosen/wingosen</code></a>.
+    Có thể sao chép báo cáo từ trang “Kiểm tra máy”.
+  </p>
+</Page>

@@ -1,0 +1,68 @@
+---
+import Page from '../../layouts/Page.astro';
+import InlineCode from '../../components/InlineCode.astro';
+import { WIN_PAGES, WIN_RELEASES, WIN_REPO } from '../../data/site';
+
+const download = (version: string) => `${WIN_REPO}/releases/tag/v${version}`;
+---
+
+<Page
+  title="Các version của Ngó Sen cho Windows"
+  description="Các version của Ngó Sen cho Windows: ngày phát hành, thay đổi chính và link tải trình cài đặt."
+  heading="Các version của Ngó Sen cho Windows"
+  toc={WIN_RELEASES.map((release) => ({ id: `ban-${release.version}`, label: release.version }))}
+  tocPages={WIN_PAGES}
+>
+  <p slot="lede">
+    Mỗi version ghi phần tóm tắt trong ghi chú phát hành của nó ở
+    <a href={`${WIN_REPO}/releases`}>trang Releases</a> của <code>ngosen/wingosen</code>.
+  </p>
+
+  {
+    WIN_RELEASES.map((release, index) => (
+      <section class="release" aria-labelledby={`ban-${release.version}`}>
+        <h2 id={`ban-${release.version}`}>
+          {release.version}
+          {index === 0 && <span class="latest">Mới nhất</span>}
+        </h2>
+        <p class="meta">
+          <time datetime={release.date.split('/').reverse().join('-')}>{release.date}</time> ·{' '}
+          <a href={download(release.version)}>Tải trình cài đặt</a>
+        </p>
+        <p>
+          <InlineCode text={release.summary} />
+        </p>
+      </section>
+    ))
+  }
+</Page>
+
+<style>
+  .release + .release {
+    margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.9rem;
+  }
+
+  .latest {
+    font-family: var(--font-legend);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    word-spacing: normal;
+    text-transform: uppercase;
+    padding: 0.1em 0.55em 0.05em;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+  }
+
+  .meta {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+</style>

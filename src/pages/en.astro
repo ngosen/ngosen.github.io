@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { ARM_TESTER, DISTRIBUTIONS, INSTALL_COMMAND, RELEASE, REPO, type Level } from '../data/site';
+import { ARM_TESTER, DISTRIBUTIONS, INSTALL_COMMAND, RELEASE, REPO, WIN_REPO, type Level } from '../data/site';
 
 const reloadConfig =
   'dbus-send --session --type=method_call --dest=org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1.ReloadAddonConfig string:ngosen';
@@ -13,8 +13,8 @@ const levels: Record<Level, string> = {
 ---
 
 <Page
-  title="Ngó Sen: a Vietnamese input method for Linux"
-  description="Ngó Sen is a Vietnamese input method for fcitx5 on Linux. One-line install, and an honest list of where it has been tested."
+  title="Ngó Sen: a Vietnamese input method for Linux and Windows"
+  description="Ngó Sen is a Vietnamese input method for Linux (fcitx5, IBus) and for Windows through Text Services Framework (TSF)."
   heading="Ngó Sen"
   lang="en"
 >
@@ -23,6 +23,16 @@ const levels: Record<Level, string> = {
     directly into the app without underlining and replaces text before the cursor to apply tone
     marks, like UniKey, the input method many Vietnamese users know from Windows. Address-bar and
     search suggestions update with each key.
+  </p>
+
+  <p>
+    Ngó Sen for Windows shares the typing core and types through Text Services Framework (TSF), the
+    input-method system built into Windows. These are test releases for 64-bit Windows 10 (version 1903 or
+    later) and Windows 11. Download <code>NgoSen-Setup-&lt;version&gt;.exe</code> from the
+    <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and run it from the account you will type in,
+    without administrator rights; Windows asks for permission to install the machine-wide part. Press and
+    release <kbd>Ctrl</kbd>+<kbd>Shift</kbd> to switch between English and Vietnamese. See
+    <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary).
   </p>
 
   <p>
