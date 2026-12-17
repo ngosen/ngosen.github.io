@@ -13,7 +13,7 @@ Bấm rồi thả `Ctrl+Shift` để chuyển giữa tiếng Anh và tiếng Vi�
 
 Nếu quên bật tiếng Việt và gõ `tieengs vieetj`, bấm phím chuyển sang tiếng Việt thì Cứu chữ đổi đoạn đó thành `tiếng việt`. Ngó Sen chỉ đổi khi mọi từ đều nhận dấu và cả đoạn không có từ tiếng Anh thông dụng. Gõ `check this` thì chữ giữ nguyên. Nếu muốn lấy lại đoạn vừa gõ, bấm `Esc` trong vòng 5 giây.
 
-Cứu chữ cần đọc lại được chữ trong ô đang gõ, như trong Notepad hoặc ô nhập văn bản trên trang web. Đoạn vừa gõ chỉ được giữ đến lúc bạn click chuột, bấm phím tắt, phím mũi tên hoặc `Enter`. Cứu chữ không chạy trong terminal, VS Code, Zalo, ô mật khẩu, ô số hay thanh địa chỉ. Tính năng này cũng không chạy với VIQR hoặc khi bạn chuyển sang tiếng Việt bằng biểu tượng trên thanh tác vụ.
+Cứu chữ cần đọc lại được chữ trong ô đang gõ, như trong Notepad hoặc ô nhập văn bản trên trang web. Đoạn vừa gõ chỉ được giữ đến lúc bạn click chuột, bấm phím tắt, phím mũi tên hoặc `Enter`. Cứu chữ không chạy trong terminal, trình soạn code như VS Code hay Notepad++, Zalo, app Java, ô mật khẩu, ô số hay thanh địa chỉ. Tính năng này cũng không chạy với VIQR hoặc khi bạn chuyển sang tiếng Việt bằng biểu tượng trên thanh tác vụ.
 
 ## Giữ từ tiếng Anh và sửa chữ khi bấm Space
 
@@ -27,7 +27,7 @@ Nếu có đoạn văn dùng `TCVN3` hoặc `VNI Windows`, bạn có thể dán 
 
 ## Cài đặt
 
-Tải file `NgoSen-Setup-1.0.0.exe` từ [release v1.0.0 trên GitHub](https://github.com/ngosen/wingosen/releases/tag/v1.0.0). Chạy file từ chính tài khoản bạn dùng để gõ, không cần mở bằng quyền quản trị viên (Windows có thể hỏi quyền khi cài phần dùng chung cho máy). Nếu máy chưa từng có tiếng Việt trong danh sách ngôn ngữ, hãy khởi động lại Windows một lần sau khi cài. Xem thêm [hướng dẫn cài đặt Ngó Sen cho Windows](/ngo-sen-cho-windows/cai-dat/).
+Tải file `NgoSen-Setup-1.0.0.exe` từ [release v1.0.0 trên GitHub](https://github.com/ngosen/wingosen/releases/tag/v1.0.0). Chạy file từ chính tài khoản bạn dùng để gõ, không cần mở bằng quyền quản trị viên (Windows có thể hỏi quyền khi cài phần dùng chung cho máy). Nếu máy chưa có tiếng Việt trong danh sách ngôn ngữ, hãy khởi động lại Windows, hoặc đăng xuất rồi đăng nhập lại, một lần sau khi cài. Xem thêm [hướng dẫn cài đặt Ngó Sen cho Windows](/ngo-sen-cho-windows/cai-dat/).
 
 ## Báo lỗi
 

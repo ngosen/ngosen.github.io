@@ -1,8 +1,9 @@
 # Ngó Sen website
 
 Source of the website for [Ngó Sen](https://github.com/ngosen/ngosen), a Vietnamese input method for
-Linux that comes in two editions: one for fcitx5 and one for IBus
-([ibus-ngosen](https://github.com/ngosen/ibus-ngosen)). It is a static [Astro](https://astro.build)
+Linux that comes in two editions, one for fcitx5 and one for IBus
+([ibus-ngosen](https://github.com/ngosen/ibus-ngosen)), and for Windows
+([wingosen](https://github.com/ngosen/wingosen)). It is a static [Astro](https://astro.build)
 site served by GitHub Pages at `ngosen.github.io`.
 
 `AGENTS.md` holds the rules for changing the site (where each fact comes from, wording, what to update

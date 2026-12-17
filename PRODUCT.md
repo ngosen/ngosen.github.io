@@ -24,7 +24,7 @@ how a problem was measured and fixed.
 
 ## Product Purpose
 
-Ngó Sen is a Vietnamese input method for fcitx5. The website is its
+Ngó Sen is a Vietnamese input method for fcitx5 and IBus on Linux, with a separate edition for Windows. The website is its
 public home: it explains what the project is, tells visitors honestly which systems it has been used
 on, gets them installed with one command, and publishes write-ups of what was measured and changed.
 

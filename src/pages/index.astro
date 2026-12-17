@@ -43,13 +43,12 @@ const winApp = {
   name: 'Ngó Sen cho Windows',
   description: 'Bộ gõ tiếng Việt cho Windows, gõ qua Text Services Framework (TSF).',
   applicationCategory: 'UtilitiesApplication',
-  operatingSystem: 'Windows 10, Windows 11',
+  operatingSystem: 'Windows 10 (64-bit), Windows 11 (64-bit)',
   softwareVersion: WIN_RELEASES[0].version,
   url: 'https://ngosen.github.io/ngo-sen-cho-windows/',
-  downloadUrl: `${WIN_REPO}/releases/latest`,
+  downloadUrl: `${WIN_REPO}/releases/download/v${WIN_RELEASES[0].version}/NgoSen-Setup-${WIN_RELEASES[0].version}.exe`,
   license: 'https://spdx.org/licenses/GPL-3.0-only.html',
   inLanguage: 'vi',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
 };
 const jsonLd = {
   '@graph': [{ '@type': 'WebSite', name: 'Ngó Sen', url: 'https://ngosen.github.io/', inLanguage: 'vi' }, app, winApp],

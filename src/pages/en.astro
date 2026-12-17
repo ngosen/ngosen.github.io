@@ -19,7 +19,8 @@ const levels: Record<Level, string> = {
   lang="en"
 >
   <p slot="lede">
-    Ngó Sen is a Vietnamese input method for fcitx5 on Linux. Its main mode, Gõ Sen, writes letters
+    Ngó Sen is a Vietnamese input method for Linux and Windows. On Linux it runs on fcitx5 or IBus; its main
+    mode, Gõ Sen, writes letters
     directly into the app without underlining and replaces text before the cursor to apply tone
     marks, like UniKey, the input method many Vietnamese users know from Windows. Address-bar and
     search suggestions update with each key.
@@ -32,7 +33,8 @@ const levels: Record<Level, string> = {
     <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and run it from the account you will type in,
     without administrator rights; Windows asks for permission to install the machine-wide part. Press and
     release <kbd>Ctrl</kbd>+<kbd>Shift</kbd> to switch between English and Vietnamese. See
-    <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary).
+    <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary). The rest of this page is about
+    the Linux edition.
   </p>
 
   <p>
@@ -822,7 +824,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     work but have not been tested closely.
   </p>
   <p>
-    Ngó Sen has two editions. The fcitx5 edition runs on GNOME, KDE Plasma, Xfce, Sway, Hyprland
+    On Linux, Ngó Sen has two editions. The fcitx5 edition runs on GNOME, KDE Plasma, Xfce, Sway, Hyprland
     and niri, and is light on RAM. The <a href="https://github.com/ngosen/ibus-ngosen">IBus edition</a>
     runs on GNOME’s built-in IBus, and on Cinnamon, Xfce and KDE Plasma set up with IBus. They share
     a typing core and almost all features. Two differences concern Cứu dấu and Chuyển mã. Cứu dấu

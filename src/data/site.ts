@@ -3405,7 +3405,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
 // Mirrors the top of the README on main.
 export const SCOPE = {
   title: 'Linux (fcitx5, IBus) và Windows',
-  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và chạy trên Windows 10 (1903 trở lên) và Windows 11 bản 64-bit. Chọn bản nào là tuỳ máy và tuỳ thích.',
+  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và có các version thử cho Windows 10 (1903 trở lên) và Windows 11, đều là bản 64-bit. Chọn bản nào là tuỳ máy và tuỳ thích.',
   ibusRepo: IBUS_REPO,
 };
 

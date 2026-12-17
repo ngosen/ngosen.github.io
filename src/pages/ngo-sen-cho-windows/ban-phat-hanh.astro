@@ -11,10 +11,10 @@ const download = (version: string) => `${WIN_REPO}/releases/tag/v${version}`;
   description="Các version của Ngó Sen cho Windows: ngày phát hành, thay đổi chính và link tải trình cài đặt."
   heading="Các version của Ngó Sen cho Windows"
   toc={WIN_RELEASES.map((release) => ({ id: `ban-${release.version}`, label: release.version }))}
-  tocPages={WIN_PAGES}
+  tocPages={WIN_PAGES.map((page) => ({ ...page, current: page.href === '/ngo-sen-cho-windows/ban-phat-hanh/' }))}
 >
   <p slot="lede">
-    Mỗi version ghi phần tóm tắt trong ghi chú phát hành của nó ở
+    Mỗi version có tóm tắt thay đổi chính. Ghi chú đầy đủ nằm ở
     <a href={`${WIN_REPO}/releases`}>trang Releases</a> của <code>ngosen/wingosen</code>.
   </p>
 

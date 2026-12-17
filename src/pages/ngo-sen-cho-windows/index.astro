@@ -19,7 +19,7 @@ const toc = [
   description="Bộ gõ tiếng Việt qua TSF cho Windows 10 từ 1903 và Windows 11, đều là 64-bit. Có Telex, VNI, VIQR, Cứu chữ và gõ tắt."
   heading="Ngó Sen cho Windows"
   toc={toc}
-  tocPages={WIN_PAGES}
+  tocPages={WIN_PAGES.map((page) => ({ ...page, current: page.href === '/ngo-sen-cho-windows/' }))}
 >
   <p slot="lede">
     Đây là các version thử của Ngó Sen cho Windows 10 và 11 (64-bit).
@@ -49,15 +49,15 @@ const toc = [
       app Java, ô mật khẩu, ô số hay thanh địa chỉ. VIQR và thao tác chuyển bằng biểu tượng cũng bỏ qua Cứu chữ.
     </li>
     <li>
-      <kbd>Space</kbd> hoặc dấu câu kết thúc từ và trả từ tiếng Anh như <code>issue</code> về đúng chữ đã gõ.
+      <kbd>Space</kbd> hoặc dấu câu không tạo dấu kết thúc từ và trả từ tiếng Anh như <code>issue</code> về đúng chữ đã gõ.
       Trong terminal, <kbd>Enter</kbd> cũng làm vậy. Ở nơi lấy lại được chữ bằng <kbd>Backspace</kbd>,
       <kbd>Space</kbd> còn bỏ phím thừa (<code>dduowjcd</code> thành <code>được</code>) và tách từ dính
       (<code>coongty</code> thành <code>công ty</code>). Bấm <kbd>Backspace</kbd> ngay sau đó để hoàn tác.
     </li>
     <li>
       Gõ tắt bung cụm chữ bằng <kbd>Space</kbd> hoặc dấu câu. <kbd>Enter</kbd> chỉ bung gõ tắt ở nơi sửa chữ
-      tại chỗ hoặc dùng composition. Ô tìm kiếm Start và các app chạy trong app-container có thể không đọc
-      được bảng gõ tắt.
+      tại chỗ hoặc dùng composition. Gõ tắt không bung trong ô tìm kiếm của Start và các app
+      chạy trong app-container.
     </li>
     <li>
       Chữ viết tắt khi chat như <code>ko</code> và <code>dc</code> tự bung khi bấm <kbd>Space</kbd>, <kbd>Enter</kbd> hoặc
@@ -98,7 +98,7 @@ const toc = [
   <p><InlineCode text={latest.summary} /></p>
   <p>
     Xem <a href="/ngo-sen-cho-windows/ban-phat-hanh/">các version</a> hoặc
-    <a href={`${WIN_REPO}/releases/latest`}>tải trình cài đặt của release mới nhất</a>.
+    <a href={`${WIN_REPO}/releases/tag/v${latest.version}`}>tải trình cài đặt của version {latest.version}</a>.
   </p>
 
   <h2 id="bao-loi">Báo lỗi</h2>

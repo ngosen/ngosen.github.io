@@ -17,15 +17,16 @@ const toc = [
   description="Tải và chạy trình cài Ngó Sen cho Windows, xem những gì trình cài đặt thay đổi, cách chuyển Anh/Việt và cách gỡ."
   heading="Cài và gỡ Ngó Sen cho Windows"
   toc={toc}
-  tocPages={WIN_PAGES}
+  tocPages={WIN_PAGES.map((page) => ({ ...page, current: page.href === '/ngo-sen-cho-windows/cai-dat/' }))}
 >
   <p slot="lede">
-    Trình cài đặt cần Windows 10 từ version 1903 hoặc Windows 11, đều là 64-bit.
+    Trình cài đặt cần Windows 10 hoặc Windows 11 bản 64-bit. Cửa sổ cài đặt dùng .NET Framework 4.8, có sẵn từ
+    Windows 10 version 1903, nên không cần cài thêm gì.
   </p>
 
   <h2 id="tai">Tải và chạy file cài</h2>
   <p>
-    Tải <code>{installer}</code> từ <a href={`${WIN_REPO}/releases/latest`}>trang release mới nhất</a> và chạy
+    Tải <code>{installer}</code> từ <a href={`${WIN_REPO}/releases/tag/v${WIN_RELEASES[0].version}`}>trang release {WIN_RELEASES[0].version}</a> và chạy
     từ chính tài khoản sẽ dùng để gõ. Không cần chạy file với quyền quản trị viên. Windows hỏi quyền khi cài
     phần dùng chung cho máy. Nếu nhập mật khẩu của một tài khoản quản trị khác ở hộp thoại đó, Ngó Sen vẫn được
     thêm vào tài khoản của bạn.
@@ -69,13 +70,14 @@ const toc = [
     Dùng <kbd>Win</kbd>+<kbd>Space</kbd> để chọn Ngó Sen. Bấm rồi thả <kbd>Ctrl</kbd>+<kbd>Shift</kbd>
     hoặc click biểu tượng “V” / “E” trên thanh tác vụ để chuyển Anh/Việt. Muốn đổi sang
     <kbd>Alt</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Space</kbd> hoặc tắt phím chuyển, mở “Ngó Sen”
-    trong Start menu và vào trang “Phím”.
+    trong Start menu và vào trang “Phím”. App đang mở phía trước sẽ không
+    còn nhận phím đã chọn làm phím chuyển.
   </p>
 
   <h2 id="tai-khoan">Tài khoản khác trên cùng máy</h2>
   <p>
-    Mỗi tài khoản cài phần của mình: đăng nhập vào tài khoản đó rồi chạy lại trình cài đặt. Nếu máy đã có
-    cùng bản build, lần cài này không hỏi quyền quản trị viên.
+    Phần của tài khoản chỉ thêm Ngó Sen cho tài khoản đang chạy trình cài đặt. Tài khoản khác trên cùng máy
+    đăng nhập vào tài khoản đó rồi chạy trình cài đặt một lần nữa.
   </p>
 
   <h2 id="go">Gỡ cài đặt</h2>
