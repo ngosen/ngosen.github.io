@@ -33,6 +33,9 @@ const toc = [
 
   <h2 id="them">Thêm một gõ tắt</h2>
   <p>Vào “Cài đặt Ngó Sen › Gõ tắt &amp; Từ điển › Gõ tắt”.</p>
+  <p>
+    Nếu “Tự viết hoa” trong menu khay đang bật, bỏ chọn mục này trước khi điền hai ô. Thêm xong thì bật lại.
+  </p>
   <ol class="steps">
     <li>Click vào ô “Từ viết tắt (ví dụ: kg)” rồi gõ <code>kg</code>.</li>
     <li>
@@ -48,8 +51,13 @@ const toc = [
     width={560}
     height={125}
     alt="Ô Từ viết tắt có kg, ô Từ đầy đủ có khô gà và nút Thêm đã sáng."
-    caption="Hai ô thêm gõ tắt trong cửa sổ GTK đã điền “kg” và “khô gà”, chưa click “Thêm”. Linux Mint 22.1 Cinnamon, version 1.16.0-1."
+    caption="Hai ô thêm gõ tắt trong cửa sổ GTK đã điền “kg” và “khô gà”, chưa click “Thêm”; “Tự viết hoa” đang tắt. Linux Mint 22.1 Cinnamon, version 1.18.0-1."
   />
+
+  <p>
+    Ở version 1.18.0-1, nếu để “Tự viết hoa” bật lúc thêm, Ngó Sen lưu <code>Kg</code> và <code>Khô gà</code>,
+    nên gõ <code>kg</code> giữa câu cũng ra <code>Khô gà</code>.
+  </p>
 
   <h2 id="chu-hoa">Chữ hoa</h2>
   <p>
@@ -96,8 +104,8 @@ const toc = [
     </li>
   </ol>
   <p>
-    Bảng bên dưới có ô “Tìm từ gõ tắt...”, dòng đếm như “3 của bạn · 47 có sẵn” và các nút lọc “Tất cả”,
-    “Của bạn”, “Có sẵn” và “Đang tắt”. Từ version 1.18.0-1 có 51 chữ có sẵn. Trong ảnh, dòng <code>kg</code> hiện “khô gà · Của bạn” và dòng
+    Bảng bên dưới có ô “Tìm từ gõ tắt...”, dòng đếm như “3 của bạn · 51 có sẵn” và các nút lọc “Tất cả”,
+    “Của bạn”, “Có sẵn” và “Đang tắt”. Trong ảnh, dòng <code>kg</code> hiện “khô gà · Của bạn” và dòng
     <code>ae</code> hiện “anh em · Có sẵn” kèm công tắc. Cửa sổ Qt bày bảng thành cột “Bung” và “Nguồn”, và chọn
     bộ lọc ở “Hiện:”.
   </p>
@@ -106,7 +114,7 @@ const toc = [
     width={560}
     height={477}
     alt="Hàng Mang gõ tắt sang hoặc đem đi, thông báo giữ nghĩa của kg và nút Dùng nghĩa trong tệp. Bảng bên dưới có các dòng kg, blackpink, ip và ae."
-    caption="Bảng gõ tắt ngay sau khi click “Thêm…” và chọn ukmacro.txt. Linux Mint 22.1 Cinnamon, version 1.16.0-1."
+    caption="Bảng gõ tắt ngay sau khi click “Thêm…” và chọn ukmacro.txt. Linux Mint 22.1 Cinnamon, version 1.18.0-1."
   />
 
   <h2 id="chat">Chữ viết tắt khi chat</h2>
