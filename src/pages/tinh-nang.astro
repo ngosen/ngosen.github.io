@@ -474,11 +474,23 @@ const toc = [
   <h3>Ký hiệu LaTeX theo app</h3>
   <p>
     Ký hiệu LaTeX tắt sẵn để giữ nguyên chữ gõ trong app viết mã LaTeX. Bấm <kbd>`</kbd> rồi <kbd>l</kbd> để bật
-    cho app đang dùng. Với bảng mã Unicode, gõ một lệnh LaTeX ở đầu chữ rồi bấm <kbd>Space</kbd>, hoặc đặt lệnh giữa hai dấu
-    <code>$</code>: <code>\alpha</code> rồi <kbd>Space</kbd> ra <code>α</code>, <code>$\leq$</code> ra <code>≤</code>,
+    cho app đang dùng. Với bảng mã Unicode, trong ô mà Ngó Sen đọc được chữ, gõ một lệnh LaTeX ở đầu chữ rồi bấm
+    <kbd>Space</kbd>, hoặc đặt lệnh giữa hai dấu <code>$</code>. Gõ <code>\alpha</code> rồi <kbd>Space</kbd> ra <code>α</code>,
+    <code>$\leq$</code> ra <code>≤</code>,
     <code>\mathcal&#123;H&#125;</code> ra <code>ℋ</code>, <code>\tilde&#123;G&#125;</code> ra <code>G̃</code>.
-    Có phân biệt hoa thường, như <code>\Gamma</code> ra <code>Γ</code>. Công thức gồm nhiều lệnh giữ nguyên như gõ. Tính năng chỉ chạy ở ô mà Ngó Sen đọc được chữ,
-    nên VS Code, terminal và ô mật khẩu giữ nguyên chữ gõ. Đã test <code>\alpha</code> trong xed và GNOME Text Editor.
+    Có phân biệt hoa thường, như <code>\Gamma</code> ra <code>Γ</code>. Công thức gồm nhiều lệnh giữ nguyên như gõ.
+    Terminal và ô mật khẩu giữ nguyên chữ gõ. Đã test <code>\alpha</code> trong xed và GNOME Text Editor ở version 1.18.0-1.
+  </p>
+  <p>
+    Từ version 1.18.1-1, trong app không cho Ngó Sen đọc chữ trong ô như VS Code và Obsidian, lệnh gõ ngay sau
+    <kbd>Space</kbd> hoặc <kbd>Enter</kbd> vừa bấm trong cùng ô sẽ đổi thành ký hiệu khi bạn bấm <kbd>Space</kbd>.
+    Gõ <code>ab \alpha</code> rồi bấm <kbd>Space</kbd> ra <code>ab α</code>. Lệnh ở đầu ô hoặc ngay sau khi click chuột
+    vẫn giữ nguyên. Dạng <code>$...$</code> chỉ đổi ở ô mà Ngó Sen đọc được chữ, vì editor có thể tự chèn dấu <code>$</code> đóng.
+  </p>
+  <p>
+    Trong LibreOffice Writer, gõ <code>ab \alpha</code> rồi bấm <kbd>Space</kbd> nay ra <code>Ab α</code> (Writer tự viết hoa),
+    còn <code>$\leq$</code> ra <code>≤</code>. Hai thay đổi của version 1.18.1-1 được test trên
+    Ubuntu 24.04 GNOME (X11), chưa test trên KDE hay Wayland.
   </p>
 
   <h3>Tự ngừng khi hỏi mật khẩu và giữ kín ô mật khẩu</h3>

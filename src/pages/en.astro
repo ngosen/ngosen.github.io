@@ -75,10 +75,24 @@ const levels: Record<Level, string> = {
 
   <h2 id="release">Version {RELEASE.version}</h2>
   <p>
-    Version 1.18.0-1 adds “Ký hiệu LaTeX” (LaTeX symbols), off by default. Press <code>`</code> then <code>l</code> to enable it
-    for the current app. With Unicode output, <code>\alpha</code> at the start of a word followed by Space becomes <code>α</code>,
-    and <code>$\leq$</code> becomes <code>≤</code>. Formulas with several commands stay as typed. It only works in fields whose text Ngó Sen can read, so apps such as VS Code, terminals and password
-    fields keep the raw text (<a href={`${REPO}/pull/1449`}>#1449</a>). The tray icon shows an orange dot when typing
+    With LaTeX symbols enabled, version 1.18.1-1 also converts commands in apps that do not let Ngó Sen read the text
+    in the field, such as VS Code and Obsidian: type the command right after pressing Space or Enter in the same field,
+    then press Space. <code>ab \alpha</code> followed by Space produces <code>ab α</code>. Commands at the start of a
+    field, right after a click or in the <code>$...$</code> form stay as typed in these apps
+    (<a href={`${REPO}/pull/1479`}>#1479</a>). In LibreOffice Writer, <code>ab \alpha</code> followed by Space now
+    produces <code>Ab α</code> (Writer capitalizes the first word), and <code>$\leq$</code> becomes <code>≤</code>
+    (<a href={`${REPO}/pull/1480`}>#1480</a>). Both fixes were tested on Ubuntu 24.04 GNOME (X11), not on KDE or Wayland.
+    The GTK settings window no longer shows an empty frame and extra space above the tip on each page. The faint
+    border of the frame was seen on Ubuntu 26.04 (GNOME 50); on Ubuntu 24.04 (GNOME 46) the extra space is gone, and
+    the border was never visible there (<a href={`${REPO}/pull/1477`}>#1477</a>).
+  </p>
+  <p>
+    Version 1.18.0-1 introduced “Ký hiệu LaTeX” (LaTeX symbols), off by default. Press <code>`</code> then <code>l</code> to enable it
+    for the current app. With Unicode output in fields whose text Ngó Sen can read,
+    <code>\alpha</code> at the start of a word followed by Space becomes <code>α</code>,
+    and <code>$\leq$</code> becomes <code>≤</code>. The <code>$...$</code> form still requires a field whose text Ngó Sen can read,
+    because an editor may insert the closing <code>$</code> itself. Formulas with several commands, terminal input and password
+    fields stay as typed (<a href={`${REPO}/pull/1449`}>#1449</a>). The tray icon shows an orange dot when typing
     Vietnamese using a legacy encoding such as TCVN3 or VNI (<a href={`${REPO}/pull/1462`}>#1462</a>).
     The “Chế độ” page brings mode shortcuts and per-app settings together, with separate lists for typing modes and app-specific switches; it has been checked with automated tests and screenshots only (<a href={`${REPO}/pull/1459`}>#1459</a>). “Tự viết hoa đầu câu và đầu dòng” (automatic capitalization) is on for new installs, and existing users keep their setting. Terminal commands stay as typed,
     tested with simulated terminals only (<a href={`${REPO}/pull/1453`}>#1453</a>). Chat abbreviation expansion adds
@@ -853,6 +867,20 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     <code>`</code> then <code>l</code> and typing <code>\alpha</code> followed by Space produced <code>α</code>. On Mint, choosing TCVN3
     showed the orange tray dot. Not tested on this release: the settings window, automatic capitalization, the IBus edition, KDE, Firefox,
     LibreOffice, VNI and other distributions.
+  </p>
+  <p>
+    Version 1.18.1-1 was tested on 18 December 2026 with the CI deb package from commit <code>45c31bca</code> of release PR #1481.
+    Later commits only added these test notes. The <code>noble</code> package was installed over 1.18.0-1 on Ubuntu 24.04
+    (GNOME 46, X11, fcitx5 5.1.7). Tests used Gõ Sen, Telex, actual key presses 0.15 seconds apart and two runs per phrase
+    in LibreOffice Writer 24.2.7, VS Code 1.151.0 and Firefox. LaTeX symbols had been enabled with <code>`</code> then <code>l</code>
+    on 1.18.0-1 and stayed enabled after the update. <code>Vieejt Nam cos nhieeuf canhr ddepj</code> produced
+    <code>Việt Nam có nhiều cảnh đẹp</code> in all three apps. Typing <code>ab \alpha</code> followed by Space produced
+    <code>Ab α</code> in Writer and <code>ab α</code> in VS Code and Firefox. On the same machine, 1.18.0-1 kept <code>\alpha</code>
+    as typed in Writer and VS Code, while Firefox already produced <code>α</code>. Typing <code>ab $\leq$</code> followed by Space
+    produced <code>Ab ≤</code> in Writer and <code>ab ≤</code> in Firefox. VS Code kept the typed text as designed.
+    All 18 runs produced the expected results. The extra space above the tip in the GTK settings window was gone
+    compared with 1.18.0-1 (the faint border was already invisible on this machine). Not tested with this package were
+    KDE, Wayland, VNI, the IBus edition, Obsidian and other distributions.
   </p>
   <p>
     NixOS uses the repository's flake instead of the one-line installer; the snippet is in the
