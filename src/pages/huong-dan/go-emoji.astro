@@ -6,7 +6,6 @@ const toc = [
   { id: 'bat-mot-app', label: 'Bật gợi ý cho một app' },
   { id: 'bat-tu-khoa', label: 'Bật từ khoá có sẵn' },
   { id: 'chon-emoji', label: 'Chọn emoji gợi ý' },
-  { id: 'chon-emoji-bang-tab', label: 'Mở danh sách emoji bằng Tab' },
   { id: 'khi-chon', label: 'Đặt emoji sau từ hay thay từ' },
   { id: 'doi-tu', label: 'Đổi từ gợi ý' },
   { id: 'xuat-nhap', label: 'Chia sẻ từ gợi ý' },
@@ -20,8 +19,8 @@ const toc = [
   qtNote={false}
 >
   <p slot="lede">
-    Bật gợi ý emoji cho app đang gõ bằng <kbd>`</kbd> rồi <kbd>w</kbd>. Với thiết lập mặc định của “Phím chọn emoji”,
-    bấm phím ghi cạnh emoji để chọn ngay. Từ version 1.15.2, “Từ khoá có sẵn” tắt sẵn khi cài mới.
+    Bật gợi ý emoji cho app đang gõ bằng <kbd>`</kbd> rồi <kbd>w</kbd>. Bấm phím ghi cạnh emoji để chọn ngay.
+    Từ version 1.15.2, “Từ khoá có sẵn” tắt sẵn khi cài mới.
     Máy cập nhật từ version trước vẫn giữ tuỳ chọn này ở trạng thái bật.
   </p>
 
@@ -32,6 +31,10 @@ const toc = [
     <li>Bấm <kbd>w</kbd> để bật gợi ý cho app đó.</li>
   </ol>
   <p>Bấm <kbd>`</kbd> rồi <kbd>w</kbd> lần nữa để tắt.</p>
+  <p>
+    Các ví dụ dưới đây gõ khi “Tự viết hoa đầu câu và đầu dòng” đang tắt. Từ version 1.18, mục này bật sẵn khi cài mới,
+    nên chữ đầu ô trống thành chữ hoa.
+  </p>
   <h2 id="bat-tu-khoa">Bật từ khoá có sẵn</h2>
   <p>
     Khi “Từ khoá có sẵn” đang tắt, gõ <code>cuwowif quas.</code> bằng Telex trong xed cho ra <code>cười quá.</code>
@@ -46,8 +49,10 @@ const toc = [
     hoặc Bật hết để bật mọi từ của emoji đó.”
   </p>
 
+  <!-- Old links to the removed Tab-list section land here. -->
+  <span id="chon-emoji-bang-tab"></span>
   <h2 id="chon-emoji">Chọn emoji gợi ý</h2>
-  <p>Thiết lập mặc định của “Phím chọn emoji” là “; chọn emoji đầu, Tab emoji thứ hai”.</p>
+  <p>Mỗi từ hiện tối đa năm emoji. Bấm <kbd>;</kbd> chọn emoji đầu, <kbd>Tab</kbd> chọn emoji thứ hai và phím số chọn các emoji sau. Với VNI, phím số dùng để bỏ dấu, nên click vào các emoji sau hai ô đầu để chọn.</p>
   <ol class="steps">
     <li>
       Sau khi bật gợi ý cho xed và bật “Từ khoá có sẵn”, gõ <code>cuwowif quas.</code> bằng Telex.
@@ -82,30 +87,6 @@ const toc = [
     Gợi ý không hiện ở ô mật khẩu, terminal hay thanh địa chỉ.
   </p>
 
-  <h2 id="chon-emoji-bang-tab">Mở danh sách emoji bằng Tab</h2>
-  <p>Cách này hợp với VNI vì VNI dùng phím số để gõ dấu.</p>
-  <ol class="steps">
-    <li>Vào “Cài đặt Ngó Sen › Emoji”. Ở “Phím chọn emoji”, chọn “Tab mở danh sách, rồi bấm số”.</li>
-    <li>
-      Gõ <code>cười quá.</code> (Telex <code>cuwowif quas.</code>). Hàng gợi ý hiện <code>Tab: 😂 🤣 😄 😆 😁</code>.
-    </li>
-    <li>
-      Khi hàng gợi ý đang hiện, bấm <kbd>Tab</kbd> để mở danh sách đánh số dưới dòng
-      “1–5: chọn · hoặc mũi tên rồi Enter · Esc: giữ chữ”. Bấm <kbd>1</kbd> thì ra <code>cười quá. 😂</code>.
-    </li>
-  </ol>
-  <p>
-    Ở cách này, bấm số khi chưa bấm <kbd>Tab</kbd> thì ra chữ số như thường: <code>cười quá.1</code>.
-  </p>
-  <p>“Số emoji hiện ra” mặc định là 5. Mô tả của tuỳ chọn ghi “Mỗi từ khoá có tối đa 5 emoji.”</p>
-  <Shot
-    name="guide-emoji-keys"
-    width={556}
-    height={281}
-    alt="Trang Emoji với “Phím chọn emoji” ở “; chọn emoji đầu, Tab emoji thứ hai”, “Số emoji hiện ra” là 5, “Khi chọn emoji” ở “Đặt sau từ” và “Từ khoá có sẵn” đang bật."
-    caption="Các tuỳ chọn trên trang “Emoji” trong cửa sổ GTK. Linux Mint 22.1 Cinnamon, version 1.15.3-1."
-  />
-
   <h2 id="khi-chon">Đặt emoji sau từ hay thay từ</h2>
   <p>Vào “Cài đặt Ngó Sen › Emoji”.</p>
   <p>
@@ -120,7 +101,7 @@ const toc = [
   </p>
   <p>
     Nhóm “App đã bật emoji” gom các app đã bật gợi ý vào một dòng, ghi tên app hoặc “Chưa bật ở app nào.” Click
-    dòng đó (nút “Xem” trên bản Qt) để mở trang “Theo từng app” và tắt gợi ý cho từng app ở đó. Bên dưới là nhóm
+    dòng đó (nút “Xem” trên bản Qt) để mở tab “Theo từng app” của trang “Chế độ” và tắt gợi ý cho từng app ở đó. Bên dưới là nhóm
     “Emoji và từ gợi ý”. Đổi gì cũng lưu ngay. Cửa sổ hiện dòng “Đã lưu …” kèm nút “Hoàn tác”.
   </p>
 

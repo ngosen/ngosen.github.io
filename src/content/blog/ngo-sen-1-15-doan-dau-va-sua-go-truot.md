@@ -2,8 +2,8 @@
 title: "Ngó Sen 1.15.0-1 bật sẵn Đoán dấu và tự sửa chữ gõ trượt phím"
 description: "Version 1.15.0-1 bật sẵn Đoán dấu, tự sửa chữ gõ trượt phím, thêm Cứu dấu cả câu và Gợi ý chữ. Gói fcitx5-ngosen và ibus-ngosen đã vào Debian."
 pubDate: 2026-12-08
-updatedDate: 2026-12-13
-outdated: "Từ version 1.15.3-1, Đoán dấu tắt sẵn; bật lại ở trang “Đoán chữ”. Phần sửa chữ gõ trượt phím nay là công tắc riêng “Sửa chữ gõ sai”: bật sẵn khi cài mới, còn khi cập nhật thì bật nếu trước đó bạn để Đoán dấu bật. Khi bật Đoán dấu, ở đa số app chữ không dấu chỉ được thêm dấu lúc bấm Space hoặc phím ngay sau đó. Từ version 1.16.0-1, Gợi ý chữ chạy khi bật Đoán dấu hoặc “Sửa chữ gõ sai”."
+updatedDate: 2026-12-18
+outdated: "Từ version 1.15.3-1, Đoán dấu tắt sẵn; bật lại ở trang “Đoán chữ”. Phần sửa chữ gõ trượt phím nay là công tắc riêng “Sửa chữ gõ sai”: bật sẵn khi cài mới, còn khi cập nhật thì bật nếu trước đó bạn để Đoán dấu bật. Khi bật Đoán dấu, ở đa số app chữ không dấu chỉ được thêm dấu lúc bấm Space hoặc phím ngay sau đó. Từ version 1.17.1-1, Sửa chữ gõ sai chỉ còn một công tắc, bật thì dùng mức mạnh nhất. Gợi ý chữ chạy khi bật Đoán dấu, “Sửa chữ gõ sai” hoặc “Học từ chữ bạn gõ”. Từ version 1.18.0-1, “Theo từng app” là tab thứ hai của trang “Chế độ”."
 ---
 
 Với mình, version 1.15 là một cột mốc. Trong những việc gõ hằng ngày, Ngó Sen nay hầu như đã gõ tốt trên Linux,

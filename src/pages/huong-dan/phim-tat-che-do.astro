@@ -6,7 +6,7 @@ const toc = [
   { id: 'doi-phim', label: 'Đổi phím của một chế độ' },
   { id: 'an-che-do', label: 'Ẩn một chế độ khỏi menu' },
   { id: 'thu-tu', label: 'Đổi thứ tự trong menu' },
-  { id: 'chuyen-nhanh', label: 'Phím chuyển nhanh chế độ' },
+  { id: 'chuyen-nhanh', label: 'Phím chuyển sang cách gõ kế tiếp' },
 ];
 ---
 
@@ -17,18 +17,19 @@ const toc = [
 >
   <p slot="lede">
     <a href="/huong-dan/che-do-go/">Menu chế độ</a> (phím <kbd>`</kbd>) có một phím cho mỗi chế độ: <kbd>1</kbd> Gõ
-    Sen, <kbd>q</kbd> Gạch chân, <kbd>e</kbd> Tắt, <kbd>w</kbd> bật hoặc tắt gợi ý emoji, <kbd>g</kbd> bật hoặc tắt Gợi ý chữ, <kbd>t</kbd> bật hoặc tắt Teencode, và <kbd>v</kbd> bật hoặc tắt Vim mode.
+    Sen, <kbd>q</kbd> Gạch chân, <kbd>e</kbd> Tắt, <kbd>w</kbd> bật hoặc tắt gợi ý emoji, <kbd>g</kbd> bật hoặc tắt Gợi ý chữ, <kbd>t</kbd> bật hoặc tắt Teencode, <kbd>v</kbd> bật hoặc tắt Vim mode và <kbd>l</kbd> bật hoặc tắt Ký hiệu LaTeX.
     Các phím này, thứ tự trong menu và dòng nào hiện ra đều đổi được.
   </p>
   <p>
-    Gợi ý chữ cần bật Đoán dấu hoặc “Sửa chữ gõ sai” ở trang “Đoán chữ” trước. Khi bật Gợi ý chữ, khung dưới con trỏ gợi ý chữ đang gõ có thể thành. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ
+    Gợi ý chữ cần bật ít nhất một trong ba mục Đoán dấu, “Sửa chữ gõ sai” hoặc “Học từ chữ bạn gõ” ở trang “Đoán chữ” trước. Khi bật Gợi ý chữ, khung dưới con trỏ gợi ý chữ đang gõ có thể thành. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ
     vọng nhiều vào tính năng này. Nếu thích dùng và thấy có ích, bạn có thể
     <a href="https://github.com/ngosen/ngosen/issues">mở issue</a> báo lỗi hoặc góp ý để gợi ý đúng hơn.
   </p>
 
-  <p>Vào “Cài đặt Ngó Sen › Phím › Phím tắt”.</p>
+  <p>Vào “Cài đặt Ngó Sen › Chế độ › Chế độ”.</p>
   <p>
-    Tab này bắt đầu bằng “Phím chuyển Anh/Việt” và “Phím chuyển áp dụng cho”, xem cách dùng ở bài
+    Tab “Chế độ” có “Phím tắt menu chế độ gõ”, “Phím chuyển sang cách gõ kế tiếp” và hai danh sách “Cách gõ” và “Bật thêm theo app”.
+    “Phím chuyển Anh/Việt” và “Phím chuyển áp dụng cho” vẫn nằm ở “Phím › Phím tắt”, xem cách dùng ở bài
     <a href="/huong-dan/bat-tat-tieng-viet/">Bật và tắt tiếng Việt</a>. Menu chế độ chỉ mở khi tiếng Việt
     đang bật; lúc gõ tiếng Anh, phím <kbd>`</kbd> gõ ra như thường.
   </p>
@@ -39,11 +40,12 @@ const toc = [
     alt="Nhóm Đổi chế độ của tab Phím tắt: Phím tắt cho Gõ Sen 1, Gạch chân Q, Gợi ý emoji W, Tắt E, Gợi ý chữ G, Teencode T, Vim mode V, mỗi hàng có ô đánh dấu và tay kéo."
     caption="Nhóm “Đổi chế độ” với phím mặc định. Linux Mint 22.1 Cinnamon, version 1.15.0-1."
   />
+  <p>Ảnh từ version 1.15.0-1, các mục trong nhóm “Đổi chế độ” nay nằm ở hai danh sách của tab “Chế độ”.</p>
 
   <h2 id="doi-phim">Đổi phím của một chế độ</h2>
   <ol class="steps">
     <li>
-      Ở nhóm “Đổi chế độ”, click nút phím bên phải chế độ cần đổi, ví dụ nút Q của “Phím tắt cho Gạch chân”.
+      Trong danh sách “Cách gõ” hoặc “Bật thêm theo app”, click nút phím bên phải mục cần đổi, ví dụ nút Q của “Phím tắt cho Gạch chân”.
     </li>
     <li>
       Bấm phím mới, ví dụ <kbd>a</kbd>. Đổi xong có tác dụng ngay: bấm <kbd>`</kbd> rồi <kbd>a</kbd> là sang Gạch
@@ -61,12 +63,12 @@ const toc = [
   </p>
 
   <h2 id="thu-tu">Đổi thứ tự trong menu</h2>
-  <p>Kéo biểu tượng ở đầu hàng lên hoặc xuống. Kéo “Phím tắt cho Tắt” lên trên cùng thì Tắt đứng đầu menu.</p>
+  <p>Kéo biểu tượng ở đầu hàng lên hoặc xuống trong cùng danh sách. Kéo “Phím tắt cho Tắt” lên đầu “Cách gõ” thì Tắt đứng đầu menu. Ba cách gõ luôn đứng trước nhóm “Bật thêm theo app”.</p>
 
-  <h2 id="chuyen-nhanh">Phím chuyển nhanh chế độ</h2>
+  <h2 id="chuyen-nhanh">Phím chuyển sang cách gõ kế tiếp</h2>
   <p>
-    “Phím tắt chuyển nhanh chế độ” lúc đầu ghi “Chưa đặt”. Click vào ô đó rồi bấm một phím, ví dụ <kbd>F2</kbd>. Từ đó,
-    bấm <kbd>F2</kbd> khi đang gõ là sang chế độ kế tiếp theo thứ tự trong danh sách, không cần mở menu. Chế độ đã
+    “Phím chuyển sang cách gõ kế tiếp” lúc đầu ghi “Chưa đặt”. Click vào ô đó rồi bấm một phím, ví dụ <kbd>F2</kbd>. Từ đó,
+    bấm <kbd>F2</kbd> khi đang gõ là sang cách gõ kế tiếp theo thứ tự trong danh sách “Cách gõ”, không cần mở menu. Chế độ đã
     ẩn thì bị bỏ qua.
   </p>
 </Guide>
