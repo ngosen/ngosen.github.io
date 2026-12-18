@@ -4,7 +4,7 @@ export const REPO = 'https://github.com/ngosen/ngosen';
 export const ARCHIVE_REPO = 'https://github.com/ngosen/ngosen-fork-archive';
 // Link preview image. Bump the query after re-rendering it: Facebook, Zalo and Telegram cache
 // previews by image URL.
-export const OG_IMAGE = '/og.png?v=4';
+export const OG_IMAGE = '/og.png?v=5';
 // The project's Facebook Page; it posts new versions and blog posts.
 export const FACEBOOK = 'https://www.facebook.com/profile.php?id=61595753582618';
 export const INSTALL_COMMAND =
@@ -34,6 +34,227 @@ export const RELEASES: {
   // Repository the pr numbers refer to; defaults to REPO.
   prRepo?: string;
 }[] = [
+  {
+    version: '1.18.0-1',
+    date: '17/12/2026',
+    summary:
+      'Thêm Ký hiệu LaTeX bật riêng theo từng app, chấm cam trên biểu tượng khay khi gõ bằng bảng mã cũ và bốn chữ viết tắt khi chat. Trang “Chế độ” gom phím tắt và lựa chọn theo app, tự viết hoa bật sẵn khi mới cài. Gõ tắt có ký hiệu dùng lại được sau Space hoặc Enter trong một số app như VS Code. Sửa lỗi thêm dấu trong Firefox ESR trên X11 và LibreOffice Calc.',
+    changes: [
+      {
+        claim: '“Ký hiệu LaTeX” tắt sẵn, bấm phím \\` rồi `l` để bật cho app đang dùng. Với bảng mã Unicode, gõ `\\alpha` ở đầu chữ rồi Space ra `α`, `$\\leq$` ra `≤`, `\\mathcal{H}` ra `ℋ`, có phân biệt hoa thường (`\\Gamma` ra `Γ`). Công thức gồm nhiều lệnh giữ nguyên. Chỉ dùng được ở ô mà Ngó Sen đọc được chữ, nên app như VS Code, terminal và ô mật khẩu giữ nguyên chữ gõ. Đã test `\\alpha` trong xed và GNOME Text Editor.',
+        source: '',
+        pr: 1449,
+      },
+      {
+        claim: 'Khi gõ tiếng Việt bằng bảng mã cũ như TCVN3 hay VNI, biểu tượng khay có chấm cam nhỏ ở góc dưới bên phải. Với tiếng Anh hay Unicode tổ hợp, khay hiện biểu tượng thường; nếu đã chọn ảnh riêng, khay hiện ảnh đó.',
+        source: '',
+        pr: 1462,
+      },
+      {
+        claim: 'Trang “Chế độ” thay chỗ “Theo từng app” ở cột bên trái, “Theo từng app” là tab thứ hai. Tab đầu có “Phím tắt menu chế độ gõ”, “Phím chuyển sang cách gõ kế tiếp” và hai danh sách “Cách gõ”, “Bật thêm theo app”. Mỗi mục bật thêm ghi tên app đã bật, hoặc số lượng nếu có nhiều hơn ba app. Nếu mục vắng trong menu do tuỳ chọn tương ứng đang tắt, có tên tuỳ chọn và nút “Mở cài đặt”. Mới test tự động và qua ảnh chụp màn hình, chưa test trên desktop thật.',
+        source: '',
+        pr: 1459,
+      },
+      {
+        claim: '“Tự viết hoa đầu câu và đầu dòng” bật sẵn khi mới cài, viết hoa ở đầu ô trống, sau Enter và sau dấu . ! ? có dấu cách theo sau. Người đang dùng giữ thiết lập cũ. Có thể tắt tạm bằng “Tự viết hoa” trong menu khay.',
+        source: '',
+        pr: 1453,
+      },
+      {
+        claim: 'Khi bật “Bung chữ viết tắt khi chat”, `onl` ra `online`, `đh` ra `đại học` (Telex gõ `ddh`), `ktx` ra `ký túc xá` và `stk` ra `số tài khoản`. Chữ `ĐH` viết hoa luôn giữ nguyên.',
+        source: '',
+        pr: 1452,
+      },
+      {
+        claim: 'Trong app không cho Ngó Sen đọc chữ trong ô như VS Code, teams-for-linux, Sublime Text và Zed, gõ tắt có ký hiệu (`g.h`, `>=`) bung khi gõ ngay sau Space hoặc Enter vừa bấm trong cùng ô, rồi bấm Space. Ở đầu ô, sau Backspace, Tab, click chuột hoặc chuyển ô, chữ vẫn giữ nguyên. Nếu app dời con trỏ mà Ngó Sen không biết, Space có thể xoá nhầm vài chữ. Nếu editor chèn gợi ý khi gõ dấu chấm trong `g.h`, Space có thể xoá mất một hai chữ cuối của gợi ý, còn gõ tắt toàn ký hiệu như `>=` vẫn bung bình thường.',
+        source: '',
+        pr: 1465,
+      },
+      {
+        claim: 'Firefox ESR trên X11 không còn làm Ngó Sen ngừng thêm dấu sau vài chữ (`tooi` vẫn ra `tôi`). Khi Firefox báo chữ trễ, chỉ cách xoá trong ô đó bị ảnh hưởng, sang ô khác Ngó Sen lại thay chữ tại chỗ. Nếu Firefox thực sự bỏ sót một lần xoá, Ngó Sen vẫn dùng Backspace trong cả Firefox. Mới test trên lõi gõ và phát lại ca báo lỗi, chưa test trong Firefox thật.',
+        source: '',
+        pr: 1467,
+      },
+      {
+        claim: 'Khi LibreOffice Calc hiện gợi ý Nhập tự động, gõ `Too` vào cột có chữ `Total` vẫn ra `Tô`, các chữ sau cũng có dấu bình thường. Đã test trên Calc với KDE Plasma và GNOME (đều Wayland), chưa test trên Writer.',
+        source: '',
+        pr: 1439,
+      },
+      {
+        claim: 'Logo cửa sổ cài đặt và menu app đổi thành hình chữ V gọn như biểu tượng màu trên khay, hai đầu ngó ửng hồng nhẹ.',
+        source: '',
+        pr: 1458,
+      },
+      {
+        claim: 'Menu chế độ luôn xếp Gõ Sen, Gạch chân và Tắt lên đầu, rồi tới các mục bật thêm theo app. Chỉ kéo thả được trong cùng danh sách, Ngó Sen giữ thứ tự đã chọn trong từng nhóm.',
+        source: '',
+        pr: 1456,
+      },
+      {
+        claim: 'Trong tab “Chế độ”, khi focus ở ô bật/tắt hoặc nút đặt phím, bấm Alt+↑ hoặc Alt+↓ để dời mục đó trong cùng danh sách. Trong cửa sổ GTK, click chuột phải hoặc bấm phím Menu trên một hàng để chọn “Lên trên” hay “Xuống dưới”. Mới test tự động, chưa test trên desktop thật.',
+        source: '',
+        pr: 1461,
+      },
+      {
+        claim: 'Khi bật tự viết hoa, lệnh gõ trong terminal vẫn giữ nguyên, như `ls`, Enter rồi `cd` vẫn ra `cd`. Mới test trên lõi gõ với GNOME Terminal, Konsole và kitty giả lập, chưa test trong app thật.',
+        source: '',
+        pr: 1453,
+      },
+      {
+        claim: 'Nút đặt phím cho một chế độ trong cửa sổ cài đặt Qt tự rộng ra để hiện đủ lời nhắc theo ngôn ngữ đang dùng.',
+        source: '',
+        pr: 1463,
+      },
+      {
+        claim: 'Sửa chữ gõ sai giữ nguyên thêm 53 tên phần mềm, hãng và giấy tờ như `zalo`, `cccd`, `ibus`, `kde`, cùng chữ chat `kk`. Nếu gõ trượt đúng một chữ trong danh sách, như `ibus` khi định gõ `búi`, chữ đó cũng giữ nguyên. Mới test trên lõi gõ.',
+        source: '',
+        pr: 1457,
+      },
+      {
+        claim: 'Sửa chữ gõ sai giữ chữ chat trong danh sách kể cả khi bật Đoán dấu, chẳng hạn `ddm`, `vcl` và `miaj` lần lượt ra `đm`, `vcl` và `mịa`. Mới test trên lõi gõ và app giả lập.',
+        source: '',
+        pr: 1446,
+      },
+      {
+        claim: 'Sau khi bấm Backspace để hoàn tác việc dời phím dấu qua Space, Ngó Sen giữ nguyên chữ bắt đầu bằng phím vừa trả về. Gõ `truowc`, Space, `s`, Backspace rồi `ddi` ra `truowc sddi`. Mới test trên lõi gõ và app giả lập.',
+        source: '',
+        pr: 1441,
+      },
+      {
+        claim: 'Khi tắt Đoán dấu, Sửa chữ gõ sai giữ nguyên chữ chỉ thiếu dấu thanh. Phím dấu bấm trượt sau Space vẫn thêm dấu cho chữ trước, nên `hieeu rooif` ra `hiểu rồi`. Đã test trên lõi gõ, app giả lập, xed và GNOME Text Editor.',
+        source: '',
+        pr: 1437,
+      },
+      {
+        claim: 'Khi bật Sửa chữ gõ sai, `cooAn` rồi Space lại ra `cô An`, không còn đổi chữ hoa đầu tên riêng thành phím dấu bấm trượt. Đã test trên lõi gõ, xed và GNOME Text Editor.',
+        source: '',
+        pr: 1431,
+      },
+    ],
+  },
+  {
+    version: '1.17.1-1',
+    date: '16/12/2026',
+    summary:
+      'Gọn lại các tuỳ chọn Sửa chữ gõ sai, viết hoa, Emoji và Đoán chữ. Gợi ý chữ dùng được khi chỉ bật Học từ chữ bạn gõ, Cứu chữ vẫn gợi ý dấu khi tắt Đoán dấu, miễn là bật Sửa chữ gõ sai hoặc Học từ chữ bạn gõ. Gõ tắt nhận phím trộn chữ, số và ký hiệu, sửa lỗi mất chữ khi gõ Telex và lỗi sửa dấu trong một số app.',
+    changes: [
+      {
+        claim: '“Sửa chữ gõ sai” chỉ còn một công tắc, khi bật luôn sửa ở mức mạnh nhất, như `tooi chweir` ra `tôi chửi` và Telex `ngay rhyws` ra `ngay thứ`. Mức đã chọn trước đây hết tác dụng. Khi test 113 chữ tiếng Anh, chữ kỹ thuật và tên app gõ sau `xem` ở ô giả lập, chữ bị đổi nhầm thêm là `env` thành `ven`. Ở đa số app, Backspace ngay sau Space lấy lại chữ đã gõ.',
+        source: '',
+        pr: 1421,
+      },
+      {
+        claim: 'Hai công tắc viết hoa gộp thành “Tự viết hoa đầu câu và đầu dòng”, viết hoa sau dấu . ! ? và dấu cách, sau Enter, ở đầu dòng và đầu ô trống. Menu khay có một ô “Tự viết hoa”; người đã bật riêng viết hoa đầu văn bản vẫn được viết hoa sau cập nhật.',
+        source: '',
+        pr: 1426,
+      },
+      {
+        claim: 'Mục “Vẫn gõ dd ra đ khi tự khôi phục” đã bỏ, tự khôi phục luôn giữ `đ`.',
+        source: '',
+        pr: 1426,
+      },
+      {
+        claim: 'Emoji luôn dùng phím ; chọn emoji đầu, Tab chọn emoji thứ hai, phím số chọn các emoji sau, mỗi từ hiện tối đa năm emoji. Hai mục “Phím chọn emoji” và “Số emoji hiện ra” đã bỏ. Với VNI, phím số dùng để bỏ dấu nên chọn các emoji sau bằng chuột.',
+        source: '',
+        pr: 1427,
+      },
+      {
+        claim: 'Ở trang “Đoán chữ”, chữ được trả về như đã gõ hai lần thì được giữ nguyên. Không còn tuỳ chọn số lần trả về.',
+        source: '',
+        pr: 1428,
+      },
+      {
+        claim: '“Gợi ý cụm chữ” thành một công tắc bật sẵn, gợi cụm hai chữ. Ai đã tắt thì vẫn tắt.',
+        source: '',
+        pr: 1428,
+      },
+      {
+        claim: 'Khi tắt Đoán dấu nhưng vẫn bật Sửa chữ gõ sai hoặc Học từ chữ bạn gõ, Cứu chữ vẫn gợi ý dấu cho chữ không dấu (`di hoc` → `đi học`), bấm Enter để nhận. Trong terminal, Cứu chữ chỉ gợi ý dấu khi bật “Đoán cả trong terminal”.',
+        source: '',
+        pr: 1420,
+      },
+      {
+        claim: 'Công tắc “Biết ca dao, tục ngữ và thơ xưa” vẫn hiện khi tắt Đoán dấu nếu bật Sửa chữ gõ sai hoặc Học từ chữ bạn gõ. Ô gợi ý vẫn đưa phần còn lại của câu ca dao gõ có dấu, chữ đã gõ giữ nguyên.',
+        source: '',
+        pr: 1420,
+      },
+      {
+        claim: 'Gợi ý chữ hiểu cả chữ phía trước gõ không dấu khi tắt Đoán dấu, như `toi di` rồi `h` gợi `học`. Chữ đã gõ trên màn hình vẫn giữ nguyên.',
+        source: '',
+        pr: 1425,
+      },
+      {
+        claim: 'Gợi ý chữ và gợi ý cụm chữ dùng được khi tắt cả Đoán dấu lẫn Sửa chữ gõ sai, miễn là bật “Học từ chữ bạn gõ”.',
+        source: '',
+        pr: 1413,
+      },
+      {
+        claim: 'Phím gõ tắt có thể trộn ký hiệu với chữ không dấu và số, như `g.h` ra `GitHub`, `l.a` ra `L.A` và `G.H` ra `GITHUB`. Gõ ở đầu chữ rồi bấm Space trong app mà Ngó Sen đọc được chữ trong ô; terminal và ô mật khẩu giữ nguyên. Cụm có chữ bị Telex đổi khi gõ hoặc phần trước ký hiệu đã là một gõ tắt thì không bung cả cụm.',
+        source: '',
+        pr: 1411,
+      },
+      {
+        claim: 'Khi bật Đoán dấu và tắt Sửa chữ gõ sai, bấm Space sau chữ như `vscode` hay `shopee` nhanh hơn, chữ vẫn ra như cũ. Mới đo trên lõi gõ.',
+        source: '',
+        pr: 1424,
+      },
+      {
+        claim: 'Bấm Space sau chữ lạ như tên lệnh hay tên miền nhanh hơn khi bật Sửa chữ gõ sai, chữ vẫn ra như cũ. Mới đo trên lõi gõ.',
+        source: '',
+        pr: 1392,
+      },
+      {
+        claim: 'Khi bật Sửa chữ gõ sai, nếu ngừng gõ một lúc trước khi bấm Space sau chữ lạ như `localhost`, dấu cách được xử lý nhanh hơn. Mới đo trên lõi gõ với app giả lập, chưa đo trong app thật.',
+        source: '',
+        pr: 1398,
+      },
+      {
+        claim: 'Gõ `huowang` rồi bấm Space ra `huơ ang` ở nơi Đoán dấu không sửa chữ gõ sai. Đã test trên lõi gõ, app giả lập, xed và GNOME Text Editor khi tắt cả Đoán dấu, Sửa chữ gõ sai và Học từ chữ bạn gõ.',
+        source: '',
+        pr: 1430,
+      },
+      {
+        claim: 'Ở ô mà Ngó Sen xoá được chữ bằng Backspace, gõ `bowvow` rồi Space lại ra `bơ vơ`, `taamtw` ra `tâm tư` và `ddovo` ra `đo vo`, không còn mất chữ cái. Một số chữ trượt phím dấu mà phím sau chỉ thêm hay đổi dấu như `buwdowc` (ý là `bước`) không còn được sửa theo cách này. Đã test `bowvow` trong xed và GNOME Text Editor, các trường hợp còn lại mới test trên lõi gõ.',
+        source: '',
+        pr: 1423,
+      },
+      {
+        claim: 'Trong herdr-app trên Hyprland, Gõ Sen thôi chờ app báo chữ mới nếu app liên tiếp báo lại chữ cũ. Một hai lần sửa dấu đầu trong ô vẫn có thể khựng, gõ nhanh ở chữ thứ hai vẫn có thể ra chữ thô. Mới test trên lõi gõ với app giả lập, chưa test trong herdr-app.',
+        source: '',
+        pr: 1419,
+      },
+      {
+        claim: 'Ở trang “Gõ tắt” của cửa sổ Qt, bấm Enter trong ô “Từ đầy đủ” kiểm tra phím gõ tắt giống nút “Thêm”, tránh lưu phím không hợp lệ như `g:h` rồi đọc sai khi nhập lại danh sách.',
+        source: '',
+        pr: 1415,
+      },
+      {
+        claim: 'Nếu app bôi đen gợi ý ngay sau chữ vừa gõ và Ngó Sen đọc được chữ trong ô, Enter chọn gợi ý của app thay vì bung gõ tắt, như chọn `github.com` trên thanh địa chỉ Helium. Trong ô chat không có gợi ý, Enter vẫn bung gõ tắt.',
+        source: '',
+        pr: 1407,
+      },
+      {
+        claim: 'Telex giữ đủ chữ cái trong khoảng 1.200 chữ tiếng Anh trong danh sách, như `cassis` và `ruffianisms`. Gõ `iss` nay ra `iss`; muốn gõ `is` hay `us`, gõ `i` hay `u`, bấm rồi thả Ctrl, gõ `s`. Phím thêm dấu thanh vẫn như cũ, `bas` ra `bá`. Khi bật Sửa chữ gõ sai, vài chữ hiếm như `coss` vẫn có thể bị đổi thành `có`.',
+        source: '',
+        pr: 1401,
+      },
+      {
+        claim: 'Gõ tắt bằng ký hiệu như `>=` bung lại sau khi xoá chữ bằng Backspace, kể cả khi vừa xoá trắng ô, nếu app kịp báo chữ trong ô sau mỗi phím.',
+        source: '',
+        pr: 1405,
+      },
+      {
+        claim: 'Nếu app báo có dấu ngoặc đóng hay dấu nháy ngay sau con trỏ, gõ đúng dấu đó thì gõ tắt giữ nguyên chữ gõ, tránh xoá nhầm dấu ngoặc app tự thêm.',
+        source: '',
+        pr: 1409,
+      },
+      {
+        claim: 'Gõ Sen trong rusty-teams và Zed trên X11 hiện chữ có dấu nhanh hơn, hầu như hết chớp khi sửa dấu. Đã đo trên máy ảo Ubuntu 24.04 (X11); trên Wayland hai app giữ cách gõ cũ.',
+        source: '',
+        pr: 1418,
+      },
+    ],
+  },
   {
     version: '1.17.0-1',
     date: '14/12/2026',
@@ -3190,7 +3411,9 @@ export const LEVELS_NOTE =
   ' Gói 1.15.2-1 do CI dựng từ PR phát hành #1271 (trước khi cập nhật hai icon tray #1274, #1275, chỉ đổi hình vẽ) đã được thử ngày 10/12/2026 trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7, gói deb “noble”) với xed và Firefox 157, và trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”) với GNOME Text Editor và Firefox 162, Gõ Sen, Telex, phím thật cách nhau 0,15 giây, mỗi câu 2 lượt trong mỗi app: câu thường đúng 8/8, “ae@x” giữ nguyên như gõ 8/8 (1.15.1 ra "anh em@x"), “mess”, Backspace, “c” ra đúng chữ trên màn hình 8/8 (trên Mint ra "mesc", 1.15.1 ra "méc"). Backspace sau khi Đoán dấu đổi chữ có số dính sau (#1257) chưa thấy được trong app thật: xed không lấy lại chữ đã gõ, cả ở 1.15.1, Firefox trên Mint chỉ xoá, và máy Ubuntu đang tắt Đoán dấu.' +
   ' Gói 1.15.3-1 do CI dựng từ PR phát hành #1304 đã được thử ngày 11/12/2026 trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7, gói deb “noble” cài đè lên 1.15.2-1) với xed 3.8.2 và Firefox 157, và trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”) với GNOME Text Editor 50.1 và Firefox 162, Gõ Sen, Telex, phím thật cách nhau 0,15 giây, mỗi câu 2 lượt trong mỗi app. Trên Mint, cập nhật tắt Đoán dấu và đúng 16/16 lượt: “Vieejt Nam cos nhieeuf canhr ddepj” ra "Việt Nam có nhiều cảnh đẹp", “van con” giữ nguyên "van con", “xem phmi” ra "xem phim", “scar” giữ nguyên "scar"; cùng máy, gói 1.15.2-1 ra "van còn" và "cả". Máy Ubuntu đã tắt Đoán dấu từ trước, nên cập nhật cũng tắt Sửa chữ gõ sai và “xem phmi” giữ nguyên như đã định; ba câu còn lại đúng 12/12 lượt. Gói deb “noble” và “resolute” không còn bắt cài Qt hay GTK, chỉ gợi ý. Chưa thử trên KDE, Debian, Fedora, Arch, openSUSE, với VNI, lệnh cài một dòng và việc đổi cửa sổ khi còn chữ gạch chân.' +
   ' Gói deb version 1.16.0-1 do CI build từ PR phát hành #1351 được test ngày 13/12/2026. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài đè gói “noble” lên version 1.15.3-1 rồi test trong xed 3.8.2 và Firefox 157. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), dùng gói “resolute” và test trong GNOME Text Editor 50.1 và Firefox snap. Mỗi câu được gõ hai lần trong mỗi app ở chế độ Gõ Sen, kiểu Telex, bấm phím thật cách nhau 0,15 giây. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp”, gõ “blackpink” với macro “blackpink” → “BLACKPINK” ra “BLACKPINK” và gõ “dduowcjd,” ra “được,”. Gõ “rhyws” vẫn ra “rhyws” vì thử nghiệm sửa chữ gõ trượt vẫn tắt sau khi cập nhật. Trên cùng máy Mint, version 1.15.3-1 cho ra “blackpink” và “đượcd,” ở hai lượt tương ứng. Mint đúng 16/16 lượt, Ubuntu đúng 15/16 lượt. Có một lượt trên Ubuntu mà Firefox báo con trỏ đã di chuyển giữa chữ, sau đó “dduowcjd,” ra “duocjd,”. Gõ lại câu đó thêm 8 lượt thì cả 8 đều ra “được,”. Ca này chưa được test lại với version 1.15.3-1 trên Ubuntu, nên chưa biết lỗi đã có từ version cũ hay chưa.' +
-  ' Gói deb version 1.17.0-1 do CI build từ lần đẩy b5806536 của PR phát hành #1390 được test ngày 14/12/2026. Lần đẩy sau chỉ bỏ ô ví dụ của một thẻ trong trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt. Thêm gõ tắt “>=” để ra “≥”. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.16.0-1 và test trong xed 3.8.2. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), cài gói “resolute” đè lên version 1.16.0-1 và test trong GNOME Text Editor 50.1, bật Sửa chữ gõ sai. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” để ra “Việt Nam có nhiều cảnh đẹp”, “truowc sddi” để ra “trước đi”, “lamfv ieecj” để ra “làm việc” và “a >= b” để ra “a ≥ b”. Trên Ubuntu, đúng 8/8 lượt. Trên Mint, mở app với “GTK_IM_MODULE=fcitx” như lệnh cài đặt sẵn thì đúng cả bốn câu (1 lượt mỗi câu). Khi cài gói bằng tay trên Mint và mở xed qua IBus (thiếu biến đó), gõ tắt “>=” vẫn đúng, còn “truowc sddi” và “lamfv ieecj” giữ nguyên như đã gõ. Sửa dấu cách chỉ chạy ở ô báo chữ kịp lúc, mà Ngó Sen coi ô đi qua IBus là báo chữ trễ. Cùng máy Mint, gói 1.16.0-1 cho ra “truowc sddi”, “làm v ieecj” và “a >= b”. Chưa test KDE, Debian, Fedora, Arch, openSUSE, VNI, Firefox, cửa sổ cài đặt và các mục sửa khác trong version này.';
+  ' Gói deb version 1.17.0-1 do CI build từ lần đẩy b5806536 của PR phát hành #1390 được test ngày 14/12/2026. Lần đẩy sau chỉ bỏ ô ví dụ của một thẻ trong trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt. Thêm gõ tắt “>=” để ra “≥”. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.16.0-1 và test trong xed 3.8.2. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), cài gói “resolute” đè lên version 1.16.0-1 và test trong GNOME Text Editor 50.1, bật Sửa chữ gõ sai. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” để ra “Việt Nam có nhiều cảnh đẹp”, “truowc sddi” để ra “trước đi”, “lamfv ieecj” để ra “làm việc” và “a >= b” để ra “a ≥ b”. Trên Ubuntu, đúng 8/8 lượt. Trên Mint, mở app với “GTK_IM_MODULE=fcitx” như lệnh cài đặt sẵn thì đúng cả bốn câu (1 lượt mỗi câu). Khi cài gói bằng tay trên Mint và mở xed qua IBus (thiếu biến đó), gõ tắt “>=” vẫn đúng, còn “truowc sddi” và “lamfv ieecj” giữ nguyên như đã gõ. Sửa dấu cách chỉ chạy ở ô báo chữ kịp lúc, mà Ngó Sen coi ô đi qua IBus là báo chữ trễ. Cùng máy Mint, gói 1.16.0-1 cho ra “truowc sddi”, “làm v ieecj” và “a >= b”. Chưa test KDE, Debian, Fedora, Arch, openSUSE, VNI, Firefox, cửa sổ cài đặt và các mục sửa khác trong version này.' +
+  ' Gói deb version 1.17.1-1 do CI build từ lần đẩy 03c2ba69 của PR phát hành #1432 được test ngày 16/12/2026. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.17.0-1 và test trong xed 3.8.2. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), cài gói “resolute” đè lên version 1.17.0-1 và test trong GNOME Text Editor 50.1. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp”. Bật Sửa chữ gõ sai, tắt Đoán dấu, gõ “bowvow” ra “bơ vơ”; version 1.17.0-1 trên Mint ra “bờ”. Tắt Đoán dấu, Sửa chữ gõ sai và Học từ chữ bạn gõ, gõ “huowang” ra “huơ ang”; version 1.17.0-1 trên Mint ra “hướng”. Sau khi cài, máy đã chọn Gợi ý cụm chữ “Tắt” giữ Gợi ý cụm chữ tắt, máy đã chọn “2 chữ” thì bật. Chưa test cửa sổ cài đặt GTK, KDE, Firefox, VNI và các distro khác.' +
+  ' Gói deb version 1.18.0-1 do CI build từ lần đẩy 0ff871d5 của PR phát hành #1475 được test ngày 17/12/2026. Các lần đẩy sau chỉ thêm ghi chú phát hành và thẻ giới thiệu Ngó Sen cho Windows trong trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt, Sửa chữ gõ sai bật và Đoán dấu tắt. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.17.1-1 và test trong xed 3.8.2. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), cài gói “resolute” đè lên version 1.17.0-1 và test trong GNOME Text Editor. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp”. Gõ “cooAn” ra “cô An”; version 1.17.1-1 trên Mint ra “cốn”. Gõ “hieeu rooif” ra “hiểu rồi”; version 1.17.1-1 trên Mint ra “hiệu rồi”. Bấm phím ` rồi l để bật Ký hiệu LaTeX cho app, gõ “\\alpha” rồi Space ra “α”. Trên Mint, chọn bảng mã TCVN3 thì biểu tượng khay có chấm cam. Chưa test cửa sổ cài đặt, tự viết hoa, bản IBus, KDE, Firefox, LibreOffice, VNI và các distro khác.';
 
 // Mirrors the "Máy ARM 64-bit" row of packaging/release-notes.md, which spans several distros and cores.
 export const ARM_NOTE = {
@@ -3329,7 +3552,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   },
   {
     title: 'Menu chế độ riêng cho từng app',
-    text: 'Bấm phím ` để mở menu cạnh con trỏ, chọn Gõ Sen (1), Gạch chân (q) hoặc Tắt (e), bật Gợi ý emoji (w), Gợi ý chữ (g) hay Vim mode (v). Ngó Sen nhớ lựa chọn riêng cho từng app.',
+    text: 'Bấm phím ` để mở menu cạnh con trỏ, chọn Gõ Sen (1), Gạch chân (q) hoặc Tắt (e), bật Gợi ý emoji (w), Gợi ý chữ (g), Teencode (t), Vim mode (v) hay Ký hiệu LaTeX (l). Ngó Sen nhớ lựa chọn riêng cho từng app.',
   },
   {
     title: 'Phím chuyển Anh/Việt riêng',
@@ -3369,7 +3592,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   },
   {
     title: 'Gợi ý chữ khi gõ',
-    text: 'Cần bật Đoán dấu hoặc “Sửa chữ gõ sai”. Bật cho từng app bằng phím g trong menu `. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều. Nếu thích dùng và thấy có ích, bạn có thể mở issue báo lỗi hoặc góp ý để gợi ý đúng hơn.',
+    text: 'Cần bật ít nhất một trong ba mục Đoán dấu, “Sửa chữ gõ sai” hoặc “Học từ chữ bạn gõ”. Bật cho từng app bằng phím g trong menu `. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều. Nếu thích dùng và thấy có ích, bạn có thể mở issue báo lỗi hoặc góp ý để gợi ý đúng hơn.',
   },
   {
     title: 'Phím chốt chữ',
