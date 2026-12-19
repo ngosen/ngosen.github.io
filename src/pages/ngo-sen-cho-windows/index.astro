@@ -43,9 +43,19 @@ const toc = [
     <li>
       Ngó Sen luôn gõ tiếng Việt. Muốn gõ tiếng Anh, chuyển sang bàn phím tiếng Anh (ENG) của Windows.
       Khi cài, Ngó Sen gán <kbd>Ctrl</kbd>+<kbd>Shift</kbd> làm phím đổi ngôn ngữ của Windows.
-      Bạn cũng có thể dùng <kbd>Win</kbd>+<kbd>Space</kbd> hoặc click biểu tượng <code>V</code>/<code>E</code>
+      Bạn cũng có thể dùng <kbd>Win</kbd>+<kbd>Space</kbd> hoặc click một lần vào biểu tượng <code>V</code>/<code>E</code>
       cạnh đồng hồ. Biểu tượng hiện <code>V</code> khi gõ tiếng Việt và <code>E</code> khi gõ tiếng Anh.
       Menu ở khay hệ thống hoặc thanh ngôn ngữ có “Kiểu gõ”, “Bảng mã”, “Gõ tắt” và “Cài đặt…”.
+    </li>
+    <li>
+      Để đổi dấu thanh giữa từ đã gõ, dùng chuột hoặc phím mũi tên đưa con trỏ vào giữa từ rồi bấm phím thêm dấu Telex.
+      Ví dụ, <code>nh|anh</code> bấm <kbd>s</kbd> thành <code>nh|ánh</code> (<code>|</code> là con trỏ).
+      Cả từ đổi dấu, con trỏ giữ nguyên vị trí. Bấm lại cùng phím để trả từ về như cũ và chèn chữ cái đó.
+      Các phím đổi dấu gồm <code>s</code>, <code>f</code>, <code>r</code>, <code>x</code>, <code>j</code> và
+      <code>z</code> (bỏ dấu). Tính năng này dùng được với Telex trong Notepad trên Windows 11, Word, Firefox và các
+      trang web mở bằng trình duyệt nhân Chromium như Chrome, Edge. Chưa hỗ trợ VNI, Excel và Notepad trên Windows 10.
+      Trong VS Code và các trình soạn code khác, terminal, ô mật khẩu, Notepad++ và app chat dùng Electron, phím vẫn
+      gõ ra chữ cái như thường.
     </li>
     <li>
       Bấm rồi thả riêng <kbd>Ctrl</kbd> để chốt từ đang gõ. Với Telex, gõ <code>d</code>, chốt chữ rồi gõ
@@ -77,6 +87,10 @@ const toc = [
       Trang “Chuyển mã” đổi đoạn chữ dán vào giữa Unicode và các bảng mã như TCVN3 (ABC), VNI Windows
       hay VISCII. Phím tắt chuyển mã đoạn chữ đang chọn trong app được tắt sẵn.
     </li>
+    <li>
+      Chọn “Thoát Ngó Sen” ở cuối menu khay hệ thống để chuyển sang tiếng Anh rồi tắt Ngó Sen.
+      Muốn chạy lại, mở cửa sổ cài đặt từ menu Start hoặc đăng nhập lại vào Windows.
+    </li>
   </ul>
 
   <h3 id="gioi-han">Giới hạn đã biết</h3>
@@ -87,20 +101,26 @@ const toc = [
     </li>
     <li>Trong Telegram, nếu click ngay sau một từ rồi bấm phím thêm dấu, dấu sẽ không ghép vào từ đó.</li>
     <li>Trong WPS, nếu bấm <kbd>Backspace</kbd> rồi bấm phím thêm dấu quá nhanh, dấu có thể rơi vào chữ cái khác.</li>
+    <li>Nếu chuyển sang tiếng Anh trong khoảng 3 giây đầu sau khi mở khoá máy, Ngó Sen có thể tự chuyển lại sang tiếng Việt một lần.</li>
+    <li>Trên trang web có định dạng chữ, đổi dấu giữa từ có thể làm mất định dạng riêng của một vài chữ cái cạnh con trỏ.</li>
   </ul>
 
   <h2 id="cua-so">Cửa sổ cài đặt</h2>
   <p>
     Mở “Ngó Sen” từ menu Start hoặc click chuột phải vào biểu tượng cạnh đồng hồ rồi chọn “Cài đặt…”.
+    Trên Windows 10 và 11, bạn cũng có thể click đúp biểu tượng <code>V</code>/<code>E</code> để mở cửa sổ cài đặt mà không đổi bàn phím.
     Thay đổi được lưu ngay và áp dụng cho các app đang chạy.
   </p>
   <ul>
-    <li>“Gõ chữ” có kiểu gõ, vị trí đặt dấu thanh, các tuỳ chọn khi gõ và ô gõ thử.</li>
+    <li>
+      “Gõ chữ” có công tắc “Gõ tiếng Việt” ở đầu trang, luôn hiển thị đúng trạng thái của biểu tượng <code>V</code>/<code>E</code>
+      ở khay hệ thống. Bên dưới là kiểu gõ, vị trí đặt dấu thanh, các tuỳ chọn khi gõ và ô gõ thử.
+    </li>
     <li>
       “Đoán chữ” có “Sửa chữ gõ sai” bật sẵn, chẳng hạn <code>xem phmi</code> thành <code>xem phim</code>.
       “Đoán dấu” tắt sẵn vì có thể đổi cả chữ bạn cố ý gõ không dấu, như <code>mac</code>. Khi bật,
       <code>toi di hoc</code> có thể thành <code>toi đi học</code>. Bấm <kbd>Backspace</kbd> ngay sau dấu cách
-      để lấy lại chữ đã gõ. Ngó Sen có thể học từ chữ có dấu bạn gõ và lưu dữ liệu trên máy. Bấm “Quên hết”
+      để lấy lại chữ đã gõ. Ngó Sen có thể học từ chữ có dấu bạn gõ và lưu dữ liệu trên máy. Click “Quên hết”
       để xoá dữ liệu đã học. Đoán chữ không chạy trong Word, PowerPoint, terminal (kể cả terminal trong VS Code),
       Zalo, app Java và một số app khác.
     </li>
@@ -112,7 +132,13 @@ const toc = [
       “Kiểm tra máy” kiểm tra cài đặt, cảnh báo khi còn bàn phím tiếng Việt khác hoặc có chương trình
       gõ tiếng Việt khác đang chạy, cho bật/tắt “Log” và sao chép báo cáo.
     </li>
-    <li>“Giới thiệu” có version, trang web, nơi báo lỗi và ghi công.</li>
+    <li>
+      “Giới thiệu” có version, trang web, nơi báo lỗi, ghi công và công tắc “Báo khi có bản mới” bật sẵn.
+      Ngó Sen kiểm tra version mới trên GitHub tối đa một lần mỗi ngày và chỉ báo một lần cho mỗi version mới.
+      Click vào thông báo để mở trang tải. Ngó Sen không tự tải hay cài đặt version mới.
+      GitHub chỉ thấy địa chỉ IP như khi mở trang bằng trình duyệt, không nhận chữ đã gõ. Bạn có thể tắt công tắc này;
+      nếu quản trị viên đã tắt cho mọi người dùng trên máy thì công tắc bị mờ.
+    </li>
   </ul>
 
   <h2 id="cai">Cài đặt</h2>
