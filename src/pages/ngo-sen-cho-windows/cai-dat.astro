@@ -36,6 +36,10 @@ const toc = [
     <a href="https://signpath.org">SignPath Foundation</a>
   </p>
   <p>
+    Tính năng báo khi có version mới có từ version 1.1.0. Nếu đang dùng version cũ hơn, bạn cần tự mở trang release
+    ở trên để tải file cài mới.
+  </p>
+  <p>
     Windows hỏi quyền quản trị viên khi cài phần dùng chung cho máy. Nếu nhập mật khẩu của một tài khoản quản trị
     khác trong hộp thoại đó, Ngó Sen vẫn được thêm vào tài khoản bạn đang dùng.
   </p>
@@ -68,17 +72,26 @@ const toc = [
 
   <h2 id="sau-khi-cai">Sau khi cài</h2>
   <p>
+    Sau khi cập nhật, hãy đăng xuất rồi đăng nhập lại hoặc khởi động lại máy vì các app đang mở và thanh tác vụ
+    vẫn dùng version Ngó Sen cũ. Trước lúc đó, trên Windows 10, click đúp biểu tượng ở khay hệ thống có thể không hoạt động.
+  </p>
+  <p>
     Nếu máy chưa từng có tiếng Việt trong danh sách ngôn ngữ, hãy khởi động lại hoặc đăng xuất rồi đăng nhập lại
     một lần sau khi cài. Trước lúc đó, hàng phím số sẽ gõ ra chữ cái tiếng Việt.
   </p>
   <p>
     Chọn Ngó Sen (VIE) để gõ tiếng Việt và bàn phím tiếng Anh (ENG) của Windows để gõ tiếng Anh.
     Để chuyển, bấm <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, chọn bàn phím bằng <kbd>Win</kbd>+<kbd>Space</kbd>
-    hoặc click biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ.
+    hoặc click một lần vào biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ.
+    Click đúp biểu tượng để mở cửa sổ cài đặt mà không đổi bàn phím.
   </p>
   <p>
     Trên Windows 10, <kbd>Win</kbd>+<kbd>Space</kbd> có thể dừng ở mục “Vietnamese – US keyboard”.
     Chương trình nền tự đưa về Ngó Sen ngay sau đó.
+  </p>
+  <p>
+    Trên Windows 10, nút <code>V</code> cạnh <code>VIE</code> không còn xuất hiện khi đã có biểu tượng Ngó Sen ở khay hệ thống.
+    Nếu biểu tượng nằm trong mục <code>^</code>, bạn có thể kéo ra thanh tác vụ để luôn thấy <code>V</code>/<code>E</code>.
   </p>
 
   <h2 id="tai-khoan">Tài khoản khác trên cùng máy</h2>
@@ -96,7 +109,7 @@ const toc = [
   <ul>
     <li>
       Gỡ trong <code>Settings &gt; Apps</code> giữ lại dữ liệu Ngó Sen đã học cho lần cài sau.
-      Muốn xoá dữ liệu đó, bấm “Quên hết” ở trang “Đoán chữ” trước khi gỡ.
+      Muốn xoá dữ liệu đó, click “Quên hết” ở trang “Đoán chữ” trước khi gỡ.
     </li>
     <li>Gỡ bằng <code>uninstall.cmd</code> xoá cả dữ liệu đã học.</li>
   </ul>

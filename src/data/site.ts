@@ -3829,6 +3829,12 @@ export const WIN_PAGES = [
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.1.0',
+    date: '19/12/2026',
+    summary:
+      'Đổi dấu thanh giữa từ đã gõ bằng Telex trong một số app như Word, Firefox và Notepad trên Windows 11, giữ nguyên vị trí con trỏ; chưa hỗ trợ VNI, VS Code và Excel. Trên Windows 10 và 11, click đúp biểu tượng V/E ở khay hệ thống để mở cửa sổ cài đặt mà không đổi bàn phím. Chọn “Thoát Ngó Sen” để chuyển sang tiếng Anh rồi tắt Ngó Sen. Ngó Sen báo khi có version mới trên GitHub, có thể tắt thông báo trong “Giới thiệu”. Sửa lỗi tự chuyển sang tiếng Anh khi khoá rồi mở khoá máy hoặc đóng cửa sổ, lỗi click biểu tượng V/E làm cửa sổ khác nhảy lên trước hoặc chuyển nhầm bàn phím, và lỗi mất phím mũi tên, Home, End, Delete khi bấm ngay sau một từ vừa gõ trong Word.',
+  },
+  {
     version: '1.0.1',
     date: '17/12/2026',
     summary:
