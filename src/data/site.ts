@@ -76,7 +76,7 @@ export const RELEASES: {
         pr: 1494,
       },
       {
-        claim: 'Khi bật Tự viết hoa, ô nhập chữ và ô tìm kiếm trong cửa sổ cài đặt GTK giữ nguyên chữ bạn gõ. Gõ tắt đã lưu thành `Kg` không tự đổi lại, cửa sổ Qt chạy qua IBus vẫn có thể bị viết hoa. Ngó Sen cũng ngừng tự viết hoa ở ô của app khác khi app báo ô đó không muốn tự viết hoa. Đã test GTK trên Ubuntu 24.04 GNOME (X11), chưa test Qt, KDE hay Wayland.',
+        claim: 'Khi bật Tự viết hoa, ô nhập chữ và ô tìm kiếm trong cửa sổ cài đặt GTK giữ nguyên chữ bạn gõ, trừ ô “Gõ vào đây để thử”. Gõ tắt đã lưu thành `Kg` không tự đổi lại, cửa sổ Qt chạy qua IBus vẫn có thể bị viết hoa. Ngó Sen cũng ngừng tự viết hoa ở ô của app khác khi app báo ô đó không muốn tự viết hoa. Đã test GTK trên Ubuntu 24.04 GNOME (X11), chưa test Qt, KDE hay Wayland.',
         source: '',
         pr: 1482,
       },

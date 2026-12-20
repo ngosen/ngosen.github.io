@@ -444,14 +444,15 @@ const toc = [
   </p>
   <Shot
     name="features-short-typing"
-    width={710}
-    height={390}
-    alt="Nhóm Gõ ngắn trên trang Gõ nhanh, cả ba mục Âm cuối một phím, Phím dấu kết thúc chữ và Phụ âm đầu một phím đều bật, kèm ví dụ VNI."
-    caption="Nhóm “Gõ ngắn” khi Kiểu gõ là VNI, cả ba mục đang bật. Ubuntu 24.04 GNOME, bản build trước khi phát hành 1.19.0-1."
+    width={560}
+    height={296}
+    alt="Nhóm Gõ ngắn trên trang Gõ nhanh, cả ba mục Âm cuối một phím, Phím dấu kết thúc chữ và Phụ âm đầu một phím đều bật, kèm ví dụ Telex."
+    caption="Nhóm “Gõ ngắn” khi Kiểu gõ là Telex, cả ba mục đang bật. Linux Mint 22.1 Cinnamon, version 1.19.0-1."
   />
   <p>
     Đã test trên Ubuntu 24.04 GNOME (X11) ở chế độ Gõ Sen trong Firefox, Chrome, LibreOffice Writer và GNOME
-    Terminal, Telex đúng 16/16 câu và VNI đúng 44/44 câu. Trên Wayland, Firefox gõ đúng 15/15 câu ở kiểu Gạch chân.
+    Terminal, Telex đúng 16/16 câu và VNI đúng 44/44 câu. Trong xed trên Linux Mint 22.1
+    Cinnamon (X11), Telex đúng 14/14 lượt và VNI đúng 12/12 lượt. Trên Wayland, Firefox gõ đúng 15/15 câu ở kiểu Gạch chân.
     Chưa test KDE và Gõ Sen trên Wayland.
   </p>
 
@@ -461,8 +462,8 @@ const toc = [
     <code>w</code> đứng riêng vẫn là <code>w</code>; chọn “Mọi nơi” thì <code>w</code> đứng riêng cũng ra
     <code>ư</code>, chọn “Tắt” thì chỉ <code>uw</code> ra <code>ư</code>). “Phím [ ] ra ơ ư” mặc định là “Tắt”
     (chọn “Trong từ” hoặc “Mọi nơi”: <code>ch]a</code> ra <code>chưa</code>, <code>m[f</code> ra <code>mờ</code>,
-    <code>{`{`}</code> ra <code>Ơ</code>, <code>{`}`}</code> ra <code>Ư</code>, với “Mọi nơi”, gõ hai lần để lấy lại ngoặc
-    <code>[[</code> ra <code>[</code>, còn “Trong từ” để nguyên ngoặc ở đầu chữ). Nếu muốn tự đặt phím nào thêm dấu nào, bật “Keymap tuỳ chỉnh” ở “Phím ›
+    <code>{`{`}</code> ra <code>Ơ</code>, <code>{`}`}</code> ra <code>Ư</code>; riêng “Trong từ” để nguyên ngoặc
+    ở đầu chữ). Nếu muốn tự đặt phím nào thêm dấu nào, bật “Keymap tuỳ chỉnh” ở “Phím ›
     Keymap” (mặc định tắt) và chọn kiểu gõ <code>Custom</code>.
   </p>
   <p>
@@ -485,8 +486,8 @@ const toc = [
     <div class="ex-row">
       <span class="ex-in"><code>[[</code></span>
       <span class="ex-arrow" aria-hidden="true">→</span>
-      <span class="ex-out">[</span>
-      <span class="ex-note">gõ hai lần lấy lại ngoặc, khi chọn “Mọi nơi”</span>
+      <span class="ex-out">[[</span>
+      <span class="ex-note">Phím [ ] ra ơ ư: Trong từ, ngoặc ở đầu chữ</span>
     </div>
   </figure>
   <Shot
@@ -507,7 +508,7 @@ const toc = [
     (<code>ban. tooi</code> ra <code>ban. Tôi</code>, <code>xin</code> ra <code>Xin</code> ở ô trống). Việc nhận ra đầu ô trống và đầu dòng cần app báo chữ trong ô, nên không chạy ở thanh địa chỉ, ô mật khẩu và một số app.
     Lệnh trong terminal giữ nguyên (mới test trên lõi gõ với terminal giả lập, chưa test trong app thật). Trên GNOME 47 trở lên, Chrome và
     app tương tự chưa viết hoa ở ô trống. Menu khay có một ô “Tự viết hoa” để bật, tắt nhanh.
-    Từ version 1.19.0-1, Ngó Sen giữ nguyên chữ gõ trong ô nhập và ô tìm kiếm của cửa sổ cài đặt GTK,
+    Từ version 1.19.0-1, Ngó Sen giữ nguyên chữ gõ trong ô nhập và ô tìm kiếm của cửa sổ cài đặt GTK (trừ ô “Gõ vào đây để thử”),
     và ngừng tự viết hoa ở ô của app khác khi app báo ô đó không muốn tự viết hoa. Cửa sổ Qt chạy qua IBus
     vẫn có thể bị viết hoa. Đã test GTK trên Ubuntu 24.04 GNOME (X11), chưa test Qt, KDE hay Wayland.
   </p>
@@ -1001,10 +1002,10 @@ const toc = [
   </p>
   <Shot
     name="guide-gtk"
-    width={920}
-    height={641}
-    alt="Cửa sổ cài đặt bản GTK, trang Gõ chữ: thanh bên có mười trang, ô mẹo ở đầu trang, hàng nút Chế độ gõ với Gõ Sen đang chọn, Kiểu gõ Telex, Bảng mã Unicode và nhóm Sửa chữ với công tắc Tự khôi phục từ gõ sai, nhóm Cách bỏ dấu."
-    caption="Bản GTK, trang “Gõ chữ”. Ubuntu 26.04 GNOME, giao diện của version 1.18."
+    width={878}
+    height={638}
+    alt="Cửa sổ cài đặt bản GTK, trang Gõ chữ: thanh bên có mười một trang, trang Gõ nhanh đứng thứ hai; ô mẹo ở đầu trang, hàng nút Chế độ gõ với Gõ Sen đang chọn, Kiểu gõ Telex, Bảng mã Unicode và nhóm Sửa chữ với Tự khôi phục từ gõ sai, Gõ thô sau dấu / đầu từ, Phím chốt chữ."
+    caption="Bản GTK, trang “Gõ chữ”. Linux Mint 22.1 Cinnamon, version 1.19.0-1."
   />
 
   <h3>Biểu tượng khay, menu khay và ngôn ngữ giao diện</h3>
