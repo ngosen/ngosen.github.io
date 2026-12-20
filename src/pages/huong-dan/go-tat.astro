@@ -33,9 +33,6 @@ const toc = [
 
   <h2 id="them">Thêm một gõ tắt</h2>
   <p>Vào “Cài đặt Ngó Sen › Gõ tắt &amp; Từ điển › Gõ tắt”.</p>
-  <p>
-    Nếu “Tự viết hoa” trong menu khay đang bật, bỏ chọn mục này trước khi điền hai ô. Thêm xong thì bật lại.
-  </p>
   <ol class="steps">
     <li>Click vào ô “Từ viết tắt (ví dụ: kg)” rồi gõ <code>kg</code>.</li>
     <li>
@@ -55,8 +52,9 @@ const toc = [
   />
 
   <p>
-    Ở version 1.18.0-1 và 1.18.1-1, nếu để “Tự viết hoa” bật lúc thêm, Ngó Sen lưu <code>Kg</code> và <code>Khô gà</code>,
-    nên gõ <code>kg</code> giữa câu cũng ra <code>Khô gà</code>.
+    Từ version 1.19.0-1, cửa sổ GTK giữ nguyên chữ bạn gõ. Trước version 1.19.0, khi bật “Tự viết hoa”, gõ tắt
+    có thể bị lưu thành <code>Kg</code>. Cửa sổ Qt chạy qua IBus vẫn có thể gặp lỗi này. Khi đó bỏ chọn “Tự viết
+    hoa” trong menu khay trước khi thêm gõ tắt. Gõ tắt đã lưu thành <code>Kg</code> không tự đổi lại, bạn cần tự sửa.
   </p>
 
   <h2 id="chu-hoa">Chữ hoa</h2>
@@ -121,7 +119,7 @@ const toc = [
   <p>
     “Bung chữ viết tắt khi chat” bật sẵn. Trong xed, gõ <code>ok ko</code> rồi bấm <kbd>Space</kbd> ra
     <code>ok không</code>. Bấm <kbd>Backspace</kbd> ngay sau dấu cách để lấy lại <code>ok ko</code>.
-    Ở lần gõ sau, <code>ko</code> vẫn bung thành <code>không</code>. Nếu đang bật “Tự viết hoa đầu câu và đầu dòng”, chữ đầu ô trống thành chữ hoa.
+    Ở lần gõ sau, <code>ko</code> vẫn bung thành <code>không</code>. Nếu đang bật “Tự viết hoa đầu câu và đầu dòng”, chữ đầu ô trống thành chữ hoa, trừ khi app báo ô đó không muốn tự viết hoa.
   </p>
   <ol class="steps">
     <li>
@@ -160,12 +158,14 @@ const toc = [
     <code>kg</code> ra <code>kg</code>. Chọn “Gõ tắt trong chế độ "Tắt"” thì gõ tắt vẫn chạy.
   </p>
   <p>
-    Mục này không áp dụng khi tắt tiếng Việt bằng <a href="/huong-dan/bat-tat-tieng-viet/">phím chuyển Anh/Việt</a>:
-    khi đó <code>kg</code> vẫn ra <code>kg</code>.
+    Từ version 1.19.0-1, khi tắt tiếng Việt và bật mục này, Ngó Sen thay hết chữ đã gõ khi bung gõ tắt.
+    Đặt gõ tắt <code>không</code> thành <code>X</code>, gõ <code>khoong</code> rồi bấm <kbd>Space</kbd> ra
+    <code>X</code>. Chữ ngoài bảng gõ tắt giữ nguyên như gõ. Đã test trong Firefox, Chrome và LibreOffice Writer
+    trên Ubuntu 24.04 GNOME (X11). Trong Firefox, gõ tắt chỉ bung khi ô báo đúng chữ đó ngay trước con trỏ.
   </p>
 
   <h2 id="giu-nguyen">Phím chốt chữ</h2>
-  <p>Vào “Cài đặt Ngó Sen › Gõ chữ”, nhóm “Phím gõ”, hàng “Phím chốt chữ:”. Mặc định là Ctrl.</p>
+  <p>Vào “Cài đặt Ngó Sen › Gõ chữ”, nhóm “Sửa chữ”, hàng “Phím chốt chữ”. Mặc định là Ctrl.</p>
   <ol class="steps">
     <li>Gõ từ cần giữ, ví dụ <code>kg</code>.</li>
     <li>Bấm rồi thả riêng <kbd>Ctrl</kbd>.</li>
@@ -176,7 +176,7 @@ const toc = [
     width={505}
     height={82}
     alt="Hàng Phím chốt chữ đang đặt Ctrl, bên dưới có ví dụ tunx, Ctrl ra tũn và lưu ý về Alt."
-    caption="“Phím chốt chữ:” ở nhóm “Phím gõ”. Linux Mint 22.1 Cinnamon, version 1.8.0-1."
+    caption="Ở version 1.8.0-1, “Phím chốt chữ” nằm trong nhóm “Phím gõ”. Linux Mint 22.1 Cinnamon."
   />
   <p>
     Phím chốt chữ giữ từ đang gõ, không thêm dấu, tự khôi phục hay bung gõ tắt. Gõ <code>tunx</code>, bấm rồi
