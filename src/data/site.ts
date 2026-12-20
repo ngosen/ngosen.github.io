@@ -35,6 +35,89 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.19.0-1',
+    date: '20/12/2026',
+    summary:
+      'Thêm Gõ ngắn cho Telex và VNI, gom các tuỳ chọn bớt phím vào trang “Gõ nhanh”. Cải thiện Sửa chữ gõ sai, tách từ dính liền, Đoán dấu và giữ từ kỹ thuật. Sửa lỗi tự viết hoa trong cửa sổ cài đặt, Ký hiệu LaTeX và gõ tắt khi tắt tiếng Việt.',
+    changes: [
+      {
+        claim: 'Nhóm “Gõ ngắn” ở trang “Gõ nhanh” có ba mục tắt sẵn cho Telex và VNI, gồm “Âm cuối một phím” (g thay ng, h thay nh, k thay ch), “Phím dấu kết thúc chữ” (chỉ hợp khi gõ dấu ở cuối chữ) và “Phụ âm đầu một phím” (z thay đ, f thay ph, j thay gi, q thay qu). Gõ `khoog` hoặc `kho6g` ra `không`, `cosnhaf` hoặc `co1nha2` ra `có nhà`, `zuowcj` hoặc `zuo7c5` ra `được`. Gõ đủ chữ vẫn đúng, `zalo` và `facebook` giữ nguyên, nhưng `log` ra `long`, `fair` ra `phải` riêng với Telex, còn VNI có `log2` ra `lòng` và `co2a` ra `cò a`. Trang ghi số phím bớt được theo từng mục và tổng các mục đang bật, ước tính khoảng 16% khi bật cả ba cùng “Gõ w ra ư” và gõ dấu ở cuối chữ trên văn bản mẫu.',
+        source: '',
+        pr: 1500,
+      },
+      {
+        claim: 'Cửa sổ cài đặt có thêm trang “Gõ nhanh”, gom các nhóm “Phím gõ”, “Gõ ngắn” và “Dấu câu và viết hoa”, có nút mở bảng gõ tắt và ô gõ thử. Hai mục “Gõ thô sau dấu / đầu từ (lệnh, đường dẫn)” và “Phím chốt chữ” chuyển về nhóm “Sửa chữ” trên trang “Gõ chữ”. Mọi cài đặt đã chọn giữ nguyên.',
+        source: '',
+        pr: 1496,
+      },
+      {
+        claim: '“Sửa chữ gõ sai” xét cả chữ vừa gõ và các chữ xung quanh trước khi cắt phần cuối chữ, nên `vowj choodng` ra `vợ chồng`, `anh khoodng` ra `anh không`. Khi chưa rõ bạn định gõ chữ nào hoặc khi tắt Sửa chữ gõ sai, chữ giữ nguyên như đang hiện, ví dụ `choodng` đứng riêng ra `chôdng`. Gõ thừa phím cuối như `dduowjcd` vẫn ra `được`, `coongty` vẫn ra `công ty`. Đã test `vowj choodng` trong Firefox, Chrome và LibreOffice Writer trên Ubuntu 24.04 GNOME (X11).',
+        source: '',
+        pr: 1488,
+      },
+      {
+        claim: 'Ngó Sen chỉ tách những chữ hay đi cùng nhau, nên `thuwe` ra `thư`, `coongsuaats` ra `công suất`, `duwjans` ra `dự án`. Cặp chữ ít gặp vẫn có thể dính hoặc mất chữ cuối, như `lafbanj` ra `làbanj`, `ddoongy` ra `đông`. Bấm Backspace ngay sau khi tách để trả lại chữ lúc chưa tách. Đã test `coongsuaats` trong Firefox, Chrome và LibreOffice Writer trên Ubuntu 24.04 GNOME (X11).',
+        source: '',
+        pr: 1490,
+      },
+      {
+        claim: 'Ngó Sen xét sửa chữ trượt phím đầu có phụ âm đầu không có trong tiếng Việt, ngoài danh sách giữ chữ tiếng Anh và tên riêng, như `frong` ra `trong`, `tloi` ra `tôi`. Khi tắt Đoán dấu, Ngó Sen chỉ sửa theo phím gõ gần đúng, không tự thêm dấu (`ddax frong` vẫn ra `đã frong`). Chữ tự thêm vào từ điển, chữ không có nguyên âm như `gg`, `kts` và các chữ `vl`, `cbi`, `csi`, `gru`, `shi`, `shu`, `prô` giữ nguyên, nhưng vài chữ như `gro` có thể bị đổi, bấm Backspace ngay để trả lại. Chưa test trong app thật.',
+        source: '',
+        pr: 1492,
+      },
+      {
+        claim: 'Khi bật Đoán dấu, Ngó Sen xét các chữ xung quanh để giữ từ không dấu khi phù hợp, như `hear it` giữ nguyên, còn `toi it khi di` vẫn ra `ít`. Trên bộ câu thử của bàn phím Android có chen tiếng Anh, 277 chữ được giữ đúng và 14 chữ bị hỏng. Chưa test trong app thật trên Linux.',
+        source: '',
+        pr: 1485,
+      },
+      {
+        claim: 'Khi gõ Telex hoặc bật Sửa chữ gõ sai, Ngó Sen giữ nguyên 43 từ kỹ thuật, gồm lệnh Linux, từ lập trình và tên ký hiệu LaTeX. Những từ trùng cách gõ chữ Việt như `conf` và `tar` vẫn ra `còn` và `tả`. Đã test `docx const passwd` trong Firefox, Chrome và LibreOffice Writer trên Ubuntu 24.04 GNOME (X11).',
+        source: '',
+        pr: 1494,
+      },
+      {
+        claim: 'Khi bật Tự viết hoa, ô nhập chữ và ô tìm kiếm trong cửa sổ cài đặt GTK giữ nguyên chữ bạn gõ. Gõ tắt đã lưu thành `Kg` không tự đổi lại, cửa sổ Qt chạy qua IBus vẫn có thể bị viết hoa. Ngó Sen cũng ngừng tự viết hoa ở ô của app khác khi app báo ô đó không muốn tự viết hoa. Đã test GTK trên Ubuntu 24.04 GNOME (X11), chưa test Qt, KDE hay Wayland.',
+        source: '',
+        pr: 1482,
+      },
+      {
+        claim: 'Khi bật Ký hiệu LaTeX, lệnh `\\alpha` đổi thành `α` cả sau Delete, Backspace hoặc Ctrl+A trong ô trống mà Ngó Sen đọc được chữ. Đã test trong Firefox trên Ubuntu 24.04 GNOME (X11). Khi đặt phím mở menu chế độ là v, dòng gõ chữ v nay ghi “[f] Gõ v”, bấm f để gõ v.',
+        source: '',
+        pr: 1482,
+      },
+      {
+        claim: 'Khi dời phím dấu qua dấu cách về chữ trước, Ngó Sen giữ đủ chữ cái của tên riêng hay từ tiếng Anh trong danh sách giữ nguyên. Gõ `truowc sitka` ra `trước sitka`, `hieeu samadhi` ra `hiếu samadhi`, kể cả ở ô chỉ sửa khi bấm Space. Chỉ áp dụng ở ô báo lại chữ cho Ngó Sen, như Firefox và LibreOffice Writer (đã test trên Ubuntu 24.04 GNOME X11). Chrome trên X11 và terminal không báo chữ nên giữ nguyên như gõ.',
+        source: '',
+        pr: 1507,
+      },
+      {
+        claim: 'Khi tắt tiếng Việt mà bật “Gõ tắt trong chế độ "Tắt"”, Ngó Sen thay hết chữ đã gõ khi bung gõ tắt, còn chữ ngoài bảng gõ tắt như `tienf` giữ nguyên. Trong Firefox, gõ tắt bung khi ô báo đúng chữ đang gõ ngay trước con trỏ (#1510). Đặt gõ tắt `không` thành `X`, gõ `khoong` rồi Space ra `X` trong Firefox, Chrome và LibreOffice Writer khi test trên Ubuntu 24.04 GNOME (X11).',
+        source: '',
+        pr: 1506,
+      },
+      {
+        claim: 'Sửa chữ gõ sai dùng đúng kiểu bỏ dấu đã chọn, ví dụ tắt “Bỏ dấu kiểu mới (oà, uý)” thì gõ `tooi kjoer` ra `tôi khỏe`. Dấu bạn tự gõ vẫn được giữ nguyên.',
+        source: '',
+        pr: 1493,
+      },
+      {
+        claim: 'Khi bật Sửa chữ gõ sai, chữ có phụ âm đầu không có trong tiếng Việt như `frong` được giữ nguyên khi bấm Space nếu đã thêm vào “Từ điển tuỳ chỉnh”.',
+        source: '',
+        pr: 1495,
+      },
+      {
+        claim: 'Khi Sửa chữ gõ sai đổi `tbong` thành `thong` và bạn bấm Backspace trả lại hai lần, Ngó Sen nhớ giữ nguyên `tbong`. Nay bấm “Quên” ở danh sách chữ mới đã học thì gõ `tbong` lại ra `thong` như trước khi học. Chưa test trong app thật.',
+        source: '',
+        pr: 1502,
+      },
+      {
+        claim: 'Ô tìm cài đặt trong cửa sổ GTK bỏ qua dòng mẹo ở đầu trang “Gõ chữ”, nên bấm Enter không còn nhảy tới mẹo có tên cài đặt đang tìm.',
+        source: '',
+        pr: 1503,
+      },
+    ],
+  },
+  {
     version: '1.18.1-1',
     date: '18/12/2026',
     summary:
@@ -3437,7 +3520,8 @@ export const LEVELS_NOTE =
   ' Gói deb version 1.17.0-1 do CI build từ lần đẩy b5806536 của PR phát hành #1390 được test ngày 14/12/2026. Lần đẩy sau chỉ bỏ ô ví dụ của một thẻ trong trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt. Thêm gõ tắt “>=” để ra “≥”. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.16.0-1 và test trong xed 3.8.2. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), cài gói “resolute” đè lên version 1.16.0-1 và test trong GNOME Text Editor 50.1, bật Sửa chữ gõ sai. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” để ra “Việt Nam có nhiều cảnh đẹp”, “truowc sddi” để ra “trước đi”, “lamfv ieecj” để ra “làm việc” và “a >= b” để ra “a ≥ b”. Trên Ubuntu, đúng 8/8 lượt. Trên Mint, mở app với “GTK_IM_MODULE=fcitx” như lệnh cài đặt sẵn thì đúng cả bốn câu (1 lượt mỗi câu). Khi cài gói bằng tay trên Mint và mở xed qua IBus (thiếu biến đó), gõ tắt “>=” vẫn đúng, còn “truowc sddi” và “lamfv ieecj” giữ nguyên như đã gõ. Sửa dấu cách chỉ chạy ở ô báo chữ kịp lúc, mà Ngó Sen coi ô đi qua IBus là báo chữ trễ. Cùng máy Mint, gói 1.16.0-1 cho ra “truowc sddi”, “làm v ieecj” và “a >= b”. Chưa test KDE, Debian, Fedora, Arch, openSUSE, VNI, Firefox, cửa sổ cài đặt và các mục sửa khác trong version này.' +
   ' Gói deb version 1.17.1-1 do CI build từ lần đẩy 03c2ba69 của PR phát hành #1432 được test ngày 16/12/2026. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.17.0-1 và test trong xed 3.8.2. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), cài gói “resolute” đè lên version 1.17.0-1 và test trong GNOME Text Editor 50.1. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp”. Bật Sửa chữ gõ sai, tắt Đoán dấu, gõ “bowvow” ra “bơ vơ”; version 1.17.0-1 trên Mint ra “bờ”. Tắt Đoán dấu, Sửa chữ gõ sai và Học từ chữ bạn gõ, gõ “huowang” ra “huơ ang”; version 1.17.0-1 trên Mint ra “hướng”. Sau khi cài, máy đã chọn Gợi ý cụm chữ “Tắt” giữ Gợi ý cụm chữ tắt, máy đã chọn “2 chữ” thì bật. Chưa test cửa sổ cài đặt GTK, KDE, Firefox, VNI và các distro khác.' +
   ' Gói deb version 1.18.0-1 do CI build từ lần đẩy 0ff871d5 của PR phát hành #1475 được test ngày 17/12/2026. Các lần đẩy sau chỉ thêm ghi chú phát hành và thẻ giới thiệu Ngó Sen cho Windows trong trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt, Sửa chữ gõ sai bật và Đoán dấu tắt. Trên Linux Mint 22.1 Cinnamon (X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.17.1-1 và test trong xed 3.8.2. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19), cài gói “resolute” đè lên version 1.17.0-1 và test trong GNOME Text Editor. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp”. Gõ “cooAn” ra “cô An”; version 1.17.1-1 trên Mint ra “cốn”. Gõ “hieeu rooif” ra “hiểu rồi”; version 1.17.1-1 trên Mint ra “hiệu rồi”. Bấm phím \\` rồi l để bật Ký hiệu LaTeX cho app, gõ “\\alpha” rồi Space ra “α”. Trên Mint, chọn bảng mã TCVN3 thì biểu tượng khay có chấm cam. Chưa test cửa sổ cài đặt, tự viết hoa, bản IBus, KDE, Firefox, LibreOffice, VNI và các distro khác.' +
-  ' Gói deb version 1.18.1-1 do CI build từ lần đẩy 45c31bca của PR phát hành #1481 được test ngày 18/12/2026. Các lần đẩy sau chỉ thêm ghi chú test này. Trên Ubuntu 24.04 (GNOME 46, X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.18.0-1. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt trong LibreOffice Writer 24.2.7, VS Code 1.151.0 và Firefox. Ký hiệu LaTeX được bật bằng phím \\` rồi l trên version 1.18.0-1 và vẫn bật sau khi cập nhật. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp” trong cả 3 app. Gõ “ab \\alpha” rồi bấm Space ra “Ab α” trong Writer (Writer tự viết hoa), “ab α” trong VS Code và Firefox. Trên cùng máy, version 1.18.0-1 giữ nguyên “\\alpha” trong Writer và VS Code, còn Firefox đã ra “α”. Gõ “ab $\\leq$” rồi bấm Space ra “Ab ≤” trong Writer, “ab ≤” trong Firefox, còn VS Code giữ nguyên chuỗi đã gõ theo thiết kế. Cả 18 lượt gõ đều cho kết quả như mong đợi. Trong cửa sổ cài đặt GTK, khoảng trống thừa phía trên dòng Mẹo đã hết so với version 1.18.0-1 (đường viền mờ vốn không thấy trên máy này). Chưa test KDE, Wayland, VNI, bản IBus, Obsidian với gói này và các distro khác.';
+  ' Gói deb version 1.18.1-1 do CI build từ lần đẩy 45c31bca của PR phát hành #1481 được test ngày 18/12/2026. Các lần đẩy sau chỉ thêm ghi chú test này. Trên Ubuntu 24.04 (GNOME 46, X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.18.0-1. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt trong LibreOffice Writer 24.2.7, VS Code 1.151.0 và Firefox. Ký hiệu LaTeX được bật bằng phím \\` rồi l trên version 1.18.0-1 và vẫn bật sau khi cập nhật. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp” trong cả 3 app. Gõ “ab \\alpha” rồi bấm Space ra “Ab α” trong Writer (Writer tự viết hoa), “ab α” trong VS Code và Firefox. Trên cùng máy, version 1.18.0-1 giữ nguyên “\\alpha” trong Writer và VS Code, còn Firefox đã ra “α”. Gõ “ab $\\leq$” rồi bấm Space ra “Ab ≤” trong Writer, “ab ≤” trong Firefox, còn VS Code giữ nguyên chuỗi đã gõ theo thiết kế. Cả 18 lượt gõ đều cho kết quả như mong đợi. Trong cửa sổ cài đặt GTK, khoảng trống thừa phía trên dòng Mẹo đã hết so với version 1.18.0-1 (đường viền mờ vốn không thấy trên máy này). Chưa test KDE, Wayland, VNI, bản IBus, Obsidian với gói này và các distro khác.' +
+  ' Gói deb version 1.19.0-1 do CI build từ lần đẩy 899cbff2 của PR phát hành #1515 được test ngày 20/12/2026. Các lần đẩy sau chỉ thêm ghi chú test này. Trên Ubuntu 24.04 (GNOME 46, fcitx5 5.1.7), dùng phím thật cách nhau 0,12 giây, bật Sửa chữ gõ sai và tắt Đoán dấu. Trên X11, test Gõ Sen trong Firefox 159, Chrome 156, LibreOffice Writer 24.2.7 và GNOME Terminal. Bật cả ba mục Gõ ngắn, Telex đúng 16/16 câu, VNI đúng 44/44 câu. Gõ “cosnhaf” hoặc “co1nha2” ra “có nhà”, “zuo7c5” ra “được”, “zalo facebook” giữ nguyên. Tắt Gõ ngắn thì “ah zi” giữ nguyên. Trong Firefox, Chrome và Writer, gõ “vowj choodng” ra “vợ chồng”, “coongsuaats” ra “công suất”, “docx const passwd” giữ nguyên. Version 1.18.1-1 trên cùng máy ra “vợ chô”, “cống uất”, “đọc còn paswd”. Gõ “truowc sitka” ra “trước sitka” trong Firefox và Writer, còn Chrome giữ nguyên “truowc” vì không báo chữ trong ô cho Ngó Sen. Khi tắt tiếng Việt, gõ tắt “không” thành “X” bung đúng trong cả ba app; version 1.18.1-1 ra “kX” hoặc không bung. Trên Wayland, Firefox gõ đúng 15/15 câu ở kiểu Gạch chân, là kiểu Ngó Sen tự dùng cho Firefox khi extension của Ngó Sen trên GNOME chưa bật. Cửa sổ cài đặt GTK mở được trang “Có gì mới & mẹo”. Chưa test KDE, Gõ Sen trên Wayland, bản IBus, cửa sổ cài đặt Qt và các distro khác.';
 
 // Mirrors the "Máy ARM 64-bit" row of packaging/release-notes.md, which spans several distros and cores.
 export const ARM_NOTE = {
@@ -3580,7 +3664,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   },
   {
     title: 'Phím chuyển Anh/Việt riêng',
-    text: 'Cài mới dùng Ctrl+Shift như UniKey và bật sẵn tiếng Việt; người dùng cũ giữ phím chuyển và trạng thái đang dùng. Mặc định, phím chuyển đổi mọi app cùng lúc. Muốn mỗi app nhớ riêng như trước, chọn “Từng app” ở “Phím chuyển áp dụng cho” trên trang Phím tắt. App đặt Tắt trong menu ` vẫn gõ tiếng Anh.',
+    text: 'Cài mới dùng Ctrl+Shift như UniKey và bật sẵn tiếng Việt; người dùng cũ giữ phím chuyển và trạng thái đang dùng. Mặc định, phím chuyển đổi mọi app cùng lúc. Muốn mỗi app nhớ riêng như trước, chọn “Từng app” ở “Phím chuyển áp dụng cho” ở trang “Phím”, tab “Phím tắt”. App đặt Tắt trong menu ` vẫn gõ tiếng Anh.',
   },
   {
     title: 'Gõ thẳng, không gạch chân',
@@ -3588,7 +3672,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   },
   {
     title: 'Nhận ra tiếng Anh',
-    text: 'Chữ không thể thành tiếng Việt thì hiện lại đúng phím đã gõ. Muốn giữ từ tiếng Anh trùng cách gõ tiếng Việt thì bấm đúp phím dấu, như thiss ra this.',
+    text: 'Chữ không thể thành tiếng Việt thì hiện lại đúng phím đã gõ, trừ khi Sửa chữ gõ sai đổi nó thành chữ khác. Muốn giữ từ tiếng Anh trùng cách gõ tiếng Việt thì bấm đúp phím dấu, như thiss ra this.',
   },
   {
     title: 'Một chế độ cho hầu hết app',
@@ -3609,6 +3693,10 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   {
     title: 'Sửa chữ gõ sai',
     text: 'Bật sẵn khi cài mới. Sửa chữ gõ trượt phím và giữ đúng dấu bạn gõ: xem phmi ra xem phim, mọi mguoifw ra mọi người. Ở hầu hết app, Backspace ngay sau dấu cách trả lại chữ đã gõ.',
+  },
+  {
+    title: 'Gõ ngắn',
+    text: 'Tắt sẵn, dùng với Telex và VNI ở trang “Gõ nhanh”. Gõ khoog hoặc kho6g ra không, cosnhaf hoặc co1nha2 ra có nhà. Vài từ tiếng Anh cũng đổi theo, như log ra long.',
   },
   {
     title: 'Đoán dấu',

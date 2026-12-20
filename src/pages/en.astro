@@ -80,7 +80,46 @@ const levels: Record<Level, string> = {
 
   <h2 id="release">Version {RELEASE.version}</h2>
   <p>
-    With LaTeX symbols enabled, version 1.18.1-1 also converts commands in apps that do not let Ngó Sen read the text
+    Version 1.19.0-1 adds the “Gõ nhanh” (quick typing) page, with a button to open the macro list and a field to try
+    typing. The w, [ ], punctuation and capitalization options moved there from the “Gõ chữ” (typing) page, while raw typing
+    after / and the key that keeps a word as typed are now in its “Sửa chữ” group. Existing settings are kept (<a href={`${REPO}/pull/1496`}>#1496</a>).
+    Its “Gõ ngắn” group has three options for Telex and VNI, all off by default.
+    “Âm cuối một phím” uses g for ng, h for nh and k for ch (<code>khoog</code> or <code>kho6g</code> gives <code>không</code>).
+    “Phím dấu kết thúc chữ” saves the space after a word ending in a tone key (<code>cosnhaf</code> or <code>co1nha2</code> gives
+    <code>có nhà</code>). It suits people who type the tone last. Typing the tone right after the vowel splits the word in two, and words that are also English, such as <code>bus</code>, still need Space.
+    “Phụ âm đầu một phím” uses z for đ, f for ph, j for gi and q for qu (<code>zuowcj</code> or <code>zuo7c5</code> gives
+    <code>được</code>). Full typing still works. <code>zalo</code> and <code>facebook</code> stay as typed, but a few English words change:
+    <code>log</code> becomes <code>long</code>. In Telex, <code>fair</code> becomes <code>phải</code>; VNI keeps it, but some codes with digits change, such as <code>log2</code> to <code>lòng</code> and <code>co2a</code> to <code>cò a</code>.
+    With all three enabled together with “Gõ w ra ư”, the estimated saving on sample texts is about 16% of key presses
+    when typing the tone last (<a href={`${REPO}/pull/1500`}>#1500</a>).
+  </p>
+  <p>
+    Mistyped-word correction considers the whole word and its context before dropping keys. For example,
+    <code>vowj choodng</code> gives <code>vợ chồng</code>. Pressing Space splits joined words only if the pair often occurs together,
+    such as <code>coongsuaats</code> into <code>công suất</code>. Less frequent pairs may still stay joined or lose their last
+    word. Correction also considers mistyped initial consonants (<code>frong</code> to <code>trong</code>), except in the lists of
+    English words and proper names to keep. With guessing off it adds no marks, so <code>ddax frong</code> gives <code>đã frong</code>.
+    It respects the selected tone-mark placement and leaves words in the custom dictionary alone, when the dictionary and
+    “Tự khôi phục từ gõ sai” are both on. In Telex, or with correction on, 43 technical terms such as <code>docx</code> and
+    <code>const</code> stay as typed. Terms such as <code>conf</code> and <code>tar</code> still become
+    <code>còn</code> and <code>tả</code>. Guessing now considers leaving an unaccented word as typed, so <code>hear it</code>
+    stays as typed. The “Quên” button in the learned-word list works again. The changes to guessing, mistyped initial consonants
+    and the “Quên” button have not been tested in real Linux apps.
+  </p>
+  <p>
+    The GTK settings window keeps the text you type in entry fields and search boxes even with automatic capitalization
+    enabled. The Qt window running through IBus may still capitalize text, and macros already saved as <code>Kg</code> have to be corrected by hand. Other apps can opt out of automatic capitalization. The GTK search skips the tip
+    on the “Gõ chữ” page. LaTeX commands convert after Delete, Backspace or Ctrl+A in empty fields whose text Ngó Sen can read.
+    The capitalization fix was tested in GTK and the LaTeX fix in Firefox, both on Ubuntu 24.04 GNOME (X11).
+    Automatic capitalization has not been tested in Qt, on KDE or on Wayland with this version.
+    If the mode-menu key is <code>v</code>, press <code>f</code> in the menu to type <code>v</code>.
+    When a tone key is moved back across a space, names and English words in the keep list no longer lose their first letter,
+    as in <code>truowc sitka</code> becoming <code>trước sitka</code> in fields that report their text.
+    Macros replace the entire typed word when Vietnamese is off and macros in off mode are enabled, including in Firefox
+    when the field reports the matching text before the cursor. Words outside the macro table stay as typed.
+  </p>
+  <p>
+    Version 1.18.1-1 also converts LaTeX commands, when enabled, in apps that do not let Ngó Sen read the text
     in the field, such as VS Code and Obsidian: type the command right after pressing Space or Enter in the same field,
     then press Space. <code>ab \alpha</code> followed by Space produces <code>ab α</code>. Commands at the start of a
     field, right after a click or in the <code>$...$</code> form stay as typed in these apps
@@ -886,6 +925,23 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     All 18 runs produced the expected results. The extra space above the tip in the GTK settings window was gone
     compared with 1.18.0-1 (the faint border was already invisible on this machine). Not tested with this package were
     KDE, Wayland, VNI, the IBus edition, Obsidian and other distributions.
+  </p>
+  <p>
+    Version 1.19.0-1 was tested on 20 December 2026 with the <code>noble</code> deb package built by CI from commit
+    <code>899cbff2</code> of release PR #1515. Later commits only added these test notes. Tests on Ubuntu 24.04
+    (GNOME 46, fcitx5 5.1.7) used actual key presses 0.12 seconds apart, with mistyped-word correction on and guessing off.
+    On X11, Gõ Sen was tested in Firefox 159, Chrome 156, LibreOffice Writer 24.2.7 and GNOME Terminal. With all three
+    short typing options on, Telex passed 16 of 16 sentences and VNI 44 of 44. <code>cosnhaf</code> and <code>co1nha2</code>
+    gave <code>có nhà</code>, <code>zuo7c5</code> gave <code>được</code>, and <code>zalo facebook</code> stayed as typed.
+    With short typing off, <code>ah zi</code> stayed as typed. In Firefox, Chrome and Writer, <code>vowj choodng</code>
+    gave <code>vợ chồng</code>, <code>coongsuaats</code> gave <code>công suất</code>, and <code>docx const passwd</code>
+    stayed as typed. On the same machine, 1.18.1-1 produced <code>vợ chô</code>, <code>cống uất</code> and
+    <code>đọc còn paswd</code>. Firefox and Writer produced <code>trước sitka</code> for <code>truowc sitka</code>, while
+    Chrome kept <code>truowc</code> because it does not report the field's text. With Vietnamese off, the macro
+    <code>không</code> to <code>X</code> expanded correctly in all three apps; 1.18.1-1 gave <code>kX</code> or did
+    not expand it. On Wayland, Firefox passed 15 of 15 sentences in Preedit, the mode Ngó Sen uses for Firefox when
+    its GNOME extension is off. The GTK settings window opened the “Có gì mới &amp; mẹo” page. Not tested with this package
+    were KDE, Gõ Sen on Wayland, the IBus edition, the Qt settings window and other distributions.
   </p>
   <p>
     NixOS uses the repository's flake instead of the one-line installer; the snippet is in the
