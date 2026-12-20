@@ -3829,6 +3829,12 @@ export const WIN_PAGES = [
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.2.0',
+    date: '20/12/2026',
+    summary:
+      'Trang “Đoán chữ” có thêm nút “Xem chữ mới đã học” để tìm và quên từng chữ. “Từ điển tuỳ chỉnh” đổi tên thành “Chữ của tôi”, vẫn tắt sẵn. “Kiểm tra máy” hiển thị tên các bàn phím tiếng Việt khác và cho gỡ bằng nút “Gỡ giúp tôi”. “Giới thiệu” có thêm nút báo lỗi trên GitHub. Sửa nhiều lỗi của “Sửa chữ gõ sai” khi bấm Space, như mất phần cuối chữ, tách sai chữ khi thiếu dấu cách, sửa nhầm docx, const, kde và mất chữ cái đầu của chữ theo sau. Ngó Sen cũng sửa được chữ gõ trượt phím đầu và giữ nguyên “it” trong “hear it” khi bật “Đoán dấu”. Trên Windows 11, cài đè version 1.2.0 khôi phục biểu tượng V/E nếu Windows Defender đã báo nhầm và xoá chương trình khay hệ thống của version 1.1.0.',
+  },
+  {
     version: '1.1.0',
     date: '19/12/2026',
     summary:

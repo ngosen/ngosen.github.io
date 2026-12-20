@@ -103,6 +103,8 @@ const toc = [
     <li>Trong WPS, nếu bấm <kbd>Backspace</kbd> rồi bấm phím thêm dấu quá nhanh, dấu có thể rơi vào chữ cái khác.</li>
     <li>Nếu chuyển sang tiếng Anh trong khoảng 3 giây đầu sau khi mở khoá máy, Ngó Sen có thể tự chuyển lại sang tiếng Việt một lần.</li>
     <li>Trên trang web có định dạng chữ, đổi dấu giữa từ có thể làm mất định dạng riêng của một vài chữ cái cạnh con trỏ.</li>
+    <li>Trên Windows 10, nếu bấm phím <kbd>Win</kbd> rồi gõ ngay, chữ đầu tiên trong ô tìm kiếm của Start có thể không ra tiếng Việt. Hãy chờ ô tìm kiếm hiện ra rồi gõ.</li>
+    <li>Khi bật “Đoán dấu”, những chữ không dấu trong “Chữ của tôi” vẫn có thể bị thêm dấu.</li>
   </ul>
 
   <h2 id="cua-so">Cửa sổ cài đặt</h2>
@@ -115,13 +117,16 @@ const toc = [
     <li>
       “Gõ chữ” có công tắc “Gõ tiếng Việt” ở đầu trang, luôn hiển thị đúng trạng thái của biểu tượng <code>V</code>/<code>E</code>
       ở khay hệ thống. Bên dưới là kiểu gõ, vị trí đặt dấu thanh, các tuỳ chọn khi gõ và ô gõ thử.
+      “Chữ của tôi” (tên cũ là “Từ điển tuỳ chỉnh”) tắt sẵn. Khi bật, những chữ bạn thêm vào như <code>tbong</code>
+      sẽ không bị sửa thành chữ khác.
     </li>
     <li>
       “Đoán chữ” có “Sửa chữ gõ sai” bật sẵn, chẳng hạn <code>xem phmi</code> thành <code>xem phim</code>.
       “Đoán dấu” tắt sẵn vì có thể đổi cả chữ bạn cố ý gõ không dấu, như <code>mac</code>. Khi bật,
       <code>toi di hoc</code> có thể thành <code>toi đi học</code>. Bấm <kbd>Backspace</kbd> ngay sau dấu cách
-      để lấy lại chữ đã gõ. Ngó Sen có thể học từ chữ có dấu bạn gõ và lưu dữ liệu trên máy. Click “Quên hết”
-      để xoá dữ liệu đã học. Đoán chữ không chạy trong Word, PowerPoint, terminal (kể cả terminal trong VS Code),
+      để lấy lại chữ đã gõ. Ngó Sen có thể học từ chữ có dấu bạn gõ và lưu dữ liệu trên máy.
+      Click “Xem chữ mới đã học” để xem và tìm những chữ mới Ngó Sen tự học, rồi click “Quên” để bỏ từng chữ.
+      Click “Quên hết” để xoá dữ liệu đã học. Đoán chữ không chạy trong Word, PowerPoint, terminal (kể cả terminal trong VS Code),
       Zalo, app Java và một số app khác.
     </li>
     <li>“Gõ tắt” có bảng gõ tắt để tìm, nhập và xuất file, cùng tuỳ chọn cho chữ viết tắt khi chat.</li>
@@ -129,11 +134,13 @@ const toc = [
     <li>Trong “Phím”, bạn có thể đổi phím chốt chữ từ <kbd>Ctrl</kbd> sang <kbd>Shift</kbd> hoặc tắt phím này.</li>
     <li>“Giao diện” cho chọn biểu tượng có màu hoặc chữ <code>V</code>/<code>E</code> đơn giản.</li>
     <li>
-      “Kiểm tra máy” kiểm tra cài đặt, cảnh báo khi còn bàn phím tiếng Việt khác hoặc có chương trình
-      gõ tiếng Việt khác đang chạy, cho bật/tắt “Log” và sao chép báo cáo.
+      “Kiểm tra máy” kiểm tra cài đặt, hiển thị tên các bàn phím tiếng Việt khác trong danh sách bàn phím,
+      cảnh báo khi có chương trình gõ tiếng Việt khác đang chạy, cho bật/tắt “Log” và sao chép báo cáo.
+      Click “Gỡ giúp tôi” để gỡ các bàn phím tiếng Việt khác. Nếu không click nút này, trang này không gỡ bàn phím nào.
+      Khi gỡ cài đặt Ngó Sen, các bàn phím đã gỡ sẽ trở lại, trừ “Vietnamese – US” nếu nó không phải bàn phím mặc định.
     </li>
     <li>
-      “Giới thiệu” có version, trang web, nơi báo lỗi, ghi công và công tắc “Báo khi có bản mới” bật sẵn.
+      “Giới thiệu” có version, trang web, nơi báo lỗi qua Messenger và GitHub, ghi công và công tắc “Báo khi có bản mới” bật sẵn.
       Ngó Sen kiểm tra version mới trên GitHub tối đa một lần mỗi ngày và chỉ báo một lần cho mỗi version mới.
       Click vào thông báo để mở trang tải. Ngó Sen không tự tải hay cài đặt version mới.
       GitHub chỉ thấy địa chỉ IP như khi mở trang bằng trình duyệt, không nhận chữ đã gõ. Bạn có thể tắt công tắc này;
@@ -164,7 +171,8 @@ const toc = [
   <h2 id="bao-loi">Báo lỗi</h2>
   <p>
     Gửi các phím đã gõ và kết quả bạn thấy qua
-    <a href={`${WIN_REPO}/issues/new/choose`}>mẫu báo lỗi trên GitHub</a>.
+    <a href={`${WIN_REPO}/issues/new/choose`}>mẫu báo lỗi trên GitHub</a> hoặc
+    <a href="https://m.me/61595753582618">Messenger của Ngó Sen</a>.
     Bạn có thể đính kèm báo cáo sao chép từ trang “Kiểm tra máy”.
   </p>
 </Page>
