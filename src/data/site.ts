@@ -35,6 +35,174 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.20.0-1',
+    date: '22/12/2026',
+    summary:
+      'Gom lại các mục trong cửa sổ cài đặt, cố định menu khay và menu `. Bỏ Gợi ý emoji, Gợi ý chữ và Cứu dấu cả câu. Một số tuỳ chọn tắt sẵn khi cài mới, gõ tắt mặc định bung cả khi gõ tiếng Anh.',
+    changes: [
+      {
+        claim: 'Cửa sổ cài đặt trên KDE và GNOME gọn lại. Trang “Gõ chữ” gom các mục hay dùng, các mục ít dùng nằm trong nhóm thu gọn ở trang “Nâng cao”. “Chuyển mã” có trang riêng. Các cài đặt đã chọn được giữ lại, trừ những mục đã bỏ.',
+        source: '',
+        pr: 1537,
+      },
+      {
+        claim: 'Menu khay có 6 mục cố định, gồm chuyển Anh/Việt, “Kiểu gõ”, “Bảng mã”, “Gõ tắt”, “Lưu nhật ký gõ” và “Cài đặt”. Các mục còn lại nằm trong cửa sổ cài đặt. Bỏ nhóm “Hiện trong menu khay”, mục nào từng ẩn trong 6 mục này sẽ hiện lại.',
+        source: '',
+        pr: 1534,
+      },
+      {
+        claim: 'Menu ` có phím và thứ tự cố định. Bấm 1 để chọn Gõ Sen, q để chọn Gạch chân, e để chọn Tắt. Teencode, Vim mode và Ký hiệu LaTeX dùng các phím t, v và l. Bỏ mục “Phím chuyển sang cách gõ kế tiếp”.',
+        source: '',
+        pr: 1535,
+      },
+      {
+        claim: 'Bỏ “Gợi ý emoji” và mã mặt cười Yahoo. Có thể dùng gõ tắt hoặc bảng emoji của KDE, GNOME. Tệp sao lưu cũ vẫn khôi phục được.',
+        source: '',
+        pr: 1532,
+      },
+      {
+        claim: 'Bỏ “Gợi ý chữ” cùng hai mục “Gợi ý cụm chữ” và “Biết ca dao, tục ngữ và thơ xưa”.',
+        source: '',
+        pr: 1531,
+      },
+      {
+        claim: 'Bỏ thêm dấu cho cả câu trong Cứu dấu. Bôi đen nhiều chữ rồi bấm phím dấu nay gõ đè lên phần bôi đen, có thể bấm Ctrl+Z để lấy lại. Cứu dấu từng chữ vẫn dùng được.',
+        source: '',
+        pr: 1530,
+      },
+      {
+        claim: 'Khi cài mới, “Sửa chữ gõ sai”, “Tự viết hoa đầu câu và đầu dòng” (#1523), “Bung chữ viết tắt khi chat” (#1528), “Hiển thị Teencode”, “Hiển thị Vim mode” và “Hiển thị Ký hiệu LaTeX” (#1535) đều tắt sẵn. Máy cập nhật từ version cũ giữ lựa chọn trước đó.',
+        source: '',
+        pr: 1556,
+      },
+      {
+        claim: 'Gõ tắt mặc định bung cả khi chuyển sang gõ tiếng Anh, trừ terminal, trình soạn code như VS Code và app chọn “Tắt” trong menu `. Bỏ mục “Cho phép gõ tắt trong chế độ "Tắt"”, máy cập nhật từ version cũ giữ lựa chọn trước đó.',
+        source: '',
+        pr: 1546,
+      },
+      {
+        claim: 'Nút “Khôi phục…” nhận cả tệp sao lưu Ngó Sen cho Windows, mang sang cài đặt, gõ tắt, chữ của tôi và chữ đã học. Chữ của tôi được thêm vào từ điển đang có.',
+        source: '',
+        pr: 1524,
+      },
+      {
+        claim: 'Những chữ viết tắt khi chat đã tắt được lưu trong tệp sao lưu và khôi phục lại, kể cả từ tệp sao lưu Ngó Sen cho Windows. Bấm “Hoàn tác” để lấy lại danh sách cũ.',
+        source: '',
+        pr: 1529,
+      },
+      {
+        claim: 'Bảng gõ tắt nằm ngay đầu trang “Gõ nhanh”. Khi chưa bật bung chữ viết tắt khi chat, bấm “Viết tắt chat có sẵn…” để chọn từng chữ muốn dùng. Một số mục cài đặt có thêm ví dụ và hướng dẫn tại chỗ.',
+        source: '',
+        pr: 1538,
+      },
+      {
+        claim: 'Trang “Có gì mới & mẹo” có thêm 4 thẻ giới thiệu cửa sổ cài đặt mới, các mục gợi ý đã bỏ, hai menu cố định và cách khôi phục tệp sao lưu Ngó Sen cho Windows. Thông báo mở trang hiện một lần sau khi cập nhật lên version 1.20.',
+        source: '',
+        pr: 1560,
+      },
+      {
+        claim: 'Bỏ mục “Đoán cả trong terminal”. Đoán dấu và Sửa chữ gõ sai mặc định tắt trong terminal, máy cập nhật từ version cũ giữ lựa chọn trước đó.',
+        source: '',
+        pr: 1546,
+      },
+      {
+        claim: 'Bỏ bốn mục “Bỏ dấu kiểu mới (oà, uý)”, “Gõ tự do”, “Gõ tắt chữ hoa” và “Gõ thô sau dấu / đầu từ (lệnh, đường dẫn)” khỏi cửa sổ cài đặt. Giá trị đã chọn được giữ lại, có thể chỉnh tiếp trong file `~/.config/fcitx5/conf/ngosen.conf` rồi nạp lại cấu hình.',
+        source: '',
+        pr: 1536,
+      },
+      {
+        claim: 'Bỏ mục “Backspace xoá dấu thanh”. Backspace nay luôn xoá cả chữ cái. Muốn bỏ dấu thanh thì gõ `z` với Telex hoặc `0` với VNI.',
+        source: '',
+        pr: 1536,
+      },
+      {
+        claim: '“Phím chốt chữ” đổi thành ô “Nhấp Ctrl để giữ nguyên chữ”. Ai đã chọn Shift hoặc Alt vẫn dùng phím đã chọn.',
+        source: '',
+        pr: 1536,
+      },
+      {
+        claim: 'Bỏ “Phím dấu kết thúc chữ” trong nhóm “Gõ ngắn”, nay cần bấm dấu cách giữa các chữ. Hai mục “Âm cuối một phím” và “Phụ âm đầu một phím” vẫn dùng được.',
+        source: '',
+        pr: 1520,
+      },
+      {
+        claim: 'Khi bật “Sửa chữ gõ sai”, Ngó Sen thôi sửa chữ không dấu chưa biết sau 2 lần gõ xong để yên (trước đây 3 lần). Có thể xoá chữ lỡ học nhầm trong danh sách chữ đã học.',
+        source: '',
+        pr: 1550,
+      },
+      {
+        claim: 'Sửa lỗi Gõ Sen trên GNOME bị lặp chữ trong Chrome, sót phím dấu trong VS Code và mất dấu khi chuyển ô bằng Tab trong Firefox.',
+        source: '',
+        pr: 1519,
+      },
+      {
+        claim: 'Sửa lỗi chữ gợi ý trong hai ô nhập gõ tắt bị cắt khi cửa sổ cài đặt KDE quá nhỏ.',
+        source: '',
+        pr: 1554,
+      },
+      {
+        claim: 'Sửa lỗi bảng gõ tắt trong cửa sổ GNOME nhảy về đầu khi bật hoặc tắt từng chữ viết tắt khi chat có sẵn.',
+        source: '',
+        pr: 1553,
+      },
+      {
+        claim: 'Chữ không dấu đã gõ một lần không còn bị quên khi chuyển qua app không học chữ.',
+        source: '',
+        pr: 1552,
+      },
+      {
+        claim: 'Trong chế độ Gõ Sen, Đoán dấu không còn học chữ trong terminal của trình soạn code như VS Code.',
+        source: '',
+        pr: 1549,
+      },
+      {
+        claim: 'Sửa lỗi Cứu chữ trên GNOME lấy nhầm chữ đã gõ ở app trước.',
+        source: '',
+        pr: 1549,
+      },
+      {
+        claim: '39 cụm chữ viết liền không dấu như `khoahoc` nay được học như chữ mới khi bật Sửa chữ gõ sai và học chữ.',
+        source: '',
+        pr: 1548,
+      },
+      {
+        claim: 'Khi bật Đoán dấu, chữ có dấu được giữ nguyên khi đưa con trỏ về cuối chữ để gõ tiếp.',
+        source: '',
+        pr: 1522,
+      },
+      {
+        claim: 'Khi bật “Phím [ ] ra ơ ư”, gõ hai lần cùng một dấu ngoặc nay ra dấu ngoặc đó, ví dụ `t[[` ra `t[`.',
+        source: '',
+        pr: 1521,
+      },
+      {
+        claim: 'Khi bật Gõ ngắn, gõ `fairb` rồi bấm Backspace nay ra lại `phải`. Số cân như `ca1kg`, chữ gõ tắt và chữ tự thêm vào từ điển không còn bị đổi nhầm.',
+        source: '',
+        pr: 1517,
+      },
+      {
+        claim: 'Đoán dấu giữ nguyên chữ không dấu bạn đã thêm vào từ điển.',
+        source: '',
+        pr: 1518,
+      },
+      {
+        claim: 'Khi tắt Đoán dấu và bật Sửa chữ gõ sai, Ngó Sen không còn tự thêm dấu khi sửa chữ gõ sai.',
+        source: '',
+        pr: 1526,
+      },
+      {
+        claim: 'Chữ bạn tự thêm vào từ điển không còn bị mất phím đầu khi gõ sau một chữ có dấu.',
+        source: '',
+        pr: 1525,
+      },
+      {
+        claim: 'Bỏ 8 tuỳ chọn thời gian chờ và cách xoá chữ trong `ngosen.conf`, Ngó Sen dùng giá trị mặc định cho các mục này.',
+        source: '',
+        pr: 1533,
+      },
+    ],
+  },
+  {
     version: '1.19.0-1',
     date: '20/12/2026',
     summary:
@@ -3749,7 +3917,7 @@ export const SHARED_HIGHLIGHTS: { title: string; text: string }[] = [
   }, // linux:133 win:58
   {
     title: 'Gõ tắt và chữ viết tắt khi chat',
-    text: 'Đặt chữ gõ tắt cho cụm từ hay dùng. Gõ ko hoặc dc rồi bấm Space sẽ ra không hoặc được.',
+    text: 'Đặt chữ gõ tắt cho cụm từ hay dùng. Khi bật chữ viết tắt khi chat, gõ ko hoặc dc rồi bấm Space sẽ ra không hoặc được.',
   }, // linux:172–177,183–187 win:67–68
   {
     title: 'Chuyển mã',

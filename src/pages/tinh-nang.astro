@@ -208,8 +208,8 @@ const toc = [
   <p>
     “Tự khôi phục từ gõ sai” mặc định bật ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”.
     Tự khôi phục luôn giữ <code>đ</code> khi gõ <code>dd</code> rồi bấm <kbd>Space</kbd>. Nếu cần giữ dấu cho tên riêng hay từ như <code>kạ</code>, mở “Từ điển tuỳ chỉnh…” ở “Cài đặt Ngó Sen › Nâng cao › Từ điển và sơ đồ phím” rồi bật “Từ điển tuỳ chỉnh” (mặc định tắt). Sửa đổi có tác dụng ngay. Từ version 1.19.0-1,
-    chữ như <code>frong</code> đã thêm vào từ điển cũng được giữ nguyên khi bật Sửa chữ gõ sai. Từ điển tuỳ chỉnh chỉ
-    có tác dụng khi “Tự khôi phục từ gõ sai” cũng đang bật. Xem thêm ở bài{' '}
+    chữ như <code>frong</code> đã thêm vào từ điển cũng được giữ nguyên khi bật Sửa chữ gõ sai. Tự khôi phục chỉ dùng từ điển tuỳ chỉnh khi
+    “Tự khôi phục từ gõ sai” đang bật; khi bật Đoán dấu, chữ không dấu bạn đã thêm vào từ điển cũng được giữ nguyên. Xem thêm ở bài{' '}
     <a href="/huong-dan/sua-khi-go-sai/">Sửa khi gõ sai</a> và{' '}
     <a href="/huong-dan/kiem-tra-chinh-ta/">Chữ không có trong từ điển</a>.
   </p>
@@ -305,7 +305,7 @@ const toc = [
     terminal rồi mới đổi sang dạng tổ hợp khi xong từ.
   </p>
   <p>
-    Chỉnh “Kiểu gõ” ở “Cài đặt Ngó Sen › Gõ chữ › Gõ chữ”, “Bảng mã” ở “Cài đặt Ngó Sen › Nâng cao › Bảng mã”,
+    Chỉnh “Kiểu gõ” ở “Cài đặt Ngó Sen › Gõ chữ”, “Bảng mã” ở “Cài đặt Ngó Sen › Nâng cao › Bảng mã”,
     hoặc chuyển nhanh Telex/VNI và bảng mã từ menu khay. Xem thêm ở bài <a href="/huong-dan/kieu-go-bang-ma/">Chọn kiểu gõ và bảng mã</a>.
   </p>
   <figure class="ex-card" aria-label="Ví dụ ba kiểu gõ Telex, VNI, VIQR">
@@ -621,7 +621,7 @@ const toc = [
     Trong terminal mặc định không gợi ý dấu.
   </p>
   <p>
-    Cứu chữ luôn bật, không có công tắc trong cửa sổ cài đặt.
+    Cứu chữ bật sẵn và không có công tắc trong cửa sổ cài đặt. Nếu đã tắt từ version trước, Cứu chữ vẫn tắt.
     Xem thêm bài{' '}
     <a href="/huong-dan/cuu-chu-cuu-dau/#cuu-chu">Sửa chữ quên bật tiếng Việt</a>.
   </p>
@@ -761,7 +761,7 @@ const toc = [
     Ngó Sen có phím riêng chuyển Anh/Việt: cài mới dùng <kbd>Ctrl</kbd>+<kbd>Shift</kbd> và bật sẵn tiếng Việt (máy
     cập nhật giữ phím và trạng thái cũ, thường là <kbd>Ctrl</kbd>+<kbd>Space</kbd>). Ở tiếng Anh, chữ gõ ra như không có bộ gõ, nhưng gõ tắt mặc định vẫn bung, trừ trong terminal, trình soạn code như VS Code và app đặt Tắt. Với <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, dùng bên trái hay phải, bấm phím nào trước cũng được và giữ tới một giây
     vẫn tính. Mặc định, “Phím chuyển áp dụng cho” đặt ở “Mọi app” (chuyển mọi app cùng lúc, trừ app đặt “Tắt” trong
-    menu <kbd>`</kbd>, nơi bấm phím chuyển sẽ mở menu chọn lại Gõ Sen hoặc Gạch chân). Vào “Cài đặt Ngó Sen › Gõ chữ › Gõ chữ”
+    menu <kbd>`</kbd>, nơi bấm phím chuyển sẽ mở menu chọn lại Gõ Sen hoặc Gạch chân). Vào “Cài đặt Ngó Sen › Gõ chữ”
     để đổi “Phím chuyển Anh/Việt”. Ở “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”, chọn “Từng app” trong “Phím chuyển áp dụng cho” để mỗi app nhớ riêng.
   </p>
   <p>
