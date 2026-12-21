@@ -103,8 +103,10 @@ const toc = [
     <li>Trong WPS, nếu bấm <kbd>Backspace</kbd> rồi bấm phím thêm dấu quá nhanh, dấu có thể rơi vào chữ cái khác.</li>
     <li>Nếu chuyển sang tiếng Anh trong khoảng 3 giây đầu sau khi mở khoá máy, Ngó Sen có thể tự chuyển lại sang tiếng Việt một lần.</li>
     <li>Trên trang web có định dạng chữ, đổi dấu giữa từ có thể làm mất định dạng riêng của một vài chữ cái cạnh con trỏ.</li>
-    <li>Trên Windows 10, nếu bấm phím <kbd>Win</kbd> rồi gõ ngay, chữ đầu tiên trong ô tìm kiếm của Start có thể không ra tiếng Việt. Hãy chờ ô tìm kiếm hiện ra rồi gõ.</li>
-    <li>Khi bật “Đoán dấu”, những chữ không dấu trong “Chữ của tôi” vẫn có thể bị thêm dấu.</li>
+    <li>
+      Khi dùng “Gõ ngắn”, <kbd>Backspace</kbd> chỉ trả lại chữ gõ ngắn nếu bấm ngay sau phím gõ thừa.
+      Trong các cửa sổ lệnh và Zalo, <kbd>Backspace</kbd> chỉ xoá một ký tự.
+    </li>
   </ul>
 
   <h2 id="cua-so">Cửa sổ cài đặt</h2>
@@ -116,9 +118,16 @@ const toc = [
   <ul>
     <li>
       “Gõ chữ” có công tắc “Gõ tiếng Việt” ở đầu trang, luôn hiển thị đúng trạng thái của biểu tượng <code>V</code>/<code>E</code>
-      ở khay hệ thống. Bên dưới là kiểu gõ, vị trí đặt dấu thanh, các tuỳ chọn khi gõ và ô gõ thử.
+      ở khay hệ thống. Bên dưới là kiểu gõ, bảng mã, vị trí đặt dấu thanh, các tuỳ chọn khi gõ và ô gõ thử.
       “Chữ của tôi” (tên cũ là “Từ điển tuỳ chỉnh”) tắt sẵn. Khi bật, những chữ bạn thêm vào như <code>tbong</code>
       sẽ không bị sửa thành chữ khác.
+    </li>
+    <li>
+      “Gõ nhanh” có “Gõ w ra ư”, “Gõ [ ] ra ơ ư” và hai tuỳ chọn “Gõ ngắn” cho Telex và VNI, tắt sẵn:
+      “Âm cuối một phím” (<code>khoog</code> thành <code>không</code>) và “Phụ âm đầu một phím”
+      (<code>zi</code> thành <code>đi</code>). Lỡ gõ thừa một phím như <code>fairb</code>, bấm <kbd>Backspace</kbd>
+      ngay để lấy lại <code>phải</code>. Trang này cũng có “Hai dấu cách ra dấu chấm”, “Hai gạch nối ra gạch dài”
+      và “Tự viết hoa đầu câu và đầu dòng”, đều tắt sẵn.
     </li>
     <li>
       “Đoán chữ” có “Sửa chữ gõ sai” bật sẵn, chẳng hạn <code>xem phmi</code> thành <code>xem phim</code>.
@@ -133,6 +142,11 @@ const toc = [
     <li>“Chuyển mã” còn có tuỳ chọn đổi chữ hoa/thường và bỏ dấu.</li>
     <li>Trong “Phím”, bạn có thể đổi phím chốt chữ từ <kbd>Ctrl</kbd> sang <kbd>Shift</kbd> hoặc tắt phím này.</li>
     <li>“Giao diện” cho chọn biểu tượng có màu hoặc chữ <code>V</code>/<code>E</code> đơn giản.</li>
+    <li>
+      “Sao lưu” lưu mọi cài đặt, bảng gõ tắt, “Chữ của tôi” và chữ viết tắt giữ nguyên ra một tệp, có thể kèm
+      chữ đã học, rồi khôi phục trên máy này hoặc máy khác. Khôi phục thay cho những gì đang dùng và hoàn tác được.
+      Trang này nhận cả tệp sao lưu của Ngó Sen trên Linux.
+    </li>
     <li>
       “Kiểm tra máy” kiểm tra cài đặt, hiển thị tên các bàn phím tiếng Việt khác trong danh sách bàn phím,
       cảnh báo khi có chương trình gõ tiếng Việt khác đang chạy, cho bật/tắt “Log” và sao chép báo cáo.
