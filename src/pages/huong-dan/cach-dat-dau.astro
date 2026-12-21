@@ -1,6 +1,5 @@
 ---
 import Guide from '../../layouts/Guide.astro';
-import Shot from '../../components/Shot.astro';
 
 const toc = [
   { id: 'cac-buoc', label: 'Đổi cách đặt dấu' },
@@ -13,26 +12,22 @@ const toc = [
   title="Chọn cách đặt dấu"
   description="Bỏ dấu kiểu mới (hoà, thuý) hay kiểu cũ (hòa, thúy), và Gõ tự do: gõ phím dấu ở cuối từ hay ngay sau nguyên âm."
   toc={toc}
+  qtNote={false}
 >
   <p slot="lede">
-    Hai mục trong nhóm “Cách bỏ dấu” quyết định dấu thanh nằm ở đâu: “Bỏ dấu kiểu mới (oà, uý)” và “Gõ tự do”.
-    Cả hai bật sẵn.
+    Từ version 1.20.0-1, hai mục “Bỏ dấu kiểu mới (oà, uý)” và “Gõ tự do” không còn trong cửa sổ cài đặt.
+    Cả hai vẫn dùng được và bật sẵn, người dùng cũ giữ thiết lập đã chọn.
   </p>
 
   <h2 id="cac-buoc">Đổi cách đặt dấu</h2>
-  <p>Vào “Cài đặt Ngó Sen › Gõ chữ”.</p>
-  <ol class="steps">
-    <li>Click chuột phải vào icon trên khay, chọn “Cài đặt”.</li>
-    <li>Ở nhóm “Cách bỏ dấu”, chọn hoặc bỏ chọn mục cần đổi. Đổi xong có tác dụng ngay.</li>
-    <li>Gõ thử ở ô “Gõ vào đây để thử” cuối trang.</li>
-  </ol>
-  <Shot
-    name="guide-marks"
-    width={505}
-    height={92}
-    alt="Hai mục Bỏ dấu kiểu mới (oà, uý) và Gõ tự do cùng phần giải thích trong trang Gõ chữ."
-    caption="“Bỏ dấu kiểu mới (oà, uý)” và “Gõ tự do”. Linux Mint 22.1 Cinnamon, version 1.8.0-1."
-  />
+  <p>
+    Mở file <code>~/.config/fcitx5/conf/ngosen.conf</code>. Muốn tắt “Bỏ dấu kiểu mới (oà, uý)”, đặt
+    <code>ModernStyle=False</code>. Muốn tắt “Gõ tự do”, đặt <code>FreeMarking=False</code>.
+  </p>
+  <pre><code>ModernStyle=False
+FreeMarking=False</code></pre>
+  <p>Đặt giá trị <code>True</code> để bật lại. Lưu file rồi chạy lệnh sau.</p>
+  <pre><code>dbus-send --session --type=method_call --dest=org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1.ReloadAddonConfig string:ngosen</code></pre>
 
   <h2 id="kieu-moi">Kiểu mới hay kiểu cũ</h2>
   <ul>
@@ -45,8 +40,7 @@ const toc = [
   <ul>
     <li>
       Bật “Gõ tự do”: phím dấu gõ ở đâu trong từ cũng được, Ngó Sen tự đặt dấu vào đúng chữ. <code>toanf</code>
-      và <code>tofan</code> đều ra <code>toàn</code>, <code>tieensg</code> ra <code>tiếng</code>. Nếu bật “Phím dấu kết thúc chữ” ở
-      <a href="/tinh-nang/#go-ngan">Gõ ngắn</a>, phím dấu gõ ngay sau nguyên âm sẽ cắt đôi chữ.
+      và <code>tofan</code> đều ra <code>toàn</code>, <code>tieensg</code> ra <code>tiếng</code>.
     </li>
     <li>
       Tắt: dấu nằm ngay chỗ vừa gõ, nên <code>tofan</code> ra <code>tòan</code>. Phím dấu gõ sau phụ âm cuối thì

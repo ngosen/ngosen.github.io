@@ -5,12 +5,12 @@ import TypedExample from '../components/TypedExample.astro';
 import { REPO } from '../data/site';
 
 const toc = [
-  { id: 'doan-chu', label: 'Đoán chữ' },
+  { id: 'doan-chu', label: 'Đoán dấu và sửa chữ gõ sai' },
   { id: 'go-nhanh-hon', label: 'Gõ nhanh hơn, đúng chính tả hơn' },
   { id: 'lenh-terminal-vim', label: 'Lệnh, terminal và Vim' },
   { id: 'cuu-chu-cuu-dau-chuyen-ma', label: 'Cứu chữ, Cứu dấu, Chuyển mã' },
   { id: 'che-do-go-va-phim-chuyen', label: 'Chế độ gõ và phím chuyển Anh/Việt' },
-  { id: 'emoji-va-go-tat', label: 'Emoji và gõ tắt' },
+  { id: 'emoji-va-go-tat', label: 'Gõ tắt' },
   { id: 'cua-so-cai-dat-va-kiem-tra', label: 'Cửa sổ cài đặt, khay và Kiểm tra máy' },
   { id: 'cai-dat', label: 'Cài đặt và các bản' },
 ];
@@ -18,21 +18,21 @@ const toc = [
 
 <Page
   title="Tính năng — Ngó Sen"
-  description="Các tính năng của Ngó Sen, từ Đoán dấu, Gợi ý chữ và luật gõ Telex đến Cứu chữ, Cứu dấu, Chuyển mã, chế độ theo từng app, emoji, gõ tắt và Kiểm tra máy."
+  description="Các tính năng của Ngó Sen, từ Đoán dấu, Sửa chữ gõ sai và luật gõ Telex đến Cứu chữ, Cứu dấu, Chuyển mã, chế độ theo từng app, gõ tắt và Kiểm tra máy."
   heading="Tính năng"
   toc={toc}
 >
   <p slot="lede">
     Mọi tính năng đang có ở version mới nhất của bản fcitx5 trên Linux (bản IBus nhận tính năng mới chậm hơn một chút), từ luật gõ tiếng Việt và nhận ra từ tiếng Anh tới chế độ
-    theo từng app, emoji, gõ tắt và công cụ Kiểm tra máy. Tính năng của bản Windows có ở trang
+    theo từng app, gõ tắt và công cụ Kiểm tra máy. Tính năng của bản Windows có ở trang
     <a href="/ngo-sen-cho-windows/">Ngó Sen cho Windows</a>.
   </p>
 
-  <h2 id="doan-chu">Đoán chữ</h2>
+  <h2 id="doan-chu">Đoán dấu và sửa chữ gõ sai</h2>
 
   <h3>Sửa chữ gõ sai</h3>
   <p>
-    “Sửa chữ gõ sai” bật sẵn khi cài mới; máy cập nhật lên 1.15.3 thì công tắc bật nếu trước đó Đoán dấu đang bật. Công tắc nằm trong nhóm “Sửa lỗi gõ” ở trang “Đoán chữ”.
+    “Sửa chữ gõ sai” tắt sẵn khi cài mới, máy cập nhật giữ thiết lập cũ. Công tắc nằm ở “Cài đặt Ngó Sen › Gõ chữ › Sửa lỗi gõ”.
     Chỉ có một công tắc bật/tắt. Khi bật, Ngó Sen sửa ở mức mạnh nhất, kể cả chữ thừa một phím cạnh bên (<code>chweir</code> ra <code>chửi</code>) và chữ Telex trượt hai ba phím (<code>rhyws</code> ra <code>thứ</code>). Đôi khi chữ đúng cũng bị đổi, như <code>env</code> thành <code>ven</code>.
     Ngó Sen sửa chữ gõ trượt phím và giữ đúng dấu bạn gõ: <code>xem phmi</code> ra <code>xem phim</code>,
     <code>mọi mguoifw</code> ra <code>mọi người</code>, <code>retne</code> ra <code>trên</code>. Chữ đầu câu gõ trượt
@@ -66,7 +66,7 @@ const toc = [
   <h3>Đoán dấu</h3>
   <p>
     Đoán dấu tắt sẵn vì có thể đổi cả chữ bạn cố ý gõ không dấu (<code>mac</code> thành <code>mạc</code> hay
-    <code>mắc</code>). Bật “Thêm dấu cho chữ gõ không dấu (Đoán dấu)” ở trang “Đoán chữ”. Khi bật, gõ
+    <code>mắc</code>). Bật “Thêm dấu cho chữ gõ không dấu (Đoán dấu)” ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”. Khi bật, gõ
     <code>toi di hoc</code> ra <code>toi đi học</code>. Ở đa số app, chữ không dấu chỉ được thêm dấu lúc bấm
     <kbd>Space</kbd> hoặc phím ngay sau đó; gõ tiếp thì chữ giữ nguyên. Chữ đầu câu giữ dấu như bạn gõ, vì chưa có chữ nào trước nó.
     Câu đã có chữ bạn tự gõ dấu thì chữ không dấu mà vẫn là một chữ đúng được giữ nguyên: <code>tôi thay pin</code>
@@ -76,31 +76,14 @@ const toc = [
     giữ nguyên, còn <code>toi it khi di</code> vẫn ra <code>ít</code>. Chưa test thay đổi này trong app thật trên Linux.
   </p>
   <p>
-    “Biết ca dao, tục ngữ và thơ xưa” giúp thêm dấu cho câu gõ không dấu khi bật Đoán dấu. Khi tắt Đoán dấu,
-    công tắc này vẫn dùng được nếu bật Sửa chữ gõ sai hoặc Học từ chữ bạn gõ. Câu giữ đúng dấu bạn gõ và khi bật
-    Gợi ý chữ, gõ <code>một con sâu làm</code> vẫn gợi <code>rầu nồi canh</code>.
-  </p>
-  <p>
     “Học từ chữ bạn gõ” bật sẵn để Đoán dấu và Sửa chữ gõ sai đoán sát cách bạn viết. Ngó Sen lưu những gì đã học
     trên máy. Từ version 1.17, công tắc này chạy riêng: tắt cả Đoán dấu lẫn Sửa chữ gõ sai thì Ngó Sen vẫn học chữ
     có dấu bạn gõ nhưng không đổi chữ nào. Khi bạn trả một chữ về như đã gõ hai lần, bằng Backspace hoặc Ctrl, Ngó Sen giữ nguyên chữ đó từ lần sau.
-    Muốn ngừng học thì tắt công tắc này. Mục “Chữ mới đã học” ở trang “Đoán chữ” liệt kê những chữ đã học mà bảng chữ không có (tên riêng,
+    Khi bật Sửa chữ gõ sai, chữ không dấu chưa biết mà bạn gõ xong để yên hai lần cũng được giữ nguyên.
+    Muốn ngừng học thì tắt công tắc này. Mục “Chữ mới đã học” ở “Cài đặt Ngó Sen › Gõ chữ › Học” liệt kê những chữ đã học mà bảng chữ không có (tên riêng,
     chữ nước ngoài, chữ gõ trượt bị học nhầm), cho tìm và quên từng chữ, mục “Chữ của tôi” để tự thêm
     chữ hoặc cụm chữ không bao giờ phai. Trong nhóm “Học”, bấm “Xem” để xem chữ đã học hoặc “Quên hết…” để xoá.
     Từ version 1.19.0-1, bấm “Quên” cũng bỏ việc giữ nguyên chữ gõ sai đã học.
-  </p>
-
-  <h3>Gợi ý chữ khi gõ</h3>
-  <p>
-    Gợi ý chữ tắt sẵn và cần bật ít nhất một trong ba mục Đoán dấu, “Sửa chữ gõ sai” hoặc “Học từ chữ bạn gõ”. Bấm <kbd>`</kbd> rồi <kbd>g</kbd> để bật cho từng app. Khung dưới con trỏ
-    hiện tối đa năm gợi ý, dựa vào những chữ đứng trước và cách bạn hay gõ, kể cả khi chữ phía trước gõ không dấu.
-    Công tắc “Gợi ý cụm chữ” ở trang “Đoán chữ” bật sẵn, gợi cả cụm hai chữ, ví dụ <code>cong</code> có thể gợi <code>công ty</code> và <code>cộng hoà</code>. Ai đã tắt gợi ý cụm thì vẫn tắt khi cập nhật.
-    Bấm <kbd>;</kbd> lấy ô đầu, <kbd>Tab</kbd> lấy ô thứ hai, hoặc click vào chữ muốn chọn. Bấm <kbd>Backspace</kbd>
-    ngay sau khi chọn để lấy lại chữ đã gõ, trừ Firefox trên KDE Wayland: ở đó Backspace chỉ xoá dấu cách. Khung không hiện trong terminal, ô mật khẩu hoặc thanh địa chỉ.
-  </p>
-  <p>
-    Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều vào Gợi ý chữ. Nếu thích dùng và
-    thấy có ích, bạn có thể <a href={REPO + '/issues'}>mở issue báo lỗi hoặc góp ý</a> để gợi ý đúng hơn.
   </p>
 
   <h2 id="go-nhanh-hon">Gõ nhanh hơn, đúng chính tả hơn</h2>
@@ -223,11 +206,10 @@ const toc = [
     <code>conf</code> và <code>tar</code> vẫn ra <code>còn</code> và <code>tả</code>.
   </p>
   <p>
-    “Tự khôi phục từ gõ sai” mặc định bật ở “Cài đặt Ngó Sen › Gõ chữ › Sửa chữ”, kèm công tắc trong menu khay.
-    Tự khôi phục luôn giữ <code>đ</code> khi gõ <code>dd</code> rồi bấm <kbd>Space</kbd>. Nếu cần giữ dấu cho tên riêng hay từ như <code>kạ</code>, bật “Từ điển tuỳ chỉnh” ở “Gõ tắt &amp;
-    Từ điển › Từ điển” (mặc định tắt, có công tắc trong menu khay); sửa đổi có tác dụng ngay. Từ version 1.19.0-1,
-    chữ như <code>frong</code> đã thêm vào từ điển cũng được giữ nguyên khi bật Sửa chữ gõ sai. Từ điển tuỳ chỉnh chỉ
-    có tác dụng khi “Tự khôi phục từ gõ sai” cũng đang bật. Xem thêm ở bài{' '}
+    “Tự khôi phục từ gõ sai” mặc định bật ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”.
+    Tự khôi phục luôn giữ <code>đ</code> khi gõ <code>dd</code> rồi bấm <kbd>Space</kbd>. Nếu cần giữ dấu cho tên riêng hay từ như <code>kạ</code>, mở “Từ điển tuỳ chỉnh…” ở “Cài đặt Ngó Sen › Nâng cao › Từ điển và sơ đồ phím” rồi bật “Từ điển tuỳ chỉnh” (mặc định tắt). Sửa đổi có tác dụng ngay. Từ version 1.19.0-1,
+    chữ như <code>frong</code> đã thêm vào từ điển cũng được giữ nguyên khi bật Sửa chữ gõ sai. Tự khôi phục chỉ dùng từ điển tuỳ chỉnh khi
+    “Tự khôi phục từ gõ sai” đang bật; khi bật Đoán dấu, chữ không dấu bạn đã thêm vào từ điển cũng được giữ nguyên. Xem thêm ở bài{' '}
     <a href="/huong-dan/sua-khi-go-sai/">Sửa khi gõ sai</a> và{' '}
     <a href="/huong-dan/kiem-tra-chinh-ta/">Chữ không có trong từ điển</a>.
   </p>
@@ -261,8 +243,8 @@ const toc = [
     <code>texts</code> trước dấu cách.
   </p>
   <p>
-    Chỉnh ở “Cài đặt Ngó Sen › Gõ chữ › Sửa chữ › Phím chốt chữ” (Tắt / Shift / Ctrl / Alt; lưu ý <kbd>Alt</kbd> còn
-    hiện thanh menu ở một số app). Xem thêm bài <a href="/huong-dan/go-tat/">Gõ tắt một cụm từ hay dùng</a>.
+    Ô “Nhấp Ctrl để giữ nguyên chữ” ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ” bật sẵn. Ai đã chọn Shift hoặc Alt
+    từ trước vẫn giữ phím cũ. Xem thêm bài <a href="/huong-dan/go-tat/">Gõ tắt một cụm từ hay dùng</a>.
   </p>
   <figure class="ex-card" aria-label="Ví dụ Phím chốt chữ">
     <div class="ex-row">
@@ -289,10 +271,10 @@ const toc = [
     không mất dấu (<code>fải</code> xoá còn <code>fả</code>).
   </p>
   <p>
-    Mặc định tắt. Trong app đang gõ tiếng Việt, bấm <kbd>`</kbd> rồi <kbd>t</kbd> để bật hoặc tắt (“Teencode: bật” /
-    “Teencode: tắt”; mục <code>t</code> chỉ hiện khi “Tự khôi phục từ gõ sai” bật). Trang “Gõ chữ” có mục
-    “Teencode” thu gọn danh sách app đã bật thành một dòng. Click “Xem” (hoặc click vào dòng đó ở bản GTK) để mở
-    tab “Theo từng app” của trang “Chế độ”. Xem thêm ở bài <a href="/huong-dan/che-do-go/">Chọn chế độ gõ</a>.
+    Mặc định tắt. Để hiện mục <code>t</code> trong menu, bật “Hiển thị Teencode” ở “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”
+    (cần bật cả “Tự khôi phục từ gõ sai”). Trong app đang gõ tiếng Việt, bấm <kbd>`</kbd> rồi <kbd>t</kbd> để bật hoặc tắt (“Teencode: bật” /
+    “Teencode: tắt”). Dòng “Teencode:” trong nhóm này liệt kê các app đã bật. Bấm “Mở danh sách app…” ở “Cài đặt Ngó Sen › Nâng cao › App chọn riêng”
+    để mở trang “Theo từng app”. Xem thêm ở bài <a href="/huong-dan/che-do-go/">Chọn chế độ gõ</a>.
   </p>
   <figure class="ex-card" aria-label="Ví dụ bật Teencode cho một app">
     <div class="ex-row">
@@ -323,8 +305,8 @@ const toc = [
     terminal rồi mới đổi sang dạng tổ hợp khi xong từ.
   </p>
   <p>
-    Chỉnh ở “Cài đặt Ngó Sen › Gõ chữ › Gõ chữ” (“Kiểu gõ”, “Bảng mã”), hoặc chuyển nhanh Telex/VNI và bảng mã từ menu
-    khay. Xem thêm ở bài <a href="/huong-dan/kieu-go-bang-ma/">Chọn kiểu gõ và bảng mã</a>.
+    Chỉnh “Kiểu gõ” ở “Cài đặt Ngó Sen › Gõ chữ”, “Bảng mã” ở “Cài đặt Ngó Sen › Nâng cao › Bảng mã”,
+    hoặc chuyển nhanh Telex/VNI và bảng mã từ menu khay. Xem thêm ở bài <a href="/huong-dan/kieu-go-bang-ma/">Chọn kiểu gõ và bảng mã</a>.
   </p>
   <figure class="ex-card" aria-label="Ví dụ ba kiểu gõ Telex, VNI, VIQR">
     <div class="ex-row">
@@ -347,13 +329,12 @@ const toc = [
     </div>
   </figure>
 
-  <h3>Cách bỏ dấu và Backspace xoá dấu thanh</h3>
+  <h3>Cách bỏ dấu</h3>
   <p>
-    Nhóm “Cách bỏ dấu” trên trang “Gõ chữ” có ba tuỳ chọn: “Bỏ dấu kiểu mới (oà, uý)” (mặc định bật: <code>hoà</code>,
-    <code>khoẻ</code>, <code>thuý</code>, <code>tuỳ</code>; tắt: <code>hòa</code>, <code>khỏe</code>,
-    <code>thúy</code>, <code>tùy</code>), “Gõ tự do” (mặc định bật: gõ dấu ở cuối từ cũng được) và “Backspace xoá dấu
-    thanh” (mặc định tắt: bấm <kbd>Backspace</kbd> lúc đang gõ <code>tiếng</code> ra <code>tiêng</code>, chữ không có
-    dấu thanh thì xoá như thường; khi tắt vẫn xoá dấu bằng <code>z</code> ở Telex hay <code>0</code> ở VNI).
+    “Bỏ dấu kiểu mới (oà, uý)” mặc định bật (<code>hoà</code>, <code>khoẻ</code>, <code>thuý</code>, <code>tuỳ</code>;
+    tắt: <code>hòa</code>, <code>khỏe</code>, <code>thúy</code>, <code>tùy</code>). “Gõ tự do” cũng bật sẵn, cho gõ dấu ở cuối từ.
+    Cả hai chỉnh trong <code>~/.config/fcitx5/conf/ngosen.conf</code> bằng khoá <code>ModernStyle</code> và <code>FreeMarking</code>.
+    Máy cập nhật giữ thiết lập cũ. Muốn xoá dấu thanh thì gõ <code>z</code> ở Telex hay <code>0</code> ở VNI.
     Từ version 1.19.0-1, chữ được Sửa chữ gõ sai cũng theo kiểu bỏ dấu đã chọn, như <code>tooi kjoer</code>
     ra <code>tôi khỏe</code> khi tắt “Bỏ dấu kiểu mới (oà, uý)”.
   </p>
@@ -361,7 +342,7 @@ const toc = [
     Xem thêm ở bài <a href="/huong-dan/cach-dat-dau/">Chọn cách đặt dấu</a> và{' '}
     <a href="/huong-dan/sua-khi-go-sai/">Sửa khi gõ sai</a>.
   </p>
-  <figure class="ex-card" aria-label="Ví dụ cách bỏ dấu và Backspace xoá dấu thanh">
+  <figure class="ex-card" aria-label="Ví dụ cách bỏ dấu">
     <div class="ex-row">
       <span class="ex-in">Kiểu mới (bật)</span>
       <span class="ex-arrow" aria-hidden="true">/</span>
@@ -372,28 +353,17 @@ const toc = [
       <span class="ex-arrow" aria-hidden="true">/</span>
       <span class="ex-out">hòa, khỏe, thúy, tùy</span>
     </div>
-    <div class="ex-row">
-      <span class="ex-in"><code>tiếng</code> + <kbd>⌫</kbd></span>
-      <span class="ex-arrow" aria-hidden="true">→</span>
-      <span class="ex-out">tiêng</span>
-      <span class="ex-note">khi bật “Backspace xoá dấu thanh”</span>
-    </div>
   </figure>
 
   <h3 id="go-ngan">Gõ ngắn</h3>
   <p>
-    Từ version 1.19.0-1, vào “Cài đặt Ngó Sen › Gõ nhanh › Gõ ngắn” để bật từng mục. Cả ba đều tắt sẵn,
+    Từ version 1.19.0-1, vào “Cài đặt Ngó Sen › Gõ nhanh › Gõ ngắn” để bật từng mục. Cả hai đều tắt sẵn,
     chỉ dùng được khi “Kiểu gõ” là Telex hoặc VNI. Gõ đủ chữ vẫn ra đúng khi bật các mục này.
   </p>
   <ul>
     <li>
       “Âm cuối một phím” dùng <code>g</code> thay <code>ng</code>, <code>h</code> thay <code>nh</code> và
       <code>k</code> thay <code>ch</code>. Gõ <code>khoog</code> (Telex) hoặc <code>kho6g</code> (VNI) ra <code>không</code>.
-    </li>
-    <li>
-      “Phím dấu kết thúc chữ” giúp bỏ dấu cách sau chữ có phím dấu ở cuối, như <code>cosnhaf</code> (Telex) hoặc
-      <code>co1nha2</code> (VNI) ra <code>có nhà</code>. Chỉ hợp với người gõ dấu ở cuối chữ. Gõ dấu ngay sau
-      nguyên âm thì chữ bị cắt đôi. Chữ có phím gõ trùng từ tiếng Anh như <code>bus</code> vẫn cần dấu cách.
     </li>
     <li>
       “Phụ âm đầu một phím” dùng <code>z</code> thay <code>đ</code>, <code>f</code> thay <code>ph</code>,
@@ -404,7 +374,7 @@ const toc = [
   <p>
     Vài từ tiếng Anh cũng đổi theo, như <code>log</code> ra <code>long</code>, <code>fair</code> ra <code>phải</code>
     riêng với Telex. Với VNI, <code>fair</code> giữ nguyên nhưng vài mã có số bị đổi, như <code>log2</code> ra
-    <code>lòng</code>, <code>co2a</code> ra <code>cò a</code>. <code>zalo</code> và <code>facebook</code> vẫn giữ nguyên.
+    <code>lòng</code>. <code>zalo</code> và <code>facebook</code> vẫn giữ nguyên.
   </p>
   <figure class="ex-card" aria-label="Ví dụ Gõ ngắn với Telex và VNI">
     <div class="ex-row">
@@ -412,12 +382,6 @@ const toc = [
       <span class="ex-arrow" aria-hidden="true">→</span>
       <span class="ex-out">không</span>
       <span class="ex-note">Âm cuối một phím, Telex / VNI</span>
-    </div>
-    <div class="ex-row">
-      <span class="ex-in"><code>cosnhaf</code> / <code>co1nha2</code></span>
-      <span class="ex-arrow" aria-hidden="true">→</span>
-      <span class="ex-out">có nhà</span>
-      <span class="ex-note">Phím dấu kết thúc chữ, Telex / VNI</span>
     </div>
     <div class="ex-row">
       <span class="ex-in"><code>zuowcj</code> / <code>zuo7c5</code></span>
@@ -439,18 +403,11 @@ const toc = [
     </div>
   </figure>
   <p>
-    Trang “Gõ nhanh” ghi số phím ước tính bớt được theo từng mục và tổng các mục đang bật. Bật cả ba mục cùng
-    “Gõ w ra ư” bớt khoảng 16% số phím so với gõ đủ chữ, ước tính trên văn bản mẫu khi gõ dấu ở cuối chữ.
+    Trang “Gõ nhanh” ghi số phím ước tính bớt được theo từng mục và tổng các mục đang bật. Bật cả hai mục cùng
+    “Gõ w ra ư” bớt khoảng 6% số phím so với gõ đủ chữ, ước tính trên văn bản mẫu.
   </p>
-  <Shot
-    name="features-short-typing"
-    width={560}
-    height={296}
-    alt="Nhóm Gõ ngắn trên trang Gõ nhanh, cả ba mục Âm cuối một phím, Phím dấu kết thúc chữ và Phụ âm đầu một phím đều bật, kèm ví dụ Telex."
-    caption="Nhóm “Gõ ngắn” khi Kiểu gõ là Telex, cả ba mục đang bật. Linux Mint 22.1 Cinnamon, version 1.19.0-1."
-  />
   <p>
-    Đã test trên Ubuntu 24.04 GNOME (X11) ở chế độ Gõ Sen trong Firefox, Chrome, LibreOffice Writer và GNOME
+    Ở version 1.19.0-1, đã test trên Ubuntu 24.04 GNOME (X11) ở chế độ Gõ Sen trong Firefox, Chrome, LibreOffice Writer và GNOME
     Terminal, Telex đúng 16/16 câu và VNI đúng 44/44 câu. Trong xed trên Linux Mint 22.1
     Cinnamon (X11), Telex đúng 14/14 lượt và VNI đúng 12/12 lượt. Trên Wayland, Firefox gõ đúng 15/15 câu ở kiểu Gạch chân.
     Chưa test KDE và Gõ Sen trên Wayland.
@@ -463,8 +420,8 @@ const toc = [
     <code>ư</code>, chọn “Tắt” thì chỉ <code>uw</code> ra <code>ư</code>). “Phím [ ] ra ơ ư” mặc định là “Tắt”
     (chọn “Trong từ” hoặc “Mọi nơi”: <code>ch]a</code> ra <code>chưa</code>, <code>m[f</code> ra <code>mờ</code>,
     <code>{`{`}</code> ra <code>Ơ</code>, <code>{`}`}</code> ra <code>Ư</code>; riêng “Trong từ” để nguyên ngoặc
-    ở đầu chữ). Nếu muốn tự đặt phím nào thêm dấu nào, bật “Keymap tuỳ chỉnh” ở “Phím ›
-    Keymap” (mặc định tắt) và chọn kiểu gõ <code>Custom</code>.
+    ở đầu chữ). Nếu muốn tự đặt phím nào thêm dấu nào, mở “Sơ đồ phím tuỳ chỉnh…” ở “Cài đặt Ngó Sen › Nâng cao › Từ điển và sơ đồ phím”,
+    bật “Keymap tuỳ chỉnh” (mặc định tắt) và chọn kiểu gõ <code>Custom</code>.
   </p>
   <p>
     Xem thêm ở bài <a href="/huong-dan/sua-khi-go-sai/">Sửa khi gõ sai</a> và{' '}
@@ -492,28 +449,29 @@ const toc = [
   </figure>
   <Shot
     name="guide-keymap"
-    width={500}
-    height={476}
-    alt="Tab Keymap: Keymap tuỳ chỉnh đã chọn, Kiểu gõ gốc Telex, bảng hai cột Phím và Hành động với z Xoá dấu thanh, s Dấu sắc, f Dấu huyền, r Dấu hỏi, x Dấu ngã, j Dấu nặng, a, e, o, w."
-    caption="Tab “Keymap” với “Keymap tuỳ chỉnh” đã chọn và bảng Telex. Linux Mint 22.1 Cinnamon, version 1.8.0-1."
+    width={643}
+    height={500}
+    alt="Thẻ Keymap: Keymap tuỳ chỉnh đã chọn, Kiểu gõ gốc Telex, bảng hai cột với z Xoá dấu thanh, s Dấu sắc, f, r, x, j và các phím khác của Telex."
+    caption="Thẻ “Keymap” với “Keymap tuỳ chỉnh” đã chọn và bảng Telex. Bản Qt, version 1.20.0-1."
   />
 
   <h3>Gạch dài, hai dấu cách thành dấu chấm và tự viết hoa</h3>
   <p>
-    Nhóm “Cài đặt Ngó Sen › Gõ nhanh › Dấu câu và viết hoa” có hai mục tắt sẵn là “Hai gạch nối thành gạch dài”
+    “Hai gạch nối thành gạch dài” tắt sẵn ở “Cài đặt Ngó Sen › Nâng cao › Gõ tắt”
     (<code>a--b</code> thành <code>a—b</code>, riêng trong terminal và thanh địa chỉ <code>git push --force</code> giữ
-    nguyên <code>--</code>) và “Hai dấu cách thành dấu chấm” (giữa dòng, <code>ban</code> rồi hai dấu cách ra <code>ban. </code>).
-    “Tự viết hoa đầu câu và đầu dòng” bật sẵn khi mới cài, người dùng cũ giữ thiết lập đã chọn. Ngó Sen viết hoa sau
+    nguyên <code>--</code>). Nhóm “Cài đặt Ngó Sen › Gõ nhanh › Dấu câu và viết hoa” có “Hai dấu cách thành dấu chấm”
+    (giữa dòng, <code>ban</code> rồi hai dấu cách ra <code>ban. </code>) và “Tự viết hoa đầu câu và đầu dòng”, cả hai tắt sẵn khi mới cài.
+    Người dùng cũ giữ thiết lập đã chọn. Khi bật tự viết hoa, Ngó Sen viết hoa sau
     dấu <code>.</code>, <code>!</code>, <code>?</code> kèm dấu cách, sau <kbd>Enter</kbd> và ở đầu ô trống
     (<code>ban. tooi</code> ra <code>ban. Tôi</code>, <code>xin</code> ra <code>Xin</code> ở ô trống). Việc nhận ra đầu ô trống và đầu dòng cần app báo chữ trong ô, nên không chạy ở thanh địa chỉ, ô mật khẩu và một số app.
     Lệnh trong terminal giữ nguyên (mới test trên lõi gõ với terminal giả lập, chưa test trong app thật). Trên GNOME 47 trở lên, Chrome và
-    app tương tự chưa viết hoa ở ô trống. Menu khay có một ô “Tự viết hoa” để bật, tắt nhanh.
+    app tương tự chưa viết hoa ở ô trống.
     Từ version 1.19.0-1, Ngó Sen giữ nguyên chữ gõ trong ô nhập và ô tìm kiếm của cửa sổ cài đặt GTK (trừ ô “Gõ vào đây để thử”),
     và ngừng tự viết hoa ở ô của app khác khi app báo ô đó không muốn tự viết hoa. Cửa sổ Qt chạy qua IBus
     vẫn có thể bị viết hoa. Đã test GTK trên Ubuntu 24.04 GNOME (X11), chưa test Qt, KDE hay Wayland.
   </p>
   <p>Xem thêm ở bài <a href="/huong-dan/tu-sua-dau-cau/">Tự sửa dấu câu</a>.</p>
-  <figure class="ex-card" aria-label="Ví dụ ba tuỳ chọn nhóm Dấu câu và viết hoa">
+  <figure class="ex-card" aria-label="Ví dụ gạch dài, dấu chấm và tự viết hoa">
     <div class="ex-row">
       <span class="ex-in"><code>a--b</code></span>
       <span class="ex-arrow" aria-hidden="true">→</span>
@@ -545,7 +503,7 @@ const toc = [
     chân, kể cả trong Firefox: <code>/cost</code> không thành <code>/cót</code>, <code>cd /usr/share</code> không
     thành <code>cd /ủ/share</code>. Các từ như <code>và/hoặc</code> và <code>@tên</code> vẫn có dấu như thường.
   </p>
-  <p>Mặc định bật ở “Cài đặt Ngó Sen › Gõ chữ › Sửa chữ › Gõ thô sau dấu / đầu từ (lệnh, đường dẫn)”.</p>
+  <p>“Gõ thô sau dấu / đầu từ” mặc định bật, chỉnh bằng khoá <code>RawWordAfterSlash</code> trong <code>~/.config/fcitx5/conf/ngosen.conf</code>. Xem cách chỉnh file ở bài <a href="/huong-dan/cach-dat-dau/">Chọn cách đặt dấu</a>.</p>
   <TypedExample id="slash" label="Ví dụ gõ lệnh và đường dẫn bắt đầu bằng dấu gạch chéo" />
 
   <h3>Vim mode theo app</h3>
@@ -559,8 +517,8 @@ const toc = [
     <code>jk</code>.
   </p>
   <p>
-    Mặc định tắt cho mọi app; bấm <kbd>`</kbd> rồi <kbd>v</kbd> để bật hoặc tắt cho app đang dùng, và đổi phím hoặc ẩn
-    mục ở “Cài đặt Ngó Sen › Chế độ › Chế độ › Bật thêm theo app”. Xem thêm bài{' '}
+    Mặc định tắt cho mọi app. Bật “Hiển thị Vim mode” ở “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `” để hiện mục <code>v</code> trong menu.
+    Bấm <kbd>`</kbd> rồi <kbd>v</kbd> để bật hoặc tắt cho app đang dùng. Xem thêm bài{' '}
     <a href="/huong-dan/che-do-go/#rieng-mot-app">Chọn chế độ gõ</a>.
   </p>
   <figure class="ex-card" aria-label="Ví dụ Vim mode">
@@ -579,8 +537,8 @@ const toc = [
 
   <h3>Ký hiệu LaTeX theo app</h3>
   <p>
-    Ký hiệu LaTeX tắt sẵn để giữ nguyên chữ gõ trong app viết mã LaTeX. Bấm <kbd>`</kbd> rồi <kbd>l</kbd> để bật
-    cho app đang dùng. Với bảng mã Unicode, trong ô mà Ngó Sen đọc được chữ, gõ một lệnh LaTeX ở đầu chữ rồi bấm
+    Ký hiệu LaTeX tắt sẵn để giữ nguyên chữ gõ trong app viết mã LaTeX. Bật “Hiển thị Ký hiệu LaTeX” ở “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”
+    để hiện mục <code>l</code> trong menu. Bấm <kbd>`</kbd> rồi <kbd>l</kbd> để bật cho app đang dùng. Với bảng mã Unicode, trong ô mà Ngó Sen đọc được chữ, gõ một lệnh LaTeX ở đầu chữ rồi bấm
     <kbd>Space</kbd>, hoặc đặt lệnh giữa hai dấu <code>$</code>. Gõ <code>\alpha</code> rồi <kbd>Space</kbd> ra <code>α</code>,
     <code>$\leq$</code> ra <code>≤</code>,
     <code>\mathcal&#123;H&#125;</code> ra <code>ℋ</code>, <code>\tilde&#123;G&#125;</code> ra <code>G̃</code>.
@@ -608,7 +566,7 @@ const toc = [
     Khi terminal hỏi mật khẩu ẩn chữ, Ngó Sen tự ngừng gõ tiếng Việt, giữ nguyên phím và không ghi nhật ký gõ, rồi tự
     bật lại khi xong (riêng <code>sudo</code> trên Linux Mint hiện dấu <code>*</code> chưa nhận ra, cần bấm phím
     chuyển Anh/Việt). Trong mọi ô mật khẩu, nhật ký gõ không ghi gì, log gỡ lỗi chỉ ghi <code>(hidden)</code>, Cứu
-    chữ không ghi nhớ và gợi ý emoji không hiện.
+    chữ không ghi nhớ.
   </p>
   <p>Hai việc này luôn bật, không có tuỳ chọn.</p>
   <figure class="ex-card" aria-label="Ví dụ giữ kín ô mật khẩu và lệnh hỏi mật khẩu trong terminal">
@@ -620,7 +578,7 @@ const toc = [
     <div class="ex-row">
       <span class="ex-in">ô mật khẩu</span>
       <span class="ex-arrow" aria-hidden="true">→</span>
-      <span class="ex-out">log ghi <code>(hidden)</code>, không nhớ Cứu chữ hay hiện emoji</span>
+      <span class="ex-out">log ghi <code>(hidden)</code>, Cứu chữ không ghi nhớ</span>
     </div>
   </figure>
 
@@ -660,10 +618,10 @@ const toc = [
   <p>
     Khi bật Sửa chữ gõ sai hoặc Học từ chữ bạn gõ, Cứu chữ vẫn gợi ý dấu cho chữ không dấu dù đã tắt Đoán dấu
     (<code>di hoc</code> → <code>đi học</code>). Bấm <kbd>Enter</kbd> để nhận, <kbd>Tab</kbd> hoặc <kbd>Esc</kbd> để giữ nguyên.
-    Trong terminal chỉ gợi ý dấu khi bật “Đoán cả trong terminal”.
+    Trong terminal mặc định không gợi ý dấu.
   </p>
   <p>
-    Cứu chữ bật sẵn và công tắc đã được bỏ khỏi cửa sổ cài đặt. Nếu đã tắt từ version trước, Cứu chữ vẫn tắt.
+    Cứu chữ bật sẵn và không có công tắc trong cửa sổ cài đặt. Nếu đã tắt từ version trước, Cứu chữ vẫn tắt.
     Xem thêm bài{' '}
     <a href="/huong-dan/cuu-chu-cuu-dau/#cuu-chu">Sửa chữ quên bật tiếng Việt</a>.
   </p>
@@ -684,18 +642,18 @@ const toc = [
 
   <h3>Cứu dấu</h3>
   <p>
-    Bôi đen chữ đã gõ xong rồi gõ phím dấu để đổi dấu ngay (<code>nhanh</code> rồi <code>s</code> thành
+    Bôi đen một chữ đã gõ xong rồi gõ phím dấu để đổi dấu ngay (<code>nhanh</code> rồi <code>s</code> thành
     <code>nhánh</code>), gõ phím dấu khác để đổi tiếp (<code>nhánh</code> rồi <code>f</code> thành <code>nhành</code>).
     Ở chế độ Gõ Sen, bấm <kbd>Tab</kbd>, <kbd>Esc</kbd> hoặc gõ lại cùng phím dấu thì trả lại phím đã gõ, còn gõ chữ
     cái khác là viết từ mới đè lên (<code>nhanh</code> rồi <code>sách</code> vẫn ra <code>sách</code>). Cũng ở Gõ Sen, click chuột
     ngay sau chữ đã gõ rồi gõ phím dấu cũng đổi dấu được mà không cần bôi đen (click vào giữa chữ thì gõ như thường).
     Từ version 1.14, chế độ Gạch chân cũng sửa dấu được trên chữ bôi đen ở app GTK 4 và Chromium (bôi đen
-    <code>tiềng</code> rồi gõ <code>s</code> ra <code>tiếng</code>). Trên một từ, Cứu dấu chỉ sửa dấu thanh.
+    <code>tiềng</code> rồi gõ <code>s</code> ra <code>tiếng</code>). Cứu dấu chỉ sửa dấu thanh.
     Cứu dấu dùng bảng mã Unicode và không chạy trong ô tìm kiếm GNOME. Bản IBus chỉ có Cứu dấu trên chữ bôi đen
     ở app X11.
   </p>
   <p>
-    Công tắc Cứu dấu bật sẵn, nằm trong nhóm “Cứu dấu” ở cuối trang “Đoán chữ”. Xem thêm bài{' '}
+    “Cứu dấu: sửa dấu chữ đang bôi đen” bật sẵn ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”. Xem thêm bài{' '}
     <a href="/huong-dan/cuu-chu-cuu-dau/#cuu-dau">Sửa dấu chữ đang bôi đen</a>.
   </p>
   <TypedExample id="retone-click" label="Ví dụ Cứu dấu bằng cách click ngay sau chữ rồi gõ phím dấu" />
@@ -714,37 +672,26 @@ const toc = [
     </div>
   </figure>
 
-  <h3>Cứu dấu cả câu</h3>
-  <p>
-    Ở chế độ Gõ Sen, bôi đen ít nhất hai từ trên cùng một dòng rồi bấm <kbd>w</kbd> (Telex) hoặc <kbd>7</kbd> hay
-    <kbd>8</kbd> (VNI) để thêm dấu. Ví dụ, <code>toi go phim</code> thành <code>tôi gõ phím</code>. Cách này dùng
-    bảng mã Unicode, áp dụng cho đoạn tối đa 300 ký tự trong app có surrounding text, kể cả khi Đoán dấu tắt.
-  </p>
-  <p>
-    Nếu khung gợi ý hiện cạnh con trỏ, bấm <kbd>←</kbd> hoặc <kbd>→</kbd> để đổi cách viết của từ đang hỏi.
-    Bấm <kbd>Enter</kbd> để giữ và sang từ tiếp theo, hoặc click vào cách viết muốn chọn.
-  </p>
-
   <h3>Chuyển mã</h3>
   <p>
     Bôi đen đoạn chữ gõ bằng TCVN3, VNI… rồi bấm phím chuyển mã, chữ được đổi ngay tại chỗ sang bảng mã đã chọn (mặc
     định từ “TCVN3 (ABC)” sang “Unicode”), đồng thời có tuỳ chọn “Bỏ dấu” (<code>Tiếng Việt</code> thành
     <code>Tieng Viet</code>) và đổi “Chữ hoa, chữ thường” (“Giữ nguyên”, “CHỮ HOA”, “chữ thường”, “Viết hoa đầu câu”,
-    “Viết Hoa Mỗi Từ”). Tab “Chuyển mã” của trang “Phím” có ô “Chuyển ngay ở đây” để dán chữ vào và chuyển ngay
+    “Viết Hoa Mỗi Từ”). Trang “Chuyển mã” có ô “Chuyển ngay ở đây” để dán chữ vào và chuyển ngay
     không cần phím tắt. Nếu bấm phím khi chưa bôi đen gì, Ngó Sen chỉ hiện thông báo. Sau khi chuyển mã, bấm
     <kbd>Ctrl+Z</kbd> để lấy lại chữ cũ. Phím này không dùng được trong terminal, và bản IBus không có Chuyển mã
     trong LibreOffice.
   </p>
   <p>
-    Phím tắt mặc định chưa đặt. Chỉnh ở “Cài đặt Ngó Sen › Phím › Chuyển mã”. Xem thêm bài{' '}
+    Phím tắt mặc định chưa đặt. Chỉnh “Phím tắt chuyển mã chữ bôi đen” ở “Cài đặt Ngó Sen › Chuyển mã › Phím tắt”. Xem thêm bài{' '}
     <a href="/huong-dan/chuyen-ma/">Chuyển chữ bảng mã cũ sang Unicode</a>.
   </p>
   <Shot
     name="guide-convert"
-    width={560}
-    height={465}
-    alt="Phần dưới tab Chuyển mã: nhóm Sau khi chuyển với Bỏ dấu đang tắt và Chữ hoa, chữ thường Giữ nguyên; nhóm Chuyển ngay ở đây, ô trên có chữ TCVN3, ô dưới ra Tiếng Việt là ngôn ngữ của người Việt Nam."
-    caption="Phần dưới tab “Chuyển mã” với chữ TCVN3 dán vào ô trên. Linux Mint 22.1 Cinnamon, version 1.15.0-1."
+    width={582}
+    height={587}
+    alt="Trang Chuyển mã: Phím tắt chưa đặt; TCVN3 (ABC) sang Unicode với nút Đảo chiều; Bỏ dấu chưa chọn, Chữ hoa, chữ thường Giữ nguyên; nhóm Chuyển ngay ở đây, ô trên có chữ TCVN3, ô dưới ra Tiếng Việt là ngôn ngữ của người Việt Nam."
+    caption="Trang “Chuyển mã” với chữ TCVN3 dán vào ô trên. Bản Qt, version 1.20.0-1."
   />
 
   <h2 id="che-do-go-va-phim-chuyen">Chế độ gõ và phím chuyển Anh/Việt</h2>
@@ -756,7 +703,7 @@ const toc = [
     thích với Gõ Sen.
   </p>
   <p>
-    Chọn chế độ chung ở “Cài đặt Ngó Sen › Gõ chữ › Gõ chữ › “Chế độ gõ””, hoặc đổi riêng cho một app bằng{' '}
+    Chọn chế độ chung ở “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”, hoặc đổi riêng cho một app bằng{' '}
     <kbd>`</kbd> rồi <kbd>1</kbd> (Gõ Sen) hay <kbd>q</kbd> (Gạch chân). Xem thêm bài{' '}
     <a href="/huong-dan/che-do-go/">Chọn chế độ gõ</a>.
   </p>
@@ -783,20 +730,16 @@ const toc = [
     Nếu đặt phím mở menu là <kbd>v</kbd>, từ version 1.19.0-1 menu ghi “[f] Gõ v”, bấm <kbd>f</kbd> để gõ chữ v.
   </p>
   <p>
-    Vào “Cài đặt Ngó Sen › Chế độ › Chế độ” để đặt “Phím tắt menu chế độ gõ”, “Phím chuyển sang cách gõ kế tiếp” (chưa đặt sẵn),
-    đổi phím và ẩn từng mục trong hai danh sách “Cách gõ” và “Bật thêm theo app”. Ba cách gõ luôn đứng trước các mục bật
-    thêm theo app. Đổi thứ tự trong cùng danh sách bằng kéo thả, hoặc khi focus ở ô bật/tắt hay nút đặt phím, bấm
-    <kbd>Alt+↑</kbd> hay <kbd>Alt+↓</kbd>. Trong GTK, click chuột phải trên một hàng để chọn “Lên trên” hoặc “Xuống dưới”. Trang này và cách dời bằng phím
-    mới test tự động, chưa test trên desktop thật.
-    Xem thêm bài <a href="/huong-dan/phim-tat-che-do/">Đổi phím tắt của chế độ gõ</a>.
+    Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `” để đặt “Phím tắt menu chế độ gõ”. Phím chọn từng mục
+    và thứ tự trong menu cố định. Khi cài mới, ba mục Teencode, Vim mode và Ký hiệu LaTeX ẩn sẵn. Bật “Hiển thị Teencode”,
+    “Hiển thị Vim mode” hoặc “Hiển thị Ký hiệu LaTeX” ở cùng nhóm để hiện trong menu. Mục đã bật cho app đang dùng vẫn
+    hiện để bạn tắt được. Máy cập nhật giữ lựa chọn hiện các mục này. Menu dưới đây hiện cả ba mục.
   </p>
   <figure class="mode-popup" aria-label="Menu chế độ mở bằng phím dấu huyền ngược">
     <ul class="popup-list">
       <li class="active"><span class="popup-mark" aria-hidden="true">&gt;&gt;</span> <kbd>1</kbd> Gõ Sen</li>
       <li><span class="popup-mark" aria-hidden="true"></span> <kbd>q</kbd> Gạch chân</li>
       <li><span class="popup-mark" aria-hidden="true"></span> <kbd>e</kbd> Tắt</li>
-      <li><span class="popup-mark" aria-hidden="true"></span> <kbd>w</kbd> Gợi ý emoji: tắt</li>
-      <li><span class="popup-mark" aria-hidden="true"></span> <kbd>g</kbd> Gợi ý chữ: tắt</li>
       <li><span class="popup-mark" aria-hidden="true"></span> <kbd>t</kbd> Teencode: tắt</li>
       <li><span class="popup-mark" aria-hidden="true"></span> <kbd>v</kbd> Vim mode: tắt</li>
       <li><span class="popup-mark" aria-hidden="true"></span> <kbd>l</kbd> Ký hiệu LaTeX: tắt</li>
@@ -805,10 +748,10 @@ const toc = [
     <p class="popup-app">App: xed</p>
   </figure>
 
-  <h3>Tab “Theo từng app”</h3>
+  <h3>Trang “Theo từng app”</h3>
   <p>
-    “Theo từng app” là tab thứ hai của trang “Chế độ”, liệt kê những gì đã đặt riêng cho mỗi app, gồm chế độ gõ, gợi ý emoji,
-    Teencode, Gợi ý chữ, Vim mode, Ký hiệu LaTeX và trạng thái Anh/Việt nếu “Phím chuyển áp dụng cho” đặt ở “Từng app”. Có thể bỏ từng lựa chọn
+    Bấm “Mở danh sách app…” ở “Cài đặt Ngó Sen › Nâng cao › App chọn riêng” để mở trang “Theo từng app”, liệt kê
+    những gì đã đặt riêng cho mỗi app, gồm chế độ gõ, Teencode, Vim mode, Ký hiệu LaTeX và trạng thái Anh/Việt nếu “Phím chuyển áp dụng cho” đặt ở “Từng app”. Có thể bỏ từng lựa chọn
     ngay tại đây rồi bấm “Hoàn tác” nếu muốn lấy lại (hàng Vim mode và Ký hiệu LaTeX chỉ để xem). Muốn đặt lựa chọn cho app, mở menu
     chế độ ngay trong app đó.
   </p>
@@ -816,11 +759,10 @@ const toc = [
   <h3>Phím chuyển Anh/Việt, Mọi app / Từng app và ngosen-toggle</h3>
   <p>
     Ngó Sen có phím riêng chuyển Anh/Việt: cài mới dùng <kbd>Ctrl</kbd>+<kbd>Shift</kbd> và bật sẵn tiếng Việt (máy
-    cập nhật giữ phím và trạng thái cũ, thường là <kbd>Ctrl</kbd>+<kbd>Space</kbd>). Ở tiếng Anh mặc định gõ như không
-    có bộ gõ. Với <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, dùng bên trái hay phải, bấm phím nào trước cũng được và giữ tới một giây
+    cập nhật giữ phím và trạng thái cũ, thường là <kbd>Ctrl</kbd>+<kbd>Space</kbd>). Ở tiếng Anh, chữ gõ ra như không có bộ gõ, nhưng gõ tắt mặc định vẫn bung, trừ trong terminal, trình soạn code như VS Code và app đặt Tắt. Với <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, dùng bên trái hay phải, bấm phím nào trước cũng được và giữ tới một giây
     vẫn tính. Mặc định, “Phím chuyển áp dụng cho” đặt ở “Mọi app” (chuyển mọi app cùng lúc, trừ app đặt “Tắt” trong
-    menu <kbd>`</kbd>, nơi bấm phím chuyển sẽ mở menu chọn lại Gõ Sen hoặc Gạch chân). Vào “Cài đặt Ngó Sen › Phím › Phím tắt”
-    để đổi “Phím chuyển Anh/Việt” hoặc chọn “Từng app” ở “Phím chuyển áp dụng cho” để mỗi app nhớ riêng.
+    menu <kbd>`</kbd>, nơi bấm phím chuyển sẽ mở menu chọn lại Gõ Sen hoặc Gạch chân). Vào “Cài đặt Ngó Sen › Gõ chữ”
+    để đổi “Phím chuyển Anh/Việt”. Ở “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”, chọn “Từng app” trong “Phím chuyển áp dụng cho” để mỗi app nhớ riêng.
   </p>
   <p>
     Đầu menu khay luôn có mục “✔ Tiếng Việt” / “✖ Tiếng Việt” để click chuyển và nhớ qua các lần khởi động lại. Muốn
@@ -846,83 +788,32 @@ const toc = [
     </div>
   </figure>
 
-  <h2 id="emoji-va-go-tat">Emoji và gõ tắt</h2>
+  <h2 id="emoji-va-go-tat">Gõ tắt</h2>
 
-  <h3>Gợi ý emoji khi gõ</h3>
-  <p>
-    Từ version 1.14.1, gợi ý emoji tắt sẵn ở mọi app; bấm <kbd>`</kbd> rồi <kbd>w</kbd> để bật cho từng app. Mục <code>w</code> chỉ
-    hiện khi tuỳ chọn chung “Gợi ý emoji khi gõ” ở trang “Emoji” đang bật; tuỳ chọn này bật sẵn. Khi bật, gõ
-    xong <code>cười</code>, <code>con mèo</code>, <code>cảm ơn</code>, <code>haha</code>, <code>:)</code>, khoảng
-    460 từ theo tên emoji (như <code>máy bay</code> ✈️, <code>xe máy</code> 🏍️, <code>cơm</code> 🍚), 86 mã Yahoo
-    Messenger (<code>=))</code>, <code>:x</code>, <code>:&quot;&gt;</code>, <code>@&#125;;-</code>), tên nước viết
-    hoa (<code>Việt Nam</code>, <code>Pháp</code>) hoặc từ khoá tiếng Anh (<code>cat</code> 🐈,
-    <code>thumbs up</code> 👍; bỏ qua từ trùng chữ Việt như <code>can</code>) thì hiện hàng gợi ý emoji cạnh con
-    trỏ. Chữ cái đơn, con số và chữ tắt như <code>t</code>, <code>2</code>, <code>ng</code>, <code>vs</code> không gợi
-    ý; gợi ý không hiện ở ô mật khẩu, terminal và thanh địa chỉ.
-  </p>
-  <p>
-    Mặc định gợi ý hiện “Ở cuối câu”: danh sách hiện suốt lúc gõ, và sau dấu <code>.</code>, <code>!</code>,
-    <code>?</code> hoặc khi dừng tay thì chọn bằng một phím, emoji chèn vào chỗ con trỏ; <kbd>Esc</kbd> ẩn tới hết
-    câu, hoặc đổi sang “Sau mỗi từ” ở “Emoji › “Gợi ý emoji””. Từ version 1.15.2, <kbd>;</kbd> chèn emoji đầu,
-    <kbd>Tab</kbd> emoji thứ hai, phím số các emoji sau; chỉ có một emoji thì <kbd>;</kbd> hay <kbd>Tab</kbd> đều chèn
-    nó. Mỗi từ hiện tối đa năm emoji. Với VNI, phím số dùng để bỏ dấu, nên click vào danh sách để chọn các emoji sau hai ô đầu.
-    Bấm <kbd>Backspace</kbd> ngay sau thì lấy lại chữ. Để yên 4 giây danh sách tự ẩn. Trên GNOME không có extension Input Method Panel, gợi ý hiện
-    ngay trong ô với gạch chân sau khi dừng gõ chừng nửa giây. Trên trang “Emoji”, “App đã bật emoji” thu gọn thành
-    một dòng dẫn tới tab “Theo từng app” của trang “Chế độ”. Cùng trang có tuỳ chọn “Khi chọn emoji” (“Đặt sau từ” mặc định
-    hoặc “Thay luôn từ”; riêng <code>haha</code> và <code>:)</code> luôn
-    được thay), “Mã emoji Yahoo Messenger” (bật), “Từ khoá tiếng Anh” (bật), công tắc “Từ khoá có sẵn” (cài mới thì
-    tắt, máy cập nhật lên vẫn giữ bật), bảng mọi emoji kèm từ gợi ý (bật/tắt từ, “Bật hết” và “Tắt hết” cho từng emoji,
-    thêm từ, “Như cũ”) và nút “Xuất…” / “Nhập…”. Xem thêm bài <a href="/huong-dan/go-emoji/">Gõ emoji</a>.
-  </p>
-  <Shot
-    name="guide-emoji"
-    width={650}
-    height={260}
-    alt="Trong xed có câu “cười quá.” và hàng gợi ý “; 😂 Tab 🤣 1. 😄 2. 😆 3. 😁” cạnh con trỏ."
-    caption="Gõ “cười quá.” trong xed, “Tự viết hoa” đang tắt. Linux Mint 22.1 Cinnamon, version 1.18.0-1."
-  />
-  <figure class="ex-card" aria-label="Ví dụ gợi ý emoji với câu, mã Yahoo và từ tiếng Anh">
-    <div class="ex-row">
-      <span class="ex-in"><code>vui quá!</code> + <kbd>;</kbd></span>
-      <span class="ex-arrow" aria-hidden="true">→</span>
-      <span class="ex-out">vui quá! 😊</span>
-      <span class="ex-note">gợi ý ở cuối câu</span>
-    </div>
-    <div class="ex-row">
-      <span class="ex-in"><code>=))</code> / <code>:)</code> + <kbd>;</kbd></span>
-      <span class="ex-arrow" aria-hidden="true">→</span>
-      <span class="ex-out">🤣 / 🙂</span>
-      <span class="ex-note">mã Yahoo và mặt cười luôn được thay thành emoji</span>
-    </div>
-    <div class="ex-row">
-      <span class="ex-in"><code>cat</code> + <kbd>;</kbd></span>
-      <span class="ex-arrow" aria-hidden="true">→</span>
-      <span class="ex-out">cat 🐈</span>
-      <span class="ex-note">hoặc 🐈 khi chọn “Thay luôn từ”</span>
-    </div>
-  </figure>
-
-  <h3>Gõ tắt</h3>
+  <h3>Gõ tắt một cụm từ</h3>
   <p>
     Từ viết tắt bung thành cụm đầy đủ khi bấm <kbd>Space</kbd>, hoặc bấm <kbd>Enter</kbd> ngay sau từ gõ tắt trong ô
-    chat. “Bật gõ tắt” bật sẵn ở “Cài đặt Ngó Sen › Gõ tắt &amp; Từ điển › Gõ tắt” (công tắc cũng có trong menu khay).
+    chat. “Bật gõ tắt” bật sẵn ở “Cài đặt Ngó Sen › Gõ nhanh” (công tắc cũng có trong menu khay).
     Chặn bung gõ tắt bằng phím chốt chữ (mặc định <kbd>Ctrl</kbd>).
   </p>
   <p>
     “Gõ tắt chữ hoa” (bật sẵn) đổi chữ hoa theo cách gõ từ viết tắt: <code>Kg</code> ra <code>Khô gà</code>,
-    <code>KG</code> ra <code>KHÔ GÀ</code>. Từ version 1.16, gõ chữ thường thì giữ nguyên chữ hoa bạn đã lưu:
+    <code>KG</code> ra <code>KHÔ GÀ</code>. Mục này chỉnh bằng khoá <code>CapitalizeMacro</code> trong <code>~/.config/fcitx5/conf/ngosen.conf</code>,
+    xem cách chỉnh ở bài <a href="/huong-dan/cach-dat-dau/">Chọn cách đặt dấu</a>. Từ version 1.16, gõ chữ thường thì giữ nguyên chữ hoa bạn đã lưu:
     <code>blackpink</code> ra <code>BLACKPINK</code>, <code>vn</code> ra <code>Việt Nam</code>. Từ đầy đủ hỗ trợ <code>$DATE</code> (mặc định <code>%d/%m/%Y</code>) và
-    <code>$TIME</code> (mặc định <code>%H:%M</code>). Mục “Gõ tắt trong chế độ "Tắt"” mặc định tắt. Xem thêm
+    <code>$TIME</code> (mặc định <code>%H:%M</code>). Xem thêm
     bài <a href="/huong-dan/go-tat/">Gõ tắt một cụm từ hay dùng</a>.
   </p>
   <p>
-    Từ version 1.19.0-1, khi tắt tiếng Việt mà bật “Gõ tắt trong chế độ "Tắt"”, Ngó Sen thay hết chữ gõ khi
+    Mặc định gõ tắt vẫn bung khi chuyển sang tiếng Anh bằng phím chuyển Anh/Việt, trừ terminal, trình soạn code như VS Code
+    và app đặt “Tắt” trong menu <kbd>`</kbd>. Máy cập nhật giữ thiết lập cũ. Từ version 1.19.0-1, khi gõ tắt bung lúc gõ tiếng Anh,
+    Ngó Sen thay hết chữ gõ khi
     bung gõ tắt, còn chữ ngoài bảng gõ tắt giữ nguyên. Đặt <code>không</code> thành <code>X</code>, gõ
     <code>khoong</code> rồi <kbd>Space</kbd> ra <code>X</code> trong Firefox, Chrome và LibreOffice Writer
     trên Ubuntu 24.04 GNOME (X11). Trong Firefox, gõ tắt chỉ bung khi ô báo đúng chữ đó ngay trước con trỏ.
   </p>
   <p>
-    Trang “Gõ tắt” có “Thêm từ tệp…” (cửa sổ GTK: “Thêm…”) để mang danh sách gõ tắt từ Unikey, EVKey hoặc
+    Trang “Gõ nhanh” có “Thêm từ tệp…” (cửa sổ GTK: “Thêm…”) để mang danh sách gõ tắt từ Unikey, EVKey hoặc
     ibus-bamboo sang (<code>ukmacro.txt</code>, <code>evkmacro.txt</code>), và “Lưu ra tệp…” (“Lưu…”) để lưu danh sách
     thành file mà cả ba bộ gõ đó mở được. Chữ bạn đã có mà file ghi khác thì giữ nghĩa của bạn, trừ khi bạn chọn
     “Dùng nghĩa trong tệp”; “Hoàn tác” trả bảng về như trước.
@@ -959,7 +850,8 @@ const toc = [
 
   <h3>Chữ viết tắt khi chat</h3>
   <p>
-    Chữ viết tắt khi chat bật sẵn. Gõ <code>dc</code>, <code>ko</code> hoặc <code>cviec</code> rồi bấm <kbd>Space</kbd>,
+    “Bung chữ viết tắt khi chat” tắt sẵn khi cài mới, máy cập nhật giữ thiết lập cũ. Ở trang “Gõ nhanh”, bấm “Viết tắt chat có sẵn…”,
+    bỏ tích những chữ không muốn rồi bấm “Bật N chữ” (N là số chữ còn tích chọn). Khi đã bật, gõ <code>dc</code>, <code>ko</code> hoặc <code>cviec</code> rồi bấm <kbd>Space</kbd>,
     <kbd>Enter</kbd> hay một dấu câu như <code>.</code> <code>,</code> <code>!</code> <code>?</code> thì ra <code>được</code>,
     <code>không</code> hoặc <code>công việc</code>. Từ version 1.15.2, chữ tắt có sẵn không bung trước <code>@</code>,
     <code>_</code> hay <code>/</code>, nên <code>ae@gmail.com</code> và <code>ko/x</code> ra đúng như gõ.
@@ -968,14 +860,14 @@ const toc = [
     Bấm <kbd>Backspace</kbd> ngay sau dấu cách để lấy lại chữ đã gõ, chỉ lần đó; lần sau chữ ấy vẫn bung.
   </p>
   <p>
-    Từ version 1.16, chữ viết tắt khi chat nằm chung bảng với gõ tắt của bạn ở tab “Gõ tắt”. Mỗi chữ có sẵn có
+    Từ version 1.16, chữ viết tắt khi chat nằm chung bảng với gõ tắt của bạn ở trang “Gõ nhanh”. Mỗi chữ có sẵn có
     công tắc “Bung” để bật hoặc tắt riêng, mỗi dòng ghi “Của bạn” hay “Có sẵn”, và bộ lọc cho xem tất cả, chỉ chữ
     của bạn, chữ có sẵn hoặc chữ đang tắt. Muốn chữ nào luôn để nguyên như gõ thì tắt “Bung” ở chữ đó. Khi gõ tắt
     đang bật, gõ tắt của bạn trùng chữ có sẵn thì “Bung” của chữ có sẵn bị mờ, vì gõ tắt của bạn được dùng. Công tắc “Bung chữ viết tắt
-    khi chat” ở cùng tab tắt hẳn tính năng.
+    khi chat” ở cùng trang tắt hẳn tính năng.
   </p>
   <p>
-    Muốn dùng trong app terminal, bật “Cả trong terminal, kèm sửa phím gõ nhầm” ở cùng tab. Công tắc này tắt sẵn
+    Muốn dùng trong app terminal, bật “Cả trong terminal, kèm sửa phím gõ nhầm” ở cùng trang. Công tắc này tắt sẵn
     và chỉ có tác dụng ở chế độ Gõ Sen trong các terminal Ngó Sen nhận ra lúc hỏi mật khẩu. Chữ viết tắt chỉ bung
     khi bấm <kbd>Space</kbd>. Những chữ trùng tên lệnh như <code>dc</code> giữ nguyên, nhưng chữ viết tắt trong lệnh
     vẫn có thể bung, như <code>cd ko</code> thành <code>cd không</code>. Với bảng mã Unicode, công tắc cũng sửa phím
@@ -989,28 +881,29 @@ const toc = [
   <p>
     Mở bằng “Cài đặt Ngó Sen” trong menu app, menu khay hoặc lệnh <code>fcitx5-ngosen-settings</code>. GNOME, Cinnamon
     (Linux Mint) và Xfce tự mở bản GTK nếu đủ <code>libadwaita</code>, các desktop khác mở bản Qt; đổi qua lại ở “Cài
-    đặt Ngó Sen › Giao diện › “Cửa sổ cài đặt”” (Tự động / Qt / GTK, nút “Đổi sang bản GTK…” / “Đổi sang bản Qt…”).
+    đặt Ngó Sen › Nâng cao › Giao diện”, mục “Cửa sổ cài đặt” có nút “Đổi sang bản GTK…” / “Đổi sang bản Qt…”.
   </p>
   <p>
-    Cả bản GTK và bản Qt đều có 11 trang, kể cả trang “Gõ nhanh” mới. Mọi thay đổi lưu ngay kèm dòng “Đã lưu” và nút “Hoàn tác”.
-    Có “Sao lưu…”, “Khôi phục…”, nút “Đưa về mặc định…”
-    (bản Qt, hoàn tác được), ô tìm cài đặt tìm được khi gõ không dấu (<kbd>Ctrl+F</kbd>), gợi ý dưới mỗi tuỳ chọn và ô
-    “Gõ thử ở đây”. Trang “Có gì mới &amp; mẹo” liệt kê tính năng theo version kèm nút “Mở cài đặt” tới đúng ô (thông
+    Cả bản GTK và bản Qt đều có 7 trang: “Gõ chữ”, “Gõ nhanh”, “Nâng cao”, “Chuyển mã”, “Có gì mới &amp; mẹo”, “Kiểm tra máy”, “Giới thiệu”.
+    Các nhóm ở trang “Nâng cao” thu gọn sẵn, click vào để mở. Mọi thay đổi lưu ngay kèm dòng báo đã lưu và nút “Hoàn tác”.
+    Có “Sao lưu…”, “Khôi phục…” và “Đưa về mặc định…” ở dưới cửa sổ Qt hoặc trong menu góc trên bên phải của cửa sổ GTK.
+    “Khôi phục…” nhận cả file sao lưu Ngó Sen cho Windows. Ô “Tìm cài đặt” tìm được khi gõ không dấu (<kbd>Ctrl+F</kbd>).
+    Cửa sổ có gợi ý dưới các tuỳ chọn và ô “Gõ vào đây để thử” ở trang “Gõ chữ”. Trang “Có gì mới &amp; mẹo” liệt kê tính năng theo version kèm nút “Mở cài đặt” tới đúng ô (thông
     báo góc màn hình hiện một lần sau khi cập nhật lên version có tính năng mới), còn trang “Gõ chữ” hiện một mẹo
     ngẫu nhiên mỗi lần mở. Xem thêm bài <a href="/huong-dan/cua-so-cai-dat/">Chọn cửa sổ cài đặt Qt hay GTK</a> và{' '}
     <a href="/huong-dan/tim-sao-luu/">Tìm cài đặt, hoàn tác và sao lưu</a>.
   </p>
   <Shot
     name="guide-gtk"
-    width={878}
-    height={638}
-    alt="Cửa sổ cài đặt bản GTK, trang Gõ chữ: thanh bên có mười một trang, trang Gõ nhanh đứng thứ hai; ô mẹo ở đầu trang, hàng nút Chế độ gõ với Gõ Sen đang chọn, Kiểu gõ Telex, Bảng mã Unicode và nhóm Sửa chữ với Tự khôi phục từ gõ sai, Gõ thô sau dấu / đầu từ, Phím chốt chữ."
-    caption="Bản GTK, trang “Gõ chữ”. Linux Mint 22.1 Cinnamon, version 1.19.0-1."
+    width={868}
+    height={628}
+    alt="Cửa sổ cài đặt bản GTK, trang Gõ chữ: thanh bên có bảy trang; dòng Ngó Sen đang chạy và một mẹo; Kiểu gõ Telex, Phím chuyển Anh/Việt Ctrl Shift, ô Gõ thử; nhóm Sửa lỗi gõ và Học."
+    caption="Bản GTK, trang “Gõ chữ”, version 1.20.0-1."
   />
 
   <h3>Biểu tượng khay, menu khay và ngôn ngữ giao diện</h3>
   <p>
-    Ở “Cài đặt Ngó Sen › Giao diện › Biểu tượng khay”, “Khay hiện” có bốn lựa chọn: “Biểu tượng màu” (mặc định: hai
+    Ở “Cài đặt Ngó Sen › Nâng cao › Giao diện”, “Khay hiện” có bốn lựa chọn: “Biểu tượng màu” (mặc định: hai
     cọng ngó sen chụm thành chữ V, chót mầm ửng hồng đào, khi bật tiếng Việt; chữ E vẽ bằng mầm ngó sen khi tắt), “V / E”, “vi / en”, và “Ảnh tự chọn” (mỗi
     ngôn ngữ một ảnh SVG vuông hoặc PNG từ 64×64 nền trong suốt). “Màu biểu tượng” (Tự động / Hợp panel sáng / Hợp
     panel tối) dùng cho “V / E” và “vi / en”; “Cỡ biểu tượng khay” (Bình thường / Lớn) dùng cho “Biểu tượng màu” và
@@ -1019,18 +912,17 @@ const toc = [
     Ô nhỏ cạnh con trỏ khi bật Ngó Sen hiện <code>vi</code>.
   </p>
   <p>
-    Nhóm “Hiện trong menu khay” thu gọn thành một dòng ghi số mục đang bật. Click vào dòng để mở các ô chọn
-    cho những mục chuyển nhanh (“Kiểu gõ”, “Bảng mã”, gõ tắt, “Gõ tắt chữ hoa”,
-    “Tự viết hoa”, “Tự khôi phục từ gõ sai”, “Từ điển tuỳ chỉnh”); “Cài đặt” và “Lưu nhật ký gõ” luôn có trong menu.
+    Menu khay luôn có sáu mục: “✔ Tiếng Việt” / “✖ Tiếng Việt”, “Kiểu gõ” (Telex, VNI), “Bảng mã”, “Gõ tắt”,
+    “Lưu nhật ký gõ” và “Cài đặt”. Các mục của fcitx5 vẫn đứng bên dưới.
     “Ngôn ngữ giao diện” (mặc định Tiếng Việt, hoặc English) áp cho menu khay, menu chế độ và cửa sổ cài đặt kể cả khi
     desktop dùng tiếng Anh. Xem thêm bài <a href="/huong-dan/icon-khay/">Đổi icon trên khay</a>.
   </p>
   <Shot
     name="guide-tray"
-    width={560}
-    height={512}
-    alt="Trang Giao diện: Ngôn ngữ giao diện Tiếng Việt; Khay hiện vi / en; hai dòng ảnh khay và Cỡ biểu tượng khay mờ đi; Màu biểu tượng Tự động; Trên khay xem trước chữ vi và en."
-    caption="Trang “Giao diện”, “Khay hiện” chọn “vi / en”. Bản GTK trên Linux Mint 22.1 Cinnamon, version 1.14.0-1."
+    width={603}
+    height={442}
+    alt="Nhóm Giao diện trên trang Nâng cao: Ngôn ngữ giao diện Tiếng Việt; Cửa sổ này dùng bản Qt với nút Đổi sang bản GTK…; Khay hiện Biểu tượng màu; Cỡ biểu tượng khay Bình thường; Trên khay xem trước icon."
+    caption="Nhóm “Giao diện” trong “Nâng cao”, “Khay hiện” chọn “Biểu tượng màu”. Bản Qt, version 1.20.0-1."
   />
 
   <h3>Kiểm tra máy, nhật ký gõ và hướng dẫn cho AI</h3>

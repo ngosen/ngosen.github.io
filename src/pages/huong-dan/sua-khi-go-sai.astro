@@ -4,7 +4,7 @@ import Shot from '../../components/Shot.astro';
 
 const toc = [
   { id: 'tu-khoi-phuc', label: 'Từ tiếng Anh trở lại như đã gõ' },
-  { id: 'backspace', label: 'Backspace chỉ xoá dấu thanh' },
+  { id: 'backspace', label: 'Xoá dấu thanh' },
   { id: 'w-ra-u', label: 'Gõ w ra ư' },
   { id: 'ngoac-vuong', label: 'Phím [ ] ra ơ ư' },
 ];
@@ -12,13 +12,12 @@ const toc = [
 
 <Guide
   title="Sửa khi gõ sai"
-  description="Chỉnh Ngó Sen để tự khôi phục từ tiếng Anh và dùng Backspace chỉ xoá dấu thanh. Xem cách chọn “Gõ w ra ư” và “Phím [ ] ra ơ ư” trong cài đặt."
+  description="Chỉnh Ngó Sen để tự khôi phục từ tiếng Anh. Xem cách xoá dấu thanh bằng phím z (Telex) hay 0 (VNI) và cách chọn “Gõ w ra ư” và “Phím [ ] ra ơ ư” trong cài đặt."
   toc={toc}
   qtNote={false}
 >
   <p slot="lede">
-    Trong “Cài đặt Ngó Sen”, vào trang “Gõ chữ” để tìm “Tự khôi phục từ gõ sai” ở nhóm “Sửa chữ” và “Backspace xoá dấu thanh” ở
-    nhóm “Cách bỏ dấu”. Hai mục “Gõ w ra ư” và “Phím [ ] ra ơ ư” nằm trong nhóm “Phím gõ” ở trang “Gõ nhanh”.
+    Mục “Tự khôi phục từ gõ sai” nằm ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”. Hai mục “Gõ w ra ư” và “Phím [ ] ra ơ ư” nằm trong nhóm “Phím gõ” ở trang “Gõ nhanh”.
     Đổi xong có tác dụng ngay.
   </p>
 
@@ -30,19 +29,11 @@ const toc = [
     gõ trượt phím có thể được sửa thành chữ khác.
   </p>
 
-  <h2 id="backspace">Backspace chỉ xoá dấu thanh</h2>
+  <h2 id="backspace">Xoá dấu thanh</h2>
   <p>
-    “Backspace xoá dấu thanh” tắt sẵn. Bật lên thì bấm <kbd>Backspace</kbd> ngay sau <code>tiếng</code> ra
-    <code>tiêng</code>. Chữ không có dấu thanh thì <kbd>Backspace</kbd> xoá chữ như thường.
+    Telex xoá dấu thanh bằng phím <kbd>z</kbd>: <code>tieengsz</code> ra <code>tiêng</code>.
+    VNI dùng phím <kbd>0</kbd>. Bấm <kbd>Backspace</kbd> thì xoá cả chữ cái.
   </p>
-  <Shot
-    name="guide-fix"
-    width={560}
-    height={228}
-    alt="Nhóm Cách bỏ dấu: Bỏ dấu kiểu mới và Gõ tự do đang bật, Backspace xoá dấu thanh đang tắt."
-    caption="“Backspace xoá dấu thanh” ở nhóm “Cách bỏ dấu”, trang “Gõ chữ”. Linux Mint 22.1 Cinnamon, version 1.19.0-1."
-  />
-  <p>Khi mục này tắt, Telex vẫn xoá dấu thanh bằng phím <kbd>z</kbd>: <code>tieengsz</code> ra <code>tiêng</code>.</p>
 
   <h2 id="w-ra-u">Gõ w ra ư</h2>
   <Shot

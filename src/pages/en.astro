@@ -55,8 +55,8 @@ const levels: Record<Level, string> = {
   </p>
   <p><a href="/en/typing-without-preedit/">How Vietnamese people type, and how to help.</a></p>
   <p>
-    To use Gõ Sen as the main typing mode, open the Ngó Sen settings window, go to “Gõ chữ” and select
-    “Gõ Sen” in the “Chế độ gõ” row. Ngó Sen adapts how it sends text to browsers, terminals, Zalo
+    To use Gõ Sen as the main typing mode, open the Ngó Sen settings window, go to “Advanced › Modes and the ` menu”
+    and select “Sen” in the “Mode” row. Ngó Sen adapts how it sends text to browsers, terminals, Zalo
     and LibreOffice. All packages,
     including Debian 12, use the Rust composition core; the Go core was dropped in 1.6.0.
     The core is the Rust <a href="https://github.com/bamboo-vi/bamboo-core">bamboo-core</a> by
@@ -66,11 +66,12 @@ const levels: Record<Level, string> = {
   </p>
   <p>
     Ngó Sen includes Cứu chữ to retype what was typed before switching to Vietnamese. Cứu dấu can
-    change the tone mark of a selected word or add marks to a multi-word selection in Gõ Sen.
-    Sửa chữ gõ sai (fixing typing slips) is on for new installs and chat abbreviation expansion is on by default; Đoán dấu
-    (diacritic guessing) is off by default. A convert hotkey turns
-    selected TCVN3 or VNI text into Unicode by default. Emoji suggestions are off by default.
-    Turn them on for each app with <code>w</code> in the <code>`</code> menu. New installs use
+    change the tone mark of a selected word.
+    Sửa chữ gõ sai (fixing typing slips) and chat abbreviation expansion are off for new installs. Đoán dấu
+    (diacritic guessing) is off by default. A convert hotkey can be set to turn
+    selected TCVN3 or VNI text into Unicode (the default target encoding). Teencode (<code>t</code>), Vim mode
+    (<code>v</code>) and LaTeX symbols (<code>l</code>) are hidden in the <code>`</code> menu for new installs.
+    Show them under “Advanced › Modes and the ` menu”. New installs use
     Ctrl+Shift to switch between English and Vietnamese across apps, like UniKey.
   </p>
   <p>
@@ -80,139 +81,44 @@ const levels: Record<Level, string> = {
 
   <h2 id="release">Version {RELEASE.version}</h2>
   <p>
-    Version 1.19.0-1 adds the “Gõ nhanh” (quick typing) page, with a button to open the macro list and a field to try
-    typing. The w, [ ], punctuation and capitalization options moved there from the “Gõ chữ” (typing) page, while raw typing
-    after / and the key that keeps a word as typed are now in its “Sửa chữ” group. Existing settings are kept (<a href={`${REPO}/pull/1496`}>#1496</a>).
-    Its “Gõ ngắn” group has three options for Telex and VNI, all off by default.
-    “Âm cuối một phím” uses g for ng, h for nh and k for ch (<code>khoog</code> or <code>kho6g</code> gives <code>không</code>).
-    “Phím dấu kết thúc chữ” saves the space after a word ending in a tone key (<code>cosnhaf</code> or <code>co1nha2</code> gives
-    <code>có nhà</code>). It suits people who type the tone last. Typing the tone right after the vowel splits the word in two, and words that are also English, such as <code>bus</code>, still need Space.
-    “Phụ âm đầu một phím” uses z for đ, f for ph, j for gi and q for qu (<code>zuowcj</code> or <code>zuo7c5</code> gives
-    <code>được</code>). Full typing still works. <code>zalo</code> and <code>facebook</code> stay as typed, but a few English words change:
-    <code>log</code> becomes <code>long</code>. In Telex, <code>fair</code> becomes <code>phải</code>; VNI keeps it, but some codes with digits change, such as <code>log2</code> to <code>lòng</code> and <code>co2a</code> to <code>cò a</code>.
-    With all three enabled together with “Gõ w ra ư”, the estimated saving on sample texts is about 16% of key presses
-    when typing the tone last (<a href={`${REPO}/pull/1500`}>#1500</a>).
+    Version 1.20.0-1 simplifies the Qt and GTK settings windows. “Gõ chữ” (typing) holds the main options,
+    “Gõ nhanh” (quick typing) starts with the macro table, and “Nâng cao” (advanced) groups the less commonly
+    used settings into sections you can open as needed. “Chuyển mã” has its own page
+    (<a href={`${REPO}/pull/1537`}>#1537</a>, <a href={`${REPO}/pull/1538`}>#1538</a>).
+    The tray menu has six fixed entries (<a href={`${REPO}/pull/1534`}>#1534</a>), and the keys and order in
+    the <code>`</code> menu are fixed (<a href={`${REPO}/pull/1535`}>#1535</a>).
   </p>
   <p>
-    Mistyped-word correction considers the whole word and its context before dropping keys. For example,
-    <code>vowj choodng</code> gives <code>vợ chồng</code>. Pressing Space splits joined words only if the pair often occurs together,
-    such as <code>coongsuaats</code> into <code>công suất</code>. Less frequent pairs may still stay joined or lose their last
-    word. Correction also considers mistyped initial consonants (<code>frong</code> to <code>trong</code>), except in the lists of
-    English words and proper names to keep. With guessing off it adds no marks, so <code>ddax frong</code> gives <code>đã frong</code>.
-    It respects the selected tone-mark placement and leaves words in the custom dictionary alone, when the dictionary and
-    “Tự khôi phục từ gõ sai” are both on. In Telex, or with correction on, 43 technical terms such as <code>docx</code> and
-    <code>const</code> stay as typed. Terms such as <code>conf</code> and <code>tar</code> still become
-    <code>còn</code> and <code>tả</code>. Guessing now considers leaving an unaccented word as typed, so <code>hear it</code>
-    stays as typed. The “Quên” button in the learned-word list works again. The changes to guessing, mistyped initial consonants
-    and the “Quên” button have not been tested in real Linux apps.
+    “Gợi ý emoji” (emoji suggestions), Yahoo smiley codes and “Gợi ý chữ” (word suggestions) have been removed
+    (<a href={`${REPO}/pull/1532`}>#1532</a>, <a href={`${REPO}/pull/1531`}>#1531</a>).
+    Cứu dấu still works on individual words. Pressing a tone key over several selected words now replaces the
+    selection (Ctrl+Z restores it) (<a href={`${REPO}/pull/1530`}>#1530</a>).
+    “Phím dấu kết thúc chữ” is gone from short typing, so words need a space between them (<a href={`${REPO}/pull/1520`}>#1520</a>).
+    Backspace always deletes the whole letter. To remove a tone mark, type <code>z</code> in Telex or
+    <code>0</code> in VNI (<a href={`${REPO}/pull/1536`}>#1536</a>).
   </p>
   <p>
-    The GTK settings window keeps the text you type in entry fields and search boxes even with automatic capitalization
-    enabled, except in the try-out field. The Qt window running through IBus may still capitalize text, and macros already saved as <code>Kg</code> have to be corrected by hand. Other apps can opt out of automatic capitalization. The GTK search skips the tip
-    on the “Gõ chữ” page. LaTeX commands convert after Delete, Backspace or Ctrl+A in empty fields whose text Ngó Sen can read.
-    The capitalization fix was tested in GTK and the LaTeX fix in Firefox, both on Ubuntu 24.04 GNOME (X11).
-    Automatic capitalization has not been tested in Qt, on KDE or on Wayland with this version.
-    If the mode-menu key is <code>v</code>, press <code>f</code> in the menu to type <code>v</code>.
-    When a tone key is moved back across a space, names and English words in the keep list no longer lose their first letter,
-    as in <code>truowc sitka</code> becoming <code>trước sitka</code> in fields that report their text.
-    Macros replace the entire typed word when Vietnamese is off and macros in off mode are enabled, including in Firefox
-    when the field reports the matching text before the cursor. Words outside the macro table stay as typed.
+    On new installs, “Sửa chữ gõ sai” (mistyped-word correction), “Tự viết hoa đầu câu và đầu dòng” (automatic capitalization)
+    and “Bung chữ viết tắt khi chat” (chat abbreviation expansion) are off by default
+    (<a href={`${REPO}/pull/1556`}>#1556</a>, <a href={`${REPO}/pull/1523`}>#1523</a>, <a href={`${REPO}/pull/1528`}>#1528</a>).
+    Teencode, Vim mode and LaTeX symbols are hidden from the mode menu on new installs. You can show them from
+    “Nâng cao” (<a href={`${REPO}/pull/1535`}>#1535</a>). Macros now expand by default when typing English too,
+    except in terminals, code editors and apps set to “Tắt” in the <code>`</code> menu. Existing users keep their choices
+    (<a href={`${REPO}/pull/1546`}>#1546</a>).
   </p>
   <p>
-    Version 1.18.1-1 also converts LaTeX commands, when enabled, in apps that do not let Ngó Sen read the text
-    in the field, such as VS Code and Obsidian: type the command right after pressing Space or Enter in the same field,
-    then press Space. <code>ab \alpha</code> followed by Space produces <code>ab α</code>. Commands at the start of a
-    field, right after a click or in the <code>$...$</code> form stay as typed in these apps
-    (<a href={`${REPO}/pull/1479`}>#1479</a>). In LibreOffice Writer, <code>ab \alpha</code> followed by Space now
-    produces <code>Ab α</code> (Writer capitalizes the first word), and <code>$\leq$</code> becomes <code>≤</code>
-    (<a href={`${REPO}/pull/1480`}>#1480</a>). Both fixes were tested on Ubuntu 24.04 GNOME (X11), not on KDE or Wayland.
-    The GTK settings window no longer shows an empty frame and extra space above the tip on each page. The faint
-    border of the frame was seen on Ubuntu 26.04 (GNOME 50); on Ubuntu 24.04 (GNOME 46) the extra space is gone, and
-    the border was never visible there (<a href={`${REPO}/pull/1477`}>#1477</a>).
+    “Khôi phục…” (restore) also accepts a backup file from Ngó Sen for Windows, including settings, macros,
+    your own words and learned words. Your own words are added to the existing dictionary
+    (<a href={`${REPO}/pull/1524`}>#1524</a>). Backups now keep track of disabled chat abbreviations
+    (<a href={`${REPO}/pull/1529`}>#1529</a>). You can choose which built-in chat abbreviations to enable
+    from “Viết tắt chat có sẵn…” on the “Gõ nhanh” page (<a href={`${REPO}/pull/1538`}>#1538</a>).
   </p>
   <p>
-    Version 1.18.0-1 introduced “Ký hiệu LaTeX” (LaTeX symbols), off by default. Press <code>`</code> then <code>l</code> to enable it
-    for the current app. With Unicode output in fields whose text Ngó Sen can read,
-    <code>\alpha</code> at the start of a word followed by Space becomes <code>α</code>,
-    and <code>$\leq$</code> becomes <code>≤</code>. The <code>$...$</code> form still requires a field whose text Ngó Sen can read,
-    because an editor may insert the closing <code>$</code> itself. Formulas with several commands, terminal input and password
-    fields stay as typed (<a href={`${REPO}/pull/1449`}>#1449</a>). The tray icon shows an orange dot when typing
-    Vietnamese using a legacy encoding such as TCVN3 or VNI (<a href={`${REPO}/pull/1462`}>#1462</a>).
-    The “Chế độ” page brings mode shortcuts and per-app settings together, with separate lists for typing modes and app-specific switches; it has been checked with automated tests and screenshots only (<a href={`${REPO}/pull/1459`}>#1459</a>). “Tự viết hoa đầu câu và đầu dòng” (automatic capitalization) is on for new installs, and existing users keep their setting. Terminal commands stay as typed,
-    tested with simulated terminals only (<a href={`${REPO}/pull/1453`}>#1453</a>). Chat abbreviation expansion adds
-    <code>onl</code> (online), <code>đh</code> (đại học), <code>ktx</code> (ký túc xá) and <code>stk</code> (số tài khoản)
-    (<a href={`${REPO}/pull/1452`}>#1452</a>).
-    In apps that do not expose the field's text, such as VS Code, symbol macros like <code>&gt;=</code> or <code>g.h</code>
-    expand on Space only when typed immediately after pressing Space or Enter in the same field. A cursor move Ngó Sen misses,
-    or an editor completion triggered by the dot in <code>g.h</code>, can cause unintended deletion
-    (<a href={`${REPO}/pull/1465`}>#1465</a>). Firefox ESR on X11 no longer loses diacritics after a few words (core tests only,
-    not retested in Firefox itself), and LibreOffice Calc keeps diacritics when AutoInput suggests a value (tested on KDE Plasma and GNOME, both on Wayland)
-    (<a href={`${REPO}/pull/1467`}>#1467</a>, <a href={`${REPO}/pull/1439`}>#1439</a>).
-  </p>
-  <p>
-    Since 1.17.0-1, “Sửa chữ gõ sai” fixes a space pressed one key early or late when typing Telex in fields
-    that report text in time (<code>truowc sddi</code> becomes <code>trước đi</code>). Since 1.17.1-1 it is a
-    single switch that always uses the strongest correction level, including <code>chweir</code> for <code>chửi</code> and <code>rhyws</code> for <code>thứ</code>.
-    It can also change a correctly typed word, such as <code>env</code> to <code>ven</code>. In most apps Backspace after Space restores the typed text.
-    Macros accept keyboard symbols and mixtures of unaccented letters, digits and symbols. In fields that report their text,
-    type them at the start of a word followed by Space. Terminals and password fields keep them as typed. Learning from typed words works even
-    with both diacritic guessing and mistyped-word correction off. With diacritic guessing off, Cứu chữ still suggests diacritics if correction or learning is on; in terminals it also needs “Đoán cả trong terminal”.
-    With “Biết ca dao, tục ngữ và thơ xưa” (off by default) and word suggestions on, proverbs typed with marks are still completed. Emoji suggestions show up to five emoji, selected with
-    semicolon, Tab or number keys (click the remaining emoji when using VNI). Phrase suggestions are a single switch, on by default.
-  </p>
-  <p>
-    Since 1.16.0-1, the “Gõ tắt” (macros) page can import macro lists from Unikey, EVKey or ibus-bamboo
-    (<code>ukmacro.txt</code>, <code>evkmacro.txt</code>) with “Thêm từ tệp…” (“Thêm…” in the GTK window) and save
-    a file all three can open with “Lưu ra tệp…” (“Lưu…”). If the file gives a different expansion for a word you
-    already have, yours is kept unless you choose “Dùng nghĩa trong tệp” (<a href={`${REPO}/pull/1321`}>#1321</a>).
-    Built-in chat abbreviations now share that table with your own macros: the “Bung” column turns each one on or
-    off, and the “Nguồn” column says whether it is yours or built in (<a href={`${REPO}/pull/1315`}>#1315</a>).
-    Thirteen chat abbreviations were added, such as <code>klq</code> (không liên quan) and <code>mxh</code> (mạng xã
-    hội) (<a href={`${REPO}/pull/1316`}>#1316</a>). Backspace right after Space still gives back what you typed, but
-    only that time: to keep a word as typed, turn its “Bung” off (<a href={`${REPO}/pull/1313`}>#1313</a>). A macro
-    typed in lower case now keeps the capitals you saved, so <code>blackpink</code> gives <code>BLACKPINK</code>
-    (<a href={`${REPO}/pull/1340`}>#1340</a>). Punctuation such as a full stop or comma now drops an extra key or splits
-    words like Space does: <code>đượcd,</code> becomes <code>được,</code> (<a href={`${REPO}/pull/1322`}>#1322</a>).
-  </p>
-  <p>
-    Since 1.15.3-1, Đoán dấu (diacritic guessing) is off by default, because it can also change words you meant
-    to type without marks (<code>mac</code> to <code>mạc</code> or <code>mắc</code>). Updating to 1.15.3-1 turned it
-    off even if you had turned it on. A new switch, “Sửa chữ gõ sai”, fixes typing
-    slips and keeps the marks you typed, so <code>xem phmi</code> becomes <code>xem phim</code>
-    (<a href={`${REPO}/pull/1278`}>#1278</a>). It is on for new installs; on update it is on if you had Đoán dấu on. When Đoán dấu is on, in most apps a word typed without
-    marks only gets marks at Space or the key right after it; typing on leaves it as typed
-    (<a href={`${REPO}/pull/1300`}>#1300</a>). In most apps, press Backspace right after Space to get
-    back exactly what you typed.
-  </p>
-  <p>
-    Since 1.15.3-1, packages no longer require Qt or GTK for the settings window; add <code>--no-settings-window</code>
-    to the install command to leave the window out (<a href="#no-settings-window">see below</a>,
-    <a href={`${REPO}/pull/1296`}>#1296</a>). The “Đoán chữ” page can now search and forget single
-    learned words that are not in the built-in word table, such as names, foreign words and learned slips (<a href={`${REPO}/pull/1299`}>#1299</a>). The changes below came with 1.15.0-1.
-  </p>
-  <p>
-    Gợi ý chữ (word suggestions) uses preceding words to suggest completions and likely next words.
-    It’s off by default. Enable at least one of Đoán dấu, “Sửa chữ gõ sai” (fixing mistyped words) or “Học từ chữ bạn gõ” (learning from what you type), then press <code>`</code> followed by <code>g</code> to enable it
-    for the current app. Keep your expectations modest. Typing on a computer keyboard differs from
-    typing on a touch keyboard. If you like the feature and find it useful, you can report bugs or
-    suggest ways to make the suggestions better and more accurate in <a href={`${REPO}/issues`}>Issues</a>.
-  </p>
-  <p>
-    Ngó Sen expands chat abbreviations by default, so <code>ko</code> becomes <code>không</code> when
-    you type a space, Enter or common punctuation; <code>ae@gmail.com</code> stays as typed. Turn off “Bung” next
-    to an abbreviation on the “Gõ tắt” page to keep it as typed. In Gõ Sen, Cứu dấu can add marks to a whole selected sentence
-    on one line. For example, select <code>toi go phim</code> and press <code>w</code> in Telex, or
-    <code>7</code> or <code>8</code> in VNI, to get <code>tôi gõ phím</code>. This works with Unicode
-    output in apps that report surrounding text (<a href={`${REPO}/pull/1150`}>#1150</a>,
-    <a href={`${REPO}/pull/1151`}>#1151</a>).
-  </p>
-  <p>
-    The “Theo từng app” tab on the “Chế độ” page shows which apps have their own typing settings and lets
-    you clear individual choices, except Vim mode and LaTeX symbols, which you turn off from the <code>`</code> menu. The first tab, “Chế độ”, contains the mode-menu shortcut, the shortcut to cycle through typing modes
-    and the “Cách gõ” and “Bật thêm theo app” lists. Drag items within a list or press Alt+Up/Down while a checkbox or shortcut button is focused.
-    In GTK you can also right-click a row to move it up or down. Restoring defaults keeps Vim mode and LaTeX symbol settings for each app.
-    “Chuyển mã” is the
-    third tab on the “Phím” page (<a href={`${REPO}/pull/1166`}>#1166</a>). See the
+    On GNOME, Gõ Sen fixes repeated text in Chrome, missed tone keys in VS Code and lost tone marks when moving
+    between fields with Tab in Firefox (<a href={`${REPO}/pull/1519`}>#1519</a>). With short typing on,
+    <code>fairb</code> followed by Backspace gives <code>phải</code> again (<a href={`${REPO}/pull/1517`}>#1517</a>).
+    With diacritic guessing off, mistyped-word correction adds no marks of its own
+    (<a href={`${REPO}/pull/1526`}>#1526</a>). See the
     <a href={`${REPO}/blob/main/CHANGELOG.md`}>changelog</a> for earlier versions and the full list of changes.
   </p>
   <h2 id="install">Install</h2>
@@ -268,11 +174,11 @@ const levels: Record<Level, string> = {
     Sen to the input method list. New installs start with Vietnamese on and only Ngó Sen in the list.
     Log out and back in, then press and release Ctrl+Shift, like UniKey, to switch between English
     and Vietnamese; the tray icon shows V while typing Vietnamese. Since 1.13.0 the key switches every
-    app at once; pick “Từng app” under “Phím chuyển áp dụng cho” to have each app remember its own
-    choice. An existing install keeps its key and language setting. To change the key, open “Phím”,
-    select the “Phím tắt” tab and find “Phím chuyển Anh/Việt”. On GNOME, the script adds the Input
-    Method Panel extension so the emoji list sits below the line of text and the input method icon
-    and menu show in the top bar. On KDE Plasma it selects fcitx5 as KDE's virtual keyboard (System
+    app at once; pick “Each app” under “Switch Applies To” in “Advanced › Modes and the ` menu” to have each app remember its own
+    choice. An existing install keeps its key and language setting. To change the key, open “Typing”
+    and find “Switch Between English and Vietnamese”. On GNOME, the script adds the Input
+    Method Panel extension so the <code>`</code> mode menu and the Cứu chữ prompt appear in the right place,
+    and the input method icon and menu show in the top bar. On KDE Plasma it selects fcitx5 as KDE's virtual keyboard (System
     Settings, Virtual Keyboard), so Qt apps such as Kate and Dolphin can type too. These steps
     apply to the account that runs the script. Add <code>--no-setup</code> to skip desktop setup.
   </p>
@@ -308,8 +214,8 @@ const levels: Record<Level, string> = {
 [ -e /etc/xdg/autostart/org.fcitx.Fcitx5.desktop ] || cp /usr/share/applications/org.fcitx.Fcitx5.desktop ~/.config/autostart/
 printf 'GTK_IM_MODULE=fcitx\\nQT_IM_MODULE=fcitx\\nXMODIFIERS=@im=fcitx\\nSDL_IM_MODULE=fcitx\\n' > ~/.config/environment.d/90-ngosen.conf`}</code></pre>
       Install the <a href="https://extensions.gnome.org/extension/261/">Input Method Panel</a> extension,
-      then log out and back in: without it the emoji list covers the text being typed in Wayland apps such
-      as Firefox, and the top bar may have no input method icon. On GNOME 46 to 51, after logging in
+      then log out and back in so the <code>`</code> mode menu and the Cứu chữ prompt appear in the right place,
+      and the input method icon shows in the top bar. On GNOME 46 to 51, after logging in
       again, run <code>gnome-extensions enable forward-keys@ngosen.github.io</code> once so Gõ Sen
       can detect mouse clicks.
     </li>
@@ -364,10 +270,10 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
   </p>
   <p>
     The settings window opens in GTK on GNOME, Linux Mint Cinnamon and Xfce, and in Qt on KDE Plasma
-    and other desktops. A button at the bottom of “Giao diện” switches the toolkit. The window
+    and other desktops. A button in “Advanced › Appearance” switches the toolkit. The window
     follows the system’s light or dark setting and saves changes immediately, with a “Hoàn tác”
-    (Undo) button. Its ten sidebar pages are “Gõ chữ”, “Đoán chữ”, “Gõ tắt &amp; Từ điển”, “Emoji”,
-    “Phím”, “Chế độ”, “Giao diện”, “Có gì mới &amp; mẹo”, “Kiểm tra máy” and “Giới thiệu”.
+    (Undo) button. Its seven sidebar pages are “Typing”, “Quick typing”, “Advanced”, “Convert”, “What's new &amp; tips”,
+    “Check my machine” and “About”.
   </p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="/screenshots/settings-dark.png" />
@@ -376,7 +282,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
       width="750"
       height="548"
       loading="lazy"
-      alt="The Qt settings window of Ngó Sen 1.18 with the Breeze style, Gõ chữ page, with the Gõ Sen mode selected."
+      alt="The Qt settings window of Ngó Sen 1.20.0-1 with the Breeze style, Gõ chữ page, with the input method, the English/Vietnamese switch key and the test box."
     />
   </picture>
   <p>
@@ -942,6 +848,23 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     not expand it. On Wayland, Firefox passed 15 of 15 sentences in Preedit, the mode Ngó Sen uses for Firefox when
     its GNOME extension is off. The GTK settings window opened the “Có gì mới &amp; mẹo” page. Not tested with this package
     were KDE, Gõ Sen on Wayland, the IBus edition, the Qt settings window and other distributions.
+  </p>
+  <p>
+    Version 1.20.0-1 was tested on 22 December 2026 with packages built by CI from commit <code>269a73d1</code> of
+    release PR #1561, on CachyOS (KDE Plasma 6.7, Arch package) and Ubuntu 26.04 (GNOME 50, <code>resolute</code> deb
+    package), both on Wayland. Before upgrading from 1.19.0-1, the old tone placement, Shift as the key that keeps a word
+    as typed, guessing in terminals, a macro <code>ko</code> to <code>không</code> and one per-app setting were set; all of
+    them were kept on both machines, mistyped-word correction stayed on, and Teencode, Vim mode and LaTeX symbols still
+    showed in the <code>`</code> menu. For a new user account, after adding Ngó Sen in <code>fcitx5-configtool</code>,
+    mistyped-word correction, chat abbreviations, automatic capitalization and those three menu entries were off on both
+    machines. Restoring a 1.19.0-1 backup brought back the settings, macros and per-app settings on both; the emoji and
+    word-suggestion parts of the file were skipped without a message. On KDE, with KWrite set to “Tắt” in the
+    <code>`</code> menu, <code>vieejt</code> stayed <code>vieejt</code>; Ctrl+Shift opened the menu, and after pressing
+    <code>1</code> it typed <code>việt</code>. In a Plasma X11 session on CachyOS, a new user pressed Ctrl+Shift and typed
+    <code>tieengs vieejt nguowif dduowcj khoong</code> in KWrite, which gave <code>tiếng việt người được không</code>.
+    Not tested this time were the IBus edition, browsers and office apps, and <code>install.sh</code> was not run on these
+    two machines. The CI install test passed on 15 systems (<a href={`${REPO}/pull/1557`}>#1557</a>); the other systems
+    are build-only.
   </p>
   <p>
     NixOS uses the repository's flake instead of the one-line installer; the snippet is in the

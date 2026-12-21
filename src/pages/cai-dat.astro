@@ -56,7 +56,7 @@ const toc = [
       Ngó Sen có phím riêng chuyển Anh/Việt. Cài mới bật sẵn tiếng Việt, dùng Ctrl+Shift như UniKey,
       danh sách bộ gõ chỉ có Ngó Sen. Máy đã cài Ngó Sen giữ phím cũ, thường là Ctrl+Space, và trạng thái
       đang dùng. Mặc định, phím chuyển đổi mọi app cùng lúc.
-      Muốn đổi phím, mở cửa sổ cài đặt, trang “Phím”, tab “Phím tắt”, ô “Phím chuyển Anh/Việt”.
+      Muốn đổi phím, vào “Cài đặt Ngó Sen › Gõ chữ”, tìm ô “Phím chuyển Anh/Việt”.
     </li>
   </ol>
   <p>
@@ -66,8 +66,7 @@ const toc = [
   <p>
     Trên GNOME, lệnh cài còn ẩn các icon fcitx5 thừa trong danh sách app và bật extension sửa lỗi gõ trên
     GNOME 46 đến 51. Lệnh cài cũng thêm extension
-    <a href="https://extensions.gnome.org/extension/261/">Input Method Panel</a> để bảng emoji nằm dưới dòng
-    chữ (không có nó, app Wayland như Firefox thấy bảng che lên chữ đang gõ) và icon, menu bộ gõ hiện trên
+    <a href="https://extensions.gnome.org/extension/261/">Input Method Panel</a> để menu chế độ <code>`</code> và ô Cứu chữ hiện đúng chỗ, icon và menu bộ gõ hiện trên
     thanh trên cùng. Trên Debian và Ubuntu, lệnh cài luôn cài kèm <code>im-config</code> và các gói
     giúp app GTK, Qt gõ được qua fcitx5.
   </p>
@@ -194,8 +193,7 @@ const toc = [
 [ -e /etc/xdg/autostart/org.fcitx.Fcitx5.desktop ] || cp /usr/share/applications/org.fcitx.Fcitx5.desktop ~/.config/autostart/
 printf 'GTK_IM_MODULE=fcitx\\nQT_IM_MODULE=fcitx\\nXMODIFIERS=@im=fcitx\\nSDL_IM_MODULE=fcitx\\n' > ~/.config/environment.d/90-ngosen.conf`}</code></pre>
       Cài thêm extension <a href="https://extensions.gnome.org/extension/261/">Input Method Panel</a> rồi
-      đăng xuất, đăng nhập lại: không có nó, bảng emoji che lên chữ đang gõ trong app Wayland như Firefox, và
-      thanh trên cùng có thể không có icon bộ gõ. Trên GNOME 46 đến 51, sau khi đăng nhập lại, chạy một lần
+      đăng xuất, đăng nhập lại để menu chế độ <code>`</code> và ô Cứu chữ hiện đúng chỗ, thanh trên cùng có icon bộ gõ. Trên GNOME 46 đến 51, sau khi đăng nhập lại, chạy một lần
       <code>gnome-extensions enable forward-keys@ngosen.github.io</code> để bật
       <a href="#ubuntu-26-04">extension sửa lỗi gõ</a> kèm gói Ngó Sen.
     </li>
@@ -220,7 +218,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     Máy đã dùng lệnh cài một dòng và chỉ thêm repo để cập nhật thì không cần làm thêm.
   </p>
   <p>
-    Trong cửa sổ cài đặt Ngó Sen, trang “Gõ chữ”, chọn <strong>Gõ Sen</strong> ở hàng “Chế độ gõ”. Chế độ
+    Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”, chọn <strong>Gõ Sen</strong> ở hàng “Chế độ gõ”. Chế độ
     này đưa chữ thẳng vào app, không gạch chân; trình duyệt, terminal, Zalo và LibreOffice đều dùng Gõ Sen.
     Ngó Sen tự nhận ra cách app nhận chữ, không cần đổi chế độ. Chế độ “Gạch chân” (Preedit) giữ chữ đang gõ tạm trong ô tới khi
     xong từ, dành cho app không hợp với Gõ Sen.
@@ -232,7 +230,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     Báo lỗi vẫn gửi qua <a href={`${REPO}/issues`}>Issues</a>.
   </p>
   <p>
-    Cách bật, tắt tiếng Việt, đổi chế độ gõ và gõ emoji có ở trang <a href="/huong-dan/">Hướng dẫn</a>.
+    Cách bật, tắt tiếng Việt, đổi chế độ gõ và gõ tắt có ở trang <a href="/huong-dan/">Hướng dẫn</a>.
   </p>
 
   <h3 id="ubuntu-26-04">Extension sửa lỗi gõ trên GNOME</h3>

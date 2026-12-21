@@ -6,25 +6,24 @@ const toc = [
   { id: 'anh', label: 'Ảnh tự chọn' },
   { id: 'co', label: 'Cỡ biểu tượng khay' },
   { id: 'mau', label: 'Màu biểu tượng' },
-  { id: 'menu-khay', label: 'Ẩn mục trong menu khay' },
   { id: 'ngon-ngu', label: 'Ngôn ngữ giao diện' },
 ];
 ---
 
 <Guide
   title="Đổi icon trên khay"
-  description="Chọn cho khay hiện biểu tượng màu, chữ V / E, chữ vi / en hay ảnh tự chọn, cỡ và màu icon, và các mục hiện trong menu khay. Ngôn ngữ menu và cửa sổ cài đặt cũng chọn ở trang “Giao diện”."
+  description="Chọn cho khay hiện biểu tượng màu, chữ V / E, chữ vi / en hay ảnh tự chọn, cỡ và màu icon. Ngôn ngữ menu và cửa sổ cài đặt cũng chọn ở “Nâng cao › Giao diện”."
   toc={toc}
   qtNote={false}
 >
-  <p slot="lede">Vào “Cài đặt Ngó Sen › Giao diện”.</p>
+  <p slot="lede">Vào “Cài đặt Ngó Sen › Nâng cao › Giao diện”.</p>
 
   <Shot
     name="guide-tray"
-    width={560}
-    height={512}
-    alt="Trang Giao diện: Ngôn ngữ giao diện Tiếng Việt; Khay hiện vi / en; hai dòng ảnh khay và Cỡ biểu tượng khay mờ đi; Màu biểu tượng Tự động; Trên khay xem trước chữ vi và en."
-    caption="Trang “Giao diện”, “Khay hiện” chọn “vi / en”. Bản GTK trên Linux Mint 22.1 Cinnamon, version 1.14.0-1; bản Qt có cùng các mục."
+    width={603}
+    height={442}
+    alt="Nhóm Giao diện trên trang Nâng cao: Ngôn ngữ giao diện Tiếng Việt; Cửa sổ này dùng bản Qt với nút Đổi sang bản GTK…; Khay hiện Biểu tượng màu; Cỡ biểu tượng khay Bình thường; Trên khay xem trước icon."
+    caption="Nhóm “Giao diện” trong “Nâng cao”, “Khay hiện” chọn “Biểu tượng màu”. Bản Qt, version 1.20.0-1."
   />
   <p>“Khay hiện” có bốn lựa chọn:</p>
   <ul>
@@ -61,15 +60,9 @@ const toc = [
     <li>“Hợp panel tối”.</li>
   </ul>
 
-  <h2 id="menu-khay">Ẩn mục trong menu khay</h2>
-  <ol class="steps">
-    <li>
-      Click dòng “Hiện trong menu khay” (ghi số mục đang hiện, như “7/7 mục”) để mở danh sách, rồi tắt mục không cần,
-      ví dụ “Kiểu gõ”.
-    </li>
-    <li>Click chuột phải vào icon trên khay. Menu không còn mục “Kiểu gõ”.</li>
-  </ol>
-  <p>“Cài đặt” và “Lưu nhật ký gõ” luôn có trong menu.</p>
+  <p id="menu-khay">
+    Menu khay luôn có sáu mục “✔ Tiếng Việt” (hoặc “✖ Tiếng Việt”), “Kiểu gõ”, “Bảng mã”, “Gõ tắt”, “Lưu nhật ký gõ” và “Cài đặt”.
+  </p>
 
   <h2 id="ngon-ngu">Ngôn ngữ giao diện</h2>
   <p>
