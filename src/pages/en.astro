@@ -850,6 +850,23 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     were KDE, Gõ Sen on Wayland, the IBus edition, the Qt settings window and other distributions.
   </p>
   <p>
+    Version 1.20.0-1 was tested on 22 December 2026 with packages built by CI from commit <code>269a73d1</code> of
+    release PR #1561, on CachyOS (KDE Plasma 6.7, Arch package) and Ubuntu 26.04 (GNOME 50, <code>resolute</code> deb
+    package), both on Wayland. Before upgrading from 1.19.0-1, the old tone placement, Shift as the key that keeps a word
+    as typed, guessing in terminals, a macro <code>ko</code> to <code>không</code> and one per-app setting were set; all of
+    them were kept on both machines, mistyped-word correction stayed on, and Teencode, Vim mode and LaTeX symbols still
+    showed in the <code>`</code> menu. For a new user account, after adding Ngó Sen in <code>fcitx5-configtool</code>,
+    mistyped-word correction, chat abbreviations, automatic capitalization and those three menu entries were off on both
+    machines. Restoring a 1.19.0-1 backup brought back the settings, macros and per-app settings on both; the emoji and
+    word-suggestion parts of the file were skipped without a message. On KDE, with KWrite set to “Tắt” in the
+    <code>`</code> menu, <code>vieejt</code> stayed <code>vieejt</code>; Ctrl+Shift opened the menu, and after pressing
+    <code>1</code> it typed <code>việt</code>. In a Plasma X11 session on CachyOS, a new user pressed Ctrl+Shift and typed
+    <code>tieengs vieejt nguowif dduowcj khoong</code> in KWrite, which gave <code>tiếng việt người được không</code>.
+    Not tested this time were the IBus edition, browsers and office apps, and <code>install.sh</code> was not run on these
+    two machines. The CI install test passed on 15 systems (<a href={`${REPO}/pull/1557`}>#1557</a>); the other systems
+    are build-only.
+  </p>
+  <p>
     NixOS uses the repository's flake instead of the one-line installer; the snippet is in the
     <a href={`${REPO}#nixos`}>README</a>. CI builds it, runs the tests and loads the addon into fcitx5 on Xvfb.
   </p>
