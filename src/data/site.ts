@@ -3917,6 +3917,12 @@ export const WIN_PAGES = [
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.3.0',
+    date: '21/12/2026',
+    summary:
+      'Trang mới “Gõ nhanh” có hai tuỳ chọn “Gõ ngắn” cho Telex và VNI, mặc định tắt: “Âm cuối một phím” (khoog ra “không”) và “Phụ âm đầu một phím” (zi ra “đi”). Lỡ gõ thừa một phím như fairb thì bấm Backspace ngay để lấy lại “phải”. Trang này cũng gom các tuỳ chọn Gõ w ra ư, Gõ [ ] ra ơ ư, Hai dấu cách ra dấu chấm, Hai gạch nối ra gạch dài và Tự viết hoa đầu câu và đầu dòng từ trang “Gõ chữ”. Trang mới “Sao lưu” lưu cài đặt, bảng gõ tắt, “Chữ của tôi” và chữ viết tắt giữ nguyên ra một tệp, có thể kèm chữ đã học, rồi khôi phục và hoàn tác được; nhận cả tệp sao lưu của Ngó Sen trên Linux. Trên Windows 10, gõ ngay sau khi bấm phím Windows không còn làm sai chữ đầu trong ô tìm kiếm. Khi bật “Đoán dấu”, chữ trong “Chữ của tôi” không còn bị thêm dấu và gõ tiếp chữ đã có dấu giữ lại dấu; khi tắt, chữ gõ sai được sửa mà không thêm dấu.',
+  },
+  {
     version: '1.2.0',
     date: '20/12/2026',
     summary:
