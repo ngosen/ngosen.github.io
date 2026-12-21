@@ -55,8 +55,8 @@ const levels: Record<Level, string> = {
   </p>
   <p><a href="/en/typing-without-preedit/">How Vietnamese people type, and how to help.</a></p>
   <p>
-    To use Gõ Sen as the main typing mode, open the Ngó Sen settings window, go to “Gõ chữ” and select
-    “Gõ Sen” in the “Chế độ gõ” row. Ngó Sen adapts how it sends text to browsers, terminals, Zalo
+    To use Gõ Sen as the main typing mode, open the Ngó Sen settings window, go to “Advanced › Modes and the ` menu”
+    and select “Sen” in the “Mode” row. Ngó Sen adapts how it sends text to browsers, terminals, Zalo
     and LibreOffice. All packages,
     including Debian 12, use the Rust composition core; the Go core was dropped in 1.6.0.
     The core is the Rust <a href="https://github.com/bamboo-vi/bamboo-core">bamboo-core</a> by
@@ -66,11 +66,12 @@ const levels: Record<Level, string> = {
   </p>
   <p>
     Ngó Sen includes Cứu chữ to retype what was typed before switching to Vietnamese. Cứu dấu can
-    change the tone mark of a selected word or add marks to a multi-word selection in Gõ Sen.
-    Sửa chữ gõ sai (fixing typing slips) is on for new installs and chat abbreviation expansion is on by default; Đoán dấu
-    (diacritic guessing) is off by default. A convert hotkey turns
-    selected TCVN3 or VNI text into Unicode by default. Emoji suggestions are off by default.
-    Turn them on for each app with <code>w</code> in the <code>`</code> menu. New installs use
+    change the tone mark of a selected word.
+    Sửa chữ gõ sai (fixing typing slips) and chat abbreviation expansion are off for new installs. Đoán dấu
+    (diacritic guessing) is off by default. A convert hotkey can be set to turn
+    selected TCVN3 or VNI text into Unicode (the default target encoding). Teencode (<code>t</code>), Vim mode
+    (<code>v</code>) and LaTeX symbols (<code>l</code>) are hidden in the <code>`</code> menu for new installs.
+    Show them under “Advanced › Modes and the ` menu”. New installs use
     Ctrl+Shift to switch between English and Vietnamese across apps, like UniKey.
   </p>
   <p>
@@ -268,11 +269,11 @@ const levels: Record<Level, string> = {
     Sen to the input method list. New installs start with Vietnamese on and only Ngó Sen in the list.
     Log out and back in, then press and release Ctrl+Shift, like UniKey, to switch between English
     and Vietnamese; the tray icon shows V while typing Vietnamese. Since 1.13.0 the key switches every
-    app at once; pick “Từng app” under “Phím chuyển áp dụng cho” to have each app remember its own
-    choice. An existing install keeps its key and language setting. To change the key, open “Phím”,
-    select the “Phím tắt” tab and find “Phím chuyển Anh/Việt”. On GNOME, the script adds the Input
-    Method Panel extension so the emoji list sits below the line of text and the input method icon
-    and menu show in the top bar. On KDE Plasma it selects fcitx5 as KDE's virtual keyboard (System
+    app at once; pick “Each app” under “Switch Applies To” in “Advanced › Modes and the ` menu” to have each app remember its own
+    choice. An existing install keeps its key and language setting. To change the key, open “Typing”
+    and find “Switch Between English and Vietnamese”. On GNOME, the script adds the Input
+    Method Panel extension so the <code>`</code> mode menu and the Cứu chữ prompt appear in the right place,
+    and the input method icon and menu show in the top bar. On KDE Plasma it selects fcitx5 as KDE's virtual keyboard (System
     Settings, Virtual Keyboard), so Qt apps such as Kate and Dolphin can type too. These steps
     apply to the account that runs the script. Add <code>--no-setup</code> to skip desktop setup.
   </p>
@@ -308,8 +309,8 @@ const levels: Record<Level, string> = {
 [ -e /etc/xdg/autostart/org.fcitx.Fcitx5.desktop ] || cp /usr/share/applications/org.fcitx.Fcitx5.desktop ~/.config/autostart/
 printf 'GTK_IM_MODULE=fcitx\\nQT_IM_MODULE=fcitx\\nXMODIFIERS=@im=fcitx\\nSDL_IM_MODULE=fcitx\\n' > ~/.config/environment.d/90-ngosen.conf`}</code></pre>
       Install the <a href="https://extensions.gnome.org/extension/261/">Input Method Panel</a> extension,
-      then log out and back in: without it the emoji list covers the text being typed in Wayland apps such
-      as Firefox, and the top bar may have no input method icon. On GNOME 46 to 51, after logging in
+      then log out and back in so the <code>`</code> mode menu and the Cứu chữ prompt appear in the right place,
+      and the input method icon shows in the top bar. On GNOME 46 to 51, after logging in
       again, run <code>gnome-extensions enable forward-keys@ngosen.github.io</code> once so Gõ Sen
       can detect mouse clicks.
     </li>
@@ -364,10 +365,10 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
   </p>
   <p>
     The settings window opens in GTK on GNOME, Linux Mint Cinnamon and Xfce, and in Qt on KDE Plasma
-    and other desktops. A button at the bottom of “Giao diện” switches the toolkit. The window
+    and other desktops. A button in “Advanced › Appearance” switches the toolkit. The window
     follows the system’s light or dark setting and saves changes immediately, with a “Hoàn tác”
-    (Undo) button. Its ten sidebar pages are “Gõ chữ”, “Đoán chữ”, “Gõ tắt &amp; Từ điển”, “Emoji”,
-    “Phím”, “Chế độ”, “Giao diện”, “Có gì mới &amp; mẹo”, “Kiểm tra máy” and “Giới thiệu”.
+    (Undo) button. Its seven sidebar pages are “Typing”, “Quick typing”, “Advanced”, “Convert”, “What's new &amp; tips”,
+    “Check my machine” and “About”.
   </p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="/screenshots/settings-dark.png" />
@@ -376,7 +377,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
       width="750"
       height="548"
       loading="lazy"
-      alt="The Qt settings window of Ngó Sen 1.18 with the Breeze style, Gõ chữ page, with the Gõ Sen mode selected."
+      alt="The Qt settings window of Ngó Sen 1.20.0-1 with the Breeze style, Gõ chữ page, with the input method, the English/Vietnamese switch key and the test box."
     />
   </picture>
   <p>

@@ -3655,16 +3655,12 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
     text: 'Bôi đen chữ rồi gõ phím dấu để thêm, đổi hoặc bỏ dấu thanh, như nhanh + s → nhánh. Ở Gõ Sen, click ngay sau từ rồi gõ phím dấu cũng sửa được, không cần bôi đen.',
   },
   {
-    title: 'Cứu dấu cả câu',
-    text: 'Ở chế độ Gõ Sen, bôi đen ít nhất hai từ trên cùng một dòng rồi bấm w (Telex), 7 hoặc 8 (VNI) để thêm dấu. Ví dụ, toi go phim thành tôi gõ phím.',
-  },
-  {
     title: 'Menu chế độ riêng cho từng app',
-    text: 'Bấm phím ` để mở menu cạnh con trỏ, chọn Gõ Sen (1), Gạch chân (q) hoặc Tắt (e), bật Gợi ý emoji (w), Gợi ý chữ (g), Teencode (t), Vim mode (v) hay Ký hiệu LaTeX (l). Ngó Sen nhớ lựa chọn riêng cho từng app.',
+    text: 'Bấm phím ` để mở menu cạnh con trỏ, chọn Gõ Sen (1), Gạch chân (q) hoặc Tắt (e). Phím và thứ tự các mục trong menu cố định. Teencode (t), Vim mode (v) và Ký hiệu LaTeX (l) ẩn sẵn khi cài mới, muốn hiện thì tích mục tương ứng ở “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”. Ngó Sen nhớ lựa chọn riêng cho từng app.',
   },
   {
     title: 'Phím chuyển Anh/Việt riêng',
-    text: 'Cài mới dùng Ctrl+Shift như UniKey và bật sẵn tiếng Việt; người dùng cũ giữ phím chuyển và trạng thái đang dùng. Mặc định, phím chuyển đổi mọi app cùng lúc. Muốn mỗi app nhớ riêng như trước, chọn “Từng app” ở “Phím chuyển áp dụng cho” ở trang “Phím”, tab “Phím tắt”. App đặt Tắt trong menu ` vẫn gõ tiếng Anh.',
+    text: 'Cài mới dùng Ctrl+Shift như UniKey và bật sẵn tiếng Việt; người dùng cũ giữ phím chuyển và trạng thái đang dùng. Mặc định, phím chuyển đổi mọi app cùng lúc. Muốn mỗi app nhớ riêng như trước, chọn “Từng app” ở “Phím chuyển áp dụng cho” trong “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”. App đặt Tắt trong menu ` vẫn gõ tiếng Anh.',
   },
   {
     title: 'Gõ thẳng, không gạch chân',
@@ -3687,40 +3683,32 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
     text: 'dduowjcd + Space ra được, coongty + Space ra công ty, nhuwg + Space ra nhưng; bấm Backspace ngay sau đó thì trả lại đúng chữ đã gõ.',
   },
   {
-    title: 'Gợi ý emoji khi gõ',
-    text: 'Tắt sẵn; bật cho từng app bằng Gợi ý emoji (w) trong menu `. Khi bật, gõ xong cười, con mèo hay haha là hiện hàng emoji cạnh con trỏ; bấm ; chèn emoji đầu, Tab chèn emoji thứ hai, Esc giữ nguyên chữ. Để yên 4 giây thì danh sách tự ẩn.',
-  },
-  {
     title: 'Sửa chữ gõ sai',
-    text: 'Bật sẵn khi cài mới. Sửa chữ gõ trượt phím và giữ đúng dấu bạn gõ: xem phmi ra xem phim, mọi mguoifw ra mọi người. Ở hầu hết app, Backspace ngay sau dấu cách trả lại chữ đã gõ.',
+    text: 'Tắt sẵn khi cài mới, bật ở “Cài đặt Ngó Sen › Gõ chữ › Sửa lỗi gõ”. Sửa chữ gõ trượt phím và giữ đúng dấu bạn gõ: xem phmi ra xem phim, mọi mguoifw ra mọi người. Ở hầu hết app, Backspace ngay sau dấu cách trả lại chữ đã gõ.',
   },
   {
     title: 'Gõ ngắn',
-    text: 'Tắt sẵn, dùng với Telex và VNI ở trang “Gõ nhanh”. Gõ khoog hoặc kho6g ra không, cosnhaf hoặc co1nha2 ra có nhà. Vài từ tiếng Anh cũng đổi theo, như log ra long.',
+    text: 'Tắt sẵn, dùng với Telex và VNI ở trang “Gõ nhanh”. Gõ khoog hoặc kho6g ra không, zuowcj ra được. Vài từ tiếng Anh cũng đổi theo, như log ra long.',
   },
   {
     title: 'Đoán dấu',
-    text: 'Tắt sẵn, vì có thể đổi cả chữ bạn cố ý gõ không dấu (mac thành mạc hay mắc). Bật ở trang “Đoán chữ” trong cửa sổ cài đặt; khi bật, gõ toi di hoc ra toi đi học.',
-  },
-  {
-    title: 'Gợi ý chữ khi gõ',
-    text: 'Cần bật ít nhất một trong ba mục Đoán dấu, “Sửa chữ gõ sai” hoặc “Học từ chữ bạn gõ”. Bật cho từng app bằng phím g trong menu `. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ vọng nhiều. Nếu thích dùng và thấy có ích, bạn có thể mở issue báo lỗi hoặc góp ý để gợi ý đúng hơn.',
+    text: 'Tắt sẵn, vì có thể đổi cả chữ bạn cố ý gõ không dấu (mac thành mạc hay mắc). Bật ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”, gõ toi di hoc ra toi đi học.',
   },
   {
     title: 'Phím chốt chữ',
-    text: 'Bấm rồi thả Ctrl để giữ từ đang gõ, không tự khôi phục hay bung gõ tắt. Ở chế độ Gõ Sen, bấm tiếp để đổi qua lại giữa chữ có dấu và đúng phím đã gõ.',
+    text: 'Bấm rồi thả Ctrl để giữ từ đang gõ, không tự khôi phục hay bung gõ tắt. Ở chế độ Gõ Sen, bấm tiếp để đổi qua lại giữa chữ có dấu và đúng phím đã gõ. Ô “Nhấp Ctrl để giữ nguyên chữ” bật sẵn ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”.',
   },
   {
     title: 'Gõ tắt',
-    text: 'Gõ tắt theo chữ hoa. Nếu đặt “ko” thành “không” thì gõ “Ko” sẽ ra “Không”; gõ chữ thường thì giữ chữ hoa bạn đã viết (“blackpink” ra “BLACKPINK”). Trang Gõ tắt nhập và lưu danh sách dùng chung với Unikey, EVKey và ibus-bamboo.',
+    text: 'Mặc định, gõ tắt theo chữ hoa. Nếu đặt “ko” thành “không” thì gõ “Ko” sẽ ra “Không”; gõ chữ thường thì giữ chữ hoa bạn đã viết (“blackpink” ra “BLACKPINK”). Trang “Gõ nhanh” nhập và lưu danh sách dùng chung với Unikey, EVKey và ibus-bamboo. Mặc định khi cài mới, gõ tắt vẫn bung khi chuyển sang tiếng Anh, trừ terminal, trình soạn code như VS Code và app đặt Tắt trong menu `. Máy đã dùng Ngó Sen từ trước giữ lựa chọn cũ.',
   },
   {
     title: 'Chữ viết tắt khi chat',
-    text: 'Bật sẵn. Gõ ko, dc hoặc cviec rồi bấm Space, Enter hay dấu câu như . , ! ? thì ra không, được hoặc công việc. Bấm Backspace ngay sau dấu cách để lấy lại chữ đã gõ; muốn chữ nào luôn để nguyên thì tắt “Bung” ở chữ đó trong trang Gõ tắt.',
+    text: 'Tắt sẵn khi cài mới. Ở trang “Gõ nhanh”, bấm “Viết tắt chat có sẵn…”, bỏ tích chữ không muốn rồi bấm “Bật N chữ” (N là số chữ đã tích). Gõ ko, dc hoặc cviec rồi bấm Space, Enter hay dấu câu như . , ! ? thì ra không, được hoặc công việc. Bấm Backspace ngay sau dấu cách để lấy lại chữ đã gõ; muốn chữ nào luôn để nguyên thì tắt “Bung” ở chữ đó trong trang “Gõ nhanh”.',
   },
   {
     title: 'Chuyển mã',
-    text: 'Bôi đen chữ gõ bằng bảng mã cũ rồi bấm phím chuyển mã để đổi sang bảng mã đã chọn (mặc định là Unicode). Có thể đổi chữ hoa, chữ thường hoặc bỏ dấu. Đặt phím và bảng mã, hoặc dán chữ để chuyển ngay, ở tab “Chuyển mã” của trang “Phím”.',
+    text: 'Bôi đen chữ gõ bằng bảng mã cũ rồi bấm phím chuyển mã để đổi sang bảng mã đã chọn (mặc định là Unicode). Có thể đổi chữ hoa, chữ thường hoặc bỏ dấu. Đặt phím và bảng mã, hoặc dán chữ để chuyển ngay, ở trang “Chuyển mã”.',
   },
   {
     title: 'Kiểm tra máy',
@@ -3801,12 +3789,7 @@ export const GUIDE = [
       {
         href: '/huong-dan/che-do-go/',
         label: 'Chọn chế độ gõ',
-        summary: 'Gõ Sen hay Gạch chân, chế độ riêng cho từng app, Teencode.',
-      },
-      {
-        href: '/huong-dan/go-emoji/',
-        label: 'Gõ emoji',
-        summary: 'Bật từ khoá có sẵn, chọn emoji bằng ; hoặc Tab; chia sẻ từ gợi ý.',
+        summary: 'Gõ Sen hay Gạch chân, chế độ riêng cho từng app, cách hiện Teencode, Vim mode và Ký hiệu LaTeX trong menu `.',
       },
     ],
   },
@@ -3816,22 +3799,22 @@ export const GUIDE = [
       {
         href: '/huong-dan/cach-dat-dau/',
         label: 'Chọn cách đặt dấu',
-        summary: 'Hoà hay hòa, gõ dấu ở cuối từ hay ngay sau nguyên âm.',
+        summary: 'Hoà hay hòa, gõ dấu ở cuối từ hay ngay sau nguyên âm. Cả hai mục nay chỉnh trong ngosen.conf.',
       },
       {
         href: '/huong-dan/sua-khi-go-sai/',
         label: 'Sửa khi gõ sai',
-        summary: 'Từ tiếng Anh tự trở lại, Backspace chỉ xoá dấu, w ra ư, phím [ ] ra ơ ư.',
+        summary: 'Từ tiếng Anh tự trở lại, bỏ dấu thanh bằng z (Telex) hoặc 0 (VNI), w ra ư, phím [ ] ra ơ ư.',
       },
       {
         href: '/huong-dan/cuu-chu-cuu-dau/',
         label: 'Sửa chữ quên bật tiếng Việt',
-        summary: 'Cứu chữ gõ khi quên bật tiếng Việt, Cứu dấu cho chữ đang bôi đen hay cả câu.',
+        summary: 'Cứu chữ gõ khi quên bật tiếng Việt, Cứu dấu cho một chữ đang bôi đen.',
       },
       {
         href: '/huong-dan/chuyen-ma/',
         label: 'Chuyển chữ bảng mã cũ sang Unicode',
-        summary: 'Đổi chữ TCVN3, VNI sang Unicode bằng phím tắt hoặc dán vào tab “Chuyển mã” của trang “Phím”.',
+        summary: 'Đổi chữ TCVN3, VNI sang Unicode bằng phím tắt hoặc dán vào trang “Chuyển mã”.',
       },
       {
         href: '/huong-dan/kiem-tra-chinh-ta/',
@@ -3859,11 +3842,6 @@ export const GUIDE = [
     title: 'Tuỳ chỉnh',
     pages: [
       {
-        href: '/huong-dan/phim-tat-che-do/',
-        label: 'Đổi phím tắt của chế độ gõ',
-        summary: 'Đổi phím trong menu chế độ, ẩn chế độ không dùng, phím chuyển nhanh.',
-      },
-      {
         href: '/huong-dan/keymap/',
         label: 'Tự đặt phím bỏ dấu',
         summary: 'Keymap riêng: phím nào thêm dấu nào, dựa trên Telex hay VNI.',
@@ -3871,7 +3849,7 @@ export const GUIDE = [
       {
         href: '/huong-dan/icon-khay/',
         label: 'Đổi icon trên khay',
-        summary: 'Biểu tượng màu, chữ V / E, vi / en hay ảnh tự chọn, ẩn mục trong menu khay, ngôn ngữ giao diện.',
+        summary: 'Biểu tượng màu, chữ V / E, vi / en hay ảnh tự chọn, sáu mục cố định trong menu khay, ngôn ngữ giao diện.',
       },
       {
         href: '/huong-dan/cua-so-cai-dat/',
@@ -3881,7 +3859,7 @@ export const GUIDE = [
       {
         href: '/huong-dan/tim-sao-luu/',
         label: 'Tìm cài đặt, hoàn tác và sao lưu',
-        summary: 'Ô tìm cài đặt, nút Hoàn tác, Mặc định, Sao lưu và Khôi phục.',
+        summary: 'Ô “Tìm cài đặt”, nút “Hoàn tác”, “Đưa về mặc định…”, “Sao lưu…” và “Khôi phục…”.',
       },
     ],
   },

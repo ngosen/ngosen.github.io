@@ -1,74 +1,37 @@
 ---
 import Guide from '../../layouts/Guide.astro';
-import Shot from '../../components/Shot.astro';
-
-const toc = [
-  { id: 'doi-phim', label: 'Đổi phím của một chế độ' },
-  { id: 'an-che-do', label: 'Ẩn một chế độ khỏi menu' },
-  { id: 'thu-tu', label: 'Đổi thứ tự trong menu' },
-  { id: 'chuyen-nhanh', label: 'Phím chuyển sang cách gõ kế tiếp' },
-];
 ---
 
 <Guide
-  title="Đổi phím tắt của chế độ gõ"
-  description="Đổi phím của từng chế độ trong menu chế độ của Ngó Sen, ẩn chế độ không dùng, đổi thứ tự và đặt phím chuyển nhanh."
-  toc={toc}
+  title="Đổi phím tắt của menu chế độ gõ"
+  description="Chọn phím mở menu chế độ gõ và các dòng Teencode, Vim mode, Ký hiệu LaTeX hiện trong menu."
+  toc={[]}
   qtNote={false}
 >
   <p slot="lede">
-    <a href="/huong-dan/che-do-go/">Menu chế độ</a> (phím <kbd>`</kbd>) có một phím cho mỗi chế độ: <kbd>1</kbd> Gõ
-    Sen, <kbd>q</kbd> Gạch chân, <kbd>e</kbd> Tắt, <kbd>w</kbd> bật hoặc tắt gợi ý emoji, <kbd>g</kbd> bật hoặc tắt Gợi ý chữ, <kbd>t</kbd> bật hoặc tắt Teencode, <kbd>v</kbd> bật hoặc tắt Vim mode và <kbd>l</kbd> bật hoặc tắt Ký hiệu LaTeX.
-    Các phím này, thứ tự trong menu và dòng nào hiện ra đều đổi được.
+    Từ version 1.20.0-1, <a href="/huong-dan/che-do-go/">menu chế độ</a> có phím và thứ tự cố định.
+    Với phím mở menu mặc định <kbd>`</kbd>, menu có các dòng sau.
+  </p>
+  <ul>
+    <li><kbd>1</kbd> Gõ Sen</li>
+    <li><kbd>q</kbd> Gạch chân</li>
+    <li><kbd>e</kbd> Tắt</li>
+    <li><kbd>t</kbd> Teencode</li>
+    <li><kbd>v</kbd> Vim mode</li>
+    <li><kbd>l</kbd> Ký hiệu LaTeX</li>
+    <li><kbd>`</kbd> Gõ <code>`</code></li>
+  </ul>
+  <p>
+    Menu không còn danh sách để đổi phím từng mục, đổi thứ tự hay ẩn từng dòng.
+    “Phím chuyển sang cách gõ kế tiếp” cũng đã bỏ. Chọn cách gõ ngay trong menu.
   </p>
   <p>
-    Gợi ý chữ cần bật ít nhất một trong ba mục Đoán dấu, “Sửa chữ gõ sai” hoặc “Học từ chữ bạn gõ” ở trang “Đoán chữ” trước. Khi bật Gợi ý chữ, khung dưới con trỏ gợi ý chữ đang gõ có thể thành. Gõ trên bàn phím máy tính khác gõ trên bàn phím cảm ứng nên đừng kỳ
-    vọng nhiều vào tính năng này. Nếu thích dùng và thấy có ích, bạn có thể
-    <a href="https://github.com/ngosen/ngosen/issues">mở issue</a> báo lỗi hoặc góp ý để gợi ý đúng hơn.
+    Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”. Đổi phím mở menu ở “Phím tắt menu chế độ gõ”.
+    Menu chỉ mở khi đang gõ tiếng Việt. Dòng cuối menu dùng để gõ ra ký tự của phím mở menu.
   </p>
-
-  <p>Vào “Cài đặt Ngó Sen › Chế độ › Chế độ”.</p>
   <p>
-    Tab “Chế độ” có “Phím tắt menu chế độ gõ”, “Phím chuyển sang cách gõ kế tiếp” và hai danh sách “Cách gõ” và “Bật thêm theo app”.
-    “Phím chuyển Anh/Việt” và “Phím chuyển áp dụng cho” vẫn nằm ở “Phím › Phím tắt”, xem cách dùng ở bài
-    <a href="/huong-dan/bat-tat-tieng-viet/">Bật và tắt tiếng Việt</a>. Menu chế độ chỉ mở khi tiếng Việt
-    đang bật; lúc gõ tiếng Anh, phím <kbd>`</kbd> gõ ra như thường.
-  </p>
-  <Shot
-    name="guide-shortcuts"
-    width={560}
-    height={310}
-    alt="Danh sách Cách gõ của tab Chế độ: Phím tắt cho Gõ Sen 1, Gạch chân Q, Tắt E, mỗi hàng có ô đánh dấu, biểu tượng để kéo và nút phím."
-    caption="Danh sách “Cách gõ” với phím mặc định. Linux Mint 22.1 Cinnamon, version 1.18.0-1."
-  />
-
-  <h2 id="doi-phim">Đổi phím của một chế độ</h2>
-  <ol class="steps">
-    <li>
-      Trong danh sách “Cách gõ” hoặc “Bật thêm theo app”, click nút phím bên phải mục cần đổi, ví dụ nút Q của “Phím tắt cho Gạch chân”.
-    </li>
-    <li>
-      Bấm phím mới, ví dụ <kbd>a</kbd>. Đổi xong có tác dụng ngay: bấm <kbd>`</kbd> rồi <kbd>a</kbd> là sang Gạch
-      chân.
-    </li>
-  </ol>
-  <p>
-    Hai chế độ đang hiện trong menu không dùng chung một phím được. Bấm trùng thì cửa sổ báo “Phím tắt '1' được sử
-    dụng bởi một chế độ gõ khác đang được bật.” và không lưu cho tới khi đổi sang phím khác.
-  </p>
-
-  <h2 id="an-che-do">Ẩn một chế độ khỏi menu</h2>
-  <p>
-    Bỏ chọn ô bên trái chế độ đó thì menu không còn dòng của chế độ đó.
-  </p>
-
-  <h2 id="thu-tu">Đổi thứ tự trong menu</h2>
-  <p>Kéo biểu tượng ở đầu hàng lên hoặc xuống trong cùng danh sách. Kéo “Phím tắt cho Tắt” lên đầu “Cách gõ” thì Tắt đứng đầu menu. Ba cách gõ luôn đứng trước nhóm “Bật thêm theo app”.</p>
-
-  <h2 id="chuyen-nhanh">Phím chuyển sang cách gõ kế tiếp</h2>
-  <p>
-    “Phím chuyển sang cách gõ kế tiếp” lúc đầu ghi “Chưa đặt”. Click vào ô đó rồi bấm một phím, ví dụ <kbd>F2</kbd>. Từ đó,
-    bấm <kbd>F2</kbd> khi đang gõ là sang cách gõ kế tiếp theo thứ tự trong danh sách “Cách gõ”, không cần mở menu. Chế độ đã
-    ẩn thì bị bỏ qua.
+    Chọn “Hiển thị Teencode”, “Hiển thị Vim mode” hoặc “Hiển thị Ký hiệu LaTeX” để hiện các dòng tương ứng.
+    Cả ba tắt sẵn khi cài mới, người dùng cũ giữ thiết lập đã chọn. Dòng nào đang bật cho app đó vẫn hiện để tắt.
+    Dòng Teencode cần bật “Tự khôi phục từ gõ sai”.
   </p>
 </Guide>
