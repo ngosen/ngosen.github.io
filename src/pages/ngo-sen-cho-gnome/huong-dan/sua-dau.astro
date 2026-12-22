@@ -33,16 +33,20 @@ const toc = [
     width={460}
     height={200}
     alt="Chữ nha trong Text Editor được sửa thành nhà, bên dưới có gợi ý Cứu dấu: Tab hoặc Esc để trả lại phím vừa gõ."
-    caption="Cứu dấu sau khi click ngay sau chữ “nha” rồi bấm f. Ubuntu 24.04 GNOME, version 1.2.1-1."
+    caption="Cứu dấu sau khi click ngay sau chữ “nha” rồi bấm f. Ubuntu 26.04 GNOME, version 1.11.0-1."
   />
   <p>Gợi ý dưới chữ ghi “Cứu dấu: Tab hoặc Esc để trả lại phím vừa gõ”.</p>
 
   <h2 id="gioi-han">Khi Cứu dấu không chạy</h2>
   <p>
-    Vào “Ngó Sen › Gõ chữ” để xem hàng “Chế độ gõ”. Khi chọn “Gạch chân”, click sau chữ rồi bấm
-    <kbd>f</kbd> chỉ gõ thêm chữ <code>f</code> có gạch chân; chọn lại “Gõ Sen” thì Cứu dấu chạy ở ô này.
+    Vào “Ngó Sen › Nâng cao”, mở nhóm “Chế độ và menu `” để xem hàng “Chế độ gõ”. Khi chọn “Gạch chân”, click sau
+    chữ rồi bấm <kbd>f</kbd> chỉ gõ thêm chữ <code>f</code> có gạch chân; chọn lại “Gõ Sen” thì Cứu dấu chạy ở ô
+    này.
   </p>
-  <p>Cứu dấu chỉ chạy khi “Bảng mã” là “Unicode”, kể cả cách bôi đen chữ bên dưới.</p>
+  <p>
+    Cũng trong “Nâng cao”, nhóm “Sửa chữ” có công tắc “Cứu dấu: sửa dấu chữ đã gõ”, và nhóm “Bảng mã” có hàng
+    “Bảng mã”. Cứu dấu chỉ chạy khi công tắc này bật và “Bảng mã” là “Unicode”, kể cả cách bôi đen chữ bên dưới.
+  </p>
 
   <h2 id="boi-den">Bôi đen chữ rồi gõ phím dấu</h2>
   <p>
@@ -57,7 +61,12 @@ const toc = [
 
   <h2 id="cuu-chu">Cứu chữ</h2>
   <p>
-    Cứu chữ gõ lại có dấu một chữ vừa gõ nhầm lúc đang tiếng Anh, như <code>vieetj</code> thành <code>việt</code>
-    khi chuyển về tiếng Việt. Nhấn <kbd>Tab</kbd> hoặc <kbd>Esc</kbd> để lấy lại chữ đã gõ.
+    Cứu chữ gõ lại có dấu một chữ vừa gõ nhầm lúc đang tiếng Anh. Công tắc “Cứu chữ: gõ lại có dấu khi quên bật
+    tiếng Việt” nằm ở nhóm “Sửa chữ” của “Nâng cao”.
   </p>
+  <ol class="steps">
+    <li>Lúc thanh trên cùng hiện E, gõ <code>vieetj</code>.</li>
+    <li>Bấm rồi thả <kbd>Ctrl</kbd>+<kbd>Shift</kbd>. Chữ thành <code>việt</code>, gợi ý ghi “Cứu chữ: Tab hoặc Esc để trả lại chữ đã gõ”.</li>
+    <li>Bấm <kbd>Space</kbd> để giữ <code>việt</code>, hoặc <kbd>Tab</kbd> hay <kbd>Esc</kbd> để lấy lại <code>vieetj</code>.</li>
+  </ol>
 </Guide>

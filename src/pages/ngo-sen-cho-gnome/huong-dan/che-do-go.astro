@@ -6,14 +6,14 @@ const toc = [
   { id: 'chon', label: 'Chọn cho app đang dùng' },
   { id: 'tat', label: 'Tắt tiếng Việt trong một app' },
   { id: 'mac-dinh', label: 'Trở về cách gõ chung' },
-  { id: 'che-do-chung', label: 'Cách gõ chung và phím tắt' },
+  { id: 'che-do-chung', label: 'Cách gõ chung và menu' },
 ];
 ---
 
 <Guide
   edition="gnome"
   title="Gõ Sen hay gạch chân cho từng app"
-  description="Dùng menu phím ` để chọn Gõ Sen, Gạch chân hoặc Tắt cho app đang dùng; xem cách trở về cách gõ chung và hàng “Chế độ gõ” trong Ngó Sen."
+  description="Dùng menu phím ` để chọn Gõ Sen, Gạch chân hoặc Tắt cho app đang dùng; xem cách trở về cách gõ chung và nhóm “Chế độ và menu `” trong Ngó Sen."
   toc={toc}
 >
   <p slot="lede">
@@ -30,14 +30,16 @@ const toc = [
     name="gnome-mode-menu"
     width={260}
     height={260}
-    alt="Menu Chế độ gõ cho texteditor cạnh con trỏ, có các mục Gõ Sen đang được chọn, q. Gạch chân, w. Gợi ý emoji: tắt, t. Teencode: tắt, e. Tắt và v. Vim mode: tắt."
-    caption="Menu phím ` trong Text Editor. Ubuntu 26.04 GNOME, version 1.6.5-1."
+    alt="Menu Chế độ gõ cho texteditor cạnh con trỏ, có các mục 1. Gõ Sen đang được chọn, q. Gạch chân, e. Tắt, t. Teencode: tắt và v. Vim mode: tắt."
+    caption="Menu phím ` trong Text Editor. Ubuntu 26.04 GNOME, version 1.11.0-1."
   />
   <p>
-    Dòng đầu menu ghi tên app đang dùng. Các hàng “Gợi ý emoji”, “Teencode” và “Vim mode” là công tắc riêng cho
-    app đó. Theo mô tả của hàng “Phím tắt menu chế độ gõ”, bấm <kbd>`</kbd> hai lần thì gõ ra chính phím đó;
-    lúc gõ tiếng Anh phím này gõ như thường.
+    Dòng đầu menu ghi tên app đang dùng. Mỗi mục có phím cố định: <kbd>1</kbd> “Gõ Sen”, <kbd>q</kbd> “Gạch chân”,
+    <kbd>e</kbd> “Tắt”, rồi <kbd>t</kbd> “Teencode”, <kbd>v</kbd> “Vim mode” và <kbd>l</kbd> “Ký hiệu LaTeX”. Ba mục
+    cuối là công tắc riêng cho app đó, và chỉ có trong menu khi hàng “Hiển thị Teencode”, “Hiển thị Vim mode”,
+    “Hiển thị Ký hiệu LaTeX” ở “Ngó Sen › Nâng cao › Chế độ và menu `” đang bật. Khi mới cài, ba hàng này tắt sẵn.
   </p>
+  <p>Bấm <kbd>`</kbd> hai lần thì gõ ra chính phím đó.</p>
 
   <h2 id="tat">Tắt tiếng Việt trong một app</h2>
   <p>
@@ -53,15 +55,14 @@ const toc = [
     bỏ lựa chọn riêng của app, và app theo lại cách gõ chung.
   </p>
 
-  <h2 id="che-do-chung">Cách gõ chung và phím tắt</h2>
+  <h2 id="che-do-chung">Cách gõ chung và menu</h2>
   <p>
-    Vào “Ngó Sen › Gõ chữ”. Hàng “Chế độ gõ” có hai nút, “Gõ Sen” và “Gạch chân”: nút được chọn là cách gõ của
-    mọi app chưa chọn riêng trong menu. Cứu dấu kiểu click sau chữ cần Gõ Sen.
+    Vào “Ngó Sen › Nâng cao”, mở nhóm “Chế độ và menu `”. Hàng “Chế độ gõ” có hai nút, “Gõ Sen” và “Gạch chân”:
+    nút được chọn là cách gõ của mọi app chưa chọn riêng trong menu. Cứu dấu kiểu click sau chữ cần Gõ Sen.
   </p>
   <p>
-    Cũng trên trang này, hàng “Phím tắt menu chế độ gõ” đổi phím mở menu. Gõ <code>phim tat cho</code> vào ô
-    tìm ở đầu cột trái để thấy các hàng sửa phím của từng mục: “Phím tắt cho Gõ Sen”, “Phím tắt cho Gạch chân”,
-    “Phím tắt cho Gợi ý emoji”, “Phím tắt cho Teencode”, “Phím tắt cho Tắt”, “Phím tắt cho Vim mode”.
+    Cũng trong nhóm này, hàng “Phím tắt menu chế độ gõ” đổi phím mở menu, và hàng “Phím chuyển áp dụng cho” chọn
+    “Mọi app” hay “Từng app”. Từ version 1.11.0-1, phím của các mục trong menu và thứ tự của chúng không đổi được nữa.
   </p>
   <p>
     Khi một app gõ sai với Gõ Sen, chuyển app đó sang “Gạch chân” rồi
