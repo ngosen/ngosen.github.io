@@ -4102,6 +4102,24 @@ export const WIN_PAGES = [
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.4.0',
+    date: '22/12/2026',
+    summary:
+      'Cửa sổ cài đặt còn 7 trang gồm “Gõ chữ”, “Gõ nhanh”, “Nâng cao”, “Chuyển mã”, “Sao lưu”, “Kiểm tra máy” và “Giới thiệu”. Trong hộp thoại “Save As” hoặc khi đổi tên file trong File Explorer, tên đang bôi đen được thay ngay từ chữ đầu tiên, tránh lỗi có thể dẫn đến ghi đè file cũ. Hàng phím số gõ đúng số ngay sau khi cài lần đầu và không còn mục bàn phím “Vietnamese - US” thừa. Có thể đổi dấu thanh giữa từ bằng phím số trong VNI, Telex + VNI và bàn phím Microsoft, hoặc ẩn biểu tượng V/E. Ngó Sen báo khi bộ gõ khác ghi đè chữ hoặc khi Ngó Sen bị bỏ khỏi danh sách bàn phím. Khi cài mới, “Sửa chữ gõ sai” và “Bung chữ viết tắt khi chat” tắt sẵn, máy cập nhật giữ lựa chọn cũ. Ngó Sen học chữ lạ không dấu sau hai lần gõ khi bật “Học từ chữ bạn gõ”. Sửa lỗi khôi phục danh sách chữ viết tắt giữ nguyên từ file sao lưu trên Linux.',
+  },
+  {
+    version: '1.3.2',
+    date: '22/12/2026',
+    summary:
+      'Sửa lỗi biểu tượng V/E ở khay hệ thống không đổi theo khi bấm Ctrl+Shift sau khi click vào thanh tác vụ hoặc màn hình nền. Click biểu tượng cũng đổi tiếng từ đúng trạng thái đang hiện. Nếu Windows được đặt dùng bộ gõ riêng cho từng cửa sổ, biểu tượng vẫn hiện trạng thái của app vừa gõ và Ctrl+Shift trên thanh tác vụ chỉ đổi bộ gõ cho thanh tác vụ.',
+  },
+  {
+    version: '1.3.1',
+    date: '21/12/2026',
+    summary:
+      'Sửa lỗi biểu tượng V/E ở khay hệ thống không đổi theo từ lần bấm Ctrl+Shift đầu tiên sau khi mở máy hoặc đăng nhập, chẳng hạn khi đang ở màn hình nền, Sticky Notes hay Settings. Ngó Sen cũng tự chuyển về đúng bàn phím của mình khi chỉ có màn hình nền. Trình cài đặt không còn để lại thư mục trống trong thư mục tạm của Windows.',
+  },
+  {
     version: '1.3.0',
     date: '21/12/2026',
     summary:
