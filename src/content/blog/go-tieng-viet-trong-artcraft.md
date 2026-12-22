@@ -2,6 +2,7 @@
 title: "Gõ tiếng Việt trong ArtCraft"
 description: "Kết quả test Ngó Sen trong ArtCraft trên Ubuntu 26.04 GNOME Wayland: chỗ gõ đúng, lỗi đã báo và cách dùng tạm trong khi chờ app sửa."
 pubDate: 2026-10-24
+outdated: "Từ version 1.20.1-1, Gõ Sen gõ đúng trong WordCraft 0.20.2 trên Ubuntu 26.04 GNOME Wayland, không cần cách dùng tạm bên dưới. Các app còn lại trong bài chưa test lại."
 ---
 
 Nếu các bạn quan tâm đến việc gõ tiếng Việt trong ArtCraft, đây là kết quả test của mình với Ngó Sen để các bạn tham khảo.
