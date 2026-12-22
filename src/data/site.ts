@@ -4143,17 +4143,17 @@ export const GNOME_GUIDE = [
   {
     href: '/ngo-sen-cho-gnome/huong-dan/che-do-go/',
     label: 'Gõ Sen hay gạch chân cho từng app',
-    summary: 'Menu phím `, chọn Gõ Sen, Gạch chân hay Tắt cho app đang dùng, hàng “Chế độ gõ”.',
+    summary: 'Menu phím `, chọn Gõ Sen, Gạch chân hay Tắt cho app đang dùng, hàng “Chế độ gõ” trong Nâng cao.',
   },
   {
     href: '/ngo-sen-cho-gnome/huong-dan/sua-dau/',
     label: 'Sửa dấu chữ vừa gõ',
-    summary: 'Cứu dấu: click ngay sau một chữ rồi gõ phím dấu.',
+    summary: 'Cứu dấu: click ngay sau một chữ rồi gõ phím dấu; Cứu chữ.',
   },
   {
     href: '/ngo-sen-cho-gnome/huong-dan/go-tat/',
     label: 'Gõ tắt một cụm từ hay dùng',
-    summary: 'Thêm từ viết tắt, gõ tắt cả khi đang gõ tiếng Anh.',
+    summary: 'Thêm từ viết tắt ở trang Gõ nhanh, gõ tắt khi đang gõ tiếng Anh.',
   },
   {
     href: '/ngo-sen-cho-gnome/huong-dan/sao-luu/',
