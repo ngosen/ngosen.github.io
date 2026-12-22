@@ -4171,6 +4171,54 @@ export const GNOME_GUIDE = [
 // ngosen/ibus-ngosen, without its download link. Add an entry here when that repository releases.
 export const IBUS_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.11.0-1',
+    date: '22/12/2026',
+    summary:
+      'Cửa sổ cài đặt còn 7 trang như bản fcitx5, có thêm Gõ ngắn (tắt sẵn), menu thanh trên cùng và menu ` có phím cố định, khôi phục được tệp sao lưu của Ngó Sen cho Windows. Bỏ gợi ý emoji, khung gợi ý chữ và ca dao. App Windows chạy qua Wine trên GNOME Wayland không còn rối chữ khi tắt tiện ích GNOME. Dùng lõi Ngó Sen `ngosen-1.20.1-1`.',
+  },
+  {
+    version: '1.10.1-1',
+    date: '19/12/2026',
+    summary:
+      'Cửa sổ cài đặt hiện logo cạnh tên và có trang Giới thiệu như bản fcitx5. Dùng lõi Ngó Sen `ngosen-1.18.0-1`.',
+  },
+  {
+    version: '1.10.0-1',
+    date: '18/12/2026',
+    summary:
+      'Bật được Ký hiệu LaTeX theo từng app, cửa sổ cài đặt có trang Chế độ, và thanh trên cùng hiện `V•` khi gõ bằng bảng mã cũ. Dùng lõi Ngó Sen `ngosen-1.18.0-1`.',
+  },
+  {
+    version: '1.9.1-1',
+    date: '16/12/2026',
+    summary:
+      'Cửa sổ cài đặt nay theo bản fcitx5, với ít mục hơn. Trong chế độ Gạch chân, bấm Backspace sau dấu cách cuối chữ không còn làm lặp chữ trong Firefox và Writer. Dùng lõi Ngó Sen `ngosen-1.17.1-1`.',
+  },
+  {
+    version: '1.9.0-1',
+    date: '15/12/2026',
+    summary:
+      'Gõ tắt dùng được ký hiệu trên bàn phím như `>=` để gõ `≥`, và công tắc Học từ chữ bạn gõ nay chạy riêng. Trong Hylki, `đầu` và `ạ` không còn mất dấu. Dùng lõi Ngó Sen `ngosen-1.17.0-1`.',
+  },
+  {
+    version: '1.8.0-1',
+    date: '13/12/2026',
+    summary:
+      'Thêm gõ tắt từ tệp của Unikey, EVKey hoặc ibus-bamboo; công tắc giữ nguyên từng chữ viết tắt khi chat; thử nghiệm sửa cả chữ trượt 2–3 phím. Trong Hylki chữ không còn mất dấu. Dùng lõi Ngó Sen `ngosen-1.16.0-1`.',
+  },
+  {
+    version: '1.7.1-1',
+    date: '11/12/2026',
+    summary:
+      'Sửa chữ gõ sai thành công tắc riêng; Đoán dấu tắt sẵn. Trên GNOME 48 trở lên chữ còn gạch chân không còn mất khi bấm sang cửa sổ khác. Dùng lõi Ngó Sen `ngosen-1.15.3-1`.',
+  },
+  {
+    version: '1.7.0-1',
+    date: '09/12/2026',
+    summary:
+      'Gõ không dấu cũng ra chữ có dấu (Đoán dấu), bung chữ viết tắt khi chat, và cửa sổ cài đặt có trang Theo từng app. LibreOffice giao diện X11 trên GNOME Wayland không còn để lại chữ cũ khi đổi dấu. Dùng lõi Ngó Sen `ngosen-1.15.1-1`.',
+  },
+  {
     version: '1.6.5-1',
     date: '05/12/2026',
     summary:
