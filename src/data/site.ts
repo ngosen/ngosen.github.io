@@ -4102,6 +4102,12 @@ export const WIN_PAGES = [
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.5.0',
+    date: '22/12/2026',
+    summary:
+      'Cửa sổ cài đặt được viết lại, không còn dùng .NET, nên mở nhanh hơn và dùng ít bộ nhớ hơn. Đo trên máy ảo Windows 11, bộ nhớ riêng của cửa sổ lúc vừa mở giảm từ 35 MB xuống khoảng 2 MB. Các trang và tuỳ chọn vẫn như ở version 1.4.0, cách gõ không đổi. Trình cài đặt không còn yêu cầu .NET Framework 4.8. Sửa lỗi trang “Giới thiệu” thiếu ngày dựng và báo cáo sao chép ghi nhầm là bộ gõ chưa được đăng ký.',
+  },
+  {
     version: '1.4.0',
     date: '22/12/2026',
     summary:
