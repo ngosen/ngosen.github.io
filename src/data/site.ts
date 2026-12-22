@@ -2096,7 +2096,7 @@ export const RELEASES: {
     version: '1.11.0-1',
     date: '14/11/2026',
     summary:
-      'Chuyển mã chữ bôi đen bằng phím tắt tự đặt trong trang Chuyển mã mới. Gõ thêm phím thừa vẫn giữ dấu; nhấn Space tách “côngty” thành “công ty” hoặc bỏ phím thừa ở “đượcd”, đổi “nhưg”, “khôg”, “đúg” thành “nhưng”, “không”, “đúng”. Menu khay có mục Tiếng Việt luôn hiện ở đầu, nhớ lựa chọn cho từng app; fcitx5 dùng ít RAM hơn khoảng 3 MB.',
+      'Cửa sổ cài đặt còn 7 trang như bản fcitx5, có thêm Gõ ngắn, menu cố định, và bỏ gợi ý emoji, khung gợi ý chữ cùng ca dao. Dùng lõi Ngó Sen `ngosen-1.20.1-1`.',
     changes: [
       {
         claim: 'Chuyển mã chữ bôi đen bằng phím tắt: bôi đen đoạn chữ gõ bằng TCVN3, VNI… rồi bấm phím, chữ được đổi sang bảng mã đã chọn, có thể đổi chữ hoa, chữ thường hoặc bỏ dấu.',
@@ -2149,7 +2149,7 @@ export const RELEASES: {
     version: '1.10.1-1',
     date: '12/11/2026',
     summary:
-      'Trên GNOME, Gõ Sen không còn làm từ đang gõ chớp ở dạng chưa đổi dấu trong các app ngoài nhóm Firefox. Bảng tính web như Handsontable, jspreadsheet và AG Grid không còn bỏ sót phím đầu sau khi chuyển cell; Lark Base trên Chrome ở GNOME không còn lưu mất dấu. Cửa sổ cài đặt Qt trên Fedora 44 không còn crash khi đóng.',
+      'Cửa sổ cài đặt hiện logo cạnh tên và có trang Giới thiệu như bản fcitx5. Dùng lõi Ngó Sen `ngosen-1.18.0-1`.',
     changes: [
       {
         claim: 'Trên GNOME, Gõ Sen không còn làm từ đang gõ chớp ở dạng chưa đổi dấu hoặc chữ khoảng 30 ms mỗi lần sửa từ: thay đổi hiện ngay trong Chromium, Chrome, VS Code, Thunderbird, GNOME Text Editor, LibreOffice Writer và các app khác.',
@@ -2182,7 +2182,7 @@ export const RELEASES: {
     version: '1.10.0-1',
     date: '12/11/2026',
     summary:
-      'Vim mode cho từng app trong menu chế độ: lệnh Vim đi qua nguyên vẹn, từ đầu tiên sau khi vào insert mode có dấu ngay. Từ bắt đầu bằng / giữ nguyên như gõ, cho lệnh chat và đường dẫn trong terminal. Gõ Telex quên mũ hoặc móc như “tienf”, “Nguyenx” vẫn ra tiền, Nguyễn; các tên như plông, Mnông, Đakrông gõ ra đúng chữ.',
+      'Bật được Ký hiệu LaTeX theo từng app, cửa sổ cài đặt có trang Chế độ, và thanh trên cùng hiện `V•` khi gõ bằng bảng mã cũ. Dùng lõi Ngó Sen `ngosen-1.18.0-1`.',
     changes: [
       {
         claim: 'Menu chế độ có thêm dòng “[v] Vim mode”, bật hoặc tắt riêng cho từng app, dùng với cả Gõ Sen và Preedit: sau Esc hoặc Ctrl+[, lệnh Vim đi qua nguyên vẹn; từ đầu tiên gõ sau lệnh vào insert mode (i, a, o, ciw…) có dấu ngay, không còn nguyên như “tieengs”.',
@@ -2301,7 +2301,7 @@ export const RELEASES: {
     version: '1.9.1-1',
     date: '10/11/2026',
     summary:
-      'Lệnh cài cho chọn bản fcitx5 hay bản IBus; menu chế độ bỏ dòng “Chế độ gõ mặc định”. Gõ Sen hết sai hoặc mất chữ đầu tin nhắn Messenger trên Chromium. Gõ chữ liền số và dùng Backspace giữ đúng chữ; Cứu dấu chạy lại trong cửa sổ ẩn danh của Chrome, Chromium.',
+      'Cửa sổ cài đặt nay theo bản fcitx5, với ít mục hơn và công tắc Gợi ý cụm chữ. Trong chế độ Gạch chân, bấm Backspace sau dấu cách cuối chữ không còn làm lặp chữ trong Firefox và Writer. Dùng lõi Ngó Sen `ngosen-1.17.1-1`.',
     changes: [
       {
         claim: 'Lệnh cài lần đầu trên GNOME, hoặc Xfce, Cinnamon, MATE dùng X11 ở Debian, Ubuntu, Linux Mint, hỏi chọn bản fcitx5 hay bản IBus khi có gói IBus; bấm Enter chọn fcitx5.',
@@ -2369,7 +2369,7 @@ export const RELEASES: {
     version: '1.9.0-1',
     date: '08/11/2026',
     summary:
-      'GNOME tắt extension vẫn nhớ chế độ gõ và cài đặt riêng theo từng app; lệnh cài không còn tự bật extension khi portal báo được tên app. Gõ Sen hiện dấu ngay trong terminal và bớt khựng trong Firefox trên Hyprland, Sway. Gõ -- trong terminal và ô địa chỉ giữ nguyên.',
+      'Gõ tắt dùng được ký hiệu trên bàn phím như `>=` để gõ `≥`, và công tắc Học từ chữ bạn gõ nay chạy riêng. Trong Hylki, `đầu` và `ạ` không còn mất dấu. Dùng lõi Ngó Sen `ngosen-1.17.0-1`.',
     changes: [
       {
         claim: 'GNOME Wayland với fcitx5 cũ hơn 5.1.22 (Ubuntu 24.04, 26.04): tắt extension vẫn giữ chế độ gõ và cài đặt riêng theo từng app; Ngó Sen lấy tên app từ gói xdg-desktop-portal-gnome.',
@@ -2456,7 +2456,7 @@ export const RELEASES: {
     version: '1.8.0-1',
     date: '07/11/2026',
     summary:
-      'Trang Kiểm tra máy hướng dẫn thiết lập, có nút sửa từng việc, ô gõ thử và gửi kết quả. GNOME tắt extension: Firefox ít sai chữ khi gõ nhanh, thanh địa chỉ Chrome gõ đúng, một app lỗi không còn làm mọi app ra chữ thô. GNOME bật extension hết mất chữ khi gõ nhanh và xoá nhầm khi Backspace. Firefox trên KDE hết mất dấu khi chèn chữ giữa câu; trên Hyprland, Sway hết mất chữ khi gõ nhanh. Lệnh cài hỗ trợ Fedora 45.',
+      'Thêm gõ tắt từ tệp của Unikey, EVKey hoặc ibus-bamboo; công tắc giữ nguyên từng chữ viết tắt khi chat; thử nghiệm sửa cả chữ trượt 2–3 phím. Trong Hylki chữ không còn mất dấu. Dùng lõi Ngó Sen `ngosen-1.16.0-1`.',
     changes: [
       {
         claim: 'Cửa sổ cài đặt Qt và GTK có trang “Kiểm tra máy”: hiện các bước cài đặt, số việc còn cần sửa và nút sửa từng việc hoặc “Sửa cả N việc”.',
@@ -2654,7 +2654,7 @@ export const RELEASES: {
     version: '1.7.1-1',
     date: '30/10/2026',
     summary:
-      'Trên GNOME, Gõ Sen xoá chữ qua surrounding text khi app báo đúng chữ đang gõ, để Backspace tới muộn không còn làm hỏng chữ; app bỏ qua lệnh xoá thì Ngó Sen tự quay về Backspace tới hết phiên. Sửa hỏng chữ khi app báo chữ chậm, bỏ khoảng dừng sau mỗi lần xoá, và cảnh báo GNOME 50.0–50.3 thiếu bản sửa forward-keys.',
+      'Sửa chữ gõ sai thành công tắc riêng, bật sẵn; Đoán dấu tắt sẵn. Chọn emoji bằng một phím. Trên GNOME 48 trở lên chữ còn gạch chân không còn mất khi bấm sang cửa sổ khác. Dùng lõi Ngó Sen `ngosen-1.15.3-1`.',
     changes: [
       {
         claim: 'Trên GNOME, Gõ Sen dùng surrounding text khi app báo đúng chữ đang gõ, tránh Backspace tới muộn làm hỏng chữ.',
@@ -2697,7 +2697,7 @@ export const RELEASES: {
     version: '1.7.0-1',
     date: '29/10/2026',
     summary:
-      'Cửa sổ cài đặt có thêm bản GTK giống app GNOME, mở mặc định trên GNOME và Cinnamon, đổi qua lại với bản Qt bằng một nút. Trang “Có gì mới & mẹo” và thông báo một lần sau khi cập nhật lên version có tính năng mới. Ngó Sen cho GNOME (IBus) tự cài trên Xfce, Cinnamon, MATE. Không còn gói cho Ubuntu 22.04.',
+      'Gõ không dấu cũng ra chữ có dấu (Đoán dấu, mặc định bật), bung chữ viết tắt khi chat, gợi ý chữ bật cho từng app, và cửa sổ cài đặt có trang Theo từng app. LibreOffice giao diện X11 trên GNOME Wayland không còn để lại chữ cũ khi đổi dấu. Dùng lõi Ngó Sen `ngosen-1.15.1-1`.',
     changes: [
       {
         claim: 'Cửa sổ cài đặt có thêm bản GTK giống app GNOME, dùng libadwaita 1.5 trở lên, bên cạnh bản Qt như cũ.',
