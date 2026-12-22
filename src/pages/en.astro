@@ -81,6 +81,15 @@ const levels: Record<Level, string> = {
 
   <h2 id="release">Version {RELEASE.version}</h2>
   <p>
+    Version 1.20.1-1 fixes garbled text when typing fast with Gõ Sen in WordCraft on Wayland, with or without the
+    GNOME extension (<a href={`${REPO}/pull/1565`}>#1565</a>). The learned-words page also lists rare words the
+    standard dictionary has, so each can be forgotten, the status line says when Ngó Sen is missing from the current
+    fcitx5 group, and restoring a backup with damaged learned words stops with an error
+    (<a href={`${REPO}/pull/1562`}>#1562</a>). Restoring a backup from Ngó Sen for Windows 1.4 or later keeps
+    mistyped-word correction and chat abbreviations off if you never turned them on
+    (<a href={`${REPO}/pull/1563`}>#1563</a>).
+  </p>
+  <p>
     Version 1.20.0-1 simplifies the Qt and GTK settings windows. “Gõ chữ” (typing) holds the main options,
     “Gõ nhanh” (quick typing) starts with the macro table, and “Nâng cao” (advanced) groups the less commonly
     used settings into sections you can open as needed. “Chuyển mã” has its own page
@@ -257,8 +266,8 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     The one-line installer adds the APT repository on Debian, Ubuntu and distributions based on them.
     If you used the installer before it added the repo, run it again. On Fedora, Arch and openSUSE,
     use the <a href="/cai-dat/#repo-goi">repository commands</a> to add the repo for system updates.
-    On Arch, the AUR packages build on your machine: <code>yay -S fcitx5-ngosen</code>, or
-    <code>yay -S ibus-ngosen</code> for the IBus edition.
+    On Arch, the AUR has <code>fcitx5-ngosen-bin</code>, which installs the package built for the release, and
+    <code>fcitx5-ngosen</code>, which builds on your machine, as does <code>ibus-ngosen</code> for the IBus edition.
     If you install Ngó Sen directly from a repository, follow the
     <a href="#after-install">post-install steps</a>. APT, pacman and zypper share the signing key
     with fingerprint <code>6D4A 2075 F985 3BE8 F6B6 FE7E 7550 1858 158B 36CD</code>. Fedora uses the
@@ -865,6 +874,17 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     Not tested this time were the IBus edition, browsers and office apps, and <code>install.sh</code> was not run on these
     two machines. The CI install test passed on 15 systems (<a href={`${REPO}/pull/1557`}>#1557</a>); the other systems
     are build-only.
+  </p>
+  <p>
+    Version 1.20.1-1 was tested on 22 December 2026 with packages built by CI from commit <code>20a3dc7d</code> of
+    release PR #1566, with Gõ Sen and Telex, real key presses about 0.09 seconds apart and six lines per app. On Ubuntu
+    26.04 (GNOME 50 Wayland, <code>resolute</code> deb package), WordCraft 0.20.2 got 6 of 6 lines right with the
+    Ngó Sen extension off and 6 of 6 with it on, and GNOME Text Editor 6 of 6. On CachyOS (KDE Plasma 6.7, Arch
+    package), KWrite got 6 of 6 on Wayland and 6 of 6 in an X11 session with <code>QT_IM_MODULE=fcitx</code>.
+    Upgrading from 1.20.0-1 on CachyOS and from 1.19.0-1 on Ubuntu kept the changed settings, and restoring a 1.19.0-1
+    backup said that the emoji part was skipped. The learned-words page, the status line and restoring a Windows
+    backup have only been through automated tests. Not tested were the two AUR packages, the IBus edition, VNI,
+    browsers, office apps and <code>install.sh</code>.
   </p>
   <p>
     NixOS uses the repository's flake instead of the one-line installer; the snippet is in the
