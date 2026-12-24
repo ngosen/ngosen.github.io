@@ -32,19 +32,20 @@ const levels: Record<Level, string> = {
     Download <code>NgoSen-Setup-&lt;version&gt;.exe</code> from the
     <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and open it from the Windows account you
     will type in. The installer is unsigned, so if SmartScreen warns you, choose “More info” and then
-    “Run anyway”. Windows asks for administrator permission to install the machine-wide part. Since version 1.4.0,
-    the number row types digits immediately after a first install, even if Vietnamese was not in the Windows language list before.
-    If Windows still holds its old Vietnamese keyboard, the installer and “Kiểm tra máy” in the settings window will ask
-    you to restart. On Windows 11, Windows Defender
-    may wrongly report the tray program of version 1.1.0 as a virus and remove it; installing 1.2.0 or later over it brings
-    the icon back.
-    Select Ngó Sen to type Vietnamese or the Windows English keyboard (ENG) to type English. The installer
-    sets <kbd>Ctrl</kbd>+<kbd>Shift</kbd> as the Windows language shortcut and the uninstaller restores
-    the previous setting. You can also use <kbd>Win</kbd>+<kbd>Space</kbd>
-    or click the <code>V</code>/<code>E</code> icon next to the clock once if it is visible. Double-click it to open the settings window
-    without switching keyboards. If you have hidden the icon, open “Ngó Sen” from the Start menu.
-    After updating, sign out and back in or restart Windows, because open apps and the
-    taskbar keep using the previous version until then. See
+    “Run anyway”. Windows asks for administrator permission to install the machine-wide part.
+    New installs keep your Windows shortcuts. With the default Windows settings, use <kbd>Win</kbd>+<kbd>Space</kbd>
+    or <kbd>Alt</kbd>+<kbd>Shift</kbd> to switch between Ngó Sen and the English keyboard. To change them, open
+    “Gõ chữ › Phím chuyển Anh/Việt” in the settings window and choose <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd> or
+    <kbd>Win</kbd>+<kbd>Space</kbd> only. Updating from 1.5.0 keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd> if you already use it.
+    The uninstaller restores your previous shortcuts if Ngó Sen changed them. You can also click the
+    <code>V</code>/<code>E</code> icon next to the clock to switch, or double-click it
+    to open the settings window. If you have hidden the icon, open “Ngó Sen” from the Start menu
+    instead. If the number row types ă, â, ê or ô, Windows still holds its old Vietnamese keyboard; restart
+    or sign out and back in once.
+    Version 1.6.0 lets you set the typing method or character encoding for each app, or turn Vietnamese off in that app.
+    A brief on-screen notice shows when you switch languages. Macro shortcuts can include digits, such as <code>h2o</code>.
+    This version also fixes typing issues in apps such as Git Bash, PuTTY and VS Code.
+    After updating, close and reopen any open apps or sign out and back in so those apps load the new version. See
     <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary) and report bugs in
     <a href={`${WIN_REPO}/issues/new/choose`}>its issue tracker</a>. The rest of this page covers Linux.
   </p>

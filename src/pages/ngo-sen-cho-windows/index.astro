@@ -17,7 +17,7 @@ const toc = [
 
 <Page
   title="Ngó Sen cho Windows"
-  description="Bộ gõ tiếng Việt qua TSF cho Windows 10 từ version 1903 và Windows 11 (x64). Có Telex, VNI, VIQR, sửa chữ gõ sai, gõ tắt và chuyển mã."
+  description="Bộ gõ tiếng Việt qua TSF cho Windows 10 từ version 1903 và Windows 11 (x64). Có Telex, VNI, Telex + VNI, cài đặt riêng cho từng app, gõ tắt và chuyển mã."
   heading="Ngó Sen cho Windows"
   toc={toc}
   tocPages={WIN_PAGES.map((page) => ({ ...page, current: page.href === '/ngo-sen-cho-windows/' }))}
@@ -33,30 +33,36 @@ const toc = [
     hoặc Windows 11, đều là x64.
   </p>
   <p>
-    Ngó Sen tự chọn cách sửa chữ theo app. Trong Notepad, gõ <code>vieetj</code> thì <code>việt</code> hiện ngay
-    tại chỗ, không gạch chân. Telex là kiểu gõ mặc định. Bạn cũng có thể chọn VNI, VIQR, Telex + VNI,
-    Telex + VNI + VIQR hoặc bàn phím Microsoft.
+    Ngó Sen tự chọn cách sửa chữ theo app. Trong Notepad, gõ <code>vieetj</code> thì <code>việt</code> hiện
+    ngay tại chỗ, không gạch chân.
+    Telex là kiểu gõ mặc định, bạn có thể chọn VNI hoặc Telex + VNI. Nếu đang dùng một kiểu gõ cũ, bạn vẫn dùng được kiểu đó
+    cho đến khi chọn kiểu khác.
   </p>
 
   <h2 id="go-chu">Gõ hằng ngày</h2>
   <ul>
     <li>
       Ngó Sen luôn gõ tiếng Việt. Muốn gõ tiếng Anh, chuyển sang bàn phím tiếng Anh (ENG) của Windows.
-      Khi cài, Ngó Sen gán <kbd>Ctrl</kbd>+<kbd>Shift</kbd> làm phím đổi ngôn ngữ của Windows.
-      Bạn cũng có thể dùng <kbd>Win</kbd>+<kbd>Space</kbd> hoặc click một lần vào biểu tượng <code>V</code>/<code>E</code>
-      cạnh đồng hồ nếu đang hiện. Biểu tượng hiện <code>V</code> khi gõ tiếng Việt và <code>E</code> khi gõ tiếng Anh.
-      Menu ở khay hệ thống hoặc thanh ngôn ngữ có “Kiểu gõ”, “Bảng mã”, “Gõ tắt” và “Cài đặt…”.
+      Cài mới giữ phím của Windows. Với thiết lập mặc định của Windows, dùng <kbd>Win</kbd>+<kbd>Space</kbd>
+      hoặc <kbd>Alt</kbd>+<kbd>Shift</kbd>. Nếu đang dùng <kbd>Ctrl</kbd>+<kbd>Shift</kbd> ở version 1.5.0,
+      cập nhật vẫn giữ phím đó. Muốn đổi, vào “Gõ chữ › Phím chuyển Anh/Việt” để chọn “Ctrl+Shift”, “Alt+Shift”
+      hoặc “Chỉ Win+Space”. Bạn cũng có thể click biểu tượng cạnh đồng hồ để đổi tiếng.
+      Biểu tượng hiện <code>V</code> khi gõ tiếng Việt và <code>E</code> khi gõ tiếng Anh. Click chuột phải vào đó
+      để đổi nhanh kiểu gõ, bảng mã, bật/tắt gõ tắt hoặc mở “Cài đặt…”.
+    </li>
+    <li>
+      Khi đổi tiếng, một ô nhỏ hiện trong hai giây ở góc dưới bên phải màn hình. Vào “Nâng cao › Báo khi đổi Anh / Việt”
+      để chọn góc khác hoặc chọn “Không hiện”.
     </li>
     <li>
       Để đổi dấu thanh giữa từ đã gõ, dùng chuột hoặc phím mũi tên đưa con trỏ vào giữa từ rồi bấm phím thêm dấu Telex.
       Ví dụ, <code>nh|anh</code> bấm <kbd>s</kbd> thành <code>nh|ánh</code> (<code>|</code> là con trỏ).
-      Cả từ đổi dấu, con trỏ giữ nguyên vị trí. Bấm lại cùng phím để trả từ về như cũ và chèn chữ cái đó.
+      Cả từ đổi dấu, con trỏ giữ nguyên vị trí. Bấm lại cùng phím để trả từ về như cũ và chèn chữ hoặc số của phím đó.
       Các phím Telex đổi dấu gồm <code>s</code>, <code>f</code>, <code>r</code>, <code>x</code>, <code>j</code> và
-      <code>z</code> (bỏ dấu). Với VNI, Telex + VNI và bàn phím Microsoft, phím số cũng đổi được dấu thanh giữa từ.
-      Ví dụ, với VNI, đặt con trỏ giữa <code>nhanh</code> rồi bấm <kbd>1</kbd> thì ra <code>nhánh</code>.
-      Bấm <kbd>1</kbd> lần nữa sẽ lấy lại <code>nhanh</code> và chèn số 1. Khi gõ mã như <code>TAN01</code>,
-      phím số vẫn ra số. Tính năng này dùng được trong Notepad trên Windows 11, Word, Firefox và các
-      trang web mở bằng trình duyệt nhân Chromium như Chrome, Edge. Chưa hỗ trợ Excel và Notepad trên Windows 10.
+      <code>z</code> (bỏ dấu). Với VNI và Telex + VNI, phím số cũng đổi được dấu thanh giữa từ, chẳng hạn bấm <kbd>1</kbd>
+      giữa <code>nhanh</code> thì ra <code>nhánh</code>.
+      Khi gõ mã như <code>TAN01</code>, phím số vẫn ra số. Tính năng này dùng được trong Notepad trên Windows 11, Word, Firefox và các
+      trang web mở bằng trình duyệt nhân Chromium như Chrome, Edge.
       Trong VS Code và các trình soạn code khác, terminal, ô mật khẩu, Notepad++ và app chat dùng Electron, phím Telex vẫn
       gõ ra chữ cái như thường.
     </li>
@@ -65,7 +71,8 @@ const toc = [
       thêm <code>d</code> thì ra <code>dd</code>.
     </li>
     <li>
-      <kbd>Space</kbd> hoặc dấu câu không dùng để tạo dấu trả từ tiếng Anh như <code>issue</code> về đúng chữ đã gõ.
+      Khi bấm <kbd>Space</kbd> hoặc dấu câu không dùng để thêm dấu, Ngó Sen trả từ tiếng Anh bị đổi dấu
+      về đúng chữ đã gõ, chẳng hạn <code>issue</code>.
       Trong terminal, <kbd>Enter</kbd> cũng khôi phục từ tiếng Anh. Ở ô gõ mà <kbd>Backspace</kbd> có thể lấy lại chữ,
       <kbd>Space</kbd> còn bỏ phím thừa trong <code>dduowjcd</code> để ra <code>được</code> và tách
       <code>coongty</code> thành <code>công ty</code>. Bấm <kbd>Backspace</kbd> ngay sau <kbd>Space</kbd>
@@ -73,9 +80,15 @@ const toc = [
     </li>
     <li>
       Gõ tắt bung cụm chữ bằng <kbd>Space</kbd> hoặc dấu câu. <kbd>Enter</kbd> cũng bung gõ tắt ở nơi
-      sửa chữ tại chỗ hoặc dùng composition, nhưng không bung trong terminal, Notepad++ hay các app được
-      sửa qua cửa sổ của chúng. Gõ tắt không chạy trong ô tìm kiếm của Start và các app
-      chạy cách ly (app-container).
+      sửa chữ tại chỗ hoặc dùng composition. Trong terminal, Notepad++ và các app được sửa qua cửa sổ của chúng,
+      <kbd>Enter</kbd> không bung gõ tắt. Gõ tắt không chạy trong ô tìm kiếm của Start và các app chạy cách ly (app-container).
+    </li>
+    <li>
+      Chữ tắt có thể chứa số, như <code>h2o</code>, kể cả khi nhập hoặc khôi phục từ file. Trong Notepad, Chrome
+      và VS Code, chữ tắt như <code>h2o</code> và <code>g.h</code> bung được bằng <kbd>Enter</kbd> hoặc dấu câu phù hợp.
+      Các chữ tắt này dùng được trong Word và PowerPoint. Trong Windows Terminal, PowerShell và cmd, gõ chữ tắt ngay
+      sau một dấu cách hoặc lần xuống dòng rồi bấm <kbd>Space</kbd> để bung. Excel và terminal trong VS Code giữ nguyên
+      các chữ tắt này.
     </li>
     <li>
       “Bung chữ viết tắt khi chat” tắt sẵn khi cài mới, máy cập nhật giữ thiết lập cũ. Khi bật, các chữ như
@@ -84,7 +97,7 @@ const toc = [
       Terminal và Zalo giữ nguyên các chữ này. Bạn có thể chọn từng chữ muốn giữ nguyên trong trang “Gõ nhanh”.
     </li>
     <li>
-      Trong menu “Bảng mã”, chọn TCVN3 (ABC) để gõ vào tài liệu dùng phông <code>.VnTime</code> hoặc
+      Vào “Nâng cao”, mở nhóm “Bảng mã và cách bỏ dấu” rồi ở mục “Bảng mã” chọn TCVN3 (ABC) để gõ vào tài liệu dùng phông <code>.VnTime</code> hoặc
       VNI Windows cho tài liệu dùng <code>VNI-Times</code>.
     </li>
     <li>
@@ -92,8 +105,8 @@ const toc = [
       hay VISCII. Phím tắt chuyển mã đoạn chữ đang chọn trong app được tắt sẵn.
     </li>
     <li>
-      Chọn “Thoát Ngó Sen” ở cuối menu khay hệ thống để chuyển sang tiếng Anh rồi tắt Ngó Sen.
-      Muốn chạy lại, mở cửa sổ cài đặt từ menu Start hoặc đăng nhập lại vào Windows.
+      Chọn “Thoát Ngó Sen” ở cuối menu của biểu tượng để chuyển sang tiếng Anh và tắt biểu tượng.
+      Ngó Sen vẫn nằm trong danh sách bàn phím của Windows. Muốn hiện lại biểu tượng, mở “Ngó Sen” từ menu Start.
     </li>
   </ul>
 
@@ -112,37 +125,54 @@ const toc = [
       Trong các cửa sổ lệnh và Zalo, <kbd>Backspace</kbd> chỉ xoá một ký tự.
     </li>
     <li>
-      Khi mở máy, Windows luôn bắt đầu ở bàn phím đứng đầu danh sách (thường là tiếng Anh, <code>E</code>),
+      Khi mở máy, Windows bắt đầu ở bàn phím đứng đầu danh sách (thường là tiếng Anh),
       dù lúc tắt máy bạn đang gõ tiếng Việt.
     </li>
     <li>
       Nếu máy có thêm bàn phím “Vietnamese - US” của Windows, khi chuyển giữa bàn phím này và Ngó Sen ngay trên thanh tác vụ
       rồi click liền vào biểu tượng Ngó Sen, lần click đó có thể không đổi được bàn phím. Bạn chỉ cần click lại một lần.
     </li>
+    <li>
+      Trên Windows 10, Notepad chưa đổi được dấu giữa từ, kể cả khi dùng Telex. Trên Windows 11, nếu lần đầu bấm
+      <kbd>Ctrl</kbd>+<kbd>Shift</kbd> trong Notepad vừa mở chưa đổi tiếng, bấm lại một lần.
+    </li>
+    <li>
+      Trong AutoCAD 2027, câu trả lời gõ ở dòng lệnh, chẳng hạn tên lớp, giữ nguyên các phím đã gõ.
+      Muốn đặt tên lớp bằng tiếng Việt, dùng ô nhập riêng.
+    </li>
   </ul>
 
   <h2 id="cua-so">Cửa sổ cài đặt</h2>
   <p>
     Mở “Ngó Sen” từ menu Start hoặc click chuột phải vào biểu tượng cạnh đồng hồ rồi chọn “Cài đặt…”.
-    Trên Windows 10 và 11, bạn cũng có thể click đúp biểu tượng <code>V</code>/<code>E</code> để mở cửa sổ cài đặt mà không đổi bàn phím.
-    Cửa sổ có 7 trang. Thay đổi được lưu ngay và áp dụng cho các app đang chạy.
+    Click đúp biểu tượng đó cũng mở cửa sổ mà không đổi bàn phím.
+    Cửa sổ có 8 trang. Thay đổi được lưu và áp dụng ngay. Khi đổi cách báo Anh/Việt trên thanh tác vụ,
+    Windows mất khoảng hai giây để cập nhật và một số app đang mở có thể cần đóng rồi mở lại.
   </p>
   <ul>
     <li>
-      “Gõ chữ” có công tắc “Gõ tiếng Việt” ở đầu trang, luôn hiển thị đúng trạng thái của biểu tượng <code>V</code>/<code>E</code>
-      ở khay hệ thống nếu biểu tượng đang hiện. Bên dưới là “Kiểu gõ”, phím đổi Anh/Việt và ô “Gõ thử”.
+      “Gõ chữ” có công tắc “Gõ tiếng Việt”, mục “Kiểu gõ” và “Phím chuyển Anh/Việt”. Ô “Gõ thử” nằm cuối trang.
+      Mục “Báo Anh / Việt trên thanh tác vụ” mặc định là “Theo Windows (VIE / ENG)”, hiện <code>VIE</code> khi gõ tiếng Việt
+      và <code>ENG</code> khi gõ tiếng Anh. Với “Kiểu cũ (như UniKey)”, Ngó Sen nằm trong mục tiếng Anh và thanh tác vụ
+      luôn hiện <code>ENG</code>. Xem biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ để biết đang gõ tiếng nào.
+      Cửa sổ cài đặt sẽ nhắc nếu bạn ẩn biểu tượng khi dùng kiểu này.
+      Mục “Khởi động cùng Windows” cho chọn có tự bật biểu tượng cạnh đồng hồ khi đăng nhập hay không.
+      Tắt mục này vẫn gõ được tiếng Việt.
       “Sửa chữ gõ sai” tắt sẵn khi cài mới, máy cập nhật giữ thiết lập cũ. Khi bật, chẳng hạn <code>xem phmi</code>
-      thành <code>xem phim</code>. Với “Học từ chữ bạn gõ”, Ngó Sen học từ chữ có dấu bạn gõ và học chữ lạ không dấu
-      sau hai lần gõ. Dữ liệu lưu trên máy. Mở trang “Chữ đã học” từ đây để xem, tìm và quên từng chữ.
-      Click “Quên hết” để xoá dữ liệu đã học.
+      thành <code>xem phim</code>. Với “Học từ chữ bạn gõ”, Ngó Sen học từ chữ có dấu bạn gõ,
+      cả những chữ bạn hay gõ không dấu, và lưu dữ liệu trên máy.
+      Click “Xem chữ đã học” để mở “Chữ đã học”, xem, tìm và quên từng chữ.
+      Click “Quên hết…” rồi xác nhận để xoá dữ liệu đã học.
     </li>
     <li>
-      “Gõ nhanh” có công tắc gõ tắt, bảng gõ tắt có thể cuộn riêng, tìm, nhập và xuất file cùng “Bung chữ viết tắt khi chat”
-      và danh sách chữ giữ nguyên. Trang này còn có “Gõ w ra ư”, “Gõ [ ] ra ơ ư” và hai tuỳ chọn “Gõ ngắn” cho Telex và VNI,
+      “Gõ nhanh” có công tắc “Dùng gõ tắt” và bảng gõ tắt có thể tìm, nhập và xuất file. Ở đây cũng có mục
+      “Bung chữ viết tắt khi chat” và danh sách chữ giữ nguyên. Trang này còn có “Gõ w ra ư”, “Gõ [ ] ra ơ ư”
+      và hai tuỳ chọn gõ ngắn cho Telex và VNI,
       gồm “Âm cuối một phím” (<code>khoog</code> thành <code>không</code>) và “Phụ âm đầu một phím”
       (<code>zi</code> thành <code>đi</code>), cả hai đều tắt sẵn. Lỡ gõ thừa một phím như <code>fairb</code>, bấm <kbd>Backspace</kbd>
-      ngay để lấy lại <code>phải</code>. Trang này cũng có “Hai dấu cách ra dấu chấm” và “Tự viết hoa đầu câu và đầu dòng”,
-      đều tắt sẵn. Có thể bật hoặc tắt “Viết hoa theo chữ tắt” trong menu chuột phải của biểu tượng Ngó Sen cạnh đồng hồ.
+      ngay để lấy lại <code>phải</code>. Trang này cũng có “Hai dấu cách ra dấu chấm”
+      và “Tự viết hoa đầu câu và đầu dòng”, đều tắt sẵn. Muốn bật hoặc tắt “Viết hoa theo chữ tắt”, click chuột phải
+      vào biểu tượng cạnh đồng hồ.
     </li>
     <li>
       “Nâng cao” gom các tuỳ chọn vào từng nhóm có thể mở ra khi cần.
@@ -152,27 +182,31 @@ const toc = [
       Zalo, app Java và một số app khác. Trang này còn có số lần trả lại trước khi giữ nguyên một chữ như đã gõ,
       “Tự khôi phục từ gõ sai”, “Phím chốt chữ” (có thể đổi từ <kbd>Ctrl</kbd> sang <kbd>Shift</kbd> hoặc tắt),
       “Bảng mã”, “Cách bỏ dấu” để đổi giữa kiểu mới (<code>hoà</code>, <code>thuý</code>) và kiểu cũ,
-      cùng “Hai gạch nối ra gạch dài” (tắt sẵn).
-      “Chữ của tôi” (tên cũ là “Từ điển tuỳ chỉnh”) tắt sẵn và có trang riêng mở từ đây. Khi bật, những chữ bạn thêm vào như
-      <code>tbong</code> sẽ không bị sửa thành chữ khác. Mục “Biểu tượng trên thanh tác vụ” cho chọn biểu tượng có màu,
-      chữ <code>V</code>/<code>E</code> đơn giản hoặc “Không hiện”. Nếu ẩn biểu tượng, bạn vẫn có thể mở cửa sổ cài đặt
-      từ menu Start.
+      cùng “Hai gạch nối ra gạch dài”. Trong mục “Dùng Chữ của tôi”, click “Xem và thêm chữ” để mở trang riêng.
+      Khi bật, những chữ bạn thêm vào như <code>tbong</code> sẽ không bị sửa thành chữ khác. Mục “Biểu tượng trên thanh tác vụ” cho chọn “Biểu tượng màu”,
+      “Chữ một màu” hoặc “Không hiện”. Mục “Báo khi đổi Anh / Việt” chỉnh ô báo ở góc màn hình.
     </li>
-    <li>“Chuyển mã” còn có tuỳ chọn đổi chữ hoa/thường và bỏ dấu.</li>
     <li>
-      “Sao lưu” lưu mọi cài đặt, bảng gõ tắt, “Chữ của tôi” và chữ viết tắt giữ nguyên ra một tệp, có thể kèm
-      chữ đã học, rồi khôi phục trên máy này hoặc máy khác. Khôi phục thay cho những gì đang dùng và hoàn tác được.
-      Trang này nhận cả tệp sao lưu của Ngó Sen trên Linux.
+      “Theo từng app” cho chọn kiểu gõ, bảng mã hoặc tắt tiếng Việt riêng cho từng app. Click “Thêm app…” để chọn
+      một app đang mở hoặc chọn file của app đó. Cài đặt áp dụng ngay, có thể hoàn tác và được lưu trong file sao lưu.
+    </li>
+    <li>
+      “Chuyển mã” đặt “Từ bảng mã” và “Sang bảng mã” ngay trên ô chữ tương ứng. Trang này còn có mục
+      “Chữ hoa, chữ thường” và “Bỏ dấu”.
+    </li>
+    <li>
+      Trang “Sao lưu” lưu cài đặt Ngó Sen (kể cả cài đặt theo từng app), bảng gõ tắt, “Chữ của tôi” và chữ viết tắt giữ nguyên
+      ra một file. Bạn có thể kèm chữ đã học rồi dùng file để khôi phục trên máy này hoặc máy khác. Khôi phục thay cài đặt
+      và các bảng đang dùng, hoàn tác được. Riêng chữ đã học được thêm vào phần đang có và không hoàn tác được.
+      Phím chuyển Anh/Việt là của Windows nên không nằm trong file. Trang này nhận cả file sao lưu của Ngó Sen trên Linux.
     </li>
     <li>
       “Kiểm tra máy” kiểm tra cài đặt, hiển thị tên các bàn phím tiếng Việt khác trong danh sách bàn phím,
-      cảnh báo khi có chương trình gõ tiếng Việt khác đang chạy, cho bật/tắt “Log” và sao chép báo cáo.
-      Click “Gỡ giúp tôi” để gỡ các bàn phím tiếng Việt khác. Nếu không click nút này, trang này không gỡ bàn phím nào.
-      Khi gỡ cài đặt Ngó Sen, các bàn phím đã gỡ sẽ trở lại, trừ “Vietnamese – US” nếu nó không phải bàn phím mặc định.
-      Nếu UniKey, EVKey, OpenKey hay GoTiengViet chạy cùng Ngó Sen và ghi đè lên chữ bạn vừa gõ,
-      Ngó Sen sẽ hiện thông báo ngay lúc đó, nhiều nhất 30 phút một lần.
-      Click thông báo để mở trang “Kiểm tra máy” và xem hướng dẫn thoát bộ gõ đó. Ngó Sen cũng báo khi bị bỏ khỏi danh sách
-      bàn phím Windows. Click “Thêm lại” ở trang “Kiểm tra máy” để đưa Ngó Sen trở lại danh sách.
+      cảnh báo khi có chương trình gõ tiếng Việt khác đang chạy, cho bật/tắt “Ghi nhật ký” và sao chép báo cáo bằng
+      nút “Chép thông tin máy”. Click “Gỡ giúp tôi” để gỡ các bàn phím tiếng Việt khác.
+      Nếu UniKey, EVKey, OpenKey hay GoTiengViet chạy cùng và ghi đè lên chữ bạn vừa gõ, Ngó Sen hiện thông báo,
+      nhiều nhất 30 phút một lần. Click thông báo để mở trang này và xem cách thoát bộ gõ đó. Nếu Ngó Sen bị bỏ khỏi danh sách
+      bàn phím Windows, click “Thêm lại” để đưa Ngó Sen trở lại danh sách.
     </li>
     <li>
       “Giới thiệu” có version, trang web, nơi báo lỗi qua Messenger và GitHub, ghi công và công tắc “Báo khi có bản mới” bật sẵn.
