@@ -4,7 +4,7 @@ Generates `src/data/feature-steps.json` for `/tinh-nang/` (`TypedExample.astro`)
 
 ## What it does
 
-- Reads example definitions from `tools/feature-steps/examples.txt` (`id<TAB>keys`, where `<` is Backspace and `|` is a mouse click right after the word).
+- Reads example definitions from `tools/feature-steps/examples.txt` (`id<TAB>keys`, where `<` is Backspace and `|` is a mouse click right after the word; a leading `@plain ` or `@typos ` changes the options, see `show-steps.cpp`).
 - Copies `show-steps.cpp` into a `ngosen/ngosen` checkout, builds the `show_steps` helper against `ngosen_core`, and feeds each key sequence through `FakeApp`.
 - Runs `to-json.py` to keep the Gõ Sen runs and write `src/data/feature-steps.json` with the checkout's git tag (`version`) and per-key outputs (`steps`, `final`).
 

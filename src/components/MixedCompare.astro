@@ -1,0 +1,376 @@
+---
+import featureSteps from '../data/feature-steps.json';
+import { ENGLISH_WORDS } from '../data/mixed-typing';
+import Mixed from './Mixed.astro';
+import type { ExampleId } from './TypedExample.astro';
+
+interface Props {
+  // Names after "mix-" and "plain-" in feature-steps.json, played in this order.
+  phrases: string[];
+  big?: boolean;
+}
+
+const { phrases, big = false } = Astro.props;
+
+const example = (id: string) => {
+  const found = featureSteps.examples[id as ExampleId];
+  if (!found) throw new Error(`Unknown feature-steps example id: ${id}`);
+  return found;
+};
+
+const slides = phrases.map((name) => {
+  const mixed = example(`mix-${name}`);
+  const plain = example(`plain-${name}`);
+  if (mixed.keys !== plain.keys) throw new Error(`mix-${name} and plain-${name} have different keys`);
+  return {
+    keys: mixed.keys.trim(),
+    ours: mixed.final.trim(),
+    plain: plain.final.trim(),
+    steps: JSON.stringify({ ours: mixed.steps, plain: plain.steps }),
+  };
+});
+---
+
+<div class:list={['mc', { big }]} data-mixed data-english={ENGLISH_WORDS.join(' ')}>
+  {
+    slides.map((slide) => (
+      <p class="visually-hidden">
+        Gõ “{slide.keys}”: chỉ ghép dấu Telex ra “{slide.plain}”, Ngó Sen ra “<Mixed text={slide.ours} />”.
+      </p>
+    ))
+  }
+  <div class="stage" aria-hidden="true">
+    {
+      slides.map((slide, index) => {
+        const ours = slide.ours.split(' ');
+        return (
+          <div class="slide" data-slide data-on={index === 0 ? '' : undefined} data-steps={slide.steps}>
+            <div class="board">
+              {slide.keys.split(' ').map((word) => (
+                <span class="word">
+                  {[...word].map((key) => (
+                    <span class="key k" data-cap>
+                      {key}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </div>
+            <div class="paper">
+              <div class="plain">
+                <p class="label">Chỉ ghép dấu Telex</p>
+                <p class="line">
+                  <span class="ghost">{slide.plain}</span>
+                  <span data-plain>{slide.plain.split(' ').map((word, i) => (
+                    <Fragment>{i > 0 && ' '}{word === ours[i] ? word : <span class="bad">{word}</span>}</Fragment>
+                  ))}</span>
+                </p>
+              </div>
+              <div class="ours">
+                <p class="label">Ngó Sen</p>
+                <p class="line">
+                  <span class="ghost"><Mixed text={slide.ours} /><span class="caret" /></span>
+                  <span><span data-ours><Mixed text={slide.ours} /></span><span class="caret" /></span>
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+  <div class="foot">
+    <p><slot /></p>
+    <button type="button" class="key" data-mixed-toggle hidden>Chạy lại</button>
+  </div>
+</div>
+
+<style>
+  .mc {
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow:
+      0 0 0 1px var(--paper-edge),
+      0 1.4rem 2rem -1.4rem rgb(0 0 0 / 0.35);
+  }
+
+  /* Phrases share one cell, so the block keeps the height of the tallest and nothing below moves. */
+  .stage {
+    display: grid;
+  }
+
+  .slide {
+    grid-area: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
+  }
+
+  .slide[data-on] {
+    visibility: visible;
+  }
+
+  .board {
+    flex: 1 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0.45rem 1rem;
+    padding: 0.9rem clamp(1rem, 3vw, 1.75rem) 1.05rem;
+    background: var(--enamel);
+  }
+
+  .big .board {
+    background: var(--enamel-deep);
+  }
+
+  .word {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.22rem;
+  }
+
+  .k {
+    min-width: 1.65em;
+    /* Telex is case-sensitive: show the keys as typed. */
+    text-transform: none;
+    padding: 0.22em 0.42em 0.18em;
+    border-bottom-width: 0.22em;
+    border-radius: 0.32em;
+    font-size: 0.92rem;
+    cursor: default;
+    transition:
+      transform 120ms var(--ease-out),
+      box-shadow 120ms var(--ease-out),
+      opacity 200ms var(--ease-out);
+  }
+
+  .k[data-state='todo'] {
+    opacity: 0.62;
+  }
+
+  .k[data-state='now'] {
+    transform: translateY(0.18em);
+    box-shadow: 0 0.12em 0.25em -0.12em rgb(0 0 0 / 0.45);
+  }
+
+  .paper {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.75rem) 0.9rem;
+  }
+
+  .label {
+    font-family: var(--font-legend);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .plain {
+    color: var(--ink-muted);
+  }
+
+  .line {
+    margin-top: 0.15rem;
+    padding-block: 0.1em;
+    font-family: var(--font-typed);
+    line-height: 1.45;
+    word-spacing: -0.12em;
+    display: grid;
+  }
+
+  /* The finished line, unseen, keeps the height while the visible one is typed over it. */
+  .line > span {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .ghost {
+    visibility: hidden;
+  }
+
+  .plain .line {
+    font-size: 1.3rem;
+  }
+
+  .ours .line {
+    font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.3rem);
+    line-height: 1.3;
+  }
+
+  .big .plain .line {
+    font-size: clamp(1.3rem, 1rem + 1.2vw, 1.8rem);
+  }
+
+  .big .ours .line {
+    font-size: clamp(1.8rem, 1.1rem + 3vw, 3.2rem);
+  }
+
+  .line :global(.bad) {
+    text-decoration: underline wavy 1.5px;
+    text-underline-offset: 0.3em;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.09em;
+    margin-left: 0.06em;
+    background: var(--ribbon);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    min-height: 2.75rem;
+    padding: 0 clamp(1rem, 3vw, 1.75rem) 1.1rem;
+  }
+
+  .foot p {
+    flex: 1 1 14rem;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .foot .key {
+    min-width: 6.5em;
+    min-height: 2.75rem;
+  }
+
+  .foot .key:focus-visible {
+    outline-color: var(--ribbon-text);
+  }
+
+  .foot .key[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const KEY_MS = 150;
+  const HOLD_MS = 1800;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-mixed]')) {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-mixed-toggle]');
+    const english = new Set((root.dataset.english ?? '').split(' '));
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')].flatMap((el) => {
+      const plain = el.querySelector<HTMLElement>('[data-plain]');
+      const ours = el.querySelector<HTMLElement>('[data-ours]');
+      if (!plain || !ours) return [];
+      const steps = JSON.parse(el.dataset.steps ?? '{}') as { plain: string[]; ours: string[] };
+      return [{ el, plain, ours, steps, caps: [...el.querySelectorAll<HTMLElement>('[data-cap]')] }];
+    });
+    if (!toggle || slides.length === 0) continue;
+
+    let timer: number | undefined;
+    let playing = false;
+
+    // A word is marked only once Space has ended it: until then neither line has settled.
+    const draw = (line: HTMLElement, text: string, tagFor: (word: string, index: number) => HTMLElement | null) => {
+      const words = text.split(' ');
+      line.replaceChildren(
+        ...words.flatMap((word, index) => {
+          const tag = index < words.length - 1 ? tagFor(word, index) : null;
+          if (tag) tag.textContent = word;
+          return index > 0 ? [' ', tag ?? word] : [tag ?? word];
+        }),
+      );
+    };
+
+    const drawStep = (slide: (typeof slides)[number], step: number) => {
+      const final = (slide.steps.ours.at(-1) ?? '').split(' ');
+      draw(slide.ours, slide.steps.ours[step] ?? '', (word) => {
+        if (!english.has(word)) return null;
+        const em = document.createElement('em');
+        em.lang = 'en';
+        return em;
+      });
+      draw(slide.plain, slide.steps.plain[step] ?? '', (word, index) => {
+        if (word === final[index]) return null;
+        const bad = document.createElement('span');
+        bad.className = 'bad';
+        return bad;
+      });
+    };
+
+    const finish = (slide: (typeof slides)[number]) => {
+      drawStep(slide, slide.steps.ours.length - 1);
+      for (const cap of slide.caps) delete cap.dataset.state;
+    };
+
+    const stop = () => {
+      window.clearTimeout(timer);
+      playing = false;
+      toggle.textContent = 'Chạy lại';
+    };
+
+    const show = (index: number) => {
+      const slide = slides[index];
+      if (!slide) return;
+      for (const other of slides) other.el.toggleAttribute('data-on', other === slide);
+      for (const cap of slide.caps) cap.dataset.state = 'todo';
+      type(index, 0, 0);
+    };
+
+    const type = (index: number, step: number, cap: number) => {
+      const slide = slides[index];
+      if (!slide) return;
+      if (step >= slide.steps.ours.length) {
+        finish(slide);
+        if (index + 1 >= slides.length) stop();
+        else timer = window.setTimeout(() => show(index + 1), HOLD_MS);
+        return;
+      }
+      const isSpace = slide.steps.plain[step]?.endsWith(' ') ?? false;
+      const previous = slide.caps[cap - 1];
+      if (previous) delete previous.dataset.state;
+      const current = isSpace ? undefined : slide.caps[cap];
+      if (current) current.dataset.state = 'now';
+      drawStep(slide, step);
+      timer = window.setTimeout(() => type(index, step + 1, isSpace ? cap : cap + 1), KEY_MS);
+    };
+
+    const start = () => {
+      playing = true;
+      toggle.textContent = 'Dừng';
+      show(0);
+    };
+
+    toggle.hidden = false;
+    const halt = () => {
+      if (!playing) return;
+      stop();
+      const current = slides.find((slide) => slide.el.hasAttribute('data-on'));
+      if (current) finish(current);
+    };
+
+    toggle.addEventListener('click', () => (playing ? halt() : start()));
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) halt();
+    });
+
+    if (!reducedMotion.matches) {
+      const seen = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          seen.disconnect();
+          if (!playing && !reducedMotion.matches) start();
+        },
+        { threshold: 0.6 },
+      );
+      seen.observe(root);
+      toggle.addEventListener('click', () => seen.disconnect(), { once: true });
+    }
+  }
+</script>

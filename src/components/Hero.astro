@@ -49,8 +49,14 @@ const shownHighlights = SHARED_HIGHLIGHTS;
         {
           shownHighlights.map((item) => (
             <li>
-              <span class="point">{item.title}</span>
-              <span class="point-text">{item.text}</span>
+              {'href' in item ? (
+                <a class="point" href={item.href}>{item.title}</a>
+              ) : (
+                <Fragment>
+                  <span class="point">{item.title}</span>
+                  <span class="point-text">{item.text}</span>
+                </Fragment>
+              )}
             </li>
           ))
         }
@@ -290,6 +296,11 @@ const shownHighlights = SHARED_HIGHLIGHTS;
     font-weight: 600;
     font-size: var(--step-1);
     line-height: 1.2;
+  }
+
+  a.point {
+    justify-self: start;
+    color: var(--on-enamel);
   }
 
   .point-text {
