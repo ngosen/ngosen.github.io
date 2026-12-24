@@ -47,3 +47,4 @@ typo-early	@typos lamfv ieecj
 typo-late	@typos truowc sddi 
 typo-wrong	@typos luc may gio 
 this-doubled	thiss 
+greeting	chaof buooir sangs 

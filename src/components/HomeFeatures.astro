@@ -3,6 +3,7 @@ import featureSteps from '../data/feature-steps.json';
 import MixedCompare from './MixedCompare.astro';
 
 const { examples } = featureSteps;
+const typed = examples['greeting'].final.trim().split(' ');
 const fixes = ['extra-key', 'split-space', 'hoi-nga-word'] as const;
 ---
 
@@ -40,8 +41,8 @@ const fixes = ['extra-key', 'split-space', 'hoi-nga-word'] as const;
       <h2 id="khong-gach">Gõ thẳng, không gạch chân</h2>
       <p>Nếu app cho phép, chữ hiện ngay khi gõ và được sửa tại chỗ. Trên Linux, đó là chế độ “Gõ Sen”.</p>
       <dl class="lines">
-        <div><dt>Chế độ Gạch chân</dt><dd>chào buổi <u>sáng</u></dd></div>
-        <div><dt>Gõ Sen</dt><dd>chào buổi sáng<span class="caret"></span></dd></div>
+        <div><dt>Chế độ Gạch chân</dt><dd>{typed.slice(0, -1).join(' ')} <u>{typed.at(-1)}</u></dd></div>
+        <div><dt>Gõ Sen</dt><dd>{typed.join(' ')}<span class="caret"></span></dd></div>
       </dl>
       <a class="key" href="/go-khong-gach-chan/">Xem cách gõ thẳng</a>
     </div>
@@ -166,5 +167,10 @@ const fixes = ['extra-key', 'split-space', 'hoi-nga-word'] as const;
     .pair {
       grid-template-columns: 1fr 1fr;
     }
+  }
+
+  .hf .say > .key:focus-visible,
+  .item .key:focus-visible {
+    outline-color: var(--ribbon-text);
   }
 </style>

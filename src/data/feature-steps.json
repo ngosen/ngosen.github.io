@@ -1151,6 +1151,31 @@
         "this "
       ],
       "final": "this "
+    },
+    "greeting": {
+      "keys": "chaof buooir sangs ",
+      "steps": [
+        "c",
+        "ch",
+        "cha",
+        "chao",
+        "chào",
+        "chào ",
+        "chào b",
+        "chào bu",
+        "chào buo",
+        "chào buô",
+        "chào buôi",
+        "chào buổi",
+        "chào buổi ",
+        "chào buổi s",
+        "chào buổi sa",
+        "chào buổi san",
+        "chào buổi sang",
+        "chào buổi sáng",
+        "chào buổi sáng "
+      ],
+      "final": "chào buổi sáng "
     }
   }
 }

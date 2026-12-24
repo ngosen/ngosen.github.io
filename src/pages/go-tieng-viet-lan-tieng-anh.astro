@@ -1,16 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import Mixed from '../components/Mixed.astro';
 import MixedCompare from '../components/MixedCompare.astro';
 import InstallStrip from '../components/InstallStrip.astro';
 import featureSteps from '../data/feature-steps.json';
 import { REPO } from '../data/site';
-import { ENGLISH_WORDS, MIXED_GROUPS } from '../data/mixed-typing';
+import { MIXED_GROUPS } from '../data/mixed-typing';
 
 const { examples } = featureSteps;
-const english = new Set(ENGLISH_WORDS);
 
-// Left: what the app shows before Space ends the last word, or the raw keys where the slip is in the
-// keys. Right: the result. Both come from the core, never from this file.
+// Left: the word as it would stay without the fix, or the raw keys where the slip is in the keys. Right: the result. Both come from the core, never from this file.
 const automatic = [
   { before: examples['plain-hoi-nga'].final, after: examples['hoi-nga'].final, why: 'nhầm hỏi, ngã' },
   { before: examples['extra-key'].steps.at(-2), after: examples['extra-key'].final, why: 'thừa phím' },
@@ -45,17 +44,7 @@ const optional = [
               {group.examples.map((id) => (
                 <li>
                   <span class="keys">{examples[id].keys.trim()}</span>
-                  <span class="res">
-                    {examples[id].final
-                      .trim()
-                      .split(' ')
-                      .map((word, i) => (
-                        <Fragment>
-                          {i > 0 && ' '}
-                          {english.has(word) ? <em>{word}</em> : word}
-                        </Fragment>
-                      ))}
-                  </span>
+                  <span class="res"><Mixed text={examples[id].final} /></span>
                 </li>
               ))}
             </ul>
@@ -63,17 +52,17 @@ const optional = [
         ))
       }
     </div>
-    <p class="measure">Trong 9.884 từ tiếng Anh phổ biến, <strong>97,5%</strong> hiện đúng ngay sau khi bấm Space và 94,3% hiện đúng khi đang gõ. Số liệu từ <a href={`${REPO}/blob/ngosen-1.21.0-1/README.md`}>README của version 1.21.0-1</a>.</p>
+    <p class="measure">Trong 9.884 từ tiếng Anh phổ biến, <strong>97,5%</strong> hiện đúng ngay sau khi bấm Space và 94,3% hiện đúng khi đang gõ. Số liệu từ <a href={`${REPO}/blob/ngosen-1.21.0-1/README.md`}>README của bản Linux 1.21.0-1</a>.</p>
   </section>
   <section class="wrap sec" aria-labelledby="tu-sua-chu">
     <h2 id="tu-sua-chu">Sửa chữ khi bấm Space</h2>
     <div class="two">
       <div>
         <h3>Bật sẵn</h3>
-        <p>Ngó Sen sửa lỗi hỏi, ngã, bỏ phím thừa và tách chữ dính.</p>
+        <p>Ngó Sen sửa lỗi hỏi, ngã, bỏ phím thừa và tách chữ dính. Trên Windows, hai mục sau không chạy trong terminal và Zalo.</p>
         <table>
           <thead class="visually-hidden">
-            <tr><th scope="col">Đang gõ</th><th scope="col">Sau khi sửa</th><th scope="col">Lỗi</th></tr>
+            <tr><th scope="col">Chưa sửa</th><th scope="col">Sau khi sửa</th><th scope="col">Lỗi</th></tr>
           </thead>
           <tbody>
             {
@@ -93,7 +82,7 @@ const optional = [
         <p>Mục này mặc định tắt. Để bật, vào trang “Gõ chữ” trong Cài đặt Ngó Sen.</p>
         <table>
           <thead class="visually-hidden">
-            <tr><th scope="col">Đang gõ</th><th scope="col">Sau khi sửa</th><th scope="col">Lỗi</th></tr>
+            <tr><th scope="col">Phím đã gõ</th><th scope="col">Sau khi sửa</th><th scope="col">Lỗi</th></tr>
           </thead>
           <tbody>
             {
@@ -114,7 +103,7 @@ const optional = [
     <h2 id="doan-sai">Khi Ngó Sen đoán nhầm</h2>
     <dl class="fix">
       <div><dt>Ngó Sen vừa sửa nhầm</dt><dd>Trong hầu hết app, bấm <kbd>Backspace</kbd> ngay sau Space để lấy lại chữ đã gõ.</dd></div>
-      <div><dt><q>this</q> ở đầu dòng ra <q>thí</q></dt><dd>Trong Telex, phím s thêm dấu sắc. Gõ <kbd>thiss</kbd> để ra <q>this</q>. Sau một từ tiếng Anh, Ngó Sen giữ nguyên <q>this</q>.</dd></div>
+      <div><dt><q>this</q> ở đầu dòng ra <q>thí</q></dt><dd>Trong Telex, phím s thêm dấu sắc. Gõ <kbd>thiss</kbd> để ra <q>this</q>. Trên Linux, <q>this</q> đứng sau một từ tiếng Anh thì được giữ nguyên.</dd></div>
       <div><dt><q>may gio</q> thành <q>may go</q></dt><dd>Khi bật “Sửa chữ gõ sai”, Ngó Sen có thể đổi cả chữ bạn cố ý gõ không dấu. Nếu hay gõ như vậy, bạn có thể tắt mục này.</dd></div>
     </dl>
   </section>

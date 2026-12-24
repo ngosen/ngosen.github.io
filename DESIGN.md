@@ -178,7 +178,8 @@ and blog posts are a single sheet on the desk with one text column. Both colour 
 the dark one follows the system setting and keeps the same materials, with paper lifted clear of the
 desk so a sheet still reads as a sheet.
 
-Motion is one authored moment: the typing run in the hero. Everything else is a short press.
+Motion is one authored moment: the typing run, in the hero and in the mixed typing comparison. Everything
+else is a short press.
 
 **Key Characteristics:**
 - Three grounds with fixed jobs: enamel for the machine, paper for typed or measured content, ink for commands.
@@ -457,7 +458,7 @@ technology as one labelled image.
 ### Don't:
 - **Don't** use ribbon red for anything outside the Ribbon Rule's list: no red headings, links, badges or decoration.
 - **Don't** carry a tested level, or any other state, by colour alone.
-- **Don't** loop the typing run or add a second authored animation; the run plays once and stops.
+- **Don't** loop the typing run or add another authored animation; the run plays once and stops. The mixed typing comparison (`MixedCompare.astro`) is the same run on a sheet of its own, and starts only when scrolled into view.
 - **Don't** make a command scroll sideways on a narrow screen.
 - **Don't** set running text in Xanh Mono or body paragraphs in the legend font.
 - **Don't** set Xanh Mono in bold; only regular and italic exist.

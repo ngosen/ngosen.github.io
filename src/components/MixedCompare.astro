@@ -1,6 +1,7 @@
 ---
 import featureSteps from '../data/feature-steps.json';
 import { ENGLISH_WORDS } from '../data/mixed-typing';
+import Mixed from './Mixed.astro';
 import type { ExampleId } from './TypedExample.astro';
 
 interface Props {
@@ -28,14 +29,13 @@ const slides = phrases.map((name) => {
     steps: JSON.stringify({ ours: mixed.steps, plain: plain.steps }),
   };
 });
-const english = new Set(ENGLISH_WORDS);
 ---
 
 <div class:list={['mc', { big }]} data-mixed data-english={ENGLISH_WORDS.join(' ')}>
   {
     slides.map((slide) => (
       <p class="visually-hidden">
-        Gõ “{slide.keys}”: chỉ ghép dấu Telex ra “{slide.plain}”, Ngó Sen ra “{slide.ours}”.
+        Gõ “{slide.keys}”: chỉ ghép dấu Telex ra “{slide.plain}”, Ngó Sen ra “<Mixed text={slide.ours} />”.
       </p>
     ))
   }
@@ -59,21 +59,18 @@ const english = new Set(ENGLISH_WORDS);
             <div class="paper">
               <div class="plain">
                 <p class="label">Chỉ ghép dấu Telex</p>
-                <p class="line" data-plain>
-                  {slide.plain.split(' ').map((word, i) => (
-                    <Fragment>
-                      {i > 0 && ' '}
-                      {word === ours[i] ? word : <span class="bad">{word}</span>}
-                    </Fragment>
-                  ))}
+                <p class="line">
+                  <span class="ghost">{slide.plain}</span>
+                  <span data-plain>{slide.plain.split(' ').map((word, i) => (
+                    <Fragment>{i > 0 && ' '}{word === ours[i] ? word : <span class="bad">{word}</span>}</Fragment>
+                  ))}</span>
                 </p>
               </div>
               <div class="ours">
                 <p class="label">Ngó Sen</p>
                 <p class="line">
-                  <span data-ours>{ours.map((word, i) => (
-                    <Fragment>{i > 0 && ' '}{english.has(word) ? <em>{word}</em> : word}</Fragment>
-                  ))}</span><span class="caret" />
+                  <span class="ghost"><Mixed text={slide.ours} /><span class="caret" /></span>
+                  <span><span data-ours><Mixed text={slide.ours} /></span><span class="caret" /></span>
                 </p>
               </div>
             </div>
@@ -132,6 +129,7 @@ const english = new Set(ENGLISH_WORDS);
 
   .word {
     display: inline-flex;
+    flex-wrap: wrap;
     gap: 0.22rem;
   }
 
@@ -183,6 +181,17 @@ const english = new Set(ENGLISH_WORDS);
     font-family: var(--font-typed);
     line-height: 1.45;
     word-spacing: -0.12em;
+    display: grid;
+  }
+
+  /* The finished line, unseen, keeps the height while the visible one is typed over it. */
+  .line > span {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .ghost {
+    visibility: hidden;
   }
 
   .plain .line {
@@ -237,6 +246,10 @@ const english = new Set(ENGLISH_WORDS);
     min-height: 2.75rem;
   }
 
+  .foot .key:focus-visible {
+    outline-color: var(--ribbon-text);
+  }
+
   .foot .key[hidden] {
     display: none;
   }
@@ -275,9 +288,12 @@ const english = new Set(ENGLISH_WORDS);
 
     const drawStep = (slide: (typeof slides)[number], step: number) => {
       const final = (slide.steps.ours.at(-1) ?? '').split(' ');
-      draw(slide.ours, slide.steps.ours[step] ?? '', (word) =>
-        english.has(word) ? document.createElement('em') : null,
-      );
+      draw(slide.ours, slide.steps.ours[step] ?? '', (word) => {
+        if (!english.has(word)) return null;
+        const em = document.createElement('em');
+        em.lang = 'en';
+        return em;
+      });
       draw(slide.plain, slide.steps.plain[step] ?? '', (word, index) => {
         if (word === final[index]) return null;
         const bad = document.createElement('span');
@@ -289,7 +305,6 @@ const english = new Set(ENGLISH_WORDS);
     const finish = (slide: (typeof slides)[number]) => {
       drawStep(slide, slide.steps.ours.length - 1);
       for (const cap of slide.caps) delete cap.dataset.state;
-      for (const line of [slide.plain, slide.ours]) line.parentElement?.style.removeProperty('min-height');
     };
 
     const stop = () => {
@@ -302,10 +317,6 @@ const english = new Set(ENGLISH_WORDS);
       const slide = slides[index];
       if (!slide) return;
       for (const other of slides) other.el.toggleAttribute('data-on', other === slide);
-      // The empty line must not be shorter than the finished one.
-      for (const line of [slide.plain.parentElement, slide.ours.parentElement]) {
-        if (line) line.style.minHeight = `${line.getBoundingClientRect().height}px`;
-      }
       for (const cap of slide.caps) cap.dataset.state = 'todo';
       type(index, 0, 0);
     };
@@ -335,22 +346,26 @@ const english = new Set(ENGLISH_WORDS);
     };
 
     toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      if (!playing) {
-        start();
-        return;
-      }
+    const halt = () => {
+      if (!playing) return;
       stop();
       const current = slides.find((slide) => slide.el.hasAttribute('data-on'));
       if (current) finish(current);
+    };
+
+    toggle.addEventListener('click', () => (playing ? halt() : start()));
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) halt();
     });
 
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!reducedMotion.matches) {
       const seen = new IntersectionObserver(
         (entries) => {
           if (!entries.some((entry) => entry.isIntersecting)) return;
           seen.disconnect();
-          if (!playing) start();
+          if (!playing && !reducedMotion.matches) start();
         },
         { threshold: 0.6 },
       );

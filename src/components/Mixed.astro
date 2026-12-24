@@ -1,0 +1,10 @@
+---
+// A mixed sentence with its English words in italics and marked as English for screen readers.
+import { ENGLISH_WORDS } from '../data/mixed-typing';
+
+const { text } = Astro.props as { text: string };
+const english = new Set(ENGLISH_WORDS);
+const words = text.trim().split(' ');
+---
+
+{words.map((word, i) => <Fragment>{i > 0 && ' '}{english.has(word) ? <em lang="en">{word}</em> : word}</Fragment>)}
