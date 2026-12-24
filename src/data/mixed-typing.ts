@@ -8,7 +8,7 @@ export const ENGLISH_WORDS = [
 
 export const MIXED_GROUPS = [
   { name: 'Nhắn tin', examples: ['mix-morning', 'mix-birthday', 'mix-coffee'] },
-  { name: 'Teencode', examples: ['teen-wifi', 'teen-party', 'teen-meeting', 'teen-mail'] },
+  { name: 'Teencode', examples: ['teen-wifi', 'mix-party', 'teen-meeting', 'teen-mail'] },
   { name: 'Công việc', examples: ['mix-deadline', 'mix-mail', 'mix-feedback'] },
   { name: 'Lập trình', examples: ['mix-review', 'mix-config', 'mix-issue'] },
 ] as const;

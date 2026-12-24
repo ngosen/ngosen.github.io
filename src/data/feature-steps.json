@@ -1042,6 +1042,37 @@
       ],
       "final": "bôking phòng chưa "
     },
+    "plain-party": {
+      "keys": "hoong ddi party nuwax ha ",
+      "steps": [
+        "h",
+        "ho",
+        "hô",
+        "hôn",
+        "hông",
+        "hông ",
+        "hông d",
+        "hông đ",
+        "hông đi",
+        "hông đi ",
+        "hông đi p",
+        "hông đi pa",
+        "hông đi pả",
+        "hông đi pảt",
+        "hông đi pảty",
+        "hông đi pảty ",
+        "hông đi pảty n",
+        "hông đi pảty nu",
+        "hông đi pảty nư",
+        "hông đi pảty nưa",
+        "hông đi pảty nữa",
+        "hông đi pảty nữa ",
+        "hông đi pảty nữa h",
+        "hông đi pảty nữa ha",
+        "hông đi pảty nữa ha "
+      ],
+      "final": "hông đi pảty nữa ha "
+    },
     "hoi-nga-word": {
       "keys": "choor ",
       "steps": [
@@ -1205,7 +1236,7 @@
       ],
       "final": "wifi yếu quá zậy "
     },
-    "teen-party": {
+    "mix-party": {
       "keys": "hoong ddi party nuwax ha ",
       "steps": [
         "h",
