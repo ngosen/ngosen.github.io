@@ -52,8 +52,8 @@ const toc = [
     </li>
     <li>
       Phần của tài khoản thêm Ngó Sen vào danh sách bộ gõ tiếng Việt và menu Start, áp dụng cài đặt
-      và bật chương trình nền hiện biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ.
-      Trình cài đặt giữ phím chuyển ngôn ngữ đang dùng.
+      và bật chương trình nền hiện biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ,
+      trừ khi bạn đã tắt “Khởi động cùng Windows”. Trình cài đặt giữ phím chuyển ngôn ngữ đang dùng.
     </li>
   </ul>
   <p>
@@ -82,6 +82,11 @@ const toc = [
   <p>
     Với kiểu hiển thị mặc định “Theo Windows (VIE / ENG)”, trên Windows 10, <kbd>Win</kbd>+<kbd>Space</kbd> có thể dừng
     ở mục “Vietnamese – US keyboard”. Chương trình nền tự đưa về Ngó Sen ngay sau đó nếu đang chạy.
+    Nếu máy còn mục này thừa do lần cài version cũ, cài đè version mới thì mục đó biến mất từ lần đăng nhập kế tiếp.
+  </p>
+  <p>
+    Trên Windows 11, Windows Defender có thể báo nhầm chương trình nền của version 1.1.0 là virus rồi xoá, làm mất
+    biểu tượng <code>V</code>/<code>E</code>. Cài đè version mới thì biểu tượng hiện lại.
   </p>
 
   <h2 id="tai-khoan">Tài khoản khác trên cùng máy</h2>
@@ -93,7 +98,8 @@ const toc = [
   <h2 id="go">Gỡ cài đặt</h2>
   <p>
     Gỡ Ngó Sen trong <code>Settings &gt; Apps</code> hoặc chạy <code>uninstall.cmd</code>. Trình gỡ trả lại
-    các bàn phím tiếng Việt đã bỏ và khôi phục bộ gõ mặc định trước đó. Nếu Ngó Sen hoặc cửa sổ cài đặt đã đổi
+    các bàn phím tiếng Việt đã bỏ nếu chúng vẫn còn trên máy, trừ “Vietnamese – US” khi nó không phải bàn phím mặc định,
+    và khôi phục bộ gõ mặc định trước đó. Nếu Ngó Sen hoặc cửa sổ cài đặt đã đổi
     phím chuyển ngôn ngữ của Windows, trình gỡ trả lại các phím cũ.
   </p>
   <ul>
