@@ -8,7 +8,7 @@ import { REPO } from '../data/site';
 import { MIXED_GROUPS } from '../data/mixed-typing';
 
 const { examples } = featureSteps;
-const firstWord = (id: 'teen-off' | 'teen-on') => examples[id].final.split(' ')[0];
+const word = (id: keyof typeof examples, at: number) => examples[id].final.trim().split(' ').at(at);
 
 // Left: the word as it would stay without the fix, or the raw keys where the slip is in the keys. Right: the result. Both come from the core, never from this file.
 const automatic = [
@@ -54,9 +54,10 @@ const optional = [
       }
     </div>
     <p class="measure">
-      Teencode như <q>zậy</q>, <q>hông</q>, <q>đag</q> gõ được ngay, không phải bật gì. Riêng <q>{firstWord('teen-on')}</q> thì
-      Ngó Sen sửa thành <q>{firstWord('teen-off')}</q>. Muốn giữ kiểu viết này, trên Linux bạn bật “Teencode” cho app ở
-      “Cài đặt Ngó Sen › Theo từng app”.
+      Teencode như <q>{word('teen-wifi', -1)}</q>, <q>{word('teen-party', 0)}</q>, <q>{word('teen-mail', 1)}</q> gõ được ngay,
+      không phải bật gì. Riêng <q>{word('teen-on', 0)}</q> thì Ngó Sen sửa thành <q>{word('teen-off', 0)}</q>. Muốn giữ kiểu
+      viết này trên Linux, bật “Teencode” cho app, xem cách bật trong <a href="/huong-dan/che-do-go/">bản fcitx5</a> hoặc
+      <a href="/ngo-sen-cho-gnome/huong-dan/che-do-go/">bản IBus</a>.
     </p>
     <p class="measure">Trong 9.884 từ tiếng Anh phổ biến, <strong>97,5%</strong> hiện đúng ngay sau khi bấm Space và 94,3% hiện đúng khi đang gõ. Số liệu từ <a href={`${REPO}/blob/ngosen-1.21.0-1/README.md`}>README của bản Linux 1.21.0-1</a>.</p>
   </section>
