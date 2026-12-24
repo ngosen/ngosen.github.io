@@ -3,8 +3,8 @@ import Guide from '../../layouts/Guide.astro';
 import Shot from '../../components/Shot.astro';
 
 const toc = [
-  { id: 'gach-dai', label: 'Hai gạch nối thành gạch dài' },
-  { id: 'dau-cham', label: 'Hai dấu cách thành dấu chấm' },
+  { id: 'gach-dai', label: 'Hai gạch nối ra gạch dài' },
+  { id: 'dau-cham', label: 'Hai dấu cách ra dấu chấm' },
   { id: 'viet-hoa', label: 'Viết hoa đầu câu' },
   { id: 'dau-dong', label: 'Viết hoa đầu văn bản và đầu dòng' },
 ];
@@ -12,12 +12,12 @@ const toc = [
 
 <Guide
   title="Tự sửa dấu câu"
-  description="Bật hai dấu cách thành dấu chấm và tự viết hoa trên trang “Gõ nhanh”, hai gạch nối thành gạch dài ở “Nâng cao › Gõ tắt”."
+  description="Bật hai dấu cách ra dấu chấm và tự viết hoa trên trang “Gõ nhanh”, hai gạch nối ra gạch dài ở “Nâng cao › Khác”."
   toc={toc}
   qtNote={false}
 >
   <p slot="lede">
-    Nhóm “Dấu câu và viết hoa” trên trang “Gõ nhanh” có hai mục “Hai dấu cách thành dấu chấm” và “Tự viết hoa đầu câu và đầu dòng”.
+    Nhóm “Dấu câu và viết hoa” trên trang “Gõ nhanh” có hai mục “Hai dấu cách ra dấu chấm” và “Tự viết hoa đầu câu và đầu dòng”.
     Cả hai tắt sẵn khi cài mới, người dùng cũ giữ thiết lập đã chọn.
     <a href="/huong-dan/cuu-chu-cuu-dau/">Cứu dấu</a> nằm ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”.
   </p>
@@ -25,28 +25,28 @@ const toc = [
   <ol class="steps">
     <li>Vào “Cài đặt Ngó Sen › Gõ nhanh”, tìm nhóm “Dấu câu và viết hoa”.</li>
     <li>Chọn mục cần dùng. Đổi xong có tác dụng ngay.</li>
-    <li>Gõ thử ở ô “Gõ vào đây để thử” trên trang “Gõ chữ”.</li>
+    <li>Gõ thử ở ô “Gõ vào đây để thử” cuối trang “Gõ chữ”.</li>
   </ol>
   <Shot
     name="guide-fast"
     width={603}
     height={140}
     alt="Nhóm Dấu câu và viết hoa: Hai dấu cách thành dấu chấm và Tự viết hoa đầu câu và đầu dòng đều chưa chọn."
-    caption="Nhóm “Dấu câu và viết hoa” trên trang “Gõ nhanh”, để mặc định. Bản Qt, version 1.20.0-1."
+    caption="Nhóm “Dấu câu và viết hoa” trên trang “Gõ nhanh”, để mặc định. Bản Qt, version thử 1.20.0. Trong version 1.21.0-1, ô “Hai dấu cách ra dấu chấm” vẫn nằm trong nhóm này."
   />
 
   <p>
     Nếu “Tự viết hoa đầu câu và đầu dòng” đang bật, các ví dụ dưới đây gõ ở đầu ô trống sẽ có chữ đầu viết hoa, nếu app cho phép.
   </p>
 
-  <h2 id="gach-dai">Hai gạch nối thành gạch dài</h2>
-  <p>Vào “Cài đặt Ngó Sen › Nâng cao › Gõ tắt” rồi chọn “Hai gạch nối thành gạch dài”. Mục này tắt sẵn.</p>
+  <h2 id="gach-dai">Hai gạch nối ra gạch dài</h2>
+  <p>Vào “Cài đặt Ngó Sen › Nâng cao › Khác” rồi chọn “Hai gạch nối ra gạch dài”. Mục này tắt sẵn.</p>
   <!-- The em dash stays out of <code>: in a monospace font it looks like a hyphen. -->
   <p>Gõ <code>--</code> ra gạch dài “—”: <code>a -- b</code> ra “a — b”.</p>
 
-  <h2 id="dau-cham">Hai dấu cách thành dấu chấm</h2>
+  <h2 id="dau-cham">Hai dấu cách ra dấu chấm</h2>
   <p>
-    Với “Hai dấu cách thành dấu chấm”, bấm <kbd>Space</kbd> hai lần sau một từ thì ra dấu
+    Với “Hai dấu cách ra dấu chấm”, bấm <kbd>Space</kbd> hai lần sau một từ thì ra dấu
     chấm và một dấu cách: <code>tooi</code>, <kbd>Space</kbd>, <kbd>Space</kbd>, <code>ddi</code> ra
     <code>tôi. đi</code> khi tắt tự viết hoa.
   </p>
@@ -58,7 +58,7 @@ const toc = [
     <code>ban? tooi</code> ra <code>ban? Tôi</code>.
   </p>
   <p>
-    Bật cùng “Hai dấu cách thành dấu chấm” thì chữ sau hai dấu cách cũng viết hoa: <code>tooi</code>,
+    Bật cùng “Hai dấu cách ra dấu chấm” thì chữ sau hai dấu cách cũng viết hoa: <code>tooi</code>,
     <kbd>Space</kbd>, <kbd>Space</kbd>, <code>ddi</code> ra <code>tôi. Đi</code>.
   </p>
   <p>

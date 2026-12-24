@@ -1,5 +1,5 @@
 {
-  "version": "ngosen-1.20.0-1",
+  "version": "ngosen-1.21.0-1",
   "examples": {
     "forgot-hat": {
       "keys": "tienf Nguyenx ruouj ",
@@ -264,6 +264,197 @@
         "nhánh"
       ],
       "final": "nhánh"
+    },
+    "hoi-nga": {
+      "keys": "choor cuxa ",
+      "steps": [
+        "c",
+        "ch",
+        "cho",
+        "chô",
+        "chổ",
+        "chỗ ",
+        "chỗ c",
+        "chỗ cu",
+        "chỗ cũ",
+        "chỗ cuxa",
+        "chỗ của "
+      ],
+      "final": "chỗ của "
+    },
+    "english-common": {
+      "keys": "is now of ",
+      "steps": [
+        "i",
+        "is",
+        "is ",
+        "is n",
+        "is no",
+        "is now",
+        "is now ",
+        "is now o",
+        "is now of",
+        "is now of "
+      ],
+      "final": "is now of "
+    },
+    "english-after": {
+      "keys": "I think this ",
+      "steps": [
+        "I",
+        "I ",
+        "I t",
+        "I th",
+        "I thi",
+        "I thin",
+        "I think",
+        "I think ",
+        "I think t",
+        "I think th",
+        "I think thi",
+        "I think this",
+        "I think this "
+      ],
+      "final": "I think this "
+    },
+    "english-names": {
+      "keys": "Russia Larry Mississippi ",
+      "steps": [
+        "R",
+        "Ru",
+        "Rú",
+        "Rus",
+        "Rusi",
+        "Rusia",
+        "Russia ",
+        "Russia L",
+        "Russia La",
+        "Russia Lả",
+        "Russia Lar",
+        "Russia Lary",
+        "Russia Larry ",
+        "Russia Larry M",
+        "Russia Larry Mi",
+        "Russia Larry Mí",
+        "Russia Larry Mis",
+        "Russia Larry Misi",
+        "Russia Larry Misis",
+        "Russia Larry Misiss",
+        "Russia Larry Misissi",
+        "Russia Larry Misissip",
+        "Russia Larry Misissipp",
+        "Russia Larry Misissippi",
+        "Russia Larry Mississippi "
+      ],
+      "final": "Russia Larry Mississippi "
+    },
+    "english-more": {
+      "keys": "honor virus visa tips reset ",
+      "steps": [
+        "h",
+        "ho",
+        "hon",
+        "hôn",
+        "honor",
+        "honor ",
+        "honor v",
+        "honor vi",
+        "honor vỉ",
+        "honor viru",
+        "honor virus",
+        "honor virus ",
+        "honor virus v",
+        "honor virus vi",
+        "honor virus ví",
+        "honor virus visa",
+        "honor virus visa ",
+        "honor virus visa t",
+        "honor virus visa ti",
+        "honor virus visa tip",
+        "honor virus visa tips",
+        "honor virus visa tips ",
+        "honor virus visa tips r",
+        "honor virus visa tips re",
+        "honor virus visa tips ré",
+        "honor virus visa tips rế",
+        "honor virus visa tips reset",
+        "honor virus visa tips reset "
+      ],
+      "final": "honor virus visa tips reset "
+    },
+    "name-in-sentence": {
+      "keys": "tooi gawpj Mary Luis ",
+      "steps": [
+        "t",
+        "to",
+        "tô",
+        "tôi",
+        "tôi ",
+        "tôi g",
+        "tôi ga",
+        "tôi gă",
+        "tôi găp",
+        "tôi gặp",
+        "tôi gặp ",
+        "tôi gặp M",
+        "tôi gặp Ma",
+        "tôi gặp Mar",
+        "tôi gặp Mary",
+        "tôi gặp Mary ",
+        "tôi gặp Mary L",
+        "tôi gặp Mary Lu",
+        "tôi gặp Mary Lui",
+        "tôi gặp Mary Luis",
+        "tôi gặp Mary Luis "
+      ],
+      "final": "tôi gặp Mary Luis "
+    },
+    "retype-last": {
+      "keys": "is<s ",
+      "steps": [
+        "i",
+        "is",
+        "i",
+        "í",
+        "í "
+      ],
+      "final": "í "
+    },
+    "retype-now": {
+      "keys": "now<w ",
+      "steps": [
+        "n",
+        "no",
+        "now",
+        "no",
+        "nơ",
+        "nơ "
+      ],
+      "final": "nơ "
+    },
+    "this-first": {
+      "keys": "this ",
+      "steps": [
+        "t",
+        "th",
+        "thi",
+        "thí",
+        "thí "
+      ],
+      "final": "thí "
+    },
+    "hoi-nga-undo": {
+      "keys": "choor <",
+      "steps": [
+        "c",
+        "ch",
+        "cho",
+        "chô",
+        "chổ",
+        "chỗ ",
+        "chổ"
+      ],
+      "final": "chổ"
     }
   }
 }

@@ -35,6 +35,113 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.21.0-1',
+    date: '24/12/2026',
+    summary:
+      'Sửa lỗi gõ nhầm dấu hỏi và dấu ngã khi bấm dấu cách. Giữ nguyên từ và tên tiếng Anh thường gặp. Cửa sổ cài đặt có chú thích ngắn hơn và hai trang “Theo từng app”, “Chữ đã học”. Sửa lỗi gõ trong game chạy qua Wine hoặc Proton và trong kitty trên X11.',
+    changes: [
+      {
+        claim: '“Sửa lỗi hỏi, ngã” đổi `chổ` thành `chỗ` khi bấm dấu cách. Bấm Backspace ngay sau đó để lấy lại chữ đã gõ.',
+        source: 'Bật sẵn khi cài mới hoặc cập nhật, tắt được ở “Cài đặt Ngó Sen › Gõ chữ › Sửa lỗi gõ”. Chữ ngay trước Enter chưa được sửa ở phần lớn app. Trong Firefox trên KDE Wayland, Backspace có lúc không trả lại chữ đã gõ.',
+        pr: 1602,
+      },
+      {
+        claim: 'Các từ tiếng Anh thường gặp như `is`, `now`, `virus` giữ nguyên. Tên như `Russia`, `Larry`, `Mississippi` giữ đủ chữ đúp. Tên viết hoa giữa câu như `Mary` và `Luis` cũng giữ nguyên.',
+        source: 'Bấm Backspace để xoá chữ cái cuối rồi gõ lại phím đó để lấy “í” từ `is` hoặc “nơ” từ `now`. Làm vậy với `Mary` thì vẫn ra `Mary`. `this` đứng ngay sau một từ tiếng Anh thì giữ nguyên, như `I think this`. Ở đầu dòng, `this` vẫn ra “thí” vì đây cũng là từ tiếng Việt. Gồm #1573, #1581, #1587, #1601.',
+        pr: 1622,
+      },
+      {
+        claim: 'Trang “Theo từng app” nay ở cột trái. Click “Thêm app…” để chọn app đang mở hoặc đã dùng từ lúc fcitx5 khởi động. Bạn có thể đặt riêng “Chế độ gõ”, “Kiểu gõ”, “Bảng mã”, “Teencode”, “Vim mode” hoặc “Ký hiệu LaTeX”.',
+        source: '“Phím tắt menu chế độ gõ” và “Phím chuyển áp dụng cho” ở nhóm “Phím” cuối trang. Menu chế độ gõ hiện các mục đã bật cho app hoặc đã chọn hiển thị từ version trước. Dòng Teencode chỉ hiện khi bật “Tự khôi phục từ gõ sai”. Gồm #1586, #1589, #1590, #1606.',
+        pr: 1597,
+      },
+      {
+        claim: 'Gõ Sen sửa lỗi lặp chữ trong game chạy qua Wine hoặc Proton, như `đônồng` khi gõ `đồng` trong Play Together.',
+        source: 'Chưa test lại game chạy qua Wine hoặc Proton với gói 1.21.0-1.',
+        pr: 1584,
+      },
+      {
+        claim: 'kitty trên X11 nay gõ được tiếng Việt. Sau khi cập nhật, đăng xuất rồi đăng nhập lại.',
+        source: 'Đã test với gói Arch trên CachyOS trong phiên X11.',
+        pr: 1608,
+      },
+      {
+        claim: '“Chữ đã học” có trang riêng để xem, quên, lưu và nhập chữ đã học. Ô “Gõ thử” chuyển xuống cuối trang “Gõ chữ”.',
+        source: 'Mở từ nhóm “Học” trên trang “Gõ chữ”.',
+        pr: 1599,
+      },
+      {
+        claim: 'Chú thích trong cửa sổ cài đặt ngắn hơn. Ví dụ gõ có dòng riêng, như `xem phmi → xem phim`. Bấm “Tìm hiểu thêm” để xem chi tiết.',
+        source: 'Ví dụ ở một số mục đổi theo kiểu gõ, như `nhanh + 1 → nhánh` với VNI. Ô tìm kiếm nhận cả tên quen dùng như Telex, VNI, Unicode và macro. Gồm #1595, #1613.',
+        pr: 1610,
+      },
+      {
+        claim: 'Gõ Sen không còn tự chuyển sang gạch chân trong ô soạn thảo như của voz.vn. Trên Chrome ở GNOME, ô soạn thảo của voz.vn ít mất đuôi chữ hơn.',
+        source: 'Chưa test lại voz.vn với gói 1.21.0-1. Gồm ngosen/ibus-ngosen#300.',
+        pr: 1585,
+      },
+      {
+        claim: 'Danh sách chính tả tiếng Việt bỏ nhiều chữ sai như `phầm`. Từ điển bạn tự sửa được giữ nguyên.',
+        source: 'Chữ sai hay gặp vẫn giữ dấu đã gõ, trừ khi “Sửa chữ gõ sai” đổi thành chữ đúng. Gồm #1592, #1611.',
+        pr: 1616,
+      },
+      {
+        claim: 'Khi bật Teencode, các từ như `wifi`, `was`, `axit` và từ không dấu bạn thêm vào từ điển tuỳ chỉnh được giữ nguyên. Gõ `goyf` nay ra `gòy`.',
+        source: 'Nếu dùng Ctrl làm phím chốt chữ, gõ `was`, bấm rồi thả Ctrl, sau đó bấm dấu cách để ra `wá`. Gồm #1600, #1614, #1617, #1619, #1620.',
+        pr: 1618,
+      },
+      {
+        claim: '“Nâng cao” còn bốn nhóm gập lại và nhóm “Khác”. Cửa sổ cài đặt dùng tên “Sơ đồ phím”, “Gạch chân” và gõ tắt.',
+        source: '“Chế độ gõ” và “Bảng mã” nằm chung trong “Chế độ và bảng mã”. Hai nút mở từ điển và sơ đồ phím nằm trong “Từ điển và sơ đồ phím”. “Hai gạch nối ra gạch dài” ở “Khác”. Ô tìm kiếm vẫn nhận các tên cũ. Gồm #1590, #1594, #1606.',
+        pr: 1605,
+      },
+      {
+        claim: 'Danh sách “Kiểu gõ” còn Telex, VNI, Telex + VNI và Custom.',
+        source: 'Ai đang dùng VIQR, Telex + VNI + VIQR, Microsoft layout hoặc VNI Bàn phím tiếng Pháp vẫn giữ được kiểu gõ đó.',
+        pr: 1583,
+      },
+      {
+        claim: 'Gõ Sen trong thanh địa chỉ của Helium, Naver Whale và Yandex Browser trên X11 nay ra đúng dấu, như `tiếng` thay cho `tieếng`.',
+        source: 'Chưa test lại ba trình duyệt này với gói 1.21.0-1.',
+        pr: 1580,
+      },
+      {
+        claim: 'Trong LibreOffice Writer trên GNOME, Backspace ngay sau dấu cách lấy lại chữ đã gõ. Chẳng hạn `chổ` đổi thành `chỗ` khi bấm dấu cách, rồi trở lại `chổ` khi bấm Backspace.',
+        source: '',
+        pr: 1612,
+      },
+    ],
+  },
+  {
+    version: '1.20.2-1',
+    date: '23/12/2026',
+    summary:
+      'Sửa lỗi chữ bung thành phím khi bật Teencode và lỗi gõ tắt có ký hiệu trong Sublime Text và Excel Online. Gõ Sen trong app Windows chạy qua Wine hoặc Proton trên Wayland ít bị sai dấu hơn.',
+    changes: [
+      {
+        claim: 'Trong app bật Teencode, chữ vừa đổi dấu ở cuối từ không còn bung thành phím khi bấm dấu cách, như `gofr` ra `gỏ`.',
+        source: '',
+        pr: 1568,
+      },
+      {
+        claim: 'Gõ tắt có ký hiệu như `g.h` hay `>=` nay bung khi bấm dấu cách trong Sublime Text và ngay sau một chữ vừa bung trong Excel Online trên Chrome.',
+        source: 'Chưa test lại thay đổi này với gói 1.20.2-1.',
+        pr: 1397,
+      },
+      {
+        claim: 'Gõ Sen trong app Windows chạy qua Wine hoặc Proton trên Wayland ít bị sai dấu hơn, như `tiêến` khi gõ `tiếng`.',
+        source: 'Đã test trong Notepad trên Ubuntu 26.04 GNOME Wayland. Chưa test game chạy qua Proton. Wine trên KDE cũng chưa được test.',
+        pr: 276,
+        repo: IBUS_REPO,
+      },
+      {
+        claim: 'Gói cài đặt kèm giấy phép và nguồn danh sách từ tiếng Việt, tiếng Anh. README ghi nguồn danh sách từ tiếng Việt.',
+        source: '',
+        pr: 1571,
+      },
+    ],
+  },
+  {
     version: '1.20.1-1',
     date: '22/12/2026',
     summary:
@@ -2096,7 +2203,7 @@ export const RELEASES: {
     version: '1.11.0-1',
     date: '14/11/2026',
     summary:
-      'Cửa sổ cài đặt còn 7 trang như bản fcitx5, có thêm Gõ ngắn, menu cố định, và bỏ gợi ý emoji, khung gợi ý chữ cùng ca dao. Dùng lõi Ngó Sen `ngosen-1.20.1-1`.',
+      'Chuyển mã chữ bôi đen bằng phím tắt tự đặt trong trang Chuyển mã mới. Gõ thêm phím thừa vẫn giữ dấu; nhấn Space tách “côngty” thành “công ty” hoặc bỏ phím thừa ở “đượcd”, đổi “nhưg”, “khôg”, “đúg” thành “nhưng”, “không”, “đúng”. Menu khay có mục Tiếng Việt luôn hiện ở đầu, nhớ lựa chọn cho từng app; fcitx5 dùng ít RAM hơn khoảng 3 MB.',
     changes: [
       {
         claim: 'Chuyển mã chữ bôi đen bằng phím tắt: bôi đen đoạn chữ gõ bằng TCVN3, VNI… rồi bấm phím, chữ được đổi sang bảng mã đã chọn, có thể đổi chữ hoa, chữ thường hoặc bỏ dấu.',
@@ -3729,7 +3836,9 @@ export const LEVELS_NOTE =
   ' Gói deb version 1.18.1-1 do CI build từ lần đẩy 45c31bca của PR phát hành #1481 được test ngày 18/12/2026. Các lần đẩy sau chỉ thêm ghi chú test này. Trên Ubuntu 24.04 (GNOME 46, X11, fcitx5 5.1.7), cài gói “noble” đè lên version 1.18.0-1. Test Gõ Sen với Telex, bấm phím thật cách nhau 0,15 giây, mỗi câu gõ 2 lượt trong LibreOffice Writer 24.2.7, VS Code 1.151.0 và Firefox. Ký hiệu LaTeX được bật bằng phím \\` rồi l trên version 1.18.0-1 và vẫn bật sau khi cập nhật. Gõ “Vieejt Nam cos nhieeuf canhr ddepj” ra “Việt Nam có nhiều cảnh đẹp” trong cả 3 app. Gõ “ab \\alpha” rồi bấm Space ra “Ab α” trong Writer (Writer tự viết hoa), “ab α” trong VS Code và Firefox. Trên cùng máy, version 1.18.0-1 giữ nguyên “\\alpha” trong Writer và VS Code, còn Firefox đã ra “α”. Gõ “ab $\\leq$” rồi bấm Space ra “Ab ≤” trong Writer, “ab ≤” trong Firefox, còn VS Code giữ nguyên chuỗi đã gõ theo thiết kế. Cả 18 lượt gõ đều cho kết quả như mong đợi. Trong cửa sổ cài đặt GTK, khoảng trống thừa phía trên dòng Mẹo đã hết so với version 1.18.0-1 (đường viền mờ vốn không thấy trên máy này). Chưa test KDE, Wayland, VNI, bản IBus, Obsidian với gói này và các distro khác.' +
   ' Gói deb version 1.19.0-1 do CI build từ lần đẩy 899cbff2 của PR phát hành #1515 được test ngày 20/12/2026. Các lần đẩy sau chỉ thêm ghi chú test này. Trên Ubuntu 24.04 (GNOME 46, fcitx5 5.1.7), dùng phím thật cách nhau 0,12 giây, bật Sửa chữ gõ sai và tắt Đoán dấu. Trên X11, test Gõ Sen trong Firefox 159, Chrome 156, LibreOffice Writer 24.2.7 và GNOME Terminal. Bật cả ba mục Gõ ngắn, Telex đúng 16/16 câu, VNI đúng 44/44 câu. Gõ “cosnhaf” hoặc “co1nha2” ra “có nhà”, “zuo7c5” ra “được”, “zalo facebook” giữ nguyên. Tắt Gõ ngắn thì “ah zi” giữ nguyên. Trong Firefox, Chrome và Writer, gõ “vowj choodng” ra “vợ chồng”, “coongsuaats” ra “công suất”, “docx const passwd” giữ nguyên. Version 1.18.1-1 trên cùng máy ra “vợ chô”, “cống uất”, “đọc còn paswd”. Gõ “truowc sitka” ra “trước sitka” trong Firefox và Writer, còn Chrome giữ nguyên “truowc” vì không báo chữ trong ô cho Ngó Sen. Khi tắt tiếng Việt, gõ tắt “không” thành “X” bung đúng trong cả ba app; version 1.18.1-1 ra “kX” hoặc không bung. Trên Wayland, Firefox gõ đúng 15/15 câu ở kiểu Gạch chân, là kiểu Ngó Sen tự dùng cho Firefox khi extension của Ngó Sen trên GNOME chưa bật. Cửa sổ cài đặt GTK mở được trang “Có gì mới & mẹo”. Chưa test KDE, Gõ Sen trên Wayland, bản IBus, cửa sổ cài đặt Qt và các distro khác.' +
   ' Các gói version 1.20.0-1 do CI build từ lần đẩy 269a73d1 của PR phát hành #1561 được test ngày 22/12/2026 trên CachyOS (KDE Plasma 6.7, gói Arch) và Ubuntu 26.04 (GNOME 50, gói deb “resolute”), cả hai dùng Wayland. Trước khi nâng cấp từ version 1.19.0-1, đổi sang bỏ dấu kiểu cũ, chọn Shift làm phím chốt chữ, bật Đoán dấu trong terminal, thêm gõ tắt “ko” thành “không” và một thiết lập theo app. Các cài đặt này đều giữ nguyên trên cả hai máy. Sửa chữ gõ sai vẫn bật, Teencode, Vim mode và Ký hiệu LaTeX vẫn hiện trong menu \\`. Khi thêm Ngó Sen trong fcitx5-configtool ở tài khoản người dùng mới trên cả hai máy, Sửa chữ gõ sai, Bung chữ viết tắt khi chat, Tự viết hoa và ba mục hiển thị trên đều tắt sẵn. Khôi phục tệp sao lưu từ version 1.19.0-1 trên cả hai máy lấy lại được cài đặt, gõ tắt và thiết lập theo app. Phần gợi ý emoji và gợi ý chữ trong tệp được bỏ qua mà không có thông báo. Trên KDE, chọn Tắt cho KWrite trong menu \\` thì gõ “vieejt” vẫn ra “vieejt”. Bấm Ctrl+Shift mở được menu, bấm 1 bỏ chế độ Tắt rồi gõ “vieejt” ra “việt”. Trên CachyOS chuyển sang phiên Plasma X11, ở tài khoản người dùng mới bấm Ctrl+Shift rồi gõ “tieengs vieejt nguowif dduowcj khoong” trong KWrite ra “tiếng việt người được không”. Lần này chưa test bản IBus, trình duyệt và các app văn phòng, và chưa chạy install.sh trên hai máy này. Test cài đặt trên CI đã pass trên 15 hệ thống (#1557), các hệ thống còn lại chỉ mới build package.' +
-  ' Version 1.20.1-1 được test ngày 22/12/2026 với các gói do CI build từ lần đẩy 20a3dc7d của PR phát hành #1566. Lần đẩy sau chỉ sửa phần chữ phát hành và thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau khoảng 0,09 giây, mỗi app gõ 6 dòng “huowngs hwngs tieengs vieetj cos daaus truwowngf” để ra “hướng hứng tiếng việt có dấu trường”. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute” cài đè lên version 1.20.0-1), WordCraft 0.20.2 đúng 6/6 dòng khi tắt extension của Ngó Sen và 6/6 dòng khi bật, GNOME Text Editor 50.1 đúng 6/6 dòng. Trên CachyOS (KDE Plasma 6.7, fcitx5 5.1.23, gói Arch), KWrite đúng 6/6 dòng trong phiên Wayland và 6/6 dòng trong phiên X11 khi mở app với “QT_IM_MODULE=fcitx”. Nâng cấp từ version 1.20.0-1 trên CachyOS và từ version 1.19.0-1 trên Ubuntu giữ nguyên các cài đặt đã đổi. Khôi phục tệp sao lưu từ version 1.19.0-1 lấy lại được cài đặt, gõ tắt và thiết lập theo app, đồng thời báo phần gợi ý emoji đã bỏ. Trang Học, dòng trạng thái đầu trang Gõ chữ và khôi phục tệp từ Ngó Sen cho Windows chỉ mới qua test tự động, chưa mở thử trong cửa sổ cài đặt với gói này. Chưa test hai gói AUR, bản IBus, VNI, trình duyệt, các app văn phòng và “install.sh”.';
+  ' Version 1.20.1-1 được test ngày 22/12/2026 với các gói do CI build từ lần đẩy 20a3dc7d của PR phát hành #1566. Lần đẩy sau chỉ sửa phần chữ phát hành và thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau khoảng 0,09 giây, mỗi app gõ 6 dòng “huowngs hwngs tieengs vieetj cos daaus truwowngf” để ra “hướng hứng tiếng việt có dấu trường”. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute” cài đè lên version 1.20.0-1), WordCraft 0.20.2 đúng 6/6 dòng khi tắt extension của Ngó Sen và 6/6 dòng khi bật, GNOME Text Editor 50.1 đúng 6/6 dòng. Trên CachyOS (KDE Plasma 6.7, fcitx5 5.1.23, gói Arch), KWrite đúng 6/6 dòng trong phiên Wayland và 6/6 dòng trong phiên X11 khi mở app với “QT_IM_MODULE=fcitx”. Nâng cấp từ version 1.20.0-1 trên CachyOS và từ version 1.19.0-1 trên Ubuntu giữ nguyên các cài đặt đã đổi. Khôi phục tệp sao lưu từ version 1.19.0-1 lấy lại được cài đặt, gõ tắt và thiết lập theo app, đồng thời báo phần gợi ý emoji đã bỏ. Trang Học, dòng trạng thái đầu trang Gõ chữ và khôi phục tệp từ Ngó Sen cho Windows chỉ mới qua test tự động, chưa mở thử trong cửa sổ cài đặt với gói này. Chưa test hai gói AUR, bản IBus, VNI, trình duyệt, các app văn phòng và “install.sh”.' +
+  ' Version 1.20.2-1 được test ngày 23/12/2026 với các gói do CI build từ lần đẩy “cf379a69” của PR phát hành #1576. Lần đẩy sau chỉ thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau khoảng 0,1 giây, gõ dòng “huowngs hwngs tieengs vieetj cos daaus truwowngf” để ra “hướng hứng tiếng việt có dấu trường”. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”, tắt extension của Ngó Sen), Notepad trong Proton 11.0-3 đúng 10/10 dòng, Notepad trong Wine 12.0-rc2 đúng 10/10 dòng, GNOME Text Editor đúng 6/6 dòng. Bật Teencode cho GNOME Text Editor rồi gõ “gofr gofs vowers cerfs” ra “gỏ gó vowers cerfs”. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch), KWrite đúng 6/6 dòng trong phiên Wayland và 6/6 dòng trong phiên X11 khi mở app với “QT_IM_MODULE=fcitx”. Nâng cấp từ version 1.20.1-1 trên Ubuntu và từ version 1.20.0-1 trên CachyOS giữ nguyên các cài đặt. Thay đổi về gõ tắt có ký hiệu chưa test lại với gói này. Chưa test game chạy qua Proton, Wine trên KDE, bản IBus, VNI, trình duyệt, các app văn phòng và “install.sh”.' +
+  ' Version 1.21.0-1 được test ngày 24/12/2026 với các gói do CI build từ lần đẩy “b370345d” của PR phát hành #1625. Lần đẩy sau chỉ thêm ghi chú test này và rút gọn một ví dụ ở trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây, mỗi vòng 14 dòng có từ nhiều dấu, chữ nhầm hỏi/ngã, từ và tên tiếng Anh, Backspace rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”) test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch) test KWrite, Firefox, kitty và Konsole trong phiên Wayland, KWrite, Firefox và kitty trong phiên X11. kitty trên X11 gõ được tiếng Việt sau khi đăng nhập lại. Không app nào mất chữ hay rối chữ. Ba điểm còn lại: Firefox trên KDE Wayland có lúc không trả lại chữ đã gõ khi bấm Backspace sau khi sửa hỏi/ngã (6/18 lần khi gõ lặp “ddi choor”, dấu cách, Backspace) và một lần không sửa “Choor”; chữ nhầm hỏi/ngã ngay trước Enter chưa được sửa ở phần lớn app (“mowf sawnr” rồi Enter ra “mờ sẳn”); “this” ở đầu dòng ra “thí” vì “thí” cũng là từ tiếng Việt. Nâng cấp từ version 1.20.2-1 trên cả hai máy giữ nguyên cài đặt, gõ tắt và luật theo app. Chưa test với gói này: game chạy qua Wine hoặc Proton, voz.vn, Helium, Naver Whale, Yandex Browser, VNI, bản IBus và “install.sh”.';
 // Mirrors the "Máy ARM 64-bit" row of packaging/release-notes.md, which spans several distros and cores.
 export const ARM_NOTE = {
   packages:
@@ -3773,7 +3882,7 @@ export const DISTRIBUTIONS: Distribution[] = [
   {
     name: 'Ubuntu 26.04',
     level: 'daily',
-    basis: 'Kubuntu (KDE Plasma, Wayland); trên máy ảo GNOME đã test 9 app với bản tự build; version 1.20.1-1 test trên GNOME 50 (Wayland)',
+    basis: 'Kubuntu (KDE Plasma, Wayland). Trên máy ảo GNOME đã test 9 app với bản tự build. Version 1.20.2-1 và 1.21.0-1 được test trên GNOME 50 Wayland.',
     file: 'fcitx5-ngosen_*_resolute_amd64.deb',
     core: 'Rust',
   },
@@ -3787,7 +3896,7 @@ export const DISTRIBUTIONS: Distribution[] = [
   {
     name: 'Arch, CachyOS',
     level: 'vm',
-    basis: '5 app ở chế độ Gõ Sen trên máy ảo CachyOS (Hyprland); version 1.20.1-1 test trên CachyOS (KDE Plasma 6.7, Wayland và phiên X11)',
+    basis: '5 app ở chế độ Gõ Sen trên máy ảo CachyOS (Hyprland). Version 1.20.2-1 và 1.21.0-1 được test trên CachyOS (KDE Plasma, Wayland và X11).',
     file: 'fcitx5-ngosen-*-x86_64.pkg.tar.zst',
     core: 'Rust',
   },
@@ -3863,11 +3972,11 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   },
   {
     title: 'Menu chế độ riêng cho từng app',
-    text: 'Bấm phím ` để mở menu cạnh con trỏ, chọn Gõ Sen (1), Gạch chân (q) hoặc Tắt (e). Phím và thứ tự các mục trong menu cố định. Teencode (t), Vim mode (v) và Ký hiệu LaTeX (l) ẩn sẵn khi cài mới, muốn hiện thì tích mục tương ứng ở “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”. Ngó Sen nhớ lựa chọn riêng cho từng app.',
+    text: 'Bấm phím ` để mở menu cạnh con trỏ, chọn “Gõ Sen” (1), “Gạch chân” (q) hoặc “Tắt” (e). Ngó Sen nhớ lựa chọn riêng cho từng app. Khi cài mới, muốn dùng “Teencode” (t), “Vim mode” (v) hoặc “Ký hiệu LaTeX” (l) trong menu thì bật cho app đó ở “Cài đặt Ngó Sen › Theo từng app”. Trang này cũng đặt được “Kiểu gõ” và “Bảng mã” cho từng app.',
   },
   {
     title: 'Phím chuyển Anh/Việt riêng',
-    text: 'Cài mới dùng Ctrl+Shift như UniKey và bật sẵn tiếng Việt; người dùng cũ giữ phím chuyển và trạng thái đang dùng. Mặc định, phím chuyển đổi mọi app cùng lúc. Muốn mỗi app nhớ riêng như trước, chọn “Từng app” ở “Phím chuyển áp dụng cho” trong “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”. App đặt Tắt trong menu ` vẫn gõ tiếng Anh.',
+    text: 'Cài mới dùng Ctrl+Shift như UniKey và bật sẵn tiếng Việt. Người dùng cũ giữ phím chuyển và trạng thái đang dùng. Mặc định, phím chuyển Anh/Việt áp dụng cho mọi app cùng lúc. Muốn mỗi app nhớ riêng, vào “Cài đặt Ngó Sen › Theo từng app › Phím” và chọn “Từng app” ở “Phím chuyển áp dụng cho”. Khi chọn “Mọi app”, app đặt “Tắt” trong menu ` vẫn gõ tiếng Anh.',
   },
   {
     title: 'Gõ thẳng, không gạch chân',
@@ -3875,7 +3984,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   },
   {
     title: 'Nhận ra tiếng Anh',
-    text: 'Chữ không thể thành tiếng Việt thì hiện lại đúng phím đã gõ, trừ khi Sửa chữ gõ sai đổi nó thành chữ khác. Muốn giữ từ tiếng Anh trùng cách gõ tiếng Việt thì bấm đúp phím dấu, như thiss ra this.',
+    text: 'Các từ thường gặp như is, of, now và tên viết hoa giữa câu như Mary, Luis giữ nguyên. Ngay sau một từ tiếng Anh, this cũng giữ nguyên, như trong I think this. Ở đầu dòng, this ra thí. Gõ thiss để giữ nguyên this. Khi test với 9.884 từ tiếng Anh phổ biến, kết quả đúng 94,3% ngay khi gõ và 97,5% sau dấu cách.',
   },
   {
     title: 'Một chế độ cho hầu hết app',
@@ -3991,12 +4100,12 @@ export const GUIDE = [
       {
         href: '/huong-dan/kieu-go-bang-ma/',
         label: 'Chọn kiểu gõ và bảng mã',
-        summary: 'Telex hay VNI, Unicode hay bảng mã cũ, gõ thử ngay trong cửa sổ cài đặt.',
+        summary: 'Telex, VNI, Telex + VNI hoặc Custom. Chọn bảng mã chung hoặc đặt kiểu gõ và bảng mã riêng ở trang “Theo từng app”.',
       },
       {
         href: '/huong-dan/che-do-go/',
         label: 'Chọn chế độ gõ',
-        summary: 'Gõ Sen hay Gạch chân, chế độ riêng cho từng app, cách hiện Teencode, Vim mode và Ký hiệu LaTeX trong menu `.',
+        summary: 'Chọn “Gõ Sen” hay “Gạch chân”. Trang “Theo từng app” đặt chế độ riêng và bật “Teencode”, “Vim mode” hoặc “Ký hiệu LaTeX” cho từng app.',
       },
     ],
   },
@@ -4041,7 +4150,7 @@ export const GUIDE = [
       {
         href: '/huong-dan/tu-sua-dau-cau/',
         label: 'Tự sửa dấu câu',
-        summary: 'Hai gạch nối thành gạch dài, hai dấu cách thành dấu chấm, viết hoa đầu câu và đầu dòng.',
+        summary: 'Hai dấu cách thành dấu chấm, viết hoa đầu câu và đầu dòng. “Hai gạch nối ra gạch dài” ở “Nâng cao › Khác”.',
       },
     ],
   },
@@ -4051,7 +4160,7 @@ export const GUIDE = [
       {
         href: '/huong-dan/keymap/',
         label: 'Tự đặt phím bỏ dấu',
-        summary: 'Keymap riêng: phím nào thêm dấu nào, dựa trên Telex hay VNI.',
+        summary: 'Mở “Sơ đồ phím tuỳ chỉnh…” ở “Nâng cao › Từ điển và sơ đồ phím” để chọn phím thêm dấu.',
       },
       {
         href: '/huong-dan/icon-khay/',
@@ -4167,7 +4276,7 @@ export const GNOME_GUIDE = [
   {
     href: '/ngo-sen-cho-gnome/huong-dan/che-do-go/',
     label: 'Gõ Sen hay gạch chân cho từng app',
-    summary: 'Menu phím `, chọn Gõ Sen, Gạch chân hay Tắt cho app đang dùng, hàng “Chế độ gõ” trong Nâng cao.',
+    summary: 'Chọn chế độ cho app đang dùng trong menu `. Trang “Theo từng app” liệt kê các lựa chọn đã lưu. Chế độ gõ mặc định ở “Nâng cao › Chế độ và menu `”.',
   },
   {
     href: '/ngo-sen-cho-gnome/huong-dan/sua-dau/',
@@ -4177,7 +4286,7 @@ export const GNOME_GUIDE = [
   {
     href: '/ngo-sen-cho-gnome/huong-dan/go-tat/',
     label: 'Gõ tắt một cụm từ hay dùng',
-    summary: 'Thêm từ viết tắt ở trang Gõ nhanh, gõ tắt khi đang gõ tiếng Anh.',
+    summary: 'Thêm từ viết tắt ở trang “Gõ nhanh”, gõ tắt khi đang gõ tiếng Anh.',
   },
   {
     href: '/ngo-sen-cho-gnome/huong-dan/sao-luu/',
@@ -4187,13 +4296,25 @@ export const GNOME_GUIDE = [
   {
     href: '/ngo-sen-cho-gnome/huong-dan/kiem-tra-bao-loi/',
     label: 'Kiểm tra máy và báo lỗi',
-    summary: 'Tab “Kiểm tra”, lưu nhật ký gõ, gửi kết quả cho Ngó Sen.',
+    summary: 'Trang “Kiểm tra máy”, cách lưu nhật ký gõ và gửi kèm báo lỗi.',
   },
 ];
 
 // Releases of the IBus edition, newest first: the opening paragraph of each CHANGELOG.md entry in
 // ngosen/ibus-ngosen, without its download link. Add an entry here when that repository releases.
 export const IBUS_RELEASES: { version: string; date: string; summary: string }[] = [
+  {
+    version: '1.12.0-1',
+    date: '24/12/2026',
+    summary:
+      'Sửa lỗi gõ nhầm dấu hỏi và dấu ngã khi bấm dấu cách, giữ nguyên từ và tên tiếng Anh thường gặp. Cửa sổ cài đặt có chú thích ngắn hơn và trang riêng cho chữ đã học. Dùng lõi Ngó Sen `ngosen-1.21.0-1`.',
+  },
+  {
+    version: '1.11.1-1',
+    date: '23/12/2026',
+    summary:
+      'Sửa chữ Teencode bung thành phím và gõ tắt có ký hiệu không bung. Dùng lõi Ngó Sen `ngosen-1.20.2-1`.',
+  },
   {
     version: '1.11.0-1',
     date: '22/12/2026',

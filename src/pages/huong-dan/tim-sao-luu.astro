@@ -32,7 +32,7 @@ const toc = [
     width={231}
     height={95}
     alt="Ô tìm có chữ khoi phuc, bên dưới là một kết quả: Tự khôi phục từ gõ sai ở trang Nâng cao."
-    caption="Gõ “khoi phuc” vào ô tìm cài đặt. Bản Qt, version 1.20.0-1."
+    caption="Gõ “khoi phuc” vào ô tìm cài đặt. Bản Qt, version thử 1.20.0."
   />
 
   <h2 id="hoan-tac">Hoàn tác</h2>
@@ -55,27 +55,30 @@ const toc = [
   />
   <ol class="steps">
     <li>
-      Click “Sao lưu…”. Hộp lưu file mở ra ở thư mục nhà, tên có sẵn dạng
-      <code>ngosen-backup-20261018-090517.json</code>.
+      Click “Sao lưu…”. Đánh dấu “Kèm chữ Đoán dấu đã học” nếu muốn mang theo phần chữ đã học.
     </li>
     <li>
-      Click “Save”. Cửa sổ báo “Đã sao lưu vào …”. File giữ mọi cài đặt, kể cả gõ tắt, keymap và từ điển riêng.
+      Chọn nơi lưu file JSON. File có cài đặt, gõ tắt, sơ đồ phím, từ điển riêng, cài đặt theo từng app
+      (gồm cả Vim mode và Ký hiệu LaTeX)
+      và những chữ viết tắt khi chat bạn đã tắt.
     </li>
     <li>
-      Khi cần dùng lại, click “Khôi phục…”, chọn file đó rồi click “Open”. Cài đặt đổi ngay, không hỏi lại; cửa sổ
-      báo “Đã khôi phục từ …” kèm nút “Hoàn tác”.
+      Khi cần dùng lại, click “Khôi phục…” rồi mở file đó. Cửa sổ báo đã khôi phục kèm nút “Hoàn tác”.
     </li>
   </ol>
   <p>
-    Chữ Đoán dấu đã học chỉ vào file khi đánh dấu ô “Kèm chữ Đoán dấu đã học” (có từ version 1.15.3, bỏ trống sẵn vì
-    chữ đã học có thể cho thấy câu bạn từng gõ). Khôi phục file có phần này thì chữ được gộp vào chữ đang có, và
-    “Hoàn tác” không gỡ chúng ra.
+    Ô “Kèm chữ Đoán dấu đã học” để trống sẵn vì phần này có thể cho thấy câu bạn từng gõ.
+    Khi khôi phục, chữ đã học được gộp vào chữ đang có và “Hoàn tác” không gỡ phần vừa thêm.
   </p>
 
   <h2 id="mac-dinh">Đưa mọi thứ về mặc định</h2>
   <p>
-    “Đưa về mặc định…” xoá cả gõ tắt, từ đã thêm vào từ điển, phím tự đặt trong keymap và những gì
-    đã nhớ cho từng app, trừ Vim mode và Ký hiệu LaTeX, và đưa phím chuyển Anh/Việt về Ctrl+Shift, nên sao lưu trước khi click.
+    “Đưa về mặc định…” xoá cả gõ tắt, từ đã thêm vào từ điển, phím tự đặt trong sơ đồ phím và các lựa chọn
+    theo từng app, kể cả “Vim mode” và “Ký hiệu LaTeX”. Phím chuyển Anh/Việt trở về <kbd>Ctrl+Shift</kbd>.
+  </p>
+  <p>
+    Chữ đã học, công tắc “Học từ chữ bạn gõ” và thiết lập Cứu chữ được giữ lại.
+    Muốn xoá chữ đã học, mở trang “Chữ đã học” rồi click “Quên hết…”.
   </p>
   <p>
     Click “Đưa về mặc định…”. Cửa sổ hỏi “Bạn có chắc chắn muốn khôi phục tất cả cài đặt về giá trị mặc định?”;

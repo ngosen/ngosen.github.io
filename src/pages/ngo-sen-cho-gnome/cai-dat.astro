@@ -54,7 +54,7 @@ const toc = [
       openSUSE, gỡ <code>fcitx5-ngosen</code> trước rồi mới chạy lệnh.
     </li>
   </ul>
-  <p>Cài xong, đăng xuất rồi đăng nhập lại.</p>
+  <p>Cài xong, đăng xuất rồi đăng nhập lại. Sau lệnh <code>ibus restart</code>, GNOME không báo loại ô nhập cho Ngó Sen tới lần đăng nhập sau.</p>
 
   <h2 id="goi">Cài bằng tay</h2>
   <p>
@@ -103,7 +103,7 @@ const toc = [
     Lần đầu gõ, Ngó Sen tự bỏ “English (US)” vì <kbd>Ctrl</kbd>+<kbd>Shift</kbd> đã đổi Anh/Việt.
     Việc này chỉ làm một lần: thêm lại “English (US)” thì nguồn đó được giữ; bàn phím ngôn ngữ khác giữ nguyên.
     Nếu lúc đó phím chuyển Anh/Việt đang tắt, Ngó Sen không bỏ nguồn nhập nào, kể cả khi bật phím lại sau này.
-    Trang “Kiểm tra” có nút “Chỉ dùng Ngó Sen” để bỏ nguồn đó sau.
+    Trang “Kiểm tra máy” có nút “Chỉ dùng Ngó Sen” để bỏ nguồn đó sau.
   </p>
   <p>Ngó Sen luôn dùng bàn phím kiểu Mỹ, kể cả khi đang gõ tiếng Anh bằng <kbd>Ctrl</kbd>+<kbd>Shift</kbd>.</p>
   <p>
@@ -119,7 +119,7 @@ const toc = [
     </li>
     <li>
       Mở “IBus Preferences” bằng <code>ibus-setup</code>, thêm “Tiếng Việt (Ngó Sen)”, hoặc click “Thêm Ngó Sen”
-      ở trang “Kiểm tra” trong cửa sổ cài đặt.
+      ở trang “Kiểm tra máy” trong cửa sổ cài đặt.
     </li>
     <li>
       Trên Cinnamon, đặt phím chuyển nguồn nhập khác, như <kbd>Ctrl</kbd>+<kbd>Space</kbd>, ở tab “General”:
@@ -152,13 +152,13 @@ sudo dnf install ibus-ngosen`}</code></pre>
     fcitx5 để lại có thể khiến app vẫn đi qua fcitx5.
   </p>
   <p>
-    Khi đó, vào “Ngó Sen › Kiểm tra”, click “Xoá” ở bước “Tài khoản này còn cài đặt của bản fcitx5”.
+    Khi đó, vào “Ngó Sen › Kiểm tra máy”, click “Xoá” ở bước “Tài khoản này còn cài đặt của bản fcitx5”.
     Nút chỉ xoá file còn y nguyên như lệnh cài đã ghi và có “Hoàn tác”; file đã sửa tay thì bước kế bên chỉ
     đường dẫn để tự sửa.
   </p>
   <p>
     Trên máy Ubuntu 24.04 đã test, trang này còn báo “Cài đặt fcitx5 chỉ bạn tự đổi được” với lệnh bên dưới.
-    Chạy lệnh mà “Kiểm tra” chỉ ra, rồi đăng xuất và đăng nhập lại; máy đã test sau đó có Ngó Sen trong nguồn nhập.
+    Chạy lệnh mà “Kiểm tra máy” chỉ ra, rồi đăng xuất và đăng nhập lại. Máy đã test sau đó có Ngó Sen trong nguồn nhập.
   </p>
   <pre tabindex="0"><code>im-config -n REMOVE</code></pre>
   <p>
@@ -211,6 +211,7 @@ sudo dnf install ibus-ngosen`}</code></pre>
   <pre tabindex="0"><code>sudo dnf remove ibus-ngosen</code></pre>
   <p>Arch và CachyOS:</p>
   <pre tabindex="0"><code>sudo pacman -R ibus-ngosen</code></pre>
+  <p>Nếu đã cài gói dựng sẵn từ AUR, dùng tên gói <code>ibus-ngosen-bin</code> trong lệnh gỡ.</p>
   <p>openSUSE Tumbleweed:</p>
   <pre tabindex="0"><code>sudo zypper remove ibus-ngosen</code></pre>
   <p>Gỡ xong, đăng xuất rồi đăng nhập lại; cài đặt trong <code>~/.config/ngosen/</code> được giữ lại.</p>

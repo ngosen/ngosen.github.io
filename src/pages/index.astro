@@ -19,7 +19,7 @@ const notFixed = [
   'Khi chạy ngoài X11, game dùng SDL không nhận forward key nên gõ ra chữ không dấu.',
   'VS Code bản snap gõ ra Telex thô. Cách chữa tạm là cho nó gõ qua XIM, và khi đó khoảng một câu trong mười có một chữ sai dấu.',
   'GNOME 50.0 đến 50.3 làm mất phím do bộ gõ gửi tới app. Extension của Ngó Sen đưa các phím đó tới app.',
-  'Preedit: Chrome và app dựa trên Chromium trên GNOME Wayland, và app GTK dùng module ibus trên X11 như xed, mất chữ đang gõ khi click chuột, cho tới khi distro có fcitx5 5.1.20.',
+  'Với fcitx5 5.1.19 trở về trước, chế độ “Gạch chân” có thể mất chữ đang gõ khi click trong app dùng IBus để nối với fcitx5, như Chrome, Chromium và app Electron trên GNOME Wayland hoặc app GTK dùng module ibus trên X11. fcitx5 5.1.20 đã sửa lỗi này.',
   'Kiểu gõ được dùng và test hằng ngày là Telex. VNI và các kiểu khác dùng được nhưng chưa test kỹ.',
 ];
 
@@ -110,13 +110,13 @@ const jsonLd = {
       <div class="telex-head">
         <h2 id="telex-tieu-de">Nên dùng chế độ nào</h2>
         <p>
-          Dùng <strong>Gõ Sen</strong> làm chế độ gõ chính. Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”, chọn
+          Dùng <strong>Gõ Sen</strong> làm chế độ gõ chính. Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và bảng mã”, chọn
           “Gõ Sen” ở hàng “Chế độ gõ”. Gõ Sen dùng được cho hầu hết app: gõ nhanh không mất chữ, gõ đúng trong
           trình duyệt, thanh địa chỉ, Facebook, app Electron như Zalo và terminal. Từ version 0.5.0, Ngó Sen không
           còn dùng uinput.
         </p>
         <p>
-          Chế độ <strong>Gạch chân</strong> (Preedit) hiện chữ gạch chân trong lúc gõ, dành cho app không hợp
+          Chế độ <strong>“Gạch chân”</strong> (preedit) hiện chữ gạch chân trong lúc gõ, dành cho app không hợp
           với Gõ Sen.
         </p>
       </div>
@@ -156,19 +156,18 @@ const jsonLd = {
         <a href="/huong-dan/cua-so-cai-dat/">Chọn cửa sổ cài đặt Qt hay GTK</a>.
       </p>
       <p>
-        Cửa sổ có 7 trang gồm “Gõ chữ”, “Gõ nhanh”, “Nâng cao”, “Chuyển mã”, “Có gì mới &amp; mẹo”, “Kiểm tra máy”
-        và “Giới thiệu”.
-        Ô tìm ở đầu thanh bên tìm được cả khi gõ không dấu. “Sao lưu…” và “Khôi phục…” nằm ở
-        thanh dưới của bản Qt, trong menu của cửa sổ bản GTK.
+        Cột trái có “Gõ chữ”, “Gõ nhanh”, “Nâng cao”, “Theo từng app”, “Chuyển mã”, “Có gì mới &amp; mẹo”,
+        “Kiểm tra máy” và “Giới thiệu”. Trang “Chữ đã học” mở từ nhóm “Học” trên trang “Gõ chữ”.
+        Ô “Tìm cài đặt” tìm được cả khi gõ không dấu. “Sao lưu…” và “Khôi phục…” nằm ở
+        thanh dưới của bản Qt và trong menu của bản GTK.
       </p>
       <p>
         Trang “Có gì mới &amp; mẹo” ghi cách dùng các tính năng mới và mẹo gõ; sau khi cập nhật lên version có
         tính năng mới, một thông báo hiện một lần để mở trang này.
       </p>
       <p>
-        Muốn một app dùng chế độ riêng thì chọn chế độ trong menu chế độ lúc đang gõ ở app đó; Ngó Sen nhớ
-        cho app đó. Có thể bỏ chế độ đã chọn ở trang “Theo từng app”, mở bằng nút “Mở danh sách app…” trong “Cài đặt Ngó Sen › Nâng cao › App chọn riêng”. Khi đưa cài đặt về mặc định,
-        Ngó Sen xoá các lựa chọn đã nhớ cho từng app và giữ lại Vim mode và Ký hiệu LaTeX.
+        Vào “Cài đặt Ngó Sen › Theo từng app” để <a href="/huong-dan/che-do-go/#rieng-mot-app">đặt chế độ gõ</a>,
+        kiểu gõ hay bảng mã riêng cho từng app.
       </p>
     </div>
     <div class="shots">
@@ -183,7 +182,7 @@ const jsonLd = {
             alt="Cửa sổ cài đặt Ngó Sen bản Qt, trang Gõ chữ: Kiểu gõ Telex, Phím chuyển Anh/Việt Ctrl Shift, ô Gõ thử và nhóm Sửa lỗi gõ."
           />
         </picture>
-        <figcaption>Bản Qt, trang Gõ chữ, giao diện Breeze trên KDE Plasma, version 1.20.0-1. Ảnh sáng hay tối tuỳ theo máy đang mở trang này.</figcaption>
+        <figcaption>Trang “Gõ chữ” của bản Qt, chụp với version thử 1.20.0. Ảnh sáng hay tối tuỳ theo máy đang mở trang này.</figcaption>
       </figure>
       <figure class="shot">
         <picture>
@@ -196,7 +195,7 @@ const jsonLd = {
             alt="Học từ chữ bạn gõ vừa tắt; dòng “Đã lưu “Học từ chữ bạn gõ”.” ở cuối trang Gõ chữ, bên phải là nút Hoàn tác."
           />
         </picture>
-        <figcaption>Mỗi lần lưu hiện dòng “Đã lưu” kèm nút Hoàn tác.</figcaption>
+        <figcaption>Mỗi lần lưu hiện dòng “Đã lưu” kèm nút “Hoàn tác”. Bản Qt, version thử 1.20.0.</figcaption>
       </figure>
       <figure class="shot">
         <picture>
@@ -209,7 +208,7 @@ const jsonLd = {
             alt="Dòng “Đã hoàn tác.” ở cuối trang Gõ chữ, Học từ chữ bạn gõ được bật lại."
           />
         </picture>
-        <figcaption>Click Hoàn tác thì cài đặt trước đó quay lại.</figcaption>
+        <figcaption>Click “Hoàn tác” để lấy lại cài đặt trước đó. Bản Qt, version thử 1.20.0.</figcaption>
       </figure>
     </div>
   </section>

@@ -4,21 +4,21 @@ import Guide from '../../layouts/Guide.astro';
 
 <Guide
   title="Đổi phím tắt của menu chế độ gõ"
-  description="Chọn phím mở menu chế độ gõ và các dòng Teencode, Vim mode, Ký hiệu LaTeX hiện trong menu."
+  description="Đổi phím mở menu chế độ gõ trên trang “Theo từng app”."
   toc={[]}
   qtNote={false}
 >
   <p slot="lede">
     Từ version 1.20.0-1, <a href="/huong-dan/che-do-go/">menu chế độ</a> có phím và thứ tự cố định.
-    Với phím mở menu mặc định <kbd>`</kbd>, menu có các dòng sau.
+    Phím mở menu mặc định là <kbd>`</kbd>.
   </p>
   <ul>
-    <li><kbd>1</kbd> Gõ Sen</li>
-    <li><kbd>q</kbd> Gạch chân</li>
-    <li><kbd>e</kbd> Tắt</li>
-    <li><kbd>t</kbd> Teencode</li>
-    <li><kbd>v</kbd> Vim mode</li>
-    <li><kbd>l</kbd> Ký hiệu LaTeX</li>
+    <li><kbd>1</kbd> “Gõ Sen”</li>
+    <li><kbd>q</kbd> “Gạch chân”</li>
+    <li><kbd>e</kbd> “Tắt”</li>
+    <li><kbd>t</kbd> Teencode, nếu hiện</li>
+    <li><kbd>v</kbd> Vim mode, nếu hiện</li>
+    <li><kbd>l</kbd> Ký hiệu LaTeX, nếu hiện</li>
     <li><kbd>`</kbd> Gõ <code>`</code></li>
   </ul>
   <!-- Old section ids, so links to them land here. -->
@@ -28,12 +28,13 @@ import Guide from '../../layouts/Guide.astro';
     “Phím chuyển sang cách gõ kế tiếp” cũng đã bỏ. Chọn cách gõ ngay trong menu.
   </p>
   <p>
-    Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”. Đổi phím mở menu ở “Phím tắt menu chế độ gõ”.
-    Menu chỉ mở khi đang gõ tiếng Việt. Dòng cuối menu dùng để gõ ra ký tự của phím mở menu.
+    Vào “Cài đặt Ngó Sen › Theo từng app › Phím”. Đổi phím mở menu ở “Phím tắt menu chế độ gõ”.
+    Nếu đặt đúng một phím ký tự, không kèm phím bổ trợ, mục chọn cuối cho gõ ký tự đó.
+    Dòng “App: …” nằm bên dưới các mục chọn.
   </p>
   <p>
-    Chọn “Hiển thị Teencode”, “Hiển thị Vim mode” hoặc “Hiển thị Ký hiệu LaTeX” để hiện các dòng tương ứng.
-    Cả ba tắt sẵn khi cài mới, người dùng cũ giữ thiết lập đã chọn. Dòng nào đang bật cho app đó vẫn hiện để tắt.
-    Dòng Teencode cần bật “Tự khôi phục từ gõ sai”.
+    Khi đang gõ tiếng Việt, bấm <kbd>`</kbd> hai lần để gõ ra dấu <code>`</code>. Khi đang gõ tiếng Anh, chỉ cần bấm một lần.
+    Với app đặt “Tắt”, <a href="/huong-dan/bat-tat-tieng-viet/#ap-dung">phím chuyển Anh/Việt</a> cũng có thể mở menu.
   </p>
+  <p>Xem cách hiện Teencode, Vim mode và Ký hiệu LaTeX trong bài <a href="/huong-dan/che-do-go/#rieng-mot-app">Chọn chế độ gõ</a>.</p>
 </Guide>

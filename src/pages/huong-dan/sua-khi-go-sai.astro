@@ -6,18 +6,18 @@ const toc = [
   { id: 'tu-khoi-phuc', label: 'Từ tiếng Anh trở lại như đã gõ' },
   { id: 'backspace', label: 'Xoá dấu thanh' },
   { id: 'w-ra-u', label: 'Gõ w ra ư' },
-  { id: 'ngoac-vuong', label: 'Phím [ ] ra ơ ư' },
+  { id: 'ngoac-vuong', label: 'Gõ [ ] ra ơ ư' },
 ];
 ---
 
 <Guide
   title="Sửa khi gõ sai"
-  description="Chỉnh Ngó Sen để tự khôi phục từ tiếng Anh. Xem cách xoá dấu thanh bằng phím z (Telex) hay 0 (VNI) và cách chọn “Gõ w ra ư” và “Phím [ ] ra ơ ư” trong cài đặt."
+  description="Chỉnh Ngó Sen để tự khôi phục từ tiếng Anh. Xem cách xoá dấu thanh và cách chọn “Gõ w ra ư” và “Gõ [ ] ra ơ ư”."
   toc={toc}
   qtNote={false}
 >
   <p slot="lede">
-    Mục “Tự khôi phục từ gõ sai” nằm ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”. Hai mục “Gõ w ra ư” và “Phím [ ] ra ơ ư” nằm trong nhóm “Phím gõ” ở trang “Gõ nhanh”.
+    Mục “Tự khôi phục từ gõ sai” nằm ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”. Hai mục “Gõ w ra ư” và “Gõ [ ] ra ơ ư” nằm ở “Cài đặt Ngó Sen › Gõ nhanh › Phím gõ”.
     Đổi xong có tác dụng ngay.
   </p>
 
@@ -41,25 +41,25 @@ const toc = [
     width={560}
     height={178}
     alt="Nhóm Phím gõ: Gõ w ra ư đặt Trong từ, Phím [ ] ra ơ ư đặt Tắt, kèm ví dụ cho từng mục."
-    caption="Nhóm “Phím gõ” trên trang “Gõ nhanh”. Linux Mint 22.1 Cinnamon, version 1.19.0-1."
+    caption="Nhóm “Phím gõ” trên trang “Gõ nhanh”. Linux Mint 22.1 Cinnamon, version 1.19.0-1. Trong version 1.21.0-1, nhóm này có “Gõ [ ] ra ơ ư” và hai mức “Trừ đầu chữ”, “Cả đầu chữ” cho cả hai mục."
   />
   <p>Hàng “Gõ w ra ư” có ba mức:</p>
   <ul>
     <li>
-      “Trong từ” (mặc định): <code>tw</code> ra <code>tư</code>; <code>w</code> ở đầu từ giữ là
+      “Trừ đầu chữ” (mặc định) cho <code>tw</code> ra <code>tư</code>. <code>w</code> ở đầu từ giữ là
       <code>w</code>, nên <code>wa</code> ra <code>wa</code>.
     </li>
-    <li>“Mọi nơi”: <code>w</code> ở đâu cũng ra <code>ư</code>, <code>wa</code> ra <code>ưa</code>.</li>
-    <li>“Tắt”: <code>tw</code> ra <code>tw</code>. <code>uw</code> vẫn ra <code>ư</code>.</li>
+    <li>Với “Cả đầu chữ”, <code>w</code> đứng riêng cũng ra <code>ư</code> và <code>wa</code> ra <code>ưa</code>.</li>
+    <li>Với “Không”, <code>tw</code> ra <code>tw</code>. <code>uw</code> vẫn ra <code>ư</code>.</li>
   </ul>
 
-  <h2 id="ngoac-vuong">Phím [ ] ra ơ ư</h2>
-  <p>Hàng “Phím [ ] ra ơ ư” mặc định là “Tắt”. Hai mức còn lại:</p>
+  <h2 id="ngoac-vuong">Gõ [ ] ra ơ ư</h2>
+  <p>Hàng “Gõ [ ] ra ơ ư” mặc định là “Không”.</p>
   <ul>
     <li>
-      “Trong từ”: <code>t[</code> ra <code>tơ</code>, <code>t]</code> ra <code>tư</code>;
+      Với “Trừ đầu chữ”, <code>t[</code> ra <code>tơ</code> và <code>t]</code> ra <code>tư</code>.
       <code>[</code> đứng riêng vẫn là <code>[</code>.
     </li>
-    <li>“Mọi nơi”: <code>[</code> ra <code>ơ</code>, <code>]</code> ra <code>ư</code>, kể cả ở đầu từ.</li>
+    <li>Với “Cả đầu chữ”, <code>[</code> ra <code>ơ</code> và <code>]</code> ra <code>ư</code>, kể cả ở đầu từ.</li>
   </ul>
 </Guide>

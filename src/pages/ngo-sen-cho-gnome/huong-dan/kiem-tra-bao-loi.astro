@@ -14,23 +14,22 @@ const toc = [
 <Guide
   edition="gnome"
   title="Kiểm tra máy và báo lỗi"
-  description="Mở trang Kiểm tra của Ngó Sen bản IBus để xem IBus, nguồn nhập và cài đặt fcitx5 còn sót; lấy kết quả kiểm tra và nhật ký gõ để báo lỗi."
+  description="Mở trang Kiểm tra máy của Ngó Sen bản IBus để xem IBus, nguồn nhập và cài đặt fcitx5 còn sót. Lấy kết quả kiểm tra và nhật ký gõ để báo lỗi."
   toc={toc}
 >
   <p slot="lede">
-    Không gõ được tiếng Việt thì vào “Ngó Sen › Kiểm tra”. Trang này liệt kê các bước để gõ tiếng Việt,
+    Không gõ được tiếng Việt thì vào “Ngó Sen › Kiểm tra máy”. Trang này liệt kê các bước để gõ tiếng Việt,
     những việc cần sửa và phần “Gửi kết quả cho Ngó Sen”.
   </p>
   <p>
     Click dòng đầu trang “Gõ chữ”, như “Ngó Sen đang chạy, kiểu Telex.” với dòng phụ “Gõ bị sai ở một app?”, cũng
-    mở trang “Kiểm tra”.
+    mở trang “Kiểm tra máy”.
   </p>
 
   <h2 id="kiem-tra">Xem các bước cần sửa</h2>
   <p>
-    Đầu trang ghi “Máy đã sẵn sàng” và “Gõ thử trong app bất kỳ.” khi các bước đã đạt; có vấn đề thì ghi
-    “Còn N việc cần sửa”, với N là số việc, và cột trái hiện số N cạnh “Kiểm tra”. Nút “Kiểm tra lại” nằm ở đầu
-    trang.
+    Đầu trang ghi “Máy đã sẵn sàng” và “Gõ thử trong app bất kỳ.” khi các bước đã đạt. Nếu còn việc cần sửa,
+    đầu trang và mục “Kiểm tra máy” ở cột trái đều hiện số việc. Nút “Kiểm tra lại” nằm ở đầu trang.
   </p>
   <p>Trên máy đã sẵn sàng, nhóm “Các bước để gõ tiếng Việt” có dấu tích ở ba dòng:</p>
   <ul>
@@ -47,12 +46,12 @@ const toc = [
     width={606}
     height={672}
     alt="Trang Kiểm tra của Ngó Sen ghi Máy đã sẵn sàng, nhóm Các bước để gõ tiếng Việt có bốn dòng đã đạt, ô test gõ và phần Gửi kết quả cho Ngó Sen."
-    caption="Trang “Kiểm tra” trong cửa sổ cài đặt. Ubuntu 26.04 GNOME, version 1.11.0-1."
+    caption="Trang “Kiểm tra” trên Ubuntu 26.04 GNOME, chụp với version 1.6.5-1. Từ version 1.12.0-1, trang mang tên “Kiểm tra máy” và mỗi thao tác gửi hoặc chép kết quả có một dòng riêng."
   />
 
   <h2 id="con-fcitx5">Còn cài đặt của bản fcitx5</h2>
   <p>
-    Trên máy đã gỡ bản fcitx5 bằng apt rồi cài bản IBus, GNOME chưa liệt kê Ngó Sen. Trang “Kiểm tra” báo
+    Trên máy đã gỡ bản fcitx5 bằng apt rồi cài bản IBus, GNOME chưa liệt kê Ngó Sen. Trang “Kiểm tra máy” báo
     “fcitx5 đang giữ bộ gõ” và “Tài khoản này còn cài đặt của bản fcitx5”. Máy này được sửa bằng các bước sau:
   </p>
   <ol class="steps">
@@ -83,14 +82,14 @@ const toc = [
 
   <h2 id="gui">Gửi kết quả</h2>
   <p>
-    Trong tab “Kiểm tra”, click “Chép kết quả”. Thông báo “Đã chép kết quả.” hiện ra, và Ngó Sen chép version
-    Ngó Sen và IBus, distro, desktop, phiên, các biến môi trường <code>GTK_IM_MODULE</code>,
-    <code>QT_IM_MODULE</code>, <code>XMODIFIERS</code>, version GNOME Shell, chế độ gõ, số app có chế độ gõ riêng và từng bước trong
-    “Các bước để gõ tiếng Việt” kèm <code>[OK]</code>. Dán kết quả vào báo lỗi.
+    Vào “Ngó Sen › Kiểm tra máy › Gửi kết quả cho Ngó Sen” rồi click “Chép kết quả”.
+    Thông báo “Đã chép kết quả.” hiện ra. Kết quả có version Ngó Sen và IBus, distro, desktop, loại phiên,
+    các biến môi trường bộ gõ và các bước kiểm tra. Trên GNOME, kết quả còn ghi version GNOME Shell, chế độ
+    gõ và số app có chế độ gõ riêng. Dán kết quả vào báo lỗi.
   </p>
   <p>
-    Hai nút còn lại là “Nhắn qua Facebook…” và “Báo lỗi trên GitHub…”. Cửa sổ ghi: “Chưa có gì được gửi đi cho
-    tới khi bấm một nút bên dưới.”
+    Hai mục còn lại là “Nhắn qua Facebook…” và “Báo lỗi trên GitHub…”. Cửa sổ ghi “Kết quả liệt kê các bước ở
+    trên. Chưa có gì được gửi đi cho tới khi chọn một mục bên dưới.”
   </p>
   <p>Báo lỗi bản IBus ở <a href={`${IBUS_REPO}/issues`}>Issues của <code>ngosen/ibus-ngosen</code></a>.</p>
 </Guide>
