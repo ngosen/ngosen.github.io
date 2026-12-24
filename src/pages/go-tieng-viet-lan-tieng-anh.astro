@@ -8,6 +8,7 @@ import { REPO } from '../data/site';
 import { MIXED_GROUPS } from '../data/mixed-typing';
 
 const { examples } = featureSteps;
+const firstWord = (id: 'teen-off' | 'teen-on') => examples[id].final.split(' ')[0];
 
 // Left: the word as it would stay without the fix, or the raw keys where the slip is in the keys. Right: the result. Both come from the core, never from this file.
 const automatic = [
@@ -52,6 +53,11 @@ const optional = [
         ))
       }
     </div>
+    <p class="measure">
+      Teencode như <q>zậy</q>, <q>hông</q>, <q>đag</q> gõ được ngay, không phải bật gì. Riêng <q>{firstWord('teen-on')}</q> thì
+      Ngó Sen sửa thành <q>{firstWord('teen-off')}</q>. Muốn giữ kiểu viết này, trên Linux bạn bật “Teencode” cho app ở
+      “Cài đặt Ngó Sen › Theo từng app”.
+    </p>
     <p class="measure">Trong 9.884 từ tiếng Anh phổ biến, <strong>97,5%</strong> hiện đúng ngay sau khi bấm Space và 94,3% hiện đúng khi đang gõ. Số liệu từ <a href={`${REPO}/blob/ngosen-1.21.0-1/README.md`}>README của bản Linux 1.21.0-1</a>.</p>
   </section>
   <section class="wrap sec" aria-labelledby="tu-sua-chu">

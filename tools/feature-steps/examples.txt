@@ -1,5 +1,5 @@
 # id<TAB>keys. "<" is BackSpace, "|" a mouse click right after the word. Keys may start with "@plain "
-# (Telex composing only) or "@typos " (with “Sửa chữ gõ sai” on); see show-steps.cpp. Output: src/data/feature-steps.json
+# (Telex composing only), "@typos " (with “Sửa chữ gõ sai” on) or "@teen " (with Teencode on); see show-steps.cpp. Output: src/data/feature-steps.json
 forgot-hat	tienf Nguyenx ruouj 
 english-kept	huees thiss tesst 
 extra-key	dduowjcd 
@@ -48,3 +48,9 @@ typo-late	@typos truowc sddi
 typo-wrong	@typos luc may gio 
 this-doubled	thiss 
 greeting	chaof buooir sangs 
+teen-wifi	wifi yeeus quas zaayj 
+teen-party	hoong ddi party nuwax ha 
+teen-meeting	hoom nay meeting zui quas 
+teen-mail	em ddag check mail roofi nha 
+teen-off	nhuwxg feedback nayf hay quas 
+teen-on	@teen nhuwxg feedback nayf hay quas 
