@@ -7,17 +7,19 @@ const toc = [{ id: 'quay-lai', label: 'Quay lại Telex hay VNI' }];
 
 <Guide
   title="Tự đặt phím bỏ dấu"
-  description="Tự đặt phím bỏ dấu trong Ngó Sen bằng keymap tuỳ chỉnh, bắt đầu từ bảng Telex có sẵn. Chọn “Custom” ở “Kiểu gõ” để dùng bảng phím này."
+  description="Tự đặt phím bỏ dấu trong Ngó Sen bằng sơ đồ phím tuỳ chỉnh. Chọn “Custom” ở “Kiểu gõ” để dùng sơ đồ này."
   toc={toc}
 >
   <p slot="lede">
-    Keymap là bảng ghi phím nào làm gì khi gõ: thêm dấu sắc, đổi <code>a</code> thành <code>â</code>,
-    <code>d</code> thành <code>đ</code>… Dùng khi muốn thêm hay đổi phím so với Telex, VNI.
+    Dùng sơ đồ phím tuỳ chỉnh để đổi phím thêm dấu hoặc đặt thêm phím ngoài Telex và VNI.
   </p>
 
-  <p>Vào “Cài đặt Ngó Sen › Nâng cao › Từ điển và sơ đồ phím”, click “Sơ đồ phím tuỳ chỉnh…” để mở thẻ “Keymap”.</p>
+  <p>
+    Vào “Cài đặt Ngó Sen › Nâng cao › Từ điển và sơ đồ phím”. Click “Sơ đồ phím tuỳ chỉnh…” ở Qt
+    hoặc “Sơ đồ phím tuỳ chỉnh” ở GTK để mở thẻ “Sơ đồ phím”.
+  </p>
   <ol class="steps">
-    <li>Chọn “Keymap tuỳ chỉnh”.</li>
+    <li>Chọn “Sơ đồ phím tuỳ chỉnh”.</li>
     <li>
       Ở “Kiểu gõ gốc:”, chọn kiểu gõ gần với cách muốn gõ, ví dụ Telex. Click “Áp dụng cài đặt sẵn”, rồi click
       “Thay thế”. Bảng hiện các phím của Telex, thay cho mọi phím đã có trong bảng.
@@ -36,14 +38,13 @@ const toc = [{ id: 'quay-lai', label: 'Quay lại Telex hay VNI' }];
     width={643}
     height={500}
     alt="Thẻ Keymap: Keymap tuỳ chỉnh đã chọn, Kiểu gõ gốc Telex, bảng hai cột với z Xoá dấu thanh, s Dấu sắc, f, r, x, j và các phím khác của Telex."
-    caption="Thẻ “Keymap” với “Keymap tuỳ chỉnh” đã chọn và bảng Telex, khi “Kiểu gõ” còn là Telex. Bản Qt, version 1.20.0-1."
+    caption="Thẻ “Keymap” với “Keymap tuỳ chỉnh” đã chọn và bảng Telex, khi “Kiểu gõ” còn là Telex. Bản Qt, version thử 1.20.0. Trong version 1.21.0-1, ô “Sơ đồ phím tuỳ chỉnh” nằm ở thẻ “Sơ đồ phím”."
   />
-  <p>Đừng bỏ bước 4. Khi “Kiểu gõ” còn là Telex, Ngó Sen gõ theo Telex và bảng keymap chưa có tác dụng.</p>
+  <p>Sơ đồ phím chỉ có tác dụng khi chọn “Custom” ở “Kiểu gõ”.</p>
 
   <h2 id="quay-lai">Quay lại Telex hay VNI</h2>
   <p>
-    Chọn lại Telex hay VNI ở “Kiểu gõ”. Nếu bỏ chọn “Keymap tuỳ chỉnh” mà “Kiểu gõ” vẫn là “Custom” thì không phím
-    nào thêm dấu nữa: <code>tieengs</code> ra nguyên <code>tieengs</code>. Từ version 1.5.1, lúc đó dưới “Kiểu gõ”
-    có dòng nhắc “Custom chưa có phím nào: bật Keymap tuỳ chỉnh rồi thêm phím ở thẻ Keymap.”
+    Chọn lại Telex hay VNI ở “Kiểu gõ”. Nếu bỏ chọn “Sơ đồ phím tuỳ chỉnh” mà vẫn dùng “Custom” thì
+    không phím nào thêm dấu. Cửa sổ nhắc “Custom chưa có phím nào: bật Sơ đồ phím tuỳ chỉnh rồi thêm phím ở thẻ Sơ đồ phím.”
   </p>
 </Guide>

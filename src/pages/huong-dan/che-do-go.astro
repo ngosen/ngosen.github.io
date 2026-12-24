@@ -26,7 +26,7 @@ const toc = [
       “Gạch chân” giữ chữ đang gõ tạm trong ô, tới khi xong từ mới đưa hẳn vào app. Tuỳ app và desktop, chữ
       tạm có thể có gạch chân hoặc trông như chữ thường.
     </li>
-    <li>“Tắt” mặc định để phím gõ ra như bàn phím thường. Chế độ này chỉ chọn cho từng app trong menu chế độ.</li>
+    <li>“Tắt” giữ nguyên các phím bạn gõ. Chế độ này chỉ đặt riêng cho từng app.</li>
   </ul>
 
   <h2 id="chon-che-do">Gõ Sen hay Gạch chân</h2>
@@ -48,7 +48,7 @@ const toc = [
 
   <h2 id="che-do-chung">Chế độ chung</h2>
   <ol class="steps">
-    <li>Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”.</li>
+    <li>Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và bảng mã”.</li>
     <li>Ở hàng “Chế độ gõ”, chọn “Gõ Sen”.</li>
   </ol>
   <p>
@@ -59,8 +59,7 @@ const toc = [
   <h2 id="rieng-mot-app">Chế độ riêng cho một app</h2>
   <ol class="steps">
     <li>
-      Khi tiếng Việt đang bật trong app đó, bấm phím <kbd>`</kbd> (“Phím tắt menu chế độ gõ”). Menu chế độ hiện cạnh con
-      trỏ, dòng đầu ghi tên app.
+      Khi đang gõ tiếng Việt, bấm <kbd>`</kbd> để mở menu cạnh con trỏ. Dòng dưới các mục chọn ghi tên app.
     </li>
     <li>
       Bấm phím ghi trong ngoặc trước chế độ muốn dùng: <kbd>1</kbd> Gõ Sen, <kbd>q</kbd> Gạch chân,
@@ -69,47 +68,35 @@ const toc = [
     <li>Ngó Sen nhớ chế độ đó cho app này, kể cả khi mở lại app.</li>
   </ol>
   <p>
-    Muốn app quay về chế độ chung, mở lại menu và chọn lại chế độ vốn có của app, thường là “Gõ Sen”, hoặc bỏ lựa
-    chọn của app đó ở trang “Theo từng app”, mở bằng nút “Mở danh sách app…” trong “Cài đặt Ngó Sen › Nâng cao › App chọn riêng”.
-    Muốn gõ ra chính dấu <code>`</code>, bấm <kbd>`</kbd>
-    hai lần.
-    Nếu đặt phím mở menu là <kbd>v</kbd>, từ version 1.19.0-1 menu ghi “[f] Gõ v”, bấm <kbd>f</kbd> để gõ chữ v.
+    Muốn app dùng chế độ gõ chung, vào “Cài đặt Ngó Sen › Theo từng app” và chọn “Như chung” ở “Chế độ gõ”
+    của app đó. Nếu dùng “Từng app”, thao tác này cũng xoá lựa chọn Anh/Việt đã nhớ của app.
+    Click “Xoá cài đặt riêng” để bỏ mọi cài đặt riêng của app và gỡ app khỏi danh sách.
   </p>
   <p>
-    Phím và thứ tự các dòng trong menu đã cố định. Ba dòng <kbd>t</kbd> Teencode, <kbd>v</kbd> Vim mode
-    và <kbd>l</kbd> Ký hiệu LaTeX ẩn sẵn khi mới cài. Muốn hiện dòng nào, vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”
-    và chọn “Hiển thị Teencode”, “Hiển thị Vim mode” hoặc “Hiển thị Ký hiệu LaTeX”. Máy cập nhật giữ cài đặt đã dùng.
-    Dòng đang bật cho app vẫn hiện để có thể tắt.
+    Để dùng “Teencode”, “Vim mode” hay “Ký hiệu LaTeX”, bật mục đó cho app ở “Cài đặt Ngó Sen › Theo từng app”.
+    Menu hiện các mục đã bật cho app hoặc đã chọn hiển thị từ version trước.
+    Dòng Teencode chỉ hiện khi bật “Tự khôi phục từ gõ sai”.
   </p>
   <p>
-    Dòng “[v] Vim mode” không phải một chế độ: bấm <kbd>v</kbd> để bật hoặc tắt Vim mode cho app đó, dòng này đổi
-    thành “Vim mode: bật” hay “Vim mode: tắt”. Bật cho app dùng phím Vim, như nvim/vim trong terminal hay plugin Vim
-    của Obsidian: lệnh Vim đi qua nguyên vẹn, và từ đầu tiên gõ sau khi vào insert mode có dấu ngay.
+    Nếu menu có dòng “Vim mode”, bấm <kbd>v</kbd> để bật hoặc tắt cho app đó. Khi bật, lệnh Vim đi qua
+    nguyên vẹn và từ đầu tiên gõ sau khi vào insert mode có dấu ngay.
   </p>
   <p>
-    Dòng “[t] Teencode” cũng không phải một chế độ: bấm <kbd>t</kbd> để bật hoặc tắt Teencode cho riêng app đó, mặc
-    định tắt. Dòng này chỉ hiện khi “Tự khôi phục từ gõ sai” đang bật. Teencode giữ dấu cho chữ viết kiểu teencode. Khi tắt, Telex <code>zaayj</code> giữ nguyên
-    <code>zaayj</code>, <code>ddag</code> thành <code>đang</code>, <code>nhuwg</code> thành <code>nhưng</code>. Bấm
-    <kbd>`</kbd> rồi <kbd>t</kbd> thì cùng các phím đó ra <code>zậy</code>, <code>đag</code>, <code>nhưg</code>.
-  </p>
-  <p>
-    Hàng “Teencode:” trong “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `” ghi tên các app đang bật Teencode
-    hoặc “Chưa bật ở app nào.” Có thể tắt Teencode cho từng app trong danh sách mở bằng nút “Mở danh sách app…”.
+    Nếu menu có dòng “Teencode”, bấm <kbd>t</kbd> để bật hoặc tắt cho app đó.
+    Khi bật Teencode, gõ <code>zaayj</code>,
+    <code>ddag</code> và <code>nhuwg</code> lần lượt ra <code>zậy</code>, <code>đag</code> và <code>nhưg</code>.
   </p>
   <Shot
     name="guide-teencode"
     width={603}
     height={280}
     alt="Ba ô Hiển thị Teencode, Hiển thị Vim mode, Hiển thị Ký hiệu LaTeX chưa chọn, và hàng Teencode ghi Chưa bật ở app nào."
-    caption="Các mục “Hiển thị …” và hàng “Teencode:” trong “Nâng cao › Chế độ và menu `”, để mặc định. Bản Qt, version 1.20.0-1."
+    caption="Các mục “Hiển thị …” và hàng “Teencode:” trong “Nâng cao › Chế độ và menu `”, để mặc định. Bản Qt, version thử 1.20.0. Trong version 1.21.0-1, ba tính năng này được bật riêng cho từng app trên trang “Theo từng app”."
   />
   <p>
-    Menu chỉ mở khi tiếng Việt đang bật. Nếu đang gõ tiếng Anh, bấm
-    <a href="/huong-dan/bat-tat-tieng-viet/">phím chuyển Anh/Việt</a> trước; khi tiếng Việt tắt,
-    <kbd>`</kbd> gõ ra dấu <code>`</code> như thường.
+    Xem cách <a href="/huong-dan/phim-tat-che-do/">đổi phím mở menu</a> hoặc gõ ra ký tự của phím đó.
   </p>
   <p>
-    Nút “Đưa về mặc định…” ở góc dưới cửa sổ cài đặt xoá những gì đã nhớ cho từng app, trừ Vim mode và Ký hiệu LaTeX, đồng thời đưa
-    các cài đặt khác về mặc định, trừ “Học từ chữ bạn gõ” và Cứu chữ. Cửa sổ hỏi lại trước khi làm.
+    Muốn xoá cài đặt riêng của mọi app, xem <a href="/huong-dan/tim-sao-luu/#mac-dinh">Đưa mọi thứ về mặc định</a>.
   </p>
 </Guide>

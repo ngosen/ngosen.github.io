@@ -2,7 +2,7 @@
 title: "Tổng hợp các bộ gõ tiếng Việt trên Linux và cơ chế gõ"
 description: "Đọc mã các bộ gõ tiếng Việt trên Linux, kể cả Ngó Sen: năm cách đưa chữ vào app, vì sao có bộ gõ làm mất chữ, lặp chữ và ý nào đáng học."
 pubDate: 2026-10-08
-updatedDate: 2026-10-19
+updatedDate: 2026-12-24
 ---
 
 Khi gõ `as` ra `á`, mọi bộ gõ đều phải làm cùng một việc: xoá `a` rồi viết `á`. Cách làm việc đó quyết
@@ -50,7 +50,8 @@ v0.1.1 ngày 01/08/2026; README ở nhánh chính ghi dự án đã dời sang C
 bảo app xoá đúng phần cần bỏ, rồi chèn chữ mới. Tất cả đi một đường nên không lệch nhịp. Nhưng cách này
 chỉ chạy tốt khi app báo đúng surrounding text, mà nhiều app báo sai hoặc không báo.
 
-**Preedit.** Chữ đang gõ nằm tạm trong ô cho tới khi xong từ, như chế độ Preedit của Ngó Sen.
+**Preedit.** Chữ đang gõ nằm tạm trong ô đến khi chốt từ. Từ version 1.21.0-1, cửa sổ cài đặt Ngó Sen
+gọi chế độ này là “Gạch chân”.
 fcitx5-unikey, fcitx5-bamboo và ibus-unikey mặc định gạch chân phần này. Các bộ gõ khác trong hàng này
 của bảng xin app đừng gạch chân để trông giống chữ thường. App có chiều theo hay không thì tuỳ từng app.
 

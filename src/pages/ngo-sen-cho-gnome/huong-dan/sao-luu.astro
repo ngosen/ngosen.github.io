@@ -6,43 +6,43 @@ const toc = [
   { id: 'luu', label: 'Lưu ra file JSON' },
   { id: 'khoi-phuc', label: 'Khôi phục từ file' },
   { id: 'hai-ban', label: 'Mang cài đặt giữa hai bản' },
+  { id: 'mac-dinh', label: 'Đưa về mặc định' },
 ];
 ---
 
 <Guide
   edition="gnome"
   title="Sao lưu và khôi phục cài đặt"
-  description="Sao lưu cài đặt, gõ tắt, bảng phím, từ điển, chế độ gõ riêng của từng app, chữ viết tắt khi chat đã tắt và trạng thái Anh/Việt ra file JSON từ menu Ngó Sen; khôi phục file và chuyển cài đặt giữa hai bản."
+  description="Sao lưu cài đặt, gõ tắt, sơ đồ phím, từ điển, chế độ gõ riêng của từng app, chữ viết tắt khi chat đã tắt và trạng thái Anh/Việt ra file JSON từ menu Ngó Sen. Dùng file này để khôi phục hoặc chuyển cài đặt giữa hai bản."
   toc={toc}
 >
   <p slot="lede">
-    Menu ☰ của cửa sổ “Ngó Sen” có “Sao lưu…” và “Khôi phục…”. File JSON chứa cài đặt, gõ tắt, bảng phím,
-    từ điển, chế độ gõ riêng của từng app, các app bật Teencode hay Ký hiệu LaTeX, những chữ viết tắt khi chat
-    đã tắt và trạng thái Anh/Việt, dùng chung định dạng với bản fcitx5.
+    Menu ☰ của cửa sổ “Ngó Sen” có “Sao lưu…” và “Khôi phục…”. File JSON chứa cài đặt, gõ tắt, sơ đồ phím,
+    từ điển, chế độ gõ và ngôn ngữ đã nhớ theo app, những chữ viết tắt khi chat đã tắt và trạng thái Anh/Việt.
   </p>
 
   <h2 id="luu">Lưu ra file JSON</h2>
   <ol class="steps">
-    <li>Trong cửa sổ “Ngó Sen”, click ☰ ở đầu thanh bên rồi chọn “Sao lưu…”.</li>
+    <li>Trong cửa sổ “Ngó Sen”, click ☰ ở góc trên bên phải rồi chọn “Sao lưu…”.</li>
     <li>
       Hộp thoại “Sao lưu cài đặt” mở ở thư mục nhà, tên file có dạng
       <code>ngosen-backup-&lt;date&gt;-&lt;time&gt;.json</code>. Click “Save”.
     </li>
-    <li>Thông báo ở đáy cửa sổ ghi “Đã sao lưu vào” kèm đường dẫn file.</li>
+    <li>Thông báo ở đáy cửa sổ ghi đường dẫn file, theo mẫu “Đã sao lưu vào &lt;đường dẫn&gt;.”</li>
   </ol>
   <Shot
     name="gnome-backup-menu"
     width={504}
     height={268}
     alt="Menu ☰ ở đầu thanh bên cửa sổ Ngó Sen có các mục Sao lưu…, Khôi phục… và Đưa về mặc định…"
-    caption="Menu sao lưu và khôi phục trong cửa sổ cài đặt. Ubuntu 26.04 GNOME, version 1.11.0-1."
+    caption="Menu sao lưu và khôi phục trong cửa sổ cài đặt. Ubuntu 26.04 GNOME, version 1.11.0-1. Từ version 1.12.0-1, nút menu nằm ở góc trên bên phải."
   />
 
   <h2 id="khoi-phuc">Khôi phục từ file</h2>
   <ol class="steps">
     <li>Click ☰ rồi chọn “Khôi phục…”.</li>
     <li>Trong hộp thoại “Khôi phục cài đặt”, chọn file JSON đã sao lưu rồi click “Open”.</li>
-    <li>Thông báo “Đã khôi phục từ …” có nút “Hoàn tác”.</li>
+    <li>Thông báo “Đã khôi phục từ &lt;tên file&gt;.” có nút “Hoàn tác”.</li>
   </ol>
   <p>
     Ngó Sen kiểm tra cả file trước khi ghi. Khi có điều cần biết trước, cửa sổ hỏi “Khôi phục &lt;tên file&gt;?”
@@ -53,7 +53,14 @@ const toc = [
 
   <h2 id="hai-ban">Mang cài đặt giữa hai bản</h2>
   <p>
-    Lần chạy đầu, bản IBus chép cài đặt từ bản fcitx5 nếu có. Việc này chỉ làm một lần; sau đó hai bản
-    không đồng bộ. Muốn mang thay đổi sang bản kia thì dùng file sao lưu.
+    Lần chạy đầu, bản IBus chép cài đặt từ bản fcitx5 nếu có. Sau đó, dùng file sao lưu JSON để mang thay đổi
+    sang bản kia. File do bản IBus tạo có danh sách app bật Teencode và Ký hiệu LaTeX. Danh sách app bật Vim mode
+    và chữ đã học nằm ngoài file này.
+  </p>
+
+  <h2 id="mac-dinh">Đưa về mặc định</h2>
+  <p>
+    “Đưa về mặc định…” xoá chế độ gõ, ngôn ngữ đã nhớ và Teencode theo từng app.
+    Danh sách app bật Vim mode và Ký hiệu LaTeX được giữ lại.
   </p>
 </Guide>

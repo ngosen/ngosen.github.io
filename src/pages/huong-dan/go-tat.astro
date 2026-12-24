@@ -20,7 +20,7 @@ const toc = [
   qtNote={false}
 >
   <p slot="lede">
-    Gõ tắt đổi một từ viết tắt thành cụm từ đầy đủ khi bấm <kbd>Space</kbd>. “Bật gõ tắt” bật sẵn.
+    Gõ tắt đổi một từ viết tắt thành cụm từ đầy đủ khi bấm <kbd>Space</kbd>. “Dùng gõ tắt” bật sẵn.
     Chữ viết tắt khi chat tắt sẵn khi cài mới, người dùng cũ giữ thiết lập đã chọn. Khi bật, <code>ko</code> bung thành <code>không</code>.
   </p>
   <p>
@@ -32,11 +32,11 @@ const toc = [
   </p>
 
   <h2 id="them">Thêm một gõ tắt</h2>
-  <p>Vào “Cài đặt Ngó Sen › Gõ nhanh”. Bảng gõ tắt nằm ở đầu trang.</p>
+  <p>Vào “Cài đặt Ngó Sen › Gõ nhanh”. Ở cửa sổ GTK, các ô thêm nằm trong “Gõ tắt của bạn”, ngay trên danh sách.</p>
   <ol class="steps">
-    <li>Click vào ô “Từ viết tắt (ví dụ: kg)” rồi gõ <code>kg</code>.</li>
+    <li>Click vào ô “Chữ tắt (ví dụ: kg)” rồi gõ <code>kg</code>.</li>
     <li>
-      Click vào ô “Từ đầy đủ (ví dụ: khô gà)” rồi gõ <code>khô gà</code>. Ô này gõ tiếng Việt được như mọi app.
+      Click vào ô “Thay bằng (ví dụ: khô gà)” rồi gõ <code>khô gà</code>.
     </li>
     <li>
       Click “Thêm”. Cửa sổ hiện “Đã lưu “Gõ tắt”.” kèm nút “Hoàn tác”. Gõ tắt dùng được ngay.
@@ -48,7 +48,7 @@ const toc = [
     width={560}
     height={124}
     alt="Ô Từ viết tắt có kg, ô Từ đầy đủ có khô gà và nút Thêm đã sáng."
-    caption="Hai ô thêm gõ tắt trong cửa sổ GTK đã điền “kg” và “khô gà”, chưa click “Thêm”. Linux Mint 22.1 Cinnamon, version 1.19.0-1."
+    caption="Hai ô thêm gõ tắt trong cửa sổ GTK đã điền “kg” và “khô gà”, chưa click “Thêm”. Linux Mint 22.1 Cinnamon, version 1.19.0-1. Trong version 1.21.0-1, hai ô thêm nằm ở “Gõ tắt của bạn”, ngay trên danh sách."
   />
 
   <p>
@@ -79,18 +79,19 @@ const toc = [
 
   <h2 id="tep">Thêm và lưu gõ tắt bằng file</h2>
   <p>
-    Dưới các ô thêm từ có nhóm “Tệp gõ tắt”. Hàng “Mang gõ tắt sang hoặc đem đi” có hai nút “Lưu…” và “Thêm…”.
+    Ở cửa sổ GTK, nhóm “Tệp gõ tắt” nằm trước “Gõ tắt của bạn”. Hàng “Mang gõ tắt sang hoặc đem đi” có hai nút
+    “Lưu…” và “Nhập…”. Cửa sổ Qt có nút “Lưu ra tệp…” và “Nhập từ tệp…”.
     Bạn có thể mang gõ tắt từ Unikey, EVKey hay ibus-bamboo sang Ngó Sen hoặc lưu để đem sang máy khác.
   </p>
   <p>
-    Click “Lưu…” để mở hộp thoại “Lưu gõ tắt ra tệp”. Tên mặc định là <code>ngosen-macros.txt</code>.
+    Click “Lưu…” trong GTK hoặc “Lưu ra tệp…” trong Qt. Tên file mặc định là <code>ngosen-macros.txt</code>.
     Khi lưu, Ngó Sen ghi riêng các từ gõ tắt của bạn vào file văn bản theo định dạng Unikey.
     Dòng đầu là <code>;DO NOT DELETE THIS LINE*** version=1 ***</code>. Nếu đã lưu <code>kg</code> thành
     <code>Khô gà</code>, file ghi <code>kg:Khô gà</code>. Unikey, EVKey và ibus-bamboo đều mở được file này.
   </p>
   <ol class="steps">
     <li>
-      Click “Thêm…” rồi chọn file gõ tắt. File của Unikey có tên <code>ukmacro.txt</code>, của EVKey là
+      Click “Nhập…” trong GTK hoặc “Nhập từ tệp…” trong Qt rồi chọn file gõ tắt. File của Unikey có tên <code>ukmacro.txt</code>, của EVKey là
       <code>evkmacro.txt</code>.
     </li>
     <li>
@@ -115,7 +116,7 @@ const toc = [
     width={560}
     height={477}
     alt="Hàng Mang gõ tắt sang hoặc đem đi, thông báo giữ nghĩa của kg và nút Dùng nghĩa trong tệp. Bảng bên dưới có các dòng kg, blackpink, ip và ae."
-    caption="Bảng gõ tắt ngay sau khi click “Thêm…” và chọn ukmacro.txt. Linux Mint 22.1 Cinnamon, version 1.18.0-1."
+    caption="Bảng gõ tắt ngay sau khi click “Thêm…” và chọn ukmacro.txt. Linux Mint 22.1 Cinnamon, version 1.18.0-1. Trong version 1.21.0-1, nút “Nhập…” nằm trong “Tệp gõ tắt”, phía trên “Gõ tắt của bạn”."
   />
 
   <h2 id="chat">Chữ viết tắt khi chat</h2>
@@ -149,7 +150,7 @@ const toc = [
 
   <h2 id="ngay-gio">Ngày và giờ hôm nay</h2>
   <p>
-    Trong ô “Từ đầy đủ (ví dụ: khô gà)”, <code>$DATE</code> thành ngày hôm nay và <code>$TIME</code> thành giờ lúc gõ. Ví dụ thêm
+    Trong ô “Thay bằng (ví dụ: khô gà)”, <code>$DATE</code> thành ngày hôm nay và <code>$TIME</code> thành giờ lúc gõ. Ví dụ thêm
     <code>hnay</code> với giá trị <code>$DATE</code>: gõ <code>hnay</code> ra <code>17/10/2026</code>. Thêm
     <code>bgio</code> với giá trị <code>$TIME</code>: gõ <code>bgio</code> ra <code>10:59</code>.
   </p>
@@ -173,7 +174,7 @@ const toc = [
   </p>
 
   <h2 id="giu-nguyen">Giữ nguyên chữ đang gõ</h2>
-  <p>Vào “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”. Ô “Nhấp Ctrl để giữ nguyên chữ” bật sẵn.</p>
+  <p>Vào “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”. Ô “Phím chốt chữ: nhấp Ctrl” bật sẵn.</p>
   <ol class="steps">
     <li>Gõ từ cần giữ, ví dụ <code>kg</code> giữa câu.</li>
     <li>Bấm rồi thả riêng <kbd>Ctrl</kbd>.</li>
@@ -184,7 +185,7 @@ const toc = [
     width={599}
     height={45}
     alt="Ô Nhấp Ctrl để giữ nguyên chữ đang chọn, bên dưới có ví dụ tunx, Ctrl ra tũn."
-    caption="Ô “Nhấp Ctrl để giữ nguyên chữ” ở “Nâng cao › Sửa chữ”. Bản Qt, version 1.20.0-1."
+    caption="Ô “Nhấp Ctrl để giữ nguyên chữ” ở “Nâng cao › Sửa chữ”. Bản Qt, version thử 1.20.0. Trong version 1.21.0-1, mục này vẫn ở “Nâng cao › Sửa chữ” và mang tên “Phím chốt chữ: nhấp Ctrl”."
   />
   <p>
     Phím chốt chữ giữ từ đang gõ, không thêm dấu, tự khôi phục hay bung gõ tắt. Gõ <code>tunx</code>, bấm rồi
@@ -197,6 +198,6 @@ const toc = [
     cũng lấy lại được như vậy.
   </p>
   <p>
-    Máy đã chọn Shift hoặc Alt giữ phím đó khi cập nhật. Ô này ghi “Nhấp Shift để giữ nguyên chữ” hoặc “Nhấp Alt để giữ nguyên chữ”.
+    Máy đã chọn Shift hoặc Alt giữ phím đó khi cập nhật. Ô này ghi “Phím chốt chữ: nhấp Shift” hoặc “Phím chốt chữ: nhấp Alt”.
   </p>
 </Guide>

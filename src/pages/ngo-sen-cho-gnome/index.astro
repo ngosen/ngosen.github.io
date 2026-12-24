@@ -4,7 +4,8 @@ import InlineCode from '../../components/InlineCode.astro';
 import { GNOME_GUIDE, GNOME_PAGES, IBUS_RELEASES, IBUS_REPO } from '../../data/site';
 
 const toc = [
-  { id: 'khac-gi', label: 'Khác gì bản fcitx5' },
+  { id: 'khac-gi', label: 'Tính năng' },
+  { id: 'loi-con-lai', label: 'Lỗi còn gặp' },
   { id: 'cai', label: 'Cài' },
   { id: 'huong-dan', label: 'Hướng dẫn' },
   { id: 'version', label: 'Version mới nhất' },
@@ -14,44 +15,76 @@ const toc = [
 
 <Page
   title="Ngó Sen bản IBus"
-  description="Ngó Sen chạy trên IBus có sẵn của GNOME, tính năng như bản fcitx5; xem cách cài, hướng dẫn dùng, điểm khác bản fcitx5 và version mới nhất."
+  description="Ngó Sen chạy trên IBus có sẵn của GNOME. Xem tính năng, lỗi còn gặp, cách cài và hướng dẫn dùng."
   heading="Ngó Sen bản IBus"
   toc={toc}
   tocPages={GNOME_PAGES}
 >
   <p slot="lede">
-    Bản IBus của Ngó Sen chạy trên IBus có sẵn của GNOME, không cần fcitx5, và dùng được trên Cinnamon, Xfce,
-    KDE Plasma khi dùng IBus. Bản này dùng chung lõi gõ với bản fcitx5 nên tính năng hiện tương đương 1:1;
-    chọn bản nào là tuỳ thích. Tính năng mới đến bản IBus chậm hơn một chút.
+    Ngó Sen bản IBus chạy trên IBus có sẵn của GNOME. Bạn cũng có thể dùng trên Cinnamon, Xfce và KDE Plasma
+    khi chạy IBus. Bản này không cần cài fcitx5.
   </p>
 
-  <h2 id="khac-gi">Khác gì bản fcitx5</h2>
+  <h2 id="khac-gi">Tính năng</h2>
   <p>
-    Như bản fcitx5, bản này mặc định dùng Gõ Sen ở mọi app: chữ hiện thẳng vào ô, không gạch chân. Gặp app gõ
-    sai thì chuyển app đó sang Gạch chân và báo cho Ngó Sen.
+    Mặc định, Ngó Sen dùng “Gõ Sen” ở mọi app để chữ hiện thẳng vào ô. Gặp app gõ sai thì chuyển app đó sang
+    “Gạch chân” và báo lỗi.
   </p>
-  <p>Hai bản cùng có:</p>
   <ul>
     <li>
-      Menu phím <kbd>`</kbd> để chọn Gõ Sen, Gạch chân hay Tắt riêng cho từng app, bật Vim mode, Teencode hay Ký hiệu LaTeX
-      cho app đó; Ngó Sen nhớ lựa chọn.
+      Menu phím <kbd>`</kbd> để chọn “Gõ Sen”, “Gạch chân” hay “Tắt” cho app đang dùng. Menu cũng có thể hiện
+      các mục Teencode, Vim mode và Ký hiệu LaTeX. Xem các lựa chọn đã lưu ở trang “Theo từng app” trong cột trái.
     </li>
     <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd> đổi Anh/Việt cho mọi app cùng lúc, hoặc riêng từng app.</li>
-    <li>Cứu chữ, và Cứu dấu bằng cách click ngay sau một chữ rồi gõ phím dấu, khi đang dùng Gõ Sen.</li>
-    <li>Đoán dấu, Sửa chữ gõ sai, chữ viết tắt khi chat và Gõ ngắn, bật hay tắt trong cửa sổ cài đặt.</li>
-    <li>Chuyển mã chữ TCVN3, VNI đang bôi đen sang Unicode.</li>
-    <li>Gõ tắt, kể cả khi đang gõ tiếng Anh.</li>
-    <li>Sao lưu và khôi phục bằng cùng định dạng JSON.</li>
-    <li>Sửa bảng phím (keymap) và kiểm tra máy ngay trong cửa sổ cài đặt.</li>
-  </ul>
-  <p>Hai điểm nhỏ chỉ bản fcitx5 có:</p>
-  <ul>
-    <li>Cứu dấu trên chữ đang bôi đen ở mọi app; bản IBus làm được việc này trong app X11.</li>
-    <li>Chuyển mã trong LibreOffice.</li>
+    <li>Cứu chữ và Cứu dấu. Với “Gõ Sen”, bạn có thể click ngay sau chữ rồi gõ phím dấu để sửa.</li>
+    <li>
+      “Sửa lỗi hỏi, ngã” bật sẵn. Gõ <code>chổ</code> rồi bấm dấu cách để ra <code>chỗ</code>. Bấm
+      <kbd>Backspace</kbd> ngay sau đó để lấy lại <code>chổ</code>.
+    </li>
+    <li>
+      Ngó Sen giữ nguyên các từ tiếng Anh như <code>is</code>, <code>of</code>, <code>now</code> và tên như
+      <code>Mary</code> giữa câu. Muốn gõ <code>í</code> hoặc <code>nơ</code>, gõ <code>is</code> hoặc
+      <code>now</code>, bấm <kbd>Backspace</kbd> rồi gõ lại phím cuối.
+    </li>
+    <li>
+      Cửa sổ cài đặt có “Đoán dấu”, “Sửa chữ gõ sai”, “Chữ viết tắt khi chat” và “Gõ ngắn”.
+      Trong “Gõ chữ”, click “Chữ đã học” để mở trang xem và quên chữ đã học.
+    </li>
+    <li>Chuyển mã chữ TCVN3, VNI đang bôi đen sang Unicode trong app GTK và Firefox.</li>
+    <li>Gõ tắt, kể cả khi đang gõ tiếng Anh. Xem <a href="/ngo-sen-cho-gnome/huong-dan/go-tat/">khi nào gõ tắt bung</a>.</li>
+    <li>Sao lưu và khôi phục bằng cùng định dạng JSON với bản fcitx5.</li>
+    <li>Trang “Kiểm tra máy” kiểm tra IBus, nguồn nhập và biến môi trường.</li>
   </ul>
   <p>
-    Chọn bản nào là tuỳ thích: bản IBus nếu muốn dùng IBus có sẵn của máy, <a href="/cai-dat/">bản fcitx5</a>
-    nếu muốn có tính năng mới sớm hơn hoặc cần hai điểm trên.
+    Trang “Nâng cao” có ba nhóm mở khi cần là “Sửa chữ”, “Chế độ và menu `” và “Từ điển và sơ đồ phím”.
+    Trong nhóm cuối, click “Sơ đồ phím tuỳ chỉnh” để mở thẻ “Sơ đồ phím” của trang “Từ điển &amp; sơ đồ phím”.
+    Bên dưới là “Khác”, gồm “Bảng mã”, “Hai gạch nối ra gạch dài” và “Ngôn ngữ giao diện”.
+  </p>
+  <p>
+    Cứu dấu trên chữ bôi đen dùng được trong app GTK 4 và Chrome với cả “Gõ Sen” lẫn “Gạch chân”.
+    Trong app X11, dùng “Gõ Sen”. Chuyển mã chữ bôi đen trong LibreOffice cần bản fcitx5.
+  </p>
+
+  <h2 id="loi-con-lai">Lỗi còn gặp</h2>
+  <ul>
+    <li>
+      IBus 1.5.32 đến 1.5.34 có thể làm mất chữ như <code>ư</code> và <code>ơ</code> trong app dùng XIM,
+      kể cả LibreOffice chạy giao diện X11, ở cả hai chế độ gõ. IBus 1.5.35 đã sửa.
+    </li>
+    <li>
+      <kbd>Backspace</kbd> không lấy lại chữ đã gõ sau khi “Đoán dấu” hoặc “Sửa chữ gõ sai” đổi chữ.
+    </li>
+    <li>
+      Bản IBus bỏ qua bước sửa dấu cách bấm sớm hoặc trễ một phím.
+    </li>
+  </ul>
+  <p>
+    Xem thêm lỗi trong Firefox, khi bấm <kbd>Enter</kbd> và khi tắt tiện ích GNOME ở
+    <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.12.0-1`}>ghi chú release 1.12.0-1</a>.
+  </p>
+  <p>
+    Gõ <code>this</code> ở đầu dòng vẫn ra <code>thí</code>. Sau một từ tiếng Anh, <code>this</code> giữ nguyên,
+    như trong <code>I think this</code>.
   </p>
 
   <h2 id="cai">Cài</h2>
@@ -63,7 +96,7 @@ const toc = [
   </p>
 
   <h2 id="huong-dan">Hướng dẫn</h2>
-  <p>Các bước đã được test trên Ubuntu 26.04 GNOME với version 1.11.0-1.</p>
+  <p>Các bước của hướng dẫn gốc được test trên Ubuntu 26.04 GNOME với version 1.11.0-1. Chú thích ảnh ghi version đã dùng.</p>
   <ul>
     {GNOME_GUIDE.map((page) => (
       <li><a href={page.href}>{page.label}</a> <span>{page.summary}</span></li>

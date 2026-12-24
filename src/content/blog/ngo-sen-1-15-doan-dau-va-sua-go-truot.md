@@ -2,8 +2,16 @@
 title: "Ngó Sen 1.15.0-1 bật sẵn Đoán dấu và tự sửa chữ gõ trượt phím"
 description: "Version 1.15.0-1 bật sẵn Đoán dấu, tự sửa chữ gõ trượt phím, thêm Cứu dấu cả câu và Gợi ý chữ. Gói fcitx5-ngosen và ibus-ngosen đã vào Debian."
 pubDate: 2026-12-08
-updatedDate: 2026-12-21
-outdated: "Từ version 1.15.3-1, Đoán dấu tắt sẵn; bật lại ở trang “Đoán chữ”. Phần sửa chữ gõ trượt phím nay là công tắc riêng “Sửa chữ gõ sai”: bật sẵn khi cài mới, còn khi cập nhật thì bật nếu trước đó bạn để Đoán dấu bật. Khi bật Đoán dấu, ở đa số app chữ không dấu chỉ được thêm dấu lúc bấm Space hoặc phím ngay sau đó. Từ version 1.17.1-1, Sửa chữ gõ sai chỉ còn một công tắc, bật thì dùng mức mạnh nhất. Gợi ý chữ chạy khi bật Đoán dấu, “Sửa chữ gõ sai” hoặc “Học từ chữ bạn gõ”. Từ version 1.18.0-1, “Theo từng app” là tab thứ hai của trang “Chế độ”. Từ version 1.19.0-1, Sửa chữ gõ sai xét cả chữ vừa gõ trước khi cắt phần cuối và xét sửa cả chữ trượt phím đầu. Dấu cách chỉ tách những chữ hay đi cùng nhau. Đoán dấu cũng xét cách giữ nguyên chữ không dấu, như “hear it” giữ nguyên. Từ version 1.20.0-1, Ngó Sen bỏ Gợi ý chữ và Cứu dấu cả câu, còn Sửa chữ gõ sai tắt sẵn khi cài mới. Đoán dấu nằm trong “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”, còn trang “Theo từng app” mở bằng nút “Mở danh sách app…” ở “Cài đặt Ngó Sen › Nâng cao › App chọn riêng”."
+updatedDate: 2026-12-24
+outdated: >-
+  Bài và video ghi lại version 1.15.0-1. “Đoán dấu” tắt sẵn từ version 1.15.3-1 và có thể bật ở
+  “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”. Khi bật, ở đa số app, chữ không dấu chỉ được thêm dấu khi bấm Space
+  hoặc phím ngay sau đó. Từ version 1.17.1-1, “Sửa chữ gõ sai” dùng mức mạnh nhất khi bật. Từ version 1.19.0-1,
+  mục này xét cả chữ vừa gõ trước khi cắt phần cuối và xét cả chữ trượt phím đầu. Dấu cách chỉ tách những chữ
+  hay đi cùng nhau. Đoán dấu cũng xét cách giữ nguyên chữ không dấu, như “hear it”. Từ version 1.20.0-1,
+  Ngó Sen bỏ “Gợi ý chữ”, mục ca dao, tục ngữ và thơ xưa, cùng Cứu dấu cả câu. Khi cài mới, “Sửa chữ gõ sai”
+  và “Bung chữ viết tắt khi chat” tắt sẵn. Bật “Sửa chữ gõ sai” ở “Cài đặt Ngó Sen › Gõ chữ › Sửa lỗi gõ”.
+  Từ version 1.21.0-1, “Theo từng app” nằm ở cột trái. Mở “Chữ đã học” từ nhóm “Học” trên trang “Gõ chữ”.
 ---
 
 Với mình, version 1.15 là một cột mốc. Trong những việc gõ hằng ngày, Ngó Sen nay hầu như đã gõ tốt trên Linux,
@@ -98,8 +106,7 @@ Tới ngày 08/12/2026:
 - [ibus-ngosen](https://packages.debian.org/sid/ibus-ngosen), bản IBus, vào Debian unstable ngày 06/12/2026 và
   đang chờ sang testing.
 
-Ubuntu lấy gói từ Debian, nên mình mong Ngó Sen sẽ có trong Ubuntu 27.04, nhưng chưa chắc. Bản trong kho Debian cũ
-hơn bản mới nhất, nên cách cài mình khuyên vẫn là lệnh trên [trang Cài đặt](/cai-dat/).
+Lúc đó, version trong kho Debian cũ hơn version mới nhất của Ngó Sen. Xem cách cài ở [trang Cài đặt](/cai-dat/).
 
 Mong các bạn tiếp tục [báo lỗi và góp ý](https://github.com/ngosen/ngosen/issues) để bộ gõ hoàn thiện hơn. Mã nguồn
 Ngó Sen ở [github.com/ngosen/ngosen](https://github.com/ngosen/ngosen).

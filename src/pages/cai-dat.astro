@@ -11,7 +11,7 @@ const toc = [
   { id: 'loi-ghep-dau', label: 'Lõi ghép dấu', level: 3 as const },
   { id: 'sau-khi-cai', label: 'Cài xong' },
   { id: 'ubuntu-26-04', label: 'Extension sửa lỗi gõ trên GNOME', level: 3 as const },
-  { id: 'gnome-wayland-click', label: 'Preedit: click chuột mất chữ đang gõ', level: 3 as const },
+  { id: 'gnome-wayland-click', label: 'Mất chữ đang gõ khi click chuột ở chế độ Gạch chân', level: 3 as const },
   { id: 'libreoffice-kde', label: 'KDE Wayland: LibreOffice lặp chữ khi click', level: 3 as const },
   { id: 'vs-code', label: 'Ubuntu: VS Code', level: 3 as const },
   { id: 'cap-nhat', label: 'Cập nhật' },
@@ -55,7 +55,7 @@ const toc = [
       <code>XMODIFIERS</code> để app X11 qua Xwayland, như Minecraft version cũ, gõ được tiếng Việt.
       Ngó Sen có phím riêng chuyển Anh/Việt. Cài mới bật sẵn tiếng Việt, dùng Ctrl+Shift như UniKey,
       danh sách bộ gõ chỉ có Ngó Sen. Máy đã cài Ngó Sen giữ phím cũ, thường là Ctrl+Space, và trạng thái
-      đang dùng. Mặc định, phím chuyển đổi mọi app cùng lúc.
+      đang dùng. Mặc định, phím chuyển Anh/Việt áp dụng cho mọi app cùng lúc.
       Muốn đổi phím, vào “Cài đặt Ngó Sen › Gõ chữ”, tìm ô “Phím chuyển Anh/Việt”.
     </li>
   </ol>
@@ -88,8 +88,7 @@ const toc = [
   <p>
     Cài lần đầu trên GNOME, hoặc Xfce, Cinnamon, MATE dùng X11 ở Debian, Ubuntu, Linux Mint, lệnh hỏi
     chọn bản nếu distro có gói IBus. Bấm Enter chọn fcitx5; dùng <code>--yes</code> thì không hỏi và cài
-    fcitx5. Hai bản dùng chung lõi gõ nên gần như mọi tính năng có ở cả hai. Chỉ bản fcitx5 có Cứu dấu trên chữ
-    bôi đen ngoài app X11 và Chuyển mã trong LibreOffice. Tính năng mới đến bản IBus chậm hơn một chút.
+    fcitx5. Hai bản dùng chung lõi gõ nên gần như mọi tính năng có ở cả hai. Tính năng mới đến bản IBus chậm hơn một chút.
     Xem chi tiết ở trang <a href="/ngo-sen-cho-gnome/">bản IBus</a>.
   </p>
   <p>Chọn thẳng bản IBus:</p>
@@ -103,7 +102,7 @@ const toc = [
     Arch in lệnh gỡ rồi dừng; gỡ xong chạy lại lệnh cài.
   </p>
   <p>
-    Khi chuyển từ bản fcitx5 sang bản IBus, bản IBus chép kiểu gõ, gõ tắt, bảng phím và từ điển tuỳ chỉnh
+    Khi chuyển từ bản fcitx5 sang bản IBus, bản IBus chép kiểu gõ, gõ tắt, sơ đồ phím và từ điển tuỳ chỉnh
     ở lần chạy đầu. Script bỏ thiết lập fcitx5 mà nó đã tạo cho tài khoản này, thêm “Tiếng Việt (Ngó Sen)” vào nguồn
     nhập GNOME; trên Xfce, Cinnamon, MATE thì dùng im-config đặt IBus và thêm Ngó Sen vào IBus.
     Sau đó đăng xuất rồi đăng nhập lại.
@@ -218,12 +217,15 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     Máy đã dùng lệnh cài một dòng và chỉ thêm repo để cập nhật thì không cần làm thêm.
   </p>
   <p>
-    Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và menu `”, chọn <strong>Gõ Sen</strong> ở hàng “Chế độ gõ”. Chế độ
+    Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và bảng mã”, chọn “Gõ Sen” ở hàng “Chế độ gõ”. Chế độ
     này đưa chữ thẳng vào app, không gạch chân; trình duyệt, terminal, Zalo và LibreOffice đều dùng Gõ Sen.
-    Ngó Sen tự nhận ra cách app nhận chữ, không cần đổi chế độ. Chế độ “Gạch chân” (Preedit) giữ chữ đang gõ tạm trong ô tới khi
+    Ngó Sen tự nhận ra cách app nhận chữ, không cần đổi chế độ. Chế độ “Gạch chân” (preedit) giữ chữ đang gõ tạm trong ô tới khi
     xong từ, dành cho app không hợp với Gõ Sen.
   </p>
-  <p>Kiểu gõ được dùng và test hằng ngày là Telex. VNI và các kiểu khác dùng được nhưng chưa test kỹ.</p>
+  <p>
+    Mục “Kiểu gõ” ở trang “Gõ chữ” có Telex, VNI, Telex + VNI và Custom. Ai đã chọn một kiểu gõ khác vẫn dùng tiếp được.
+    Telex là kiểu gõ được dùng và test hằng ngày. VNI và các kiểu khác chưa được test kỹ.
+  </p>
   <p>
     <a href={`${REPO}/discussions/categories/h%E1%BB%8Fi-%C4%91%C3%A1p`}>“Hỏi đáp”</a> trên GitHub Discussions
     dành cho câu hỏi về cách cài và cách dùng Ngó Sen.
@@ -254,9 +256,9 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
   </p>
   <pre tabindex="0"><code>gnome-extensions enable forward-keys@ngosen.github.io</code></pre>
 
-  <h3 id="gnome-wayland-click">Preedit: click chuột mất chữ đang gõ</h3>
+  <h3 id="gnome-wayland-click">Mất chữ đang gõ khi click chuột ở chế độ Gạch chân</h3>
   <p>
-    Ở chế độ Preedit, chữ đang gõ dở (còn gạch chân) mất khi click chuột, ở những app nối với fcitx5 qua IBus:
+    Ở chế độ “Gạch chân”, chữ đang gõ dở mất khi click chuột trong những app nối với fcitx5 qua IBus:
     Chrome, Chromium và app dựa trên Chromium (Edge, Brave, app Electron) trên GNOME Wayland, và app GTK dùng
     module ibus trên X11, ví dụ xed và GNOME Text Editor trên Linux Mint 22.
   </p>
@@ -269,7 +271,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
 
   <h3 id="libreoffice-kde">KDE Wayland: LibreOffice lặp chữ khi click chuột</h3>
   <p>
-    Ở chế độ Preedit trên KDE Plasma Wayland, đang có chữ gạch chân mà click chuột trong LibreOffice Writer hay
+    Ở chế độ “Gạch chân” trên KDE Plasma Wayland, đang có chữ gạch chân mà click chuột trong LibreOffice Writer hay
     Calc thì chữ đó hiện hai lần: gõ <code>tiếng</code>, click chuột, gõ <code>a</code> ra
     <code>tiếngtiếnga</code>. LibreOffice tự đưa chữ gạch chân vào văn bản mà không báo cho bộ gõ; bộ gõ tiếng
     Trung cũng bị.
@@ -304,7 +306,8 @@ done</code></pre>
   <h2 id="cap-nhat">Cập nhật</h2>
   <p>
     Chạy lại đúng lệnh cài: fcitx5 tự nạp version mới, gõ được ngay mà không cần đăng xuất.
-    Riêng KDE Wayland thì đăng xuất rồi đăng nhập lại. Version thử và cách cập nhật từ version
+    Trên KDE Wayland, hoặc khi dùng kitty trên X11 và cập nhật lên 1.21.0-1, hãy đăng xuất rồi đăng nhập lại.
+    Version thử và cách cập nhật từ version
     trước 0.5.0 nằm ở trang <a href="/cai-dat/nang-cao/">Cài nâng cao</a>.
   </p>
 

@@ -12,3 +12,13 @@ reopen-word	duyeet <<<<<yeejt
 backspace-raw	thuwcx<j 
 slash	/cost cd /usr/share 
 retone-click	nhanh|s
+hoi-nga	choor cuxa 
+english-common	is now of 
+english-after	I think this 
+english-names	Russia Larry Mississippi 
+english-more	honor virus visa tips reset 
+name-in-sentence	tooi gawpj Mary Luis 
+retype-last	is<s 
+retype-now	now<w 
+this-first	this 
+hoi-nga-undo	choor <

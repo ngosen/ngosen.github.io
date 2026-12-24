@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { ARM_TESTER, DISTRIBUTIONS, INSTALL_COMMAND, RELEASE, REPO, WIN_REPO, type Level } from '../data/site';
+import { ARM_TESTER, DISTRIBUTIONS, IBUS_REPO, INSTALL_COMMAND, RELEASE, REPO, WIN_REPO, type Level } from '../data/site';
 
 const reloadConfig =
   'dbus-send --session --type=method_call --dest=org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1.ReloadAddonConfig string:ngosen';
@@ -56,8 +56,9 @@ const levels: Record<Level, string> = {
   </p>
   <p><a href="/en/typing-without-preedit/">How Vietnamese people type, and how to help.</a></p>
   <p>
-    To use Gõ Sen as the main typing mode, open the Ngó Sen settings window, go to “Advanced › Modes and the ` menu”
-    and select “Sen” in the “Mode” row. Ngó Sen adapts how it sends text to browsers, terminals, Zalo
+    To use Gõ Sen as the main typing mode in the fcitx5 edition, go to “Cài đặt Ngó Sen › Nâng cao › Chế độ và bảng mã”
+    (Settings › Advanced › Mode and charset) and select “Gõ Sen” in the “Chế độ gõ” (Mode) row.
+    Ngó Sen adapts how it sends text to browsers, terminals, Zalo
     and LibreOffice. All packages,
     including Debian 12, use the Rust composition core; the Go core was dropped in 1.6.0.
     The core is the Rust <a href="https://github.com/bamboo-vi/bamboo-core">bamboo-core</a> by
@@ -67,13 +68,16 @@ const levels: Record<Level, string> = {
   </p>
   <p>
     Ngó Sen includes Cứu chữ to retype what was typed before switching to Vietnamese. Cứu dấu can
-    change the tone mark of a selected word.
+    change the tone mark of a selected word when the output encoding is Unicode. With “Unicode tổ hợp”
+    in a terminal, Gõ Sen displays precomposed letters while you type and switches to combining marks
+    when you finish the word.
     Sửa chữ gõ sai (fixing typing slips) and chat abbreviation expansion are off for new installs. Đoán dấu
-    (diacritic guessing) is off by default. A convert hotkey can be set to turn
-    selected TCVN3 or VNI text into Unicode (the default target encoding). Teencode (<code>t</code>), Vim mode
-    (<code>v</code>) and LaTeX symbols (<code>l</code>) are hidden in the <code>`</code> menu for new installs.
-    Show them under “Advanced › Modes and the ` menu”. New installs use
-    Ctrl+Shift to switch between English and Vietnamese across apps, like UniKey.
+    (diacritic guessing) is off by default. With Telex, Sửa chữ gõ sai also checks two or three slips to nearby
+    keys, such as <code>rhyws</code> for <code>thứ</code>. Technical words such as <code>docx</code>,
+    <code>const</code> and <code>passwd</code> stay as typed. A convert hotkey can be set to turn
+    selected TCVN3 or VNI text into Unicode (the default target encoding). The “Kiểu gõ” (Input Method) list on
+    “Gõ chữ” (Typing) offers Telex, VNI, Telex + VNI and Custom. If you already use a different method,
+    it stays available to you. New installs use Ctrl+Shift to switch between English and Vietnamese across apps, like UniKey.
   </p>
   <p>
     To ask an AI assistant how to use Ngó Sen, such as the <code>`</code> menu, give it this link:
@@ -81,6 +85,74 @@ const levels: Record<Level, string> = {
   </p>
 
   <h2 id="release">Version {RELEASE.version}</h2>
+  <p>
+    Version 1.21.0-1 fixes some hỏi and ngã misspellings when you press Space. For example, <code>chổ</code>
+    becomes <code>chỗ</code>. Backspace immediately after Space normally brings back what you typed.
+    “Sửa lỗi hỏi, ngã” (Fix mixed-up hỏi and ngã) is on by default after installing or updating. It is under
+    “Gõ chữ › Sửa lỗi gõ” (Typing › Fixing typos). See <a href={`${REPO}/pull/1602`}>#1602</a>.
+    Words that can be correct in some contexts, such as <code>dể</code>, <code>củng</code> and <code>vẩn</code>, stay as typed.
+    So do recognized English words, words you added to the dictionary and words capitalized mid-sentence.
+    The setting applies while typing Vietnamese and skips password fields.
+  </p>
+  <p>
+    Common English words such as <code>is</code>, <code>now</code> and <code>virus</code> stay as typed.
+    Ngó Sen keeps double letters in names such as <code>Russia</code> and keeps capitalized names such as
+    <code>Mary</code> in the middle of a sentence. To type <code>í</code> from <code>is</code> or <code>nơ</code>
+    from <code>now</code>, press Backspace to remove the last letter and type it again. Retyping the <code>y</code> in
+    <code>Mary</code> still gives <code>Mary</code>. On the README’s list of 9,884 common English words,
+    94.3% come out as typed before Space and 97.5% after Space. See <a href={`${REPO}/pull/1573`}>#1573</a>
+    and <a href={`${REPO}/pull/1622`}>#1622</a>.
+  </p>
+  <p>
+    With Teencode on, words like <code>was</code> and unaccented words you added to the custom dictionary
+    stay as typed. If Ctrl is your lock-word key, type <code>was</code>, tap Ctrl and press Space to get <code>wá</code>.
+  </p>
+  <p>
+    “Theo từng app” (Per app) is now in the sidebar. Use “Thêm app…” (Add app…) to pick an app that is open
+    or that you have used since fcitx5 started, then set its mode, input method, charset, Teencode, Vim mode
+    or LaTeX symbols. “Phím tắt menu chế độ gõ”
+    (Mode Menu Hotkey) and “Phím chuyển áp dụng cho” (Switch Applies To) are in “Phím” (Keys) at the bottom
+    of the page. The three switches that showed Teencode, Vim mode and LaTeX symbols in the mode menu
+    have been removed from fcitx5 Settings. The menu shows entries active for the app or shown in your previous
+    version. Teencode appears only when “Tự khôi phục từ gõ sai” (Auto Restore) is on. IBus keeps all three
+    display switches under “Nâng cao › Chế độ và menu `” (Advanced › Modes and the ` menu).
+    See <a href={`${REPO}/pull/1589`}>#1589</a>,
+    <a href={`${REPO}/pull/1597`}>#1597</a> and <a href={`${REPO}/pull/1606`}>#1606</a>.
+  </p>
+  <p>
+    “Nâng cao” (Advanced) has four collapsible groups and “Khác” (Other), where the double-hyphen setting
+    now lives. The default mode and charset share “Chế độ và bảng mã” (Mode and charset).
+    “Từ điển và sơ đồ phím” (Dictionary and keymap) contains links to the custom dictionary and keymap.
+    Open “Chữ đã học” (Learned words) from “Gõ chữ › Học” (Typing › Learning). Use “Quên” (Forget) to let Ngó Sen
+    consider fixing a learned word again. Words you add to “Chữ của tôi” (My words) stay until you remove them.
+    Learning can stay on while “Đoán dấu” and “Sửa chữ gõ sai” are off, and hỏi/ngã correction has its own switch.
+    Settings have shorter hints and examples on separate lines. “Tìm hiểu thêm” (Learn more) opens the longer hints.
+    See <a href={`${REPO}/pull/1590`}>#1590</a>, <a href={`${REPO}/pull/1599`}>#1599</a> and
+    <a href={`${REPO}/pull/1610`}>#1610</a>.
+  </p>
+  <p>
+    Gõ Sen fixes repeated letters in games running through Wine or Proton, such as typing <code>đồng</code>
+    in Play Together. kitty can type Vietnamese on X11 after you log out and back in.
+    Gõ Sen stays active in editors like the one on voz.vn, where Chrome on GNOME loses word endings less often.
+    See <a href={`${REPO}/pull/1584`}>#1584</a>, <a href={`${REPO}/pull/1608`}>#1608</a>
+    and <a href={`${REPO}/pull/1585`}>#1585</a>.
+  </p>
+  <p>
+    Version 1.20.2-1 fixes a Teencode bug where pressing Space after changing a tone restored the raw keys.
+    For example, <code>gofr</code> now gives <code>gỏ</code>. Shortcuts containing symbols such as
+    <code>g.h</code> or <code>&gt;=</code> expand after Space in Sublime Text and after another expansion in
+    Excel Online on Chrome. Typing with Gõ Sen in Windows apps through Wine or Proton on Wayland produces
+    fewer stray marks. Packages include the licenses and sources of the Vietnamese and English word lists.
+    See <a href={`${REPO}/pull/1568`}>#1568</a>, <a href={`${REPO}/pull/1397`}>#1397</a>,
+    <a href={`${IBUS_REPO}/pull/276`}>ibus-ngosen#276</a> and <a href={`${REPO}/pull/1571`}>#1571</a>.
+  </p>
+  <p>
+    The IBus edition’s <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.12.0-1`}>version 1.12.0-1</a>
+    includes the hỏi/ngã correction, keeps common English words and names as typed, and adds shorter hints and a
+    separate “Chữ đã học” page. “Theo từng app” is in the sidebar and “Kiểm tra máy” is the new name for the machine
+    check page. <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.11.1-1`}>Version 1.11.1-1</a>
+    includes the Teencode and symbol shortcut fixes.
+  </p>
   <p>
     Version 1.20.1-1 fixes garbled text when typing fast with Gõ Sen in WordCraft on Wayland, with or without the
     GNOME extension (<a href={`${REPO}/pull/1565`}>#1565</a>). The learned-words page also lists rare words the
@@ -111,8 +183,7 @@ const levels: Record<Level, string> = {
     On new installs, “Sửa chữ gõ sai” (mistyped-word correction), “Tự viết hoa đầu câu và đầu dòng” (automatic capitalization)
     and “Bung chữ viết tắt khi chat” (chat abbreviation expansion) are off by default
     (<a href={`${REPO}/pull/1556`}>#1556</a>, <a href={`${REPO}/pull/1523`}>#1523</a>, <a href={`${REPO}/pull/1528`}>#1528</a>).
-    Teencode, Vim mode and LaTeX symbols are hidden from the mode menu on new installs. You can show them from
-    “Nâng cao” (<a href={`${REPO}/pull/1535`}>#1535</a>). Macros now expand by default when typing English too,
+    Macros have expanded by default when typing English since 1.20.0-1,
     except in terminals, code editors and apps set to “Tắt” in the <code>`</code> menu. Existing users keep their choices
     (<a href={`${REPO}/pull/1546`}>#1546</a>).
   </p>
@@ -184,9 +255,12 @@ const levels: Record<Level, string> = {
     Sen to the input method list. New installs start with Vietnamese on and only Ngó Sen in the list.
     Log out and back in, then press and release Ctrl+Shift, like UniKey, to switch between English
     and Vietnamese; the tray icon shows V while typing Vietnamese. Since 1.13.0 the key switches every
-    app at once; pick “Each app” under “Switch Applies To” in “Advanced › Modes and the ` menu” to have each app remember its own
-    choice. An existing install keeps its key and language setting. To change the key, open “Typing”
-    and find “Switch Between English and Vietnamese”. On GNOME, the script adds the Input
+    app at once. Under “Mọi app” (All apps), an app set to “Tắt” stays in English, and the switch opens the mode menu
+    in a text field where the panel can show it. Under “Từng app” (Each app), the switch can turn Vietnamese back on
+    for that app and remember the choice. Find “Phím chuyển áp dụng cho” (Switch Applies To) under
+    “Theo từng app › Phím” (Per app › Keys). An existing install keeps its key and
+    language setting. To change the key, open “Gõ chữ” (Typing) and find “Phím chuyển Anh/Việt” (Switch Between
+    English and Vietnamese). On GNOME, the script adds the Input
     Method Panel extension so the <code>`</code> mode menu and the Cứu chữ prompt appear in the right place,
     and the input method icon and menu show in the top bar. On KDE Plasma it selects fcitx5 as KDE's virtual keyboard (System
     Settings, Virtual Keyboard), so Qt apps such as Kate and Dolphin can type too. These steps
@@ -276,14 +350,16 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
   </p>
   <p>
     After updating through a package manager, restart fcitx5 with <code>fcitx5 -rd</code>;
-    on KDE Wayland, log out and back in. Package-manager updates do not run install.sh.
+    log out and back in on KDE Wayland or if you use kitty on X11 and are upgrading to 1.21.0-1.
+    Package-manager updates do not run install.sh.
   </p>
   <p>
     The settings window opens in GTK on GNOME, Linux Mint Cinnamon and Xfce, and in Qt on KDE Plasma
-    and other desktops. A button in “Advanced › Appearance” switches the toolkit. The window
+    and other desktops. A button in “Nâng cao › Giao diện” (Advanced › Appearance) switches the toolkit. The window
     follows the system’s light or dark setting and saves changes immediately, with a “Hoàn tác”
-    (Undo) button. Its seven sidebar pages are “Typing”, “Quick typing”, “Advanced”, “Convert”, “What's new &amp; tips”,
-    “Check my machine” and “About”.
+    (Undo) button. Its eight sidebar pages are “Gõ chữ” (Typing), “Gõ nhanh” (Quick typing),
+    “Nâng cao” (Advanced), “Theo từng app” (Per app), “Chuyển mã” (Convert), “Có gì mới &amp; mẹo” (What's new &amp; tips),
+    “Kiểm tra máy” (Check my machine) and “Giới thiệu” (About).
   </p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="/screenshots/settings-dark.png" />
@@ -292,7 +368,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
       width="750"
       height="548"
       loading="lazy"
-      alt="The Qt settings window of Ngó Sen 1.20.0-1 with the Breeze style, Gõ chữ page, with the input method, the English/Vietnamese switch key and the test box."
+      alt="The Qt settings window from the Ngó Sen 1.20.0 preview, showing the input method, the English/Vietnamese switch key and the test box on the Gõ chữ page."
     />
   </picture>
   <p>
@@ -306,7 +382,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     installer leaves it off except on GNOME 50.0 to 50.3.
   </p>
   <p>
-    On GNOME Wayland with the extension off, Firefox and browsers based on it default to Preedit
+    On GNOME Wayland with the extension off, Firefox and browsers based on it default to “Gạch chân” (Preedit)
     because Firefox reports clicks too late. You can select Gõ Sen in the mode menu and Ngó Sen
     remembers that choice for Firefox (<a href={`${REPO}/pull/1178`}>#1178</a>).
   </p>
@@ -888,6 +964,40 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     browsers, office apps and <code>install.sh</code>.
   </p>
   <p>
+    Version 1.20.2-1 was tested on 23 December 2026 with CI packages from commit <code>cf379a69</code> of
+    release PR #1576. The test used Gõ Sen and Telex, with real key presses about 0.1 seconds apart.
+    On Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, <code>resolute</code> deb, Ngó Sen extension off),
+    Notepad in Proton 11.0-3 and Notepad in Wine 12.0-rc2 each got 10 of 10 lines right, and
+    GNOME Text Editor got 6 of 6. With Teencode on in GNOME Text Editor, <code>gofr gofs vowers cerfs</code>
+    gave <code>gỏ gó vowers cerfs</code>. On CachyOS (KDE Plasma, fcitx5 5.1.23, Arch package), KWrite got
+    6 of 6 lines on Wayland and 6 of 6 on X11 with <code>QT_IM_MODULE=fcitx</code>. Updating from 1.20.1-1
+    on Ubuntu and from 1.20.0-1 on CachyOS kept the existing settings. The symbol shortcut fix, games
+    through Proton, Wine on KDE, the IBus edition, VNI, browsers, office apps and <code>install.sh</code>
+    were outside this package test.
+  </p>
+  <p>
+    Version 1.21.0-1 was tested on 24 December 2026 with CI packages from commit <code>b370345d</code> of
+    release PR #1625. Each run used Gõ Sen and Telex with real key presses 70 ms apart. The 14 lines included
+    words with several marks, mixed-up hỏi and ngã, English words and names, and typing after Backspace.
+    On Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, <code>resolute</code> deb), the test covered
+    GNOME Text Editor, Firefox, LibreOffice Writer and Ptyxis. On CachyOS (KDE Plasma, fcitx5 5.1.23,
+    Arch package), it covered KWrite, Firefox, kitty and Konsole on Wayland, and KWrite, Firefox and kitty on X11.
+    kitty on X11 typed Vietnamese after logging back in. None of the tested apps dropped or garbled text.
+    The limits on hỏi/ngã correction are listed below. Updating from 1.20.2-1 kept settings, macros and
+    per-app rules on both machines. This test did not cover games through Wine or Proton, voz.vn, Helium,
+    Naver Whale, Yandex Browser, VNI, the IBus edition or <code>install.sh</code>.
+  </p>
+  <p>
+    Testing for version 1.12.0-1 of the IBus edition used a CI package on an Ubuntu 26.04 virtual machine with GNOME 50 Wayland,
+    IBus 1.5.34 and settings carried over from version 1.7. With Gõ Sen and the GNOME extension on, the
+    typing and Backspace test passed 21 of 21 runs in each of Firefox, the Firefox address bar, Chrome,
+    Froala on Chrome, GNOME Text Editor, LibreOffice Writer, Ptyxis and Konsole. In GNOME Text Editor,
+    24 of 28 lines with mixed-up hỏi/ngã marks, English words and names came out as expected. The other four
+    runs were <code>sẳn</code> just before Enter and <code>this</code> at the start of a line, each typed twice.
+    Existing settings still in use were kept and “Sửa lỗi hỏi, ngã” was enabled after the update.
+    See the <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.12.0-1`}>IBus release notes</a>.
+  </p>
+  <p>
     NixOS uses the repository's flake instead of the one-line installer; the snippet is in the
     <a href={`${REPO}#nixos`}>README</a>. CI builds it, runs the tests and loads the addon into fcitx5 on Xvfb.
   </p>
@@ -896,21 +1006,37 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
   <p>
     Not fixed: SDL games not running on X11 ignore forwarded keys and get text without tone marks, and the
     snap build of VS Code types raw Telex; the workaround routes it through XIM, where about one sentence
-    in ten gets a wrong tone mark. In Preedit mode, apps that reach fcitx5 through IBus lose the word
-    being typed on a mouse click until the distribution ships fcitx5 5.1.20: Chrome and Chromium-based
-    apps on GNOME Wayland, and GTK apps using the ibus module on X11, such as xed on Linux Mint 22. On KDE
+    in ten gets a wrong tone mark. In “Gạch chân” (Preedit) mode, apps that reach fcitx5 through IBus can lose the word
+    being typed on a mouse click with fcitx5 5.1.19 or earlier. This affects Chrome, Chromium and Electron apps
+    on GNOME Wayland and GTK apps using the ibus module on X11, such as xed. fcitx5 5.1.20 fixed it. On KDE
     Plasma Wayland, LibreOffice shows the underlined word twice after a click in Preedit mode; Sen mode
     avoids it. Telex is the method used and tested daily; VNI and the other methods
     work but have not been tested closely.
   </p>
   <p>
+    In the fcitx5 1.21.0-1 test, most apps left the hỏi or ngã mark unchanged immediately before Enter.
+    In Firefox on KDE Wayland, Backspace failed to restore the original word in 6 of 18 runs with
+    <code>ddi choor</code>, Space and Backspace. One correction of <code>Chổ</code> was missed.
+    In either edition, <code>this</code> at the start of a line still gives <code>thí</code>, which is a Vietnamese word. It stays
+    <code>this</code> right after an English word, as in <code>I think this</code>.
+  </p>
+  <p>
+    In the IBus edition, Backspace right after Space can undo a hỏi/ngã correction. It cannot undo
+    a change made by “Đoán dấu” or “Sửa chữ gõ sai”. IBus also skips correction of a Space typed one key
+    early or late. IBus 1.5.32 through 1.5.34 can drop Vietnamese letters in XIM apps such as LibreOffice
+    with its X11 interface, in either mode. IBus 1.5.35 fixed that.
+    With the GNOME extension off, backing into the previous word and adding a tone can give you
+    <code>toans</code> in place of <code>toán</code>. See the
+    <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.12.0-1`}>IBus 1.12.0-1 release notes</a> for the Firefox findings.
+  </p>
+  <p>
     On Linux, Ngó Sen has two editions. The fcitx5 edition runs on GNOME, KDE Plasma, Xfce, Sway, Hyprland
     and niri, and is light on RAM. The <a href="https://github.com/ngosen/ibus-ngosen">IBus edition</a>
-    runs on GNOME’s built-in IBus, and on Cinnamon, Xfce and KDE Plasma set up with IBus. They share
-    a typing core and almost all features. Two differences concern Cứu dấu and Chuyển mã. Cứu dấu
-    on selected text works across apps in the fcitx5 edition and is limited to X11 apps in the IBus
-    edition. Chuyển mã in LibreOffice is available only in the fcitx5 edition. New features reach
-    IBus a little later. Pick whichever edition you prefer. Source, releases and the changelog are
+    runs on GNOME’s built-in IBus, and on Cinnamon, Xfce and KDE Plasma set up with IBus. It does not need fcitx5.
+    The two editions share a typing core and almost all features. In the IBus edition, Cứu dấu works on selected
+    words in GTK 4 apps and Chrome in both modes, and in X11 apps in “Gõ Sen”. Converting selected text in
+    LibreOffice requires the fcitx5 edition. New features reach IBus a little later. Pick whichever edition
+    you prefer. Source, releases and the changelog are
     at <a href={REPO}>github.com/ngosen/ngosen</a>.
   </p>
 </Page>
