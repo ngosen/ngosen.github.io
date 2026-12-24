@@ -4199,6 +4199,12 @@ export const WIN_PAGES = [
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.6.0',
+    date: '23/12/2026',
+    summary:
+      'Trang “Theo từng app” cho chọn kiểu gõ, bảng mã hoặc tắt tiếng Việt riêng cho từng app. Trang “Gõ chữ” cho chọn “Ctrl+Shift”, “Alt+Shift” hoặc “Chỉ Win+Space”. Cài mới giữ phím của Windows, cập nhật từ 1.5.0 giữ Ctrl+Shift nếu đang dùng. Khi đổi Anh/Việt, một ô nhỏ hiện ở góc màn hình trong hai giây. Gõ tắt nhận chữ tắt có số như `h2o`, kể cả khi nhập hoặc khôi phục từ file. Sửa lỗi gạch chân trong thanh địa chỉ Chrome ẩn danh và Edge InPrivate trên Windows 10 và lỗi chữ thừa khi bung gõ tắt trong VS Code. Git Bash và PuTTY nhận chữ ngay trong cửa sổ. Trong AutoCAD 2027 trên Windows 11, các lệnh như `AR` và `OS` giữ nguyên khi bật tiếng Việt.',
+  },
+  {
     version: '1.5.0',
     date: '22/12/2026',
     summary:
