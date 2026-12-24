@@ -1,4 +1,5 @@
-# id<TAB>keys. "<" is BackSpace, "|" a mouse click right after the word. Output: src/data/feature-steps.json
+# id<TAB>keys. "<" is BackSpace, "|" a mouse click right after the word. Keys may start with "@plain "
+# (Telex composing only) or "@typos " (with “Sửa chữ gõ sai” on); see show-steps.cpp. Output: src/data/feature-steps.json
 forgot-hat	tienf Nguyenx ruouj 
 english-kept	huees thiss tesst 
 extra-key	dduowjcd 
@@ -22,3 +23,27 @@ retype-last	is<s
 retype-now	now<w 
 this-first	this 
 hoi-nga-undo	choor <
+mix-order	order traf suwax nhes 
+mix-morning	good morning car nhaf 
+mix-npm	chayj npm install roofi restart server 
+mix-review	mai minhf review code roofi deploy nhes 
+mix-birthday	happy birthday chij nhes 
+mix-coffee	cuoois tuaanf ddi coffee khoong 
+mix-deadline	deadline gaaps quas 
+mix-mail	em check mail roofi reply giups anh 
+mix-feedback	feedback cuar khachs hangf raats toots 
+mix-config	suwar file config.json 
+mix-issue	issue nayf fix roofi 
+mix-booking	booking phongf chuwa 
+plain-order	@plain order traf suwax nhes 
+plain-morning	@plain good morning car nhaf 
+plain-npm	@plain chayj npm install roofi restart server 
+plain-review	@plain mai minhf review code roofi deploy nhes 
+plain-booking	@plain booking phongf chuwa 
+hoi-nga-word	choor 
+plain-hoi-nga	@plain choor cuxa 
+typo-swap	@typos xem phmi 
+typo-early	@typos lamfv ieecj 
+typo-late	@typos truowc sddi 
+typo-wrong	@typos luc may gio 
+this-doubled	thiss 

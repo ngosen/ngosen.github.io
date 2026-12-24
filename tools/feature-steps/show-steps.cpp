@@ -1,5 +1,7 @@
 // Prints what the app shows after each key, for the website's feature examples.
 // Input: one example per line, "keys". "<" stands for BackSpace, "|" for a mouse click.
+// A leading "@plain " turns off keeping English words and fixing hỏi/ngã, so only Telex composing is
+// left; "@typos " turns on "Sửa chữ gõ sai", which is off by default.
 #include "fake-app.h"
 #include "fake-engine.h"
 #include "fake-host.h"
@@ -16,8 +18,13 @@ static std::string esc(const std::string& s){std::string o;for(char c:s){if(c=='
 int main(){
   std::string line;
   while(std::getline(std::cin,line)){
+    const bool plain=line.rfind("@plain ",0)==0, typos=line.rfind("@typos ",0)==0;
+    if(plain||typos) line.erase(0,7);
     for(const Mode mode:{Mode::Sen,Mode::Preedit}){
-      FakeResources resources; realMode=mode; realtextLen.store(0);
+      FakeResources resources;
+      if(plain){resources.mutableOptions().autoNonVnRestore=false;resources.mutableOptions().fixMisspellings=false;}
+      if(typos) resources.mutableOptions().fixTypos=true;
+      realMode=mode; realtextLen.store(0);
       Field f; f.frontend="wayland"; f.surroundingText=true; f.preedit=true;
       FakeLoop loop; auto owned=std::make_unique<FakeApp>(loop,f,ngosen::test::AppQuirks{}); FakeApp* app=owned.get();
       ngosen::TypingState state(&resources,std::move(owned)); app->attach(&state);

@@ -1,0 +1,338 @@
+---
+import Base from '../layouts/Base.astro';
+import MixedCompare from '../components/MixedCompare.astro';
+import InstallStrip from '../components/InstallStrip.astro';
+import featureSteps from '../data/feature-steps.json';
+import { REPO } from '../data/site';
+import { ENGLISH_WORDS, MIXED_GROUPS } from '../data/mixed-typing';
+
+const { examples } = featureSteps;
+const english = new Set(ENGLISH_WORDS);
+
+// Left: what the app shows before Space ends the last word, or the raw keys where the slip is in the
+// keys. Right: the result. Both come from the core, never from this file.
+const automatic = [
+  { before: examples['plain-hoi-nga'].final, after: examples['hoi-nga'].final, why: 'nhầm hỏi, ngã' },
+  { before: examples['extra-key'].steps.at(-2), after: examples['extra-key'].final, why: 'thừa phím' },
+  { before: examples['split-space'].steps.at(-2), after: examples['split-space'].final, why: 'dính chữ' },
+];
+const optional = [
+  { before: examples['typo-swap'].keys, after: examples['typo-swap'].final, why: 'đảo phím' },
+  { before: examples['typo-early'].keys, after: examples['typo-early'].final, why: 'phím v bấm sớm' },
+  { before: examples['typo-late'].keys, after: examples['typo-late'].final, why: 'phím s bấm muộn' },
+];
+---
+
+<Base title="Gõ tiếng Việt lẫn tiếng Anh với Ngó Sen" description="Ngó Sen giữ nguyên từ tiếng Anh nhận ra được. Khi bạn bấm Space, bộ gõ sửa lỗi hỏi, ngã, bỏ phím thừa và tách chữ dính.">
+  <section class="top">
+    <div class="wrap">
+      <h1>Gõ tiếng Việt lẫn tiếng Anh</h1>
+      <p class="lede">Cứ gõ cả hai thứ tiếng ở chế độ tiếng Việt. Từ tiếng Anh nào Ngó Sen nhận ra thì giữ nguyên.</p>
+      <MixedCompare big phrases={['npm', 'review', 'morning']}>
+        “Chỉ ghép dấu Telex” là Ngó Sen khi tắt nhận diện tiếng Anh. Từ tiếng Anh in nghiêng.
+      </MixedCompare>
+      <a class="key go" href="#cai">Cài Ngó Sen</a>
+    </div>
+  </section>
+  <section class="wrap sec" aria-labelledby="vi-du">
+    <h2 id="vi-du">Vài câu thường gặp</h2>
+    <div class="sheet ledger">
+      {
+        MIXED_GROUPS.map((group) => (
+          <div class="group">
+            <h3>{group.name}</h3>
+            <ul>
+              {group.examples.map((id) => (
+                <li>
+                  <span class="keys">{examples[id].keys.trim()}</span>
+                  <span class="res">
+                    {examples[id].final
+                      .trim()
+                      .split(' ')
+                      .map((word, i) => (
+                        <Fragment>
+                          {i > 0 && ' '}
+                          {english.has(word) ? <em>{word}</em> : word}
+                        </Fragment>
+                      ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <p class="measure">Trong 9.884 từ tiếng Anh phổ biến, <strong>97,5%</strong> hiện đúng ngay sau khi bấm Space và 94,3% hiện đúng khi đang gõ. Số liệu từ <a href={`${REPO}/blob/ngosen-1.21.0-1/README.md`}>README của version 1.21.0-1</a>.</p>
+  </section>
+  <section class="wrap sec" aria-labelledby="tu-sua-chu">
+    <h2 id="tu-sua-chu">Sửa chữ khi bấm Space</h2>
+    <div class="two">
+      <div>
+        <h3>Bật sẵn</h3>
+        <p>Ngó Sen sửa lỗi hỏi, ngã, bỏ phím thừa và tách chữ dính.</p>
+        <table>
+          <thead class="visually-hidden">
+            <tr><th scope="col">Đang gõ</th><th scope="col">Sau khi sửa</th><th scope="col">Lỗi</th></tr>
+          </thead>
+          <tbody>
+            {
+              automatic.map((row) => (
+                <tr>
+                  <th scope="row">{row.before}</th>
+                  <td>{row.after}</td>
+                  <td class="why">{row.why}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3>“Sửa chữ gõ sai”</h3>
+        <p>Mục này mặc định tắt. Để bật, vào trang “Gõ chữ” trong Cài đặt Ngó Sen.</p>
+        <table>
+          <thead class="visually-hidden">
+            <tr><th scope="col">Đang gõ</th><th scope="col">Sau khi sửa</th><th scope="col">Lỗi</th></tr>
+          </thead>
+          <tbody>
+            {
+              optional.map((row) => (
+                <tr>
+                  <th scope="row">{row.before}</th>
+                  <td>{row.after}</td>
+                  <td class="why">{row.why}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="wrap sec" aria-labelledby="doan-sai">
+    <h2 id="doan-sai">Khi Ngó Sen đoán nhầm</h2>
+    <dl class="fix">
+      <div><dt>Ngó Sen vừa sửa nhầm</dt><dd>Trong hầu hết app, bấm <kbd>Backspace</kbd> ngay sau Space để lấy lại chữ đã gõ.</dd></div>
+      <div><dt><q>this</q> ở đầu dòng ra <q>thí</q></dt><dd>Trong Telex, phím s thêm dấu sắc. Gõ <kbd>thiss</kbd> để ra <q>this</q>. Sau một từ tiếng Anh, Ngó Sen giữ nguyên <q>this</q>.</dd></div>
+      <div><dt><q>may gio</q> thành <q>may go</q></dt><dd>Khi bật “Sửa chữ gõ sai”, Ngó Sen có thể đổi cả chữ bạn cố ý gõ không dấu. Nếu hay gõ như vậy, bạn có thể tắt mục này.</dd></div>
+    </dl>
+  </section>
+  <div class="end" id="cai"><InstallStrip windows /></div>
+</Base>
+
+<style>
+  .top {
+    background: var(--enamel);
+    color: var(--on-enamel);
+    padding-block: clamp(2rem, 5vw, 3.75rem) clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 1.4rem + 3.2vw, 3.6rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .lede {
+    margin: 1rem 0 clamp(1.75rem, 4vw, 2.75rem);
+    font-size: var(--step-1);
+    line-height: 1.45;
+    max-width: 56ch;
+  }
+
+  .go {
+    margin-top: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .sec {
+    padding-top: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+
+  .ledger {
+    margin-top: 1.6rem;
+    padding: 0 clamp(1.1rem, 4vw, 2.75rem);
+  }
+
+  .group {
+    padding-block: 1.6rem;
+  }
+
+  .group + .group {
+    border-top: 1px solid var(--ink);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    padding: 0.55rem 0;
+    display: grid;
+    gap: 0 2rem;
+  }
+
+  li + li {
+    border-top: 1px solid var(--paper-edge);
+  }
+
+  .keys, .res {
+    font-family: var(--font-typed);
+    word-spacing: -0.12em;
+  }
+
+  .keys {
+    color: var(--ink-muted);
+    font-size: 1rem;
+  }
+
+  .res {
+    font-size: 1.35rem;
+    line-height: 1.45;
+  }
+
+  .measure {
+    margin-top: 1.5rem;
+    max-width: 60ch;
+  }
+
+  .two {
+    margin-top: 1.6rem;
+    display: grid;
+    gap: 2.5rem clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .two p {
+    margin-top: 0.3rem;
+    color: var(--ink-muted);
+  }
+
+  table {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    text-align: left;
+    vertical-align: baseline;
+    padding: 0.5rem 0.8rem 0.5rem 0;
+    border-top: 1px solid var(--cap-skirt);
+    font-family: var(--font-typed);
+    font-weight: 400;
+    font-size: 1.25rem;
+    word-spacing: -0.12em;
+  }
+
+  th {
+    color: var(--ink-muted);
+  }
+
+  .why {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    word-spacing: 0;
+    padding-right: 0;
+  }
+
+  .fix {
+    margin: 1.6rem 0 0;
+  }
+
+  .fix > div {
+    border-top: 1px solid var(--cap-skirt);
+    padding: 1.1rem 0;
+    display: grid;
+    gap: 0.3rem 2rem;
+  }
+
+  .fix dt {
+    font-family: var(--font-typed);
+    font-size: 1.3rem;
+    line-height: 1.4;
+    word-spacing: -0.12em;
+  }
+
+  .fix dd {
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .fix q::before {
+    content: '“';
+  }
+
+  .fix q::after {
+    content: '”';
+  }
+
+  /* The install strip and the footer share one ground; the desk must not show between them. */
+  .end {
+    margin-bottom: calc(-1 * clamp(3rem, 8vw, 6rem));
+  }
+
+  .end {
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  @media (max-width: 47.99rem) {
+    .two tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0.5rem 0;
+      border-top: 1px solid var(--cap-skirt);
+    }
+
+    .two tbody th, .two tbody td {
+      border: 0;
+      padding-block: 0;
+    }
+
+    .two .why {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .group {
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      gap: 1rem;
+    }
+
+    .group h3 {
+      padding-top: 0.5rem;
+    }
+
+    li {
+      grid-template-columns: 5fr 6fr;
+      align-items: baseline;
+    }
+
+    .fix > div {
+      grid-template-columns: 2fr 3fr;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

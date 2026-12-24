@@ -1,0 +1,170 @@
+---
+import featureSteps from '../data/feature-steps.json';
+import MixedCompare from './MixedCompare.astro';
+
+const { examples } = featureSteps;
+const fixes = ['extra-key', 'split-space', 'hoi-nga-word'] as const;
+---
+
+<section class="hf wrap" aria-labelledby="go-tron">
+  <div class="lead">
+    <div class="say">
+      <h2 id="go-tron">Gõ tiếng Việt lẫn tiếng Anh</h2>
+      <p>Cứ gõ ở chế độ tiếng Việt. Ngó Sen nhận ra từ tiếng Anh nào thì giữ nguyên từ đó.</p>
+      <a class="key" href="/go-tieng-viet-lan-tieng-anh/">Xem thêm ví dụ</a>
+    </div>
+    <MixedCompare phrases={['order', 'booking', 'morning']}>Từ tiếng Anh in nghiêng.</MixedCompare>
+  </div>
+  <div class="pair">
+    <div class="item">
+      <h2 id="tu-sua">Tự sửa chữ khi bấm Space</h2>
+      <p>Ngó Sen bỏ phím thừa, tách chữ dính và sửa lỗi hỏi, ngã. Trong hầu hết app, bấm Backspace ngay sau Space để lấy lại chữ đã gõ.</p>
+      <table>
+        <thead class="visually-hidden">
+          <tr><th scope="col">Đang gõ</th><th scope="col">Sau khi bấm Space</th></tr>
+        </thead>
+        <tbody>
+          {
+            fixes.map((id) => (
+              <tr>
+                <th scope="row">{examples[id].steps.at(-2)}</th>
+                <td>{examples[id].final}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <a class="key" href="/go-tieng-viet-lan-tieng-anh/#tu-sua-chu">Xem cách sửa chữ</a>
+    </div>
+    <div class="item">
+      <h2 id="khong-gach">Gõ thẳng, không gạch chân</h2>
+      <p>Nếu app cho phép, chữ hiện ngay khi gõ và được sửa tại chỗ. Trên Linux, đó là chế độ “Gõ Sen”.</p>
+      <dl class="lines">
+        <div><dt>Chế độ Gạch chân</dt><dd>chào buổi <u>sáng</u></dd></div>
+        <div><dt>Gõ Sen</dt><dd>chào buổi sáng<span class="caret"></span></dd></div>
+      </dl>
+      <a class="key" href="/go-khong-gach-chan/">Xem cách gõ thẳng</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hf {
+    padding-block: clamp(3.5rem, 9vw, 7rem) 0;
+  }
+
+  h2 {
+    font-size: var(--step-3);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .lead {
+    display: grid;
+    gap: 1.75rem clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  p {
+    margin-top: 0.9rem;
+    max-width: 44ch;
+  }
+
+  .hf .key {
+    margin-top: 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .pair {
+    margin-top: clamp(3rem, 7vw, 5rem);
+    display: grid;
+    gap: 3rem clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .item {
+    border-top: 1px solid var(--ink);
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .item h2 {
+    font-size: var(--step-2);
+  }
+
+  .item .key {
+    margin-top: 1.6rem;
+  }
+
+  table, .lines {
+    margin: 1.3rem 0 auto;
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-typed);
+    font-size: 1.45rem;
+  }
+
+  th, td {
+    font-family: var(--font-typed);
+    font-size: 1.45rem;
+    text-align: left;
+    font-weight: 400;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--cap-skirt);
+    word-spacing: -0.12em;
+  }
+
+  th {
+    width: 45%;
+    color: var(--ink-muted);
+    text-decoration: underline wavy 1.5px;
+    text-underline-offset: 0.3em;
+  }
+
+  .lines > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 0.4rem 0 0.5rem;
+    border-bottom: 1px solid var(--cap-skirt);
+  }
+
+  dt {
+    font-family: var(--font-legend);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  dd {
+    margin: 0;
+    word-spacing: -0.12em;
+  }
+
+  u {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.09em;
+    margin-left: 0.06em;
+    background: var(--ribbon);
+  }
+
+  @media (min-width: 62rem) {
+    .lead {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
