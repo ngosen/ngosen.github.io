@@ -1,0 +1,216 @@
+---
+// Space and Backspace on a word with a slip, pressed by the visitor. The four states of each word are
+// the last four steps the core shows for "word, Space, Backspace, Space" (feature-steps.json).
+import featureSteps from '../data/feature-steps.json';
+
+const { examples } = featureSteps;
+const words = [
+  { name: 'Thừa phím', id: 'space-extra', done: 'Ngó Sen bỏ phím d thừa.' },
+  { name: 'Dính chữ', id: 'space-joined', done: 'Ngó Sen tách thành hai chữ.' },
+  { name: 'Hỏi, ngã', id: 'space-tone', done: 'Ngó Sen đổi dấu hỏi thành dấu ngã.' },
+] as const;
+
+const cases = words.map(({ name, id, done }) => {
+  const states = examples[id].steps.slice(-4);
+  const [typed, fixed, back, kept] = states;
+  if (typed === fixed?.trim() || back !== typed || kept !== `${typed} `) {
+    throw new Error(`${id} no longer goes from the slip to the fix, back, and stays: ${states.join('|')}`);
+  }
+  return { name, states, done };
+});
+const first = cases[0]!;
+---
+
+<div class="try" data-space-fix hidden>
+  <div class="pick" role="group" aria-label="Chọn lỗi">
+    {
+      cases.map((item, index) => (
+        <button
+          type="button"
+          class="key"
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          data-word={JSON.stringify(item.states)}
+          data-done={item.done}
+        >
+          {item.name}
+        </button>
+      ))
+    }
+  </div>
+  <p class="out"><span data-out aria-live="polite">{first.states[0]}</span><span class="caret"></span></p>
+  <div class="press">
+    <div class="pair">
+      <button type="button" class="key space" data-press="Space">Space</button>
+      <button type="button" class="key back" data-press="Backspace">Backspace</button>
+    </div>
+    <p class="hint" data-hint aria-live="polite"></p>
+  </div>
+</div>
+
+<style>
+  .try {
+    margin: 1.6rem 0 3rem;
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    display: grid;
+    gap: 0 clamp(2rem, 5vw, 4.5rem);
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow:
+      0 0 0 1px var(--paper-edge),
+      0 1.4rem 2rem -1.4rem rgb(0 0 0 / 0.35);
+  }
+
+  .try[hidden] {
+    display: none;
+  }
+
+  .pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .pick .key {
+    min-height: 2.75rem;
+    padding-inline: 0.75em;
+  }
+
+  .try .key:focus-visible {
+    outline-color: var(--ribbon-text);
+  }
+
+  .out {
+    font-family: var(--font-typed);
+    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4rem);
+    line-height: 1.35;
+    word-spacing: -0.12em;
+    white-space: pre-wrap;
+  }
+
+  .out [data-slip] {
+    text-decoration: underline wavy 2px var(--ink-muted);
+    text-underline-offset: 0.26em;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.08em;
+    margin-left: 0.06em;
+    background: var(--ribbon);
+  }
+
+  .press {
+    margin-top: 1rem;
+  }
+
+  .pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .pair .key {
+    min-height: 3.4rem;
+    font-size: 1.1rem;
+  }
+
+  .space {
+    flex: 1 1 8rem;
+    max-width: 24rem;
+  }
+
+  .back {
+    flex: 0 0 auto;
+    padding-inline: 1.2em;
+  }
+
+  .key[aria-disabled='true'] {
+    opacity: 0.62;
+    box-shadow: none;
+    transform: none;
+    cursor: default;
+  }
+
+  .hint {
+    margin-top: 0.9rem;
+    min-height: 3em;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 62rem) {
+    .try {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .pick {
+      grid-column: 1 / -1;
+    }
+
+    .press {
+      margin-top: 0;
+    }
+
+    .hint {
+      min-height: 1.5em;
+    }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-space-fix]')) {
+    const out = root.querySelector<HTMLElement>('[data-out]');
+    const hint = root.querySelector<HTMLElement>('[data-hint]');
+    const space = root.querySelector<HTMLButtonElement>('[data-press="Space"]');
+    const back = root.querySelector<HTMLButtonElement>('[data-press="Backspace"]');
+    const picks = [...root.querySelectorAll<HTMLButtonElement>('[data-word]')];
+    if (!out || !hint || !space || !back) continue;
+
+    // 0 as typed, 1 fixed by Space, 2 taken back by Backspace, 3 kept by the next Space.
+    let state = 0;
+    let current = picks[0];
+
+    const draw = () => {
+      if (!current) return;
+      const states = JSON.parse(current.dataset.word ?? '[]') as string[];
+      out.textContent = states[state] ?? '';
+      out.toggleAttribute('data-slip', state === 0);
+      hint.textContent = [
+        'Bấm Space để xem Ngó Sen sửa.',
+        `${current.dataset.done} Bấm Backspace để lấy lại chữ đã gõ.`,
+        'Chữ đã về như lúc gõ. Bấm Space lần nữa để giữ nguyên.',
+        `Ngó Sen giữ nguyên chữ bạn gõ. Bấm “${current.textContent?.trim()}” để xem lại.`,
+      ][state] ?? '';
+      // Not disabled: that would drop the focus of the key just pressed.
+      space.setAttribute('aria-disabled', String(state === 1 || state === 3));
+      back.setAttribute('aria-disabled', String(state !== 1));
+      for (const pick of picks) pick.setAttribute('aria-pressed', String(pick === current));
+    };
+
+    space.addEventListener('click', () => {
+      if (state === 1 || state === 3) return;
+      state += 1;
+      draw();
+    });
+    back.addEventListener('click', () => {
+      if (state !== 1) return;
+      state = 2;
+      draw();
+    });
+    for (const pick of picks) {
+      pick.addEventListener('click', () => {
+        current = pick;
+        state = 0;
+        draw();
+      });
+    }
+
+    draw();
+    root.hidden = false;
+  }
+</script>

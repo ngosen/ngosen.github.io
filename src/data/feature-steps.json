@@ -1073,6 +1073,33 @@
       ],
       "final": "hông đi pảty nữa ha "
     },
+    "plain-issue": {
+      "keys": "issue nayf fix roofi ",
+      "steps": [
+        "i",
+        "í",
+        "is",
+        "isu",
+        "isue",
+        "isue ",
+        "isue n",
+        "isue na",
+        "isue nay",
+        "isue này",
+        "isue này ",
+        "isue này f",
+        "isue này fi",
+        "isue này fĩ",
+        "isue này fĩ ",
+        "isue này fĩ r",
+        "isue này fĩ ro",
+        "isue này fĩ rô",
+        "isue này fĩ rồ",
+        "isue này fĩ rồi",
+        "isue này fĩ rồi "
+      ],
+      "final": "isue này fĩ rồi "
+    },
     "hoi-nga-word": {
       "keys": "choor ",
       "steps": [
@@ -1405,6 +1432,53 @@
         "nhữg feedback này hay quá "
       ],
       "final": "nhữg feedback này hay quá "
+    },
+    "space-extra": {
+      "keys": "dduowjcd < ",
+      "steps": [
+        "d",
+        "đ",
+        "đu",
+        "đuo",
+        "đươ",
+        "đượ",
+        "được",
+        "đượcd",
+        "được ",
+        "đượcd",
+        "đượcd "
+      ],
+      "final": "đượcd "
+    },
+    "space-joined": {
+      "keys": "coongty < ",
+      "steps": [
+        "c",
+        "co",
+        "cô",
+        "côn",
+        "công",
+        "côngt",
+        "côngty",
+        "công ty ",
+        "côngty",
+        "côngty "
+      ],
+      "final": "côngty "
+    },
+    "space-tone": {
+      "keys": "choor < ",
+      "steps": [
+        "c",
+        "ch",
+        "cho",
+        "chô",
+        "chổ",
+        "chỗ ",
+        "chổ",
+        "chổ "
+      ],
+      "final": "chổ "
     }
   }
 }

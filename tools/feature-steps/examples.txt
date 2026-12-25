@@ -41,6 +41,7 @@ plain-npm	@plain chayj npm install roofi restart server
 plain-review	@plain mai minhf review code roofi deploy nhes 
 plain-booking	@plain booking phongf chuwa 
 plain-party	@plain hoong ddi party nuwax ha 
+plain-issue	@plain issue nayf fix roofi 
 hoi-nga-word	choor 
 plain-hoi-nga	@plain choor cuxa 
 typo-swap	@typos xem phmi 
@@ -55,3 +56,6 @@ teen-meeting	hoom nay meeting zui quas
 teen-mail	em ddag check mail roofi nha 
 teen-off	nhuwxg feedback nayf hay quas 
 teen-on	@teen nhuwxg feedback nayf hay quas 
+space-extra	dduowjcd < 
+space-joined	coongty < 
+space-tone	choor < 

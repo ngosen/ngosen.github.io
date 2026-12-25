@@ -458,7 +458,7 @@ technology as one labelled image.
 ### Don't:
 - **Don't** use ribbon red for anything outside the Ribbon Rule's list: no red headings, links, badges or decoration.
 - **Don't** carry a tested level, or any other state, by colour alone.
-- **Don't** loop the typing run or add another authored animation; the run plays once and stops. The mixed typing comparison (`MixedCompare.astro`) is the same run on a sheet of its own, and starts only when scrolled into view.
+- **Don't** loop the typing run or add another authored animation; the run plays once and stops. The mixed typing comparison (`MixedCompare.astro`) is the same run on a sheet of its own, and starts only when scrolled into view; a key per group plays one phrase. `SpaceFix.astro` moves only when the visitor presses its keys.
 - **Don't** make a command scroll sideways on a narrow screen.
 - **Don't** set running text in Xanh Mono or body paragraphs in the legend font.
 - **Don't** set Xanh Mono in bold; only regular and italic exist.
