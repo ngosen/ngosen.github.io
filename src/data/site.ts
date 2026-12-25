@@ -14,6 +14,7 @@ export const INSTALL_COMMAND =
 export const IBUS_REPO = 'https://github.com/ngosen/ibus-ngosen';
 // Ngó Sen for Windows; wingosen is only the repository name.
 export const WIN_REPO = 'https://github.com/ngosen/wingosen';
+export const ANDROID_REPO = 'https://github.com/ngosen/angosen';
 export const UNINSTALL_COMMAND = `${INSTALL_COMMAND} -s -- --uninstall`;
 
 export interface Change {
@@ -3959,7 +3960,7 @@ export const DISTRIBUTIONS: Distribution[] = [
 ];
 
 // Mirrors the introduction and features in README.md in ngosen/ngosen.
-export const TAGLINE = 'Bộ gõ tiếng Việt cho Linux và Windows.';
+export const TAGLINE = 'Bộ gõ tiếng Việt cho Linux, Windows và Android.';
 
 export const HIGHLIGHTS: { title: string; text: string }[] = [
   {
@@ -4064,8 +4065,8 @@ export const SHARED_HIGHLIGHTS: ({ title: string } & ({ text: string } | { href:
 // Mirrors the opening paragraph of README.md; the IBus branch is linked on the home page.
 // Mirrors the top of the README on main.
 export const SCOPE = {
-  title: 'Linux (fcitx5, IBus) và Windows',
-  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và chạy trên Windows 10 (1903 trở lên) và Windows 11, đều là bản x64. Chọn bản nào là tuỳ máy và tuỳ thích.',
+  title: 'Linux (fcitx5, IBus), Windows và Android',
+  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và chạy trên Windows 10 (1903 trở lên) và Windows 11, đều là bản x64. Ngó Sen cho Android là bàn phím trên điện thoại, cũng dùng chung lõi gõ đó và chạy trên Android 8 trở lên. Chọn bản nào là tuỳ máy và tuỳ thích.',
   ibusRepo: IBUS_REPO,
 };
 
@@ -4195,6 +4196,16 @@ export const WIN_PAGES = [
   { href: '/ngo-sen-cho-windows/cai-dat/', label: 'Cài và gỡ' },
   { href: '/ngo-sen-cho-windows/ban-phat-hanh/', label: 'Các version' },
 ];
+
+// The Android edition's page; its facts come from README.md and the release notes of ngosen/angosen.
+export const ANDROID_RELEASE = {
+  version: '0.9.0',
+  date: '25/12/2026',
+  size: '16 MB',
+  sha256: 'a13dc3ddd778d458e2f52e84148f68129805f7355c0e6c028000dbd60d18471d',
+};
+export const ANDROID_APK = `ngosen-android-${ANDROID_RELEASE.version}.apk`;
+export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RELEASE.version}/${ANDROID_APK}`;
 
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
@@ -4497,6 +4508,7 @@ export const NAV = [
   { href: '/huong-dan/', label: 'Hướng dẫn' },
   { href: '/ngo-sen-cho-gnome/', label: 'Bản IBus' },
   { href: '/ngo-sen-cho-windows/', label: 'Windows' },
+  { href: '/ngo-sen-cho-android/', label: 'Android' },
   { href: '/blog/', label: 'Blog' },
   { href: '/en/', label: 'English' },
 ];

@@ -5,7 +5,7 @@ export async function GET(context) {
   const posts = await getPosts();
   return rss({
     title: 'Blog Ngó Sen',
-    description: 'Ghi chép của dự án Ngó Sen, bộ gõ tiếng Việt cho Linux và Windows.',
+    description: 'Ghi chép của dự án Ngó Sen, bộ gõ tiếng Việt cho Linux, Windows và Android.',
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,

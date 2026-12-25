@@ -1,5 +1,5 @@
 ---
-import { FACEBOOK, REPO, WIN_REPO } from '../data/site';
+import { ANDROID_REPO, FACEBOOK, REPO, WIN_REPO } from '../data/site';
 
 const english = Astro.url.pathname.startsWith('/en/');
 ---
@@ -13,16 +13,19 @@ const english = Astro.url.pathname.startsWith('/en/');
       <a href="https://github.com/nguyen10t2">@nguyen10t2</a>, port từ
       <a href="https://github.com/BambooEngine/bamboo-core">bamboo-core</a> bản Go của
       <a href="https://github.com/t1ld3x">@t1ld3x</a>, cả hai đều dùng giấy phép MIT. Bản Windows dùng chung lõi gõ đó,
-      giấy phép GPL-3.0-only.
+      giấy phép GPL-3.0-only. Bản Android dùng giấy phép
+      <a href={`${ANDROID_REPO}/blob/main/LICENSE`}>PolyForm Noncommercial 1.0.0</a>: dùng miễn phí, muốn bán phải xin phép.
     </p>
     <ul>
       <li><a href={REPO}>Source code</a></li>
       <li><a href={WIN_REPO}>Source bản Windows</a></li>
+      <li><a href={ANDROID_REPO}>Source bản Android</a></li>
       <li><a href={`${REPO}/blob/main/CHANGELOG.md`}>Changelog</a></li>
       <li><a href="/ban-phat-hanh/">Các release</a></li>
       <li><a href="/go-khong-gach-chan/">Cách người Việt gõ</a></li>
       <li><a href={`${REPO}/issues`}>Báo lỗi bản Linux</a></li>
       <li><a href={`${WIN_REPO}/issues/new/choose`}>Báo lỗi bản Windows</a></li>
+      <li><a href={`${ANDROID_REPO}/issues`}>Báo lỗi bản Android</a></li>
       <li>
         <a href={`${REPO}/discussions`} lang={english ? 'en' : 'vi'}>
           {english ? 'Discussions (in Vietnamese)' : 'Thảo luận'}
