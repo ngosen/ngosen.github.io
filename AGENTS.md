@@ -50,8 +50,7 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
 - `/go-tieng-viet-lan-tieng-anh/` and the blocks under the hero (`HomeFeatures.astro`) cover Linux and Windows
   together. Their examples come from `src/data/feature-steps.json`; the "Chỉ ghép dấu Telex" line is Ngó Sen's own
   core with English detection off, never another input method. Do not call it automatic English/Vietnamese
-  switching: the keyboard stays Vietnamese. Fixing hỏi/ngã was described for Windows before the release that has
-  it (maintainer-approved, 24 December 2026); the Windows pages still wait for that release.
+  switching: the keyboard stays Vietnamese.
 - The site must not imply support or a team. The intro, highlights and the scope note (`SCOPE`) mirror
   the top of the README; the scope note's sentence on the GNOME edition comes from the top of its README. Do not mention vibecoding (dropped at the maintainer's request).
 - Wherever Gợi ý chữ (word suggestions) is introduced, say not to expect much from it, since typing on a
