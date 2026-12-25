@@ -46,12 +46,13 @@ const slides = phrases.map((name) => {
 }
 <div class:list={['mc', { big }]}>
   {
-    slides.map((slide) => (
-      <p class="visually-hidden">
-        Gõ “{slide.keys}”: chỉ ghép dấu Telex ra “{slide.plain}”, Ngó Sen ra “<Mixed text={slide.ours} />”.
+    slides.map((slide, index) => (
+      <p class="visually-hidden" data-said>
+        {cases && `${cases[index]}. `}Gõ “{slide.keys}”: chỉ ghép dấu Telex ra “{slide.plain}”, Ngó Sen ra “<Mixed text={slide.ours} />”.
       </p>
     ))
   }
+  {cases && <p class="visually-hidden" role="status" data-status></p>}
   <div class="stage" aria-hidden="true">
     {
       slides.map((slide, index) => {
@@ -82,7 +83,7 @@ const slides = phrases.map((name) => {
               <div class="ours">
                 <p class="label">Ngó Sen</p>
                 <p class="line">
-                  <span class="ghost"><Mixed text={slide.ours} /><span class="caret" /></span>
+                  <span class="ghost"><Mixed text={slide.ours} />{' '}<span class="caret" /></span>
                   <span><span data-ours><Mixed text={slide.ours} /></span><span class="caret" /></span>
                 </p>
               </div>
@@ -263,6 +264,18 @@ const slides = phrases.map((name) => {
     }
   }
 
+  /* Without the script nothing can be picked, so show every comparison. */
+  @media (scripting: none) {
+    .pick {
+      display: none;
+    }
+
+    .big .slide {
+      grid-area: auto;
+      visibility: visible;
+    }
+  }
+
   .foot {
     display: flex;
     flex-wrap: wrap;
@@ -314,6 +327,8 @@ const slides = phrases.map((name) => {
     let playing = false;
     // The phrase the visitor picked; until then all of them play in turn.
     let picked: number | undefined;
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    const said = root.querySelectorAll<HTMLElement>('[data-said]');
     const caseKeys = [...root.querySelectorAll<HTMLButtonElement>('[data-case]')];
 
     // A word is marked only once Space has ended it: until then neither line has settled.
@@ -413,6 +428,7 @@ const slides = phrases.map((name) => {
       key.addEventListener('click', () => {
         window.clearTimeout(timer);
         picked = index;
+        if (status) status.textContent = said[index]?.textContent?.trim() ?? '';
         if (reducedMotion.matches) {
           stop();
           reveal(index);
