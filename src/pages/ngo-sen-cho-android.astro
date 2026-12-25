@@ -46,10 +46,10 @@ const toc = [
     <li>Đổi giữa Telex và VNI ngay từ lưới công cụ. Bàn phím VNI có thêm hàng số.</li>
     <li>
       Gõ nhầm <code>xem phmi</code> rồi bấm dấu cách, chữ thành <code>xem phim</code>. Gõ thừa phím như
-      <code>dduowcjd</code> vẫn ra <code>được</code>. Nếu sửa sai ý, bấm phím xoá ngay để lấy lại chữ đã gõ.
+      <code>dduowcjd</code> rồi bấm dấu cách vẫn ra <code>được</code>. Nếu sửa sai ý, bấm phím xoá ngay để lấy lại chữ đã gõ.
     </li>
     <li>
-      Từ tiếng Anh như <code>now</code> và <code>is</code> được giữ nguyên. Muốn <code>nơ</code> hay <code>í</code>, chọn trên thanh gợi ý.
+      Khi bàn phím giữ nguyên từ tiếng Anh như <code>now</code> hay <code>is</code>, bạn chọn được <code>nơ</code> hay <code>í</code> trên thanh gợi ý.
     </li>
     <li>
       Gõ tắt <code>đc</code>, <code>ko</code>, <code>cx</code> rồi bấm dấu cách để ra <code>được</code>, <code>không</code>,
@@ -136,7 +136,7 @@ const toc = [
   <h2 id="giay-phep">Giấy phép</h2>
   <p>
     Bạn dùng Ngó Sen cho Android miễn phí, kể cả trong công việc, và có thể xem, sửa, chia sẻ mã nguồn cho mục đích phi thương mại.
-    Muốn bán hoặc đưa vào sản phẩm thương mại, bạn cần xin phép bằng văn bản. Xem
+    Muốn bán hoặc đưa vào sản phẩm, dịch vụ thương mại, bạn cần xin phép bằng văn bản. Xem
     <a href={`${ANDROID_REPO}/blob/main/LICENSE`}>PolyForm Noncommercial 1.0.0</a> và <a href={`${ANDROID_REPO}/blob/main/NOTICE.md`}>NOTICE.md</a>.
   </p>
 </Page>
@@ -147,6 +147,10 @@ const toc = [
     flex-wrap: wrap;
     align-items: center;
     gap: 0.8rem 1.2rem;
+  }
+
+  .get .key {
+    min-height: 2.75rem;
   }
 
   .shots {
