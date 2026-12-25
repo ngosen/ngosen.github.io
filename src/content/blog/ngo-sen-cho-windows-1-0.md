@@ -3,7 +3,7 @@ title: "Ngó Sen cho Windows 1.0.0"
 description: "Version đầu tiên của Ngó Sen cho Windows dùng chung lõi gõ với Ngó Sen trên Linux, có sửa chữ gõ sai, gõ tắt và chuyển mã."
 pubDate: 2026-12-17
 updatedDate: 2026-12-25
-outdated: "Bài viết về version 1.0.0. Cửa sổ cài đặt ở version 1.7.0 có 8 trang, thêm “Theo từng app”. “Sửa chữ gõ sai” nằm ở trang “Gõ chữ” và “Bung chữ viết tắt khi chat” nằm ở trang “Gõ nhanh”. Cả hai tắt sẵn khi cài mới. Cài mới giữ phím của Windows, mặc định là Win+Space và Alt+Shift. Bạn có thể chọn Ctrl+Shift, Alt+Z hoặc phím khác trong trang “Gõ chữ”. Mục “Kiểu gõ” cho chọn Telex, VNI hoặc Telex + VNI. Nếu đang dùng kiểu gõ cũ, bạn vẫn dùng được cho đến khi chọn kiểu khác. Nếu cài mới hoặc cập nhật, hãy tải version mới nhất."
+outdated: "Bài viết về version 1.0.0. Cửa sổ cài đặt ở version 1.7.1 có 8 trang, thêm “Theo từng app”. “Sửa chữ gõ sai” nằm ở trang “Gõ chữ” và “Bung chữ viết tắt khi chat” nằm ở trang “Gõ nhanh”. Cả hai tắt sẵn khi cài mới. Cài mới giữ phím của Windows, mặc định là Win+Space và Alt+Shift. Bạn có thể chọn Ctrl+Shift, Alt+Z hoặc phím khác trong trang “Gõ chữ”. Mục “Kiểu gõ” cho chọn Telex, VNI hoặc Telex + VNI. Nếu đang dùng kiểu gõ cũ, bạn vẫn dùng được cho đến khi chọn kiểu khác. Nếu cài mới hoặc cập nhật, hãy tải version mới nhất."
 outdatedLink:
   href: /ngo-sen-cho-windows/ban-phat-hanh/
   label: Các version của Ngó Sen cho Windows

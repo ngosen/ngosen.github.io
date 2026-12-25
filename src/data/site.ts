@@ -4210,6 +4210,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.7.1',
+    date: '25/12/2026',
+    summary:
+      'Ô bàn phím trên thanh tác vụ hiện lại `VIE` khi gõ tiếng Việt ở kiểu “Theo Windows (VIE / ENG)” trên Windows 10 và 11, không còn chữ `V` thứ hai. Chọn “Không hiện” cho “Biểu tượng trên thanh tác vụ” ở kiểu này thì biểu tượng Ngó Sen cạnh đồng hồ ẩn hẳn. Ở “Kiểu cũ (như UniKey)”, Windows luôn hiện `ENG` và biểu tượng `V`/`E` vẫn hiện cả khi chọn “Không hiện”. Sửa lỗi click biểu tượng ở “Kiểu cũ” không đổi được Anh/Việt trên Windows 11 và không về được tiếng Anh trên Windows 10.',
+  },
+  {
     version: '1.7.0',
     date: '24/12/2026',
     summary:

@@ -128,6 +128,15 @@ const toc = [
 
   <h3 id="gioi-han">Giới hạn đã biết</h3>
   <ul>
+    <li>Trên Windows 10, ô biểu tượng cạnh tên <code>Ngó Sen</code> trong danh sách bàn phím để trống.</li>
+    <li>
+      Ở “Kiểu cũ (như UniKey)” trên Windows 11, nếu click đúp lần đầu khi biểu tượng vừa chạy, bàn phím có thể tự đổi
+      Anh/Việt sau khi bạn đóng cửa sổ cài đặt. Click biểu tượng một lần để đổi lại.
+    </li>
+    <li>
+      Nếu đã chọn “Không hiện” cho “Biểu tượng trên thanh tác vụ” và bàn phím <code>Ngó Sen</code> đã bị gỡ khỏi danh sách trước khi đăng nhập,
+      biểu tượng Ngó Sen sẽ không hiện. Thêm lại <code>Ngó Sen</code> vào danh sách bàn phím để dùng tiếp.
+    </li>
     <li>
       Với TCVN3 (ABC) hoặc VNI Windows, nếu click để quay lại một từ đã gõ rồi bấm phím thêm dấu,
       phím đó sẽ ra chữ cái. Terminal trong VS Code dùng bảng mã đang chọn.
@@ -168,7 +177,8 @@ const toc = [
   <h2 id="cua-so">Cửa sổ cài đặt</h2>
   <p>
     Mở “Ngó Sen” từ menu Start hoặc click chuột phải vào biểu tượng cạnh đồng hồ rồi chọn “Cài đặt…”.
-    Click đúp biểu tượng đó cũng mở cửa sổ mà không đổi bàn phím.
+    Click đúp biểu tượng đó cũng mở cửa sổ mà không đổi bàn phím, trừ
+    <a href="#gioi-han">trường hợp ở “Kiểu cũ (như UniKey)” trên Windows 11</a>.
     Cửa sổ có 8 trang. Thay đổi được lưu và áp dụng ngay. Khi đổi cách báo Anh/Việt trên thanh tác vụ,
     Windows mất khoảng hai giây để cập nhật và một số app đang mở có thể cần đóng rồi mở lại.
   </p>
@@ -205,9 +215,9 @@ const toc = [
       Khi bật, những chữ bạn thêm vào như <code>tbong</code> sẽ không bị sửa thành chữ khác. Mục “Biểu tượng trên thanh tác vụ” cho chọn “Biểu tượng màu”,
       “Chữ một màu” hoặc “Không hiện”. Mục “Báo khi đổi Anh / Việt” chỉnh ô báo ở góc màn hình.
       Trong nhóm “Khác”, mục “Báo Anh / Việt trên thanh tác vụ” mặc định là “Theo Windows (VIE / ENG)”, hiện <code>VIE</code>
-      khi gõ tiếng Việt và <code>ENG</code> khi gõ tiếng Anh. Với “Kiểu cũ (như UniKey)”, Ngó Sen nằm trong mục tiếng Anh
-      và thanh tác vụ luôn hiện <code>ENG</code>. Xem biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ để biết đang gõ tiếng nào.
-      Cửa sổ cài đặt sẽ nhắc nếu bạn ẩn biểu tượng khi dùng kiểu này.
+      khi gõ tiếng Việt và <code>ENG</code> khi gõ tiếng Anh. Chọn “Không hiện” ở kiểu này thì biểu tượng Ngó Sen cạnh đồng hồ ẩn hẳn.
+      Với “Kiểu cũ (như UniKey)”, Ngó Sen nằm trong mục tiếng Anh và thanh tác vụ luôn hiện <code>ENG</code>.
+      Biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ vẫn hiện kể cả khi chọn “Không hiện”, để bạn biết đang gõ tiếng nào.
     </li>
     <li>
       “Theo từng app” cho chọn kiểu gõ, bảng mã hoặc tắt tiếng Việt riêng cho từng app. Click “Thêm app…” để chọn
