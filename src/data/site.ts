@@ -4199,10 +4199,10 @@ export const WIN_PAGES = [
 
 // The Android edition's page; its facts come from README.md and the release notes of ngosen/angosen.
 export const ANDROID_RELEASE = {
-  version: '0.9.0',
+  version: '0.9.1',
   date: '25/12/2026',
   size: '16 MB',
-  sha256: 'a13dc3ddd778d458e2f52e84148f68129805f7355c0e6c028000dbd60d18471d',
+  sha256: '23ceb7fe557e10884dca54e0f7d2be7e67f575e53cf568fd1efb46719d8e8560',
 };
 export const ANDROID_APK = `ngosen-android-${ANDROID_RELEASE.version}.apk`;
 export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RELEASE.version}/${ANDROID_APK}`;
