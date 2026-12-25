@@ -1,0 +1,181 @@
+---
+import Page from '../layouts/Page.astro';
+import Shot from '../components/Shot.astro';
+import { ANDROID_APK, ANDROID_DOWNLOAD, ANDROID_RELEASE, ANDROID_REPO } from '../data/site';
+
+const toc = [
+  { id: 'go-chu', label: 'Gõ và sửa chữ' },
+  { id: 'tien-tay', label: 'Tiện tay trên điện thoại' },
+  { id: 'giao-dien', label: 'Giao diện' },
+  { id: 'rieng-tu', label: 'Riêng tư' },
+  { id: 'cai', label: 'Tải và cài' },
+  { id: 'cap-nhat', label: 'Cập nhật và gỡ' },
+  { id: 'gioi-han', label: 'Giới hạn đã biết' },
+  { id: 'bao-loi', label: 'Báo lỗi' },
+  { id: 'giay-phep', label: 'Giấy phép' },
+];
+---
+
+<Page
+  title="Ngó Sen cho Android"
+  description="Bàn phím tiếng Việt cho Android 8 trở lên: Telex, VNI, gợi ý chữ, sửa chữ gõ sai, gõ vuốt. Cách tải, cài và cập nhật."
+  heading="Ngó Sen cho Android"
+  toc={toc}
+>
+  <p slot="lede">Bàn phím tiếng Việt cho điện thoại và máy tính bảng, chạy trên Android 8 trở lên.</p>
+
+  <p>
+    Bàn phím gõ Telex hoặc VNI, dùng chung lõi gõ với Ngó Sen trên Linux. Version mới nhất là {ANDROID_RELEASE.version},
+    ngày <time datetime={ANDROID_RELEASE.date.split('/').reverse().join('-')}>{ANDROID_RELEASE.date}</time>.
+    Bạn tải file APK từ GitHub, app chưa có trên Google Play.
+  </p>
+  <p class="get">
+    <a class="key" href={ANDROID_DOWNLOAD}>Tải file APK</a>
+    <span>Khoảng {ANDROID_RELEASE.size}. <a href="#cai">Xem cách cài</a></span>
+  </p>
+  <Shot
+    name="android-keys"
+    alt="Bàn phím Ngó Sen trên Android, thanh gợi ý hiện nào, nay, này"
+    width={720}
+    height={577}
+    caption="Bàn phím Ngó Sen theo giao diện sáng hoặc tối của máy."
+  />
+
+  <h2 id="go-chu">Gõ và sửa chữ</h2>
+  <ul>
+    <li>Đổi giữa Telex và VNI ngay từ lưới công cụ. Bàn phím VNI có thêm hàng số.</li>
+    <li>
+      Gõ nhầm <code>xem phmi</code> rồi bấm dấu cách, chữ thành <code>xem phim</code>. Gõ thừa phím như
+      <code>dduowcjd</code> vẫn ra <code>được</code>. Nếu sửa sai ý, bấm phím xoá ngay để lấy lại chữ đã gõ.
+    </li>
+    <li>
+      Từ tiếng Anh như <code>now</code> và <code>is</code> được giữ nguyên. Muốn <code>nơ</code> hay <code>í</code>, chọn trên thanh gợi ý.
+    </li>
+    <li>
+      Gõ tắt <code>đc</code>, <code>ko</code>, <code>cx</code> rồi bấm dấu cách để ra <code>được</code>, <code>không</code>,
+      <code>cũng</code>. Bạn có thể tắt từng chữ hoặc thêm chữ tắt của mình.
+    </li>
+    <li>“Tự thêm dấu” đổi <code>toi di hoc</code> thành <code>tôi đi học</code>. Mục này tắt sẵn, chữ có dấu vẫn hiện trên thanh gợi ý.</li>
+    <li>Gõ vuốt: rê ngón qua các chữ không dấu rồi nhấc tay, chạm phím dấu ngay sau đó để đổi dấu. Mục này tắt sẵn, bật trong cài đặt.</li>
+    <li>Bàn phím nhớ chữ và cụm chữ bạn hay dùng. Bạn thêm được tên riêng và xoá được từng chữ đã học.</li>
+  </ul>
+
+  <h2 id="tien-tay">Tiện tay trên điện thoại</h2>
+  <ul>
+    <li>Dồn phím về một bên để gõ một tay, kéo bàn phím nổi đến chỗ thuận tay, hoặc chia đôi trên máy tính bảng và khi xoay ngang điện thoại.</li>
+    <li>Giữ phím cách rồi rê ngón để dời con trỏ. Vuốt ngang phím cách để đổi tiếng Việt và tiếng Anh.</li>
+    <li>Giữ phím chữ để gõ số và ký hiệu ở góc phím. Giữ phím xoá lâu để xoá cả từ.</li>
+    <li>Bảng nhớ tạm giữ chữ vừa sao chép để dán lại. Giữ lâu một mục để ghim hoặc xoá.</li>
+    <li>Tìm emoji bằng tiếng Việt, hoặc chọn từ gợi ý khi gõ.</li>
+    <li>Nhập bằng giọng nói qua dịch vụ của Google.</li>
+  </ul>
+
+  <h2 id="giao-dien">Giao diện</h2>
+  <p>
+    Bàn phím có nền sáng, nền tối, nhiều màu và ba bộ men gốm Ngọc rạn, Hoa lam, Da lươn. Bạn cũng dùng được ảnh của mình làm nền,
+    chỉnh kích thước bàn phím, phông chữ, độ rung và tiếng phím. Tiếng phím tắt sẵn.
+  </p>
+  <div class="shots">
+    <figure>
+      <img src="/screenshots/android-hoa-lam.png" width="720" height="577" loading="lazy" alt="Bàn phím Ngó Sen với giao diện men gốm Hoa lam" />
+      <figcaption>Giao diện Hoa lam.</figcaption>
+    </figure>
+    <figure>
+      <img src="/screenshots/android-tools.png" width="720" height="577" loading="lazy" alt="Lưới công cụ: bảng nhớ tạm, giọng nói, sửa văn bản, một tay, nổi, giao diện" />
+      <figcaption>Lưới công cụ. Giữ rồi kéo để sắp xếp hoặc ẩn bớt.</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="rieng-tu">Riêng tư</h2>
+  <p>
+    Ngó Sen không xin quyền mạng và không ghi log chữ hay phím bạn gõ. Chữ đã học lưu trên máy, trừ khi bạn sao lưu ra file
+    hoặc kèm vào bản sao lưu của Android trong tài khoản Google. Trong ô mật khẩu, bàn phím không học chữ và không giữ nội dung vừa sao chép.
+  </p>
+  <p>
+    Giọng nói do Google nhận dạng. Từ Android 13, Google có thể nhận dạng ngay trên máy. Nếu chuyển sang bàn phím giọng nói của Google,
+    cách này có thể dùng mạng.
+  </p>
+
+  <h2 id="cai">Tải và cài</h2>
+  <ol>
+    <li>Trên điện thoại, tải <a href={ANDROID_DOWNLOAD}><code>{ANDROID_APK}</code></a> rồi mở file.</li>
+    <li>
+      Nếu Android hỏi, cho phép trình duyệt hoặc trình quản lý file cài ứng dụng. Play Protect có thể cảnh báo vì app được cài ngoài Google Play.
+    </li>
+    <li>Mở Ngó Sen, bấm “Mở danh sách bàn phím” rồi bật Ngó Sen.</li>
+    <li>Quay lại, bấm “Chọn bàn phím” và chọn Ngó Sen.</li>
+  </ol>
+  <p>Khi bật, Android cảnh báo bàn phím có thể thu thập chữ bạn gõ. Android hiện cảnh báo này với mọi bàn phím cài thêm.</p>
+  <p>SHA-256 của file: <code class="hash">{ANDROID_RELEASE.sha256}</code></p>
+
+  <h2 id="cap-nhat">Cập nhật và gỡ</h2>
+  <p>
+    Ngó Sen không tự cập nhật. Khi có version mới, tải APK từ <a href={`${ANDROID_REPO}/releases/latest`}>trang release</a> rồi
+    cài đè lên để giữ cài đặt và chữ đã học.
+  </p>
+  <p>
+    Trước khi gỡ, vào trang “Sao lưu” trong cài đặt Ngó Sen và bấm “Lưu ra tệp…”. Bật “Kèm chữ đã học” nếu muốn lưu cả chữ đã học.
+    Cài lại xong, bấm “Khôi phục từ tệp…” trên cùng trang.
+  </p>
+
+  <h2 id="gioi-han">Giới hạn đã biết</h2>
+  <ul>
+    <li>Gõ vuốt chưa dùng được khi chia đôi bàn phím.</li>
+    <li>
+      Nhập giọng nói ngay trong Ngó Sen cần Android 13 trở lên và dịch vụ giọng nói của Google. Máy nội địa Trung Quốc có thể không dùng được.
+    </li>
+    <li>Bảng nhớ tạm vẫn giữ chữ sao chép từ tab ẩn danh, vì trình duyệt không báo cho bàn phím biết.</li>
+  </ul>
+
+  <h2 id="bao-loi">Báo lỗi</h2>
+  <p>
+    Báo tại <a href={`${ANDROID_REPO}/issues`}>GitHub Issues</a>, kèm kiểu gõ, các phím đã bấm và chữ bạn muốn gõ. Nếu bàn phím bị sập hoặc đứng,
+    mở cài đặt Ngó Sen, vào “Trợ giúp và giới thiệu”, bấm “Sao chép báo lỗi” rồi dán vào. Đừng gửi mật khẩu hay nội dung riêng tư.
+  </p>
+
+  <h2 id="giay-phep">Giấy phép</h2>
+  <p>
+    Bạn dùng Ngó Sen cho Android miễn phí, kể cả trong công việc, và có thể xem, sửa, chia sẻ mã nguồn cho mục đích phi thương mại.
+    Muốn bán hoặc đưa vào sản phẩm thương mại, bạn cần xin phép bằng văn bản. Xem
+    <a href={`${ANDROID_REPO}/blob/main/LICENSE`}>PolyForm Noncommercial 1.0.0</a> và <a href={`${ANDROID_REPO}/blob/main/NOTICE.md`}>NOTICE.md</a>.
+  </p>
+</Page>
+
+<style>
+  .get {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+  }
+
+  .shots {
+    display: grid;
+    gap: 1.5rem;
+    margin-block: 1.75rem;
+  }
+
+  .shots img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--paper-edge);
+  }
+
+  figcaption {
+    margin-top: 0.7rem;
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+
+  .hash {
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 44rem) {
+    .shots {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { ARM_TESTER, DISTRIBUTIONS, IBUS_REPO, INSTALL_COMMAND, RELEASE, REPO, WIN_REPO, type Level } from '../data/site';
+import { ARM_TESTER, DISTRIBUTIONS, IBUS_REPO, INSTALL_COMMAND, RELEASE, REPO, WIN_REPO, ANDROID_DOWNLOAD, ANDROID_RELEASE, ANDROID_REPO, type Level } from '../data/site';
 
 const reloadConfig =
   'dbus-send --session --type=method_call --dest=org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1.ReloadAddonConfig string:ngosen';
@@ -13,13 +13,13 @@ const levels: Record<Level, string> = {
 ---
 
 <Page
-  title="Ngó Sen: a Vietnamese input method for Linux and Windows"
-  description="Ngó Sen is a Vietnamese input method for Linux (fcitx5, IBus) and for Windows through Text Services Framework (TSF)."
+  title="Ngó Sen: a Vietnamese input method for Linux, Windows and Android"
+  description="Ngó Sen is a Vietnamese input method for Linux (fcitx5, IBus), Windows (TSF) and Android."
   heading="Ngó Sen"
   lang="en"
 >
   <p slot="lede">
-    Ngó Sen is a Vietnamese input method for Linux and Windows. On Linux it runs on fcitx5 or IBus; its main
+    Ngó Sen is a Vietnamese input method for Linux, Windows and Android. On Linux it runs on fcitx5 or IBus; its main
     mode, Gõ Sen, writes letters
     directly into the app without underlining and replaces text before the cursor to apply tone
     marks, like UniKey, the input method many Vietnamese users know from Windows. Address-bar and
@@ -49,7 +49,14 @@ const levels: Record<Level, string> = {
     You can also set the typing method or character encoding for each app, or turn Vietnamese off in that app.
     After updating, close and reopen any open apps or sign out and back in so those apps load the new version. See
     <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary) and report bugs in
-    <a href={`${WIN_REPO}/issues/new/choose`}>its issue tracker</a>. The rest of this page covers Linux.
+    <a href={`${WIN_REPO}/issues/new/choose`}>its issue tracker</a>. </p>
+  <p>
+    Ngó Sen for Android is a Telex and VNI keyboard for Android 8 and later. It shares the same typing core and adds word
+    suggestions, typo correction, swipe typing (off by default) and themes. Download the
+    <a href={ANDROID_DOWNLOAD}>APK of version {ANDROID_RELEASE.version}</a> and open it on your phone; it is not on Google Play and
+    does not update itself, so install newer versions over the old one. It is free to use, also at work, under
+    <a href={`${ANDROID_REPO}/blob/main/LICENSE`}>PolyForm Noncommercial 1.0.0</a>; selling it needs permission. Report bugs in
+    <a href={`${ANDROID_REPO}/issues`}>its issue tracker</a>. The rest of this page covers Linux.
   </p>
 
   <p>

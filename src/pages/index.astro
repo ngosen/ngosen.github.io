@@ -5,7 +5,7 @@ import HomeFeatures from '../components/HomeFeatures.astro';
 import InstallStrip from '../components/InstallStrip.astro';
 import InlineCode from '../components/InlineCode.astro';
 import TelexBoard from '../components/TelexBoard.astro';
-import { DISTRIBUTIONS, LEVELS, LEVELS_NOTE, RELEASE, REPO, SCOPE, WIN_RELEASES, WIN_REPO, type Level } from '../data/site';
+import { ANDROID_DOWNLOAD, ANDROID_RELEASE, ANDROID_REPO, DISTRIBUTIONS, LEVELS, LEVELS_NOTE, RELEASE, REPO, SCOPE, WIN_RELEASES, WIN_REPO, type Level } from '../data/site';
 import { formatDay, getPosts } from '../lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
@@ -51,14 +51,26 @@ const winApp = {
   license: 'https://spdx.org/licenses/GPL-3.0-only.html',
   inLanguage: 'vi',
 };
+const androidApp = {
+  '@type': 'MobileApplication',
+  name: 'Ngó Sen cho Android',
+  description: 'Bàn phím tiếng Việt cho Android, gõ Telex và VNI.',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Android 8 or later',
+  softwareVersion: ANDROID_RELEASE.version,
+  url: 'https://ngosen.github.io/ngo-sen-cho-android/',
+  downloadUrl: ANDROID_DOWNLOAD,
+  license: `${ANDROID_REPO}/blob/main/LICENSE`,
+  inLanguage: 'vi',
+};
 const jsonLd = {
-  '@graph': [{ '@type': 'WebSite', name: 'Ngó Sen', url: 'https://ngosen.github.io/', inLanguage: 'vi' }, app, winApp],
+  '@graph': [{ '@type': 'WebSite', name: 'Ngó Sen', url: 'https://ngosen.github.io/', inLanguage: 'vi' }, app, winApp, androidApp],
 };
 ---
 
 <Base
-  title="Ngó Sen: bộ gõ tiếng Việt cho Linux và Windows"
-  description="Ngó Sen là bộ gõ tiếng Việt cho Linux (fcitx5, IBus) và Windows. Trên Linux, chế độ Gõ Sen đưa chữ thẳng vào hầu hết app, không gạch chân."
+  title="Ngó Sen: bộ gõ tiếng Việt cho Linux, Windows và Android"
+  description="Ngó Sen là bộ gõ tiếng Việt cho Linux (fcitx5, IBus), Windows và Android. Trên Linux, chế độ Gõ Sen đưa chữ thẳng vào hầu hết app, không gạch chân."
   wordmark={false}
   jsonLd={jsonLd}
 >
@@ -69,7 +81,7 @@ const jsonLd = {
     <div class="intro">
       <h2 id="scope-tieu-de">{SCOPE.title}</h2>
       <p>{SCOPE.text}</p>
-      <p><a href="/ngo-sen-cho-windows/">Ngó Sen cho Windows</a> · <a href="/go-khong-gach-chan/">Cách người Việt gõ, và cách giúp.</a></p>
+      <p><a href="/ngo-sen-cho-windows/">Ngó Sen cho Windows</a> · <a href="/ngo-sen-cho-android/">Ngó Sen cho Android</a> · <a href="/go-khong-gach-chan/">Cách người Việt gõ, và cách giúp.</a></p>
     </div>
     <div class="editions">
       <article class="sheet edition" aria-labelledby="ban-fcitx5">
@@ -88,7 +100,7 @@ const jsonLd = {
         </p>
         <a class="key" href="/ngo-sen-cho-gnome/">Xem bản IBus</a>
       </article>
-      <article class="sheet edition edition-wide" aria-labelledby="ban-windows">
+      <article class="sheet edition" aria-labelledby="ban-windows">
         <h3 id="ban-windows">Ngó Sen cho Windows</h3>
         <p>
           Gõ qua TSF có sẵn của Windows và dùng chung lõi gõ với bản Linux. Chạy trên Windows 10
@@ -96,14 +108,22 @@ const jsonLd = {
         </p>
         <a class="key" href="/ngo-sen-cho-windows/">Xem bản Windows</a>
       </article>
+      <article class="sheet edition" aria-labelledby="ban-android">
+        <h3 id="ban-android">Ngó Sen cho Android</h3>
+        <p>
+          Bàn phím trên điện thoại và máy tính bảng, gõ Telex hoặc VNI, dùng chung lõi gõ với bản Linux.
+          Chạy trên Android 8 trở lên.
+        </p>
+        <a class="key" href="/ngo-sen-cho-android/">Xem bản Android</a>
+      </article>
     </div>
   </section>
 
   <section class="linux-band wrap" id="tren-linux" aria-labelledby="tren-linux-tieu-de">
     <h2 id="tren-linux-tieu-de">Trên Linux</h2>
     <p>
-      Các mục từ đây tới hết phần cài đặt dành cho Linux; lệnh cài và cửa sổ cài đặt là của bản fcitx5. Ngó Sen
-      cho Windows có <a href="/ngo-sen-cho-windows/">các trang riêng</a>.
+      Các mục từ đây tới hết phần cài đặt dành cho Linux; lệnh cài và cửa sổ cài đặt là của bản fcitx5. Bản
+      <a href="/ngo-sen-cho-windows/">Windows</a> và bản <a href="/ngo-sen-cho-android/">Android</a> có trang riêng.
     </p>
   </section>
 
@@ -791,7 +811,7 @@ const jsonLd = {
     margin-top: 0.8rem;
   }
 
-  /* The two Linux editions side by side, Windows across the row below: same sheet, same key, none ranked above the others. */
+  /* Linux on the first row, Windows and Android on the second: same sheet, same key, none ranked above the others. */
   .editions {
     display: grid;
     gap: 1.25rem;
@@ -816,10 +836,6 @@ const jsonLd = {
   @media (min-width: 44rem) {
     .editions {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .edition-wide {
-      grid-column: 1 / -1;
     }
   }
 

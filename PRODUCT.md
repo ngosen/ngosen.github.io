@@ -25,7 +25,7 @@ how a problem was measured and fixed.
 
 ## Product Purpose
 
-Ngó Sen is a Vietnamese input method for fcitx5 and IBus on Linux, with a separate edition for Windows. The website is its
+Ngó Sen is a Vietnamese input method for fcitx5 and IBus on Linux, with separate editions for Windows and Android. The website is its
 public home: it explains what the project is, tells visitors honestly which systems it has been used
 on, gets them installed with one command, and publishes write-ups of what was measured and changed.
 
@@ -40,7 +40,7 @@ is, they have it installed and typing without opening the source repository.
 - Changes are measured before they are merged: predictions are written down first, then checked.
 - Since 0.5.0 there is no background server: the input method deletes old text with keys forwarded
   through fcitx5, or XTEST on X11, so nothing runs with special device permissions.
-- Tagline: "Bộ gõ tiếng Việt cho Linux và Windows." The site no longer mentions how the
+- Tagline: "Bộ gõ tiếng Việt cho Linux, Windows và Android." The site no longer mentions how the
   code is written (the maintainer asked to drop the vibecode wording on 2026-10-08).
 
 ## Operating Context

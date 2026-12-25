@@ -43,10 +43,17 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   installer removes other Vietnamese keyboards and that “Kiểm tra máy” warns about other running Vietnamese
   input programs is fine. Do not say a setup file is signed, or credit a signing service, unless its release
   notes say so: the SignPath Foundation application was declined in December 2026. The usage guide pages describe the Linux fcitx5 edition.
+- `/ngo-sen-cho-android/` is the page for "Ngó Sen cho Android" (repository `ngosen/angosen`; never call the product
+  angosen), reached from the "Android" nav key. Its facts come only from `README.md` on `main` of `ngosen/angosen` and
+  the notes of its published releases (maintainer-approved exception, 25 December 2026). On each release, update
+  `ANDROID_RELEASE` and the page once the release is public. The app is PolyForm Noncommercial: never call it open
+  source. It has no network permission, but voice input goes through Google and learned words can go into Android's
+  backup, so do not write that nothing leaves the phone. Name no tested phones. Do not label the edition or swipe
+  typing as experimental (maintainer's decision, 25 December 2026). `SHARED_HIGHLIGHTS` covers Linux and Windows only.
 - The home page hero lists `SHARED_HIGHLIGHTS`: features stated in both the README of `ngosen/ngosen` and
   the README of `ngosen/wingosen`, with examples both give (maintainer-approved, 17 December 2026); the first
-  three link to the blocks below the hero. Check it when either README changes. Its install strip has the Linux command and a Windows row linking to the
-  Windows install page; the Linux copy key stays the only ribbon key.
+  three link to the blocks below the hero. Check it when either README changes. Its install strip has the Linux command and rows linking to the
+  Windows and Android install steps; the Linux copy key stays the only ribbon key.
 - `/go-tieng-viet-lan-tieng-anh/` and the blocks under the hero (`HomeFeatures.astro`) cover Linux and Windows
   together. Their examples come from `src/data/feature-steps.json`; the "Chỉ ghép dấu Telex" line is Ngó Sen's own
   core with English detection off, never another input method. Do not call it automatic English/Vietnamese
