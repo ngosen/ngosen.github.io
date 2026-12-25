@@ -31,16 +31,22 @@ const toc = [
     Đã cài version cũ thì chạy file cài mới để cài đè lên. Các cài đặt được giữ lại.
   </p>
   <p>
-    Khi Windows hỏi quyền quản trị viên để cài phần dùng chung cho máy, chọn “Có”. Nếu chưa thấy hộp thoại,
-    tìm biểu tượng khiên trên thanh tác vụ. Nếu nhập mật khẩu của một tài khoản quản trị khác trong hộp thoại đó,
-    Ngó Sen vẫn được thêm vào tài khoản bạn đang dùng.
+    Trình cài đặt hỏi quyền quản trị viên ngay khi mở. Khi Windows hỏi, chọn “Có”. Sau đó, một hộp thoại hỏi bạn
+    có muốn cài Ngó Sen hay không. Khi chạy xong, một hộp thoại khác báo kết quả. Nếu nhập mật khẩu của một tài khoản
+    quản trị khác, Ngó Sen vẫn được thêm vào tài khoản bạn đang dùng.
   </p>
-  <p>Chạy <code>{`${installer} /S`}</code> để cài không hiện cửa sổ. Các mã thoát gồm</p>
+  <p>
+    Trình cài đặt ghi nhật ký từng bước. Nếu cài lỗi, hộp thoại báo lỗi chỉ chỗ file nhật ký, thường là
+    <code>C:\Program Files\NgoSen Setup\setup.log</code>. Nếu cài thành công, file nằm ở <code>C:\Program Files\NgoSen\setup.log</code>.
+    Nhật ký không chứa chữ bạn đã gõ. Khi báo lỗi cài đặt, gửi kèm file này.
+  </p>
+  <p>Chạy <code>{`${installer} /S`}</code> để cài không hiện cửa sổ của trình cài đặt. Windows vẫn hỏi quyền quản trị viên nếu bạn chưa chạy bằng quyền đó. Các mã thoát gồm</p>
   <ul>
     <li><code>0</code> nếu cài xong.</li>
     <li><code>3010</code> nếu cần đăng xuất hoặc khởi động lại.</li>
     <li><code>2</code> nếu từ chối trước khi có thay đổi.</li>
     <li><code>1</code> nếu có lỗi.</li>
+    <li><code>1618</code> nếu một lần cài hoặc gỡ khác đang chạy.</li>
   </ul>
 
   <h2 id="thay-doi">Trình cài đặt thay đổi gì</h2>
@@ -77,11 +83,14 @@ const toc = [
     <kbd>Ctrl</kbd>+<kbd>Shift</kbd> ở version 1.5.0, cập nhật vẫn giữ phím đó. Bạn có thể click biểu tượng
     <code>V</code>/<code>E</code> cạnh đồng hồ để đổi tiếng, click đúp để mở cửa sổ cài đặt. Nếu biểu tượng nằm trong mục
     <code>^</code>, bạn có thể kéo ra thanh tác vụ. Muốn chọn phím khác, mở “Ngó Sen” từ menu Start
-    rồi vào “Gõ chữ › Phím chuyển Anh/Việt” để chọn “Ctrl+Shift”, “Alt+Shift” hoặc “Chỉ Win+Space”.
+    rồi vào “Gõ chữ › Phím chuyển Anh/Việt” để chọn “Ctrl+Shift”, “Alt+Shift”, “Chỉ Win+Space”,
+    “Alt+Z (như UniKey)” hoặc “Phím khác…”. Hai mục cuối cần click “Dùng phím này” để xác nhận.
+    Phím tự chọn cần có <kbd>Ctrl</kbd> hoặc <kbd>Alt</kbd>. Cả “Alt+Z” và phím tự chọn cần chương trình nền của Ngó Sen đang chạy
+    và thay cho phím của Windows đang dùng để đổi Anh/Việt. <kbd>Win</kbd>+<kbd>Space</kbd> vẫn dùng được.
   </p>
   <p>
     Với kiểu hiển thị mặc định “Theo Windows (VIE / ENG)”, trên Windows 10, <kbd>Win</kbd>+<kbd>Space</kbd> có thể dừng
-    ở mục “Vietnamese – US keyboard”. Chương trình nền tự đưa về Ngó Sen ngay sau đó nếu đang chạy.
+    ở mục “Vietnamese – US keyboard”. Chương trình nền tự đưa về Ngó Sen ngay sau đó nếu đang chạy, trừ khi mục này là bàn phím mặc định của bạn.
     Nếu máy còn mục này thừa do lần cài version cũ, cài đè version mới thì mục đó biến mất từ lần đăng nhập kế tiếp.
   </p>
   <p>
@@ -91,8 +100,8 @@ const toc = [
 
   <h2 id="tai-khoan">Tài khoản khác trên cùng máy</h2>
   <p>
-    Đăng nhập vào tài khoản muốn thêm Ngó Sen rồi chạy trình cài đặt từ tài khoản đó. Nếu cùng bản build
-    đã được cài trên máy, Windows không hỏi lại quyền quản trị viên.
+    Đăng nhập vào tài khoản muốn thêm Ngó Sen rồi chạy trình cài đặt từ tài khoản đó.
+    Windows vẫn hỏi quyền quản trị viên dù máy đã cài đúng version này.
   </p>
 
   <h2 id="go">Gỡ cài đặt</h2>
