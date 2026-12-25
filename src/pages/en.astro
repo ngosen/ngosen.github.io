@@ -32,19 +32,21 @@ const levels: Record<Level, string> = {
     Download <code>NgoSen-Setup-&lt;version&gt;.exe</code> from the
     <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and open it from the Windows account you
     will type in. The installer is unsigned, so if SmartScreen warns you, choose “More info” and then
-    “Run anyway”. Windows asks for administrator permission to install the machine-wide part.
+    “Run anyway”. Windows asks for administrator permission as soon as the installer opens.
     New installs keep your Windows shortcuts. With the default Windows settings, use <kbd>Win</kbd>+<kbd>Space</kbd>
     or <kbd>Alt</kbd>+<kbd>Shift</kbd> to switch between Ngó Sen and the English keyboard. To change them, open
-    “Gõ chữ › Phím chuyển Anh/Việt” in the settings window and choose <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd> or
-    <kbd>Win</kbd>+<kbd>Space</kbd> only. Updating from 1.5.0 keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd> if you already use it.
+    “Gõ chữ › Phím chuyển Anh/Việt” in the settings window and choose <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd>,
+    <kbd>Win</kbd>+<kbd>Space</kbd> only, <kbd>Alt</kbd>+<kbd>Z</kbd> or a shortcut of your own. The last two need the Ngó Sen
+    background program running. Updating from 1.5.0 keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd> if you already use it.
     The uninstaller restores your previous shortcuts if Ngó Sen changed them. You can also click the
     <code>V</code>/<code>E</code> icon next to the clock to switch, or double-click it
     to open the settings window. If you have hidden the icon, open “Ngó Sen” from the Start menu
     instead. If the number row types ă, â, ê or ô, Windows still holds its old Vietnamese keyboard; restart
     or sign out and back in once.
-    Version 1.6.0 lets you set the typing method or character encoding for each app, or turn Vietnamese off in that app.
-    A brief on-screen notice shows when you switch languages. Macro shortcuts can include digits, such as <code>h2o</code>.
-    This version also fixes typing issues in apps such as Git Bash, PuTTY and VS Code.
+    Version 1.7.0 adds those two shortcut choices and corrects common mix-ups of the hỏi and ngã tones when you press
+    <kbd>Space</kbd>. Press <kbd>Backspace</kbd> right after to get your word back. Macro shortcuts with digits or symbols
+    now work in Excel, and formulas starting with <code>=</code> are no longer given Vietnamese marks.
+    You can also set the typing method or character encoding for each app, or turn Vietnamese off in that app.
     After updating, close and reopen any open apps or sign out and back in so those apps load the new version. See
     <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary) and report bugs in
     <a href={`${WIN_REPO}/issues/new/choose`}>its issue tracker</a>. The rest of this page covers Linux.

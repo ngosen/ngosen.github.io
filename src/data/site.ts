@@ -4202,7 +4202,7 @@ export const WIN_RELEASES: { version: string; date: string; summary: string }[] 
     version: '1.7.0',
     date: '24/12/2026',
     summary:
-      'Trang “Gõ chữ” thêm “Alt+Z (như UniKey)” và “Phím khác…” để chuyển Anh/Việt. “Sửa lỗi hỏi, ngã” bật sẵn, sửa những từ như `chổ` thành `chỗ` khi bấm Space. Bấm Backspace ngay sau đó để lấy lại từ đã gõ. Excel bung được chữ tắt có số hoặc ký hiệu. Công thức bắt đầu bằng `=` giữ nguyên các phím đã gõ ngoài phần chữ trong dấu ngoặc kép. Notepad trên Windows 10 đổi được dấu giữa từ. Khi đăng nhập lại, Ngó Sen khôi phục bàn phím tiếng Việt nếu bạn dùng Ngó Sen lúc đăng xuất và đã bật “Khởi động cùng Windows”. Trình cài đặt hỏi quyền quản trị viên ngay khi mở, hỏi có cài hay không rồi báo kết quả và chỉ chỗ file nhật ký nếu cài lỗi.',
+      'Trang “Gõ chữ” thêm “Alt+Z (như UniKey)” và “Phím khác…” để chuyển Anh/Việt. “Sửa lỗi hỏi, ngã” bật sẵn, sửa những từ như `chổ` thành `chỗ` khi bấm Space. Bấm Backspace ngay sau đó để lấy lại từ đã gõ. Excel bung được chữ tắt có số hoặc ký hiệu. Khi gõ công thức bắt đầu bằng `=` trong Excel, tên hàm không còn bị thêm dấu, phần chữ trong dấu ngoặc kép vẫn gõ được tiếng Việt. Notepad trên Windows 10 đổi được dấu giữa từ. Khi đăng nhập lại, Ngó Sen khôi phục bàn phím tiếng Việt nếu bạn dùng Ngó Sen lúc đăng xuất và đã bật “Khởi động cùng Windows”. Trình cài đặt hỏi quyền quản trị viên ngay khi mở, hỏi có cài hay không rồi báo kết quả và chỉ chỗ file nhật ký nếu cài lỗi.',
   },
   {
     version: '1.6.0',

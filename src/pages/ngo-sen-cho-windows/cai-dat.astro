@@ -40,7 +40,7 @@ const toc = [
     <code>C:\Program Files\NgoSen Setup\setup.log</code>. Nếu cài thành công, file nằm ở <code>C:\Program Files\NgoSen\setup.log</code>.
     Nhật ký không chứa chữ bạn đã gõ. Khi báo lỗi cài đặt, gửi kèm file này.
   </p>
-  <p>Chạy <code>{`${installer} /S`}</code> để cài không hiện cửa sổ. Các mã thoát gồm</p>
+  <p>Chạy <code>{`${installer} /S`}</code> để cài không hiện cửa sổ của trình cài đặt. Windows vẫn hỏi quyền quản trị viên nếu bạn chưa chạy bằng quyền đó. Các mã thoát gồm</p>
   <ul>
     <li><code>0</code> nếu cài xong.</li>
     <li><code>3010</code> nếu cần đăng xuất hoặc khởi động lại.</li>
@@ -84,13 +84,13 @@ const toc = [
     <code>V</code>/<code>E</code> cạnh đồng hồ để đổi tiếng, click đúp để mở cửa sổ cài đặt. Nếu biểu tượng nằm trong mục
     <code>^</code>, bạn có thể kéo ra thanh tác vụ. Muốn chọn phím khác, mở “Ngó Sen” từ menu Start
     rồi vào “Gõ chữ › Phím chuyển Anh/Việt” để chọn “Ctrl+Shift”, “Alt+Shift”, “Chỉ Win+Space”,
-    “Alt+Z (như UniKey)” hoặc “Phím khác…”. Phím tự chọn cần có <kbd>Ctrl</kbd> hoặc <kbd>Alt</kbd>.
-    “Alt+Z” và phím tự chọn chỉ chạy khi có biểu tượng Ngó Sen cạnh đồng hồ, khi đó
-    <kbd>Ctrl</kbd>+<kbd>Shift</kbd> và <kbd>Alt</kbd>+<kbd>Shift</kbd> của Windows tắt. <kbd>Win</kbd>+<kbd>Space</kbd> vẫn dùng được.
+    “Alt+Z (như UniKey)” hoặc “Phím khác…”. Hai mục cuối cần click “Dùng phím này” để xác nhận.
+    Phím tự chọn cần có <kbd>Ctrl</kbd> hoặc <kbd>Alt</kbd>. Cả “Alt+Z” và phím tự chọn cần chương trình nền của Ngó Sen đang chạy
+    và thay cho phím của Windows đang dùng để đổi Anh/Việt. <kbd>Win</kbd>+<kbd>Space</kbd> vẫn dùng được.
   </p>
   <p>
     Với kiểu hiển thị mặc định “Theo Windows (VIE / ENG)”, trên Windows 10, <kbd>Win</kbd>+<kbd>Space</kbd> có thể dừng
-    ở mục “Vietnamese – US keyboard”. Chương trình nền tự đưa về Ngó Sen ngay sau đó nếu đang chạy.
+    ở mục “Vietnamese – US keyboard”. Chương trình nền tự đưa về Ngó Sen ngay sau đó nếu đang chạy, trừ khi mục này là bàn phím mặc định của bạn.
     Nếu máy còn mục này thừa do lần cài version cũ, cài đè version mới thì mục đó biến mất từ lần đăng nhập kế tiếp.
   </p>
   <p>

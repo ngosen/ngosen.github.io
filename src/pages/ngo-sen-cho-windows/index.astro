@@ -42,13 +42,14 @@ const toc = [
   <h2 id="go-chu">Gõ hằng ngày</h2>
   <ul>
     <li>
-      Ngó Sen luôn gõ tiếng Việt. Muốn gõ tiếng Anh, chuyển sang bàn phím tiếng Anh (ENG) của Windows.
+      Ngó Sen luôn gõ tiếng Việt và <a href="/go-tieng-viet-lan-tieng-anh/">giữ nguyên từ tiếng Anh nhận ra được</a>.
+      Muốn gõ hẳn tiếng Anh, chuyển sang bàn phím tiếng Anh (ENG) của Windows.
       Cài mới giữ phím của Windows. Với thiết lập mặc định của Windows, dùng <kbd>Win</kbd>+<kbd>Space</kbd>
       hoặc <kbd>Alt</kbd>+<kbd>Shift</kbd>. Nếu đang dùng <kbd>Ctrl</kbd>+<kbd>Shift</kbd> ở version 1.5.0,
       cập nhật vẫn giữ phím đó. Muốn đổi, vào “Gõ chữ › Phím chuyển Anh/Việt” để chọn “Ctrl+Shift”, “Alt+Shift”,
-      “Chỉ Win+Space”, “Alt+Z (như UniKey)” hoặc “Phím khác…”. Phím tự chọn cần có <kbd>Ctrl</kbd> hoặc <kbd>Alt</kbd>.
-      “Alt+Z” và phím tự chọn chỉ chạy khi có biểu tượng Ngó Sen cạnh đồng hồ, khi đó
-      <kbd>Ctrl</kbd>+<kbd>Shift</kbd> và <kbd>Alt</kbd>+<kbd>Shift</kbd> của Windows tắt. <kbd>Win</kbd>+<kbd>Space</kbd> vẫn dùng được.
+      “Chỉ Win+Space”, “Alt+Z (như UniKey)” hoặc “Phím khác…”. Hai mục cuối cần click “Dùng phím này” để xác nhận.
+      Phím tự chọn cần có <kbd>Ctrl</kbd> hoặc <kbd>Alt</kbd>. Cả “Alt+Z” và phím tự chọn cần chương trình nền của Ngó Sen đang chạy
+      và thay cho phím của Windows đang dùng để đổi Anh/Việt. <kbd>Win</kbd>+<kbd>Space</kbd> vẫn dùng được.
       Bạn cũng có thể click biểu tượng cạnh đồng hồ để đổi tiếng.
       Biểu tượng hiện <code>V</code> khi gõ tiếng Việt và <code>E</code> khi gõ tiếng Anh. Click chuột phải vào đó
       để đổi nhanh kiểu gõ, bảng mã, bật/tắt gõ tắt hoặc mở “Cài đặt…”.
@@ -64,9 +65,8 @@ const toc = [
       Các phím Telex đổi dấu gồm <code>s</code>, <code>f</code>, <code>r</code>, <code>x</code>, <code>j</code> và
       <code>z</code> (bỏ dấu). Với VNI và Telex + VNI, phím số cũng đổi được dấu thanh giữa từ, chẳng hạn bấm <kbd>1</kbd>
       giữa <code>nhanh</code> thì ra <code>nhánh</code>.
-      Khi gõ mã như <code>TAN01</code>, phím số vẫn ra số. Tính năng này dùng được trong Notepad trên Windows 11, Word, Firefox và các
+      Khi gõ mã như <code>TAN01</code>, phím số vẫn ra số. Tính năng này dùng được trong Notepad, Word, Firefox và các
       trang web mở bằng trình duyệt nhân Chromium như Chrome, Edge.
-      Trong Notepad trên Windows 10, bạn cũng có thể đặt con trỏ giữa từ để thêm hoặc đổi dấu. Bấm lại cùng phím dấu để bỏ dấu vừa thêm.
       Trong VS Code và các trình soạn code khác, terminal, ô mật khẩu, Notepad++ và app chat dùng Electron, phím Telex vẫn
       gõ ra chữ cái như thường.
     </li>
@@ -85,7 +85,7 @@ const toc = [
     <li>
       “Sửa lỗi hỏi, ngã” bật sẵn. Khi bấm <kbd>Space</kbd>, Ngó Sen có thể sửa <code>chổ</code> thành <code>chỗ</code>
       hoặc <code>cũa</code> thành <code>của</code>. Bấm <kbd>Backspace</kbd> ngay sau đó để lấy lại từ đã gõ.
-      Ngó Sen giữ nguyên từ viết hoa giữa câu, từ riêng của bạn và chữ trong ô nhập riêng tư. Tính năng này chỉ chạy
+      Ngó Sen giữ nguyên từ viết hoa giữa câu, chữ trong “Chữ của tôi” khi mục này bật và chữ trong ô nhập riêng tư. Tính năng này chỉ chạy
       ở nơi <kbd>Backspace</kbd> lấy lại được từ, nên terminal và Zalo giữ nguyên chữ đã gõ.
       Muốn tắt, vào “Nâng cao › Sửa chữ” rồi tắt “Sửa lỗi hỏi, ngã”.
     </li>
@@ -100,8 +100,8 @@ const toc = [
       Các chữ tắt này dùng được trong Word và PowerPoint. Trong Windows Terminal, PowerShell và cmd, gõ chữ tắt ngay
       sau một dấu cách hoặc lần xuống dòng rồi bấm <kbd>Space</kbd> để bung. Terminal trong VS Code giữ nguyên các chữ tắt này.
       Trong Excel, chữ tắt có số hoặc ký hiệu như <code>h2o</code>, <code>g.h</code> và <code>&gt;=</code> bung được khi bấm
-      <kbd>Space</kbd>, <kbd>Enter</kbd> hoặc dấu câu phù hợp, kể cả khi nhập nội dung ô ở thanh công thức.
-      <kbd>Tab</kbd> và các phím mũi tên giữ nguyên chữ tắt.
+      <kbd>Space</kbd> hoặc <kbd>Enter</kbd>, kể cả khi nhập nội dung ô ở thanh công thức.
+      Chữ tắt kết thúc bằng chữ cái hoặc số còn bung được bằng dấu câu. <kbd>Tab</kbd> và các phím mũi tên giữ nguyên chữ tắt.
     </li>
     <li>
       Trong Excel, công thức bắt đầu bằng <code>=</code> giữ nguyên các phím đã gõ. Phần chữ trong dấu ngoặc kép vẫn gõ được tiếng Việt.
@@ -147,6 +147,10 @@ const toc = [
       Trên máy dùng chung, mỗi tài khoản cần chạy trình cài đặt để dùng tính năng khôi phục này.
     </li>
     <li>
+      Nếu vừa đổi bàn phím trên thanh tác vụ rồi click liền vào biểu tượng Ngó Sen, lần click đó có thể không đổi được bàn phím.
+      Bạn chỉ cần click lại một lần.
+    </li>
+    <li>
       Trong Notepad trên Windows 10, nếu đặt con trỏ giữa <code>li</code> và <code>t</code> rồi bấm <kbd>s</kbd>,
       chữ có thể thành <code>lít</code> dù bạn định gõ <code>list</code>.
     </li>
@@ -157,6 +161,7 @@ const toc = [
     <li>
       Trong Excel, công thức bắt đầu bằng <code>+</code> hoặc <code>-</code> vẫn chịu quy tắc gõ tiếng Việt.
       Ô định dạng văn bản bắt đầu bằng <code>=</code> có thể bị đọc như công thức.
+      Sau khi click vào công thức có dấu ngoặc kép, từ đầu tiên bạn gõ vẫn có thể nhận dấu tiếng Việt.
     </li>
   </ul>
 
@@ -216,7 +221,7 @@ const toc = [
       Trang “Sao lưu” lưu cài đặt Ngó Sen (kể cả cài đặt theo từng app), bảng gõ tắt, “Chữ của tôi” và chữ viết tắt giữ nguyên
       ra một file. Bạn có thể kèm chữ đã học rồi dùng file để khôi phục trên máy này hoặc máy khác. Khôi phục thay cài đặt
       và các bảng đang dùng, hoàn tác được. Riêng chữ đã học được thêm vào phần đang có và không hoàn tác được.
-      Trang này nhận cả file sao lưu của Ngó Sen trên Linux.
+      Phím chuyển Anh/Việt không nằm trong file. Trang này nhận cả file sao lưu của Ngó Sen trên Linux.
     </li>
     <li>
       “Kiểm tra máy” kiểm tra cài đặt, hiển thị tên các bàn phím tiếng Việt khác trong danh sách bàn phím,
