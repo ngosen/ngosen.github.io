@@ -7,10 +7,13 @@ import type { ExampleId } from './TypedExample.astro';
 interface Props {
   // Names after "mix-" and "plain-" in feature-steps.json, played in this order.
   phrases: string[];
+  // One name per phrase; adds a row of keys that play a single phrase.
+  cases?: string[];
   big?: boolean;
 }
 
-const { phrases, big = false } = Astro.props;
+const { phrases, cases, big = false } = Astro.props;
+if (cases && cases.length !== phrases.length) throw new Error('MixedCompare needs one case name per phrase');
 
 const example = (id: string) => {
   const found = featureSteps.examples[id as ExampleId];
@@ -31,14 +34,25 @@ const slides = phrases.map((name) => {
 });
 ---
 
-<div class:list={['mc', { big }]} data-mixed data-english={ENGLISH_WORDS.join(' ')}>
+<div data-mixed data-english={ENGLISH_WORDS.join(' ')}>
+{
+  cases && (
+    <div class="pick" role="group" aria-label="Chọn loại câu" data-pick>
+      {cases.map((name) => (
+        <button type="button" class="key" aria-pressed="false" data-case>{name}</button>
+      ))}
+    </div>
+  )
+}
+<div class:list={['mc', { big }]}>
   {
-    slides.map((slide) => (
-      <p class="visually-hidden">
-        Gõ “{slide.keys}”: chỉ ghép dấu Telex ra “{slide.plain}”, Ngó Sen ra “<Mixed text={slide.ours} />”.
+    slides.map((slide, index) => (
+      <p class="visually-hidden" data-said>
+        {cases && `${cases[index]}. `}Gõ “{slide.keys}”: chỉ ghép dấu Telex ra “{slide.plain}”, Ngó Sen ra “<Mixed text={slide.ours} />”.
       </p>
     ))
   }
+  {cases && <p class="visually-hidden" role="status" data-status></p>}
   <div class="stage" aria-hidden="true">
     {
       slides.map((slide, index) => {
@@ -69,7 +83,7 @@ const slides = phrases.map((name) => {
               <div class="ours">
                 <p class="label">Ngó Sen</p>
                 <p class="line">
-                  <span class="ghost"><Mixed text={slide.ours} /><span class="caret" /></span>
+                  <span class="ghost"><Mixed text={slide.ours} />{' '}<span class="caret" /></span>
                   <span><span data-ours><Mixed text={slide.ours} /></span><span class="caret" /></span>
                 </p>
               </div>
@@ -83,6 +97,7 @@ const slides = phrases.map((name) => {
     <p><slot /></p>
     <button type="button" class="key" data-mixed-toggle hidden>Chạy lại</button>
   </div>
+</div>
 </div>
 
 <style>
@@ -117,7 +132,7 @@ const slides = phrases.map((name) => {
     flex: 1 0 auto;
     display: flex;
     flex-wrap: wrap;
-    align-content: center;
+    align-content: start;
     gap: 0.45rem 1rem;
     padding: 0.9rem clamp(1rem, 3vw, 1.75rem) 1.05rem;
     background: var(--enamel);
@@ -224,6 +239,43 @@ const slides = phrases.map((name) => {
     background: var(--ribbon);
   }
 
+  /* Takes its room before the script runs, so nothing moves when the keys appear. */
+  .pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.7rem;
+    margin-bottom: 1.1rem;
+    visibility: hidden;
+  }
+
+  .pick[data-ready] {
+    visibility: visible;
+  }
+
+  .pick .key {
+    min-height: 2.75rem;
+    padding-inline: 1em;
+  }
+
+  @media (max-width: 30rem) {
+    .pick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Without the script nothing can be picked, so show every comparison. */
+  @media (scripting: none) {
+    .pick {
+      display: none;
+    }
+
+    .big .slide {
+      grid-area: auto;
+      visibility: visible;
+    }
+  }
+
   .foot {
     display: flex;
     flex-wrap: wrap;
@@ -273,6 +325,11 @@ const slides = phrases.map((name) => {
 
     let timer: number | undefined;
     let playing = false;
+    // The phrase the visitor picked; until then all of them play in turn.
+    let picked: number | undefined;
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    const said = root.querySelectorAll<HTMLElement>('[data-said]');
+    const caseKeys = [...root.querySelectorAll<HTMLButtonElement>('[data-case]')];
 
     // A word is marked only once Space has ended it: until then neither line has settled.
     const draw = (line: HTMLElement, text: string, tagFor: (word: string, index: number) => HTMLElement | null) => {
@@ -313,10 +370,15 @@ const slides = phrases.map((name) => {
       toggle.textContent = 'Chạy lại';
     };
 
+    const reveal = (index: number) => {
+      slides.forEach((slide, i) => slide.el.toggleAttribute('data-on', i === index));
+      caseKeys.forEach((key, i) => key.setAttribute('aria-pressed', String(i === index)));
+    };
+
     const show = (index: number) => {
       const slide = slides[index];
       if (!slide) return;
-      for (const other of slides) other.el.toggleAttribute('data-on', other === slide);
+      reveal(index);
       for (const cap of slide.caps) cap.dataset.state = 'todo';
       type(index, 0, 0);
     };
@@ -326,7 +388,7 @@ const slides = phrases.map((name) => {
       if (!slide) return;
       if (step >= slide.steps.ours.length) {
         finish(slide);
-        if (index + 1 >= slides.length) stop();
+        if (picked !== undefined || index + 1 >= slides.length) stop();
         else timer = window.setTimeout(() => show(index + 1), HOLD_MS);
         return;
       }
@@ -342,10 +404,12 @@ const slides = phrases.map((name) => {
     const start = () => {
       playing = true;
       toggle.textContent = 'Dừng';
-      show(0);
+      show(picked ?? 0);
     };
 
     toggle.hidden = false;
+    reveal(0);
+    root.querySelector('[data-pick]')?.setAttribute('data-ready', '');
     const halt = () => {
       if (!playing) return;
       stop();
@@ -360,6 +424,20 @@ const slides = phrases.map((name) => {
       if (reducedMotion.matches) halt();
     });
 
+    caseKeys.forEach((key, index) =>
+      key.addEventListener('click', () => {
+        window.clearTimeout(timer);
+        picked = index;
+        if (status) status.textContent = said[index]?.textContent?.trim() ?? '';
+        if (reducedMotion.matches) {
+          stop();
+          reveal(index);
+          const slide = slides[index];
+          if (slide) finish(slide);
+        } else start();
+      }),
+    );
+
     if (!reducedMotion.matches) {
       const seen = new IntersectionObserver(
         (entries) => {
@@ -370,7 +448,7 @@ const slides = phrases.map((name) => {
         { threshold: 0.6 },
       );
       seen.observe(root);
-      toggle.addEventListener('click', () => seen.disconnect(), { once: true });
+      for (const key of [toggle, ...caseKeys]) key.addEventListener('click', () => seen.disconnect(), { once: true });
     }
   }
 </script>

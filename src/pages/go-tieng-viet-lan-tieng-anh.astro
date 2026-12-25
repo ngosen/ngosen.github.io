@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Mixed from '../components/Mixed.astro';
 import MixedCompare from '../components/MixedCompare.astro';
+import SpaceFix from '../components/SpaceFix.astro';
 import InstallStrip from '../components/InstallStrip.astro';
 import featureSteps from '../data/feature-steps.json';
 import { REPO } from '../data/site';
 import { MIXED_GROUPS } from '../data/mixed-typing';
 
 const { examples } = featureSteps;
+const word = (id: keyof typeof examples, at: number) => examples[id].final.trim().split(' ').at(at);
 
 // Left: the word as it would stay without the fix, or the raw keys where the slip is in the keys. Right: the result. Both come from the core, never from this file.
 const automatic = [
@@ -27,7 +29,7 @@ const optional = [
     <div class="wrap">
       <h1>Gõ tiếng Việt lẫn tiếng Anh</h1>
       <p class="lede">Cứ gõ cả hai thứ tiếng ở chế độ tiếng Việt. Từ tiếng Anh nào Ngó Sen nhận ra thì giữ nguyên.</p>
-      <MixedCompare big phrases={['npm', 'review', 'morning']}>
+      <MixedCompare big phrases={MIXED_GROUPS.map((group) => group.plays)} cases={MIXED_GROUPS.map((group) => group.name)}>
         “Chỉ ghép dấu Telex” là Ngó Sen khi tắt nhận diện tiếng Anh. Từ tiếng Anh in nghiêng.
       </MixedCompare>
       <a class="key go" href="#cai">Cài Ngó Sen</a>
@@ -52,14 +54,21 @@ const optional = [
         ))
       }
     </div>
+    <p class="measure">
+      Teencode như <q>{word('teen-wifi', -1)}</q>, <q>{word('mix-party', 0)}</q>, <q>{word('teen-mail', 1)}</q> gõ được ngay,
+      không phải bật gì. Riêng <q>{word('teen-on', 0)}</q> thì Ngó Sen sửa thành <q>{word('teen-off', 0)}</q>. Muốn giữ kiểu
+      viết này trên Linux, bật “Teencode” cho app, xem cách bật trong <a href="/huong-dan/che-do-go/">bản fcitx5</a> hoặc
+      <a href="/ngo-sen-cho-gnome/huong-dan/che-do-go/">bản IBus</a>.
+    </p>
     <p class="measure">Trong 9.884 từ tiếng Anh phổ biến, <strong>97,5%</strong> hiện đúng ngay sau khi bấm Space và 94,3% hiện đúng khi đang gõ. Số liệu từ <a href={`${REPO}/blob/ngosen-1.21.0-1/README.md`}>README của bản Linux 1.21.0-1</a>.</p>
   </section>
   <section class="wrap sec" aria-labelledby="tu-sua-chu">
     <h2 id="tu-sua-chu">Sửa chữ khi bấm Space</h2>
+    <SpaceFix />
     <div class="two">
       <div>
         <h3>Bật sẵn</h3>
-        <p>Ngó Sen sửa lỗi hỏi, ngã, bỏ phím thừa và tách chữ dính. Trên Windows, hai mục sau không chạy trong terminal và Zalo.</p>
+        <p>Ngó Sen sửa lỗi hỏi, ngã, bỏ phím thừa và tách chữ dính. Trên Windows, cả ba không chạy trong terminal và Zalo.</p>
         <table>
           <thead class="visually-hidden">
             <tr><th scope="col">Chưa sửa</th><th scope="col">Sau khi sửa</th><th scope="col">Lỗi</th></tr>

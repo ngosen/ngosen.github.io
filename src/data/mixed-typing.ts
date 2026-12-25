@@ -3,11 +3,13 @@
 export const ENGLISH_WORDS = [
   'order', 'good', 'morning', 'npm', 'install', 'restart', 'server', 'review', 'code', 'deploy', 'happy',
   'birthday', 'coffee', 'deadline', 'check', 'mail', 'reply', 'feedback', 'file', 'config.json', 'issue',
-  'fix', 'booking',
+  'fix', 'booking', 'wifi', 'party', 'meeting',
 ];
 
+// The phrase each group plays in the comparison is one of its own examples.
 export const MIXED_GROUPS = [
-  { name: 'Nhắn tin', examples: ['mix-morning', 'mix-birthday', 'mix-coffee'] },
-  { name: 'Công việc', examples: ['mix-deadline', 'mix-mail', 'mix-feedback'] },
-  { name: 'Lập trình', examples: ['mix-review', 'mix-config', 'mix-issue'] },
+  { name: 'Nhắn tin', plays: 'morning', examples: ['mix-morning', 'mix-birthday', 'mix-coffee'] },
+  { name: 'Teencode', plays: 'party', examples: ['teen-wifi', 'mix-party', 'teen-meeting', 'teen-mail'] },
+  { name: 'Công việc', plays: 'booking', examples: ['mix-deadline', 'mix-booking', 'mix-feedback'] },
+  { name: 'Lập trình', plays: 'issue', examples: ['mix-issue', 'mix-npm', 'mix-review', 'mix-config'] },
 ] as const;

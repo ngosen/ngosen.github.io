@@ -210,6 +210,14 @@ button.key:hover {
   transform: translateY(0.08em);
 }
 
+/* The chosen key of a group stays down; the underline says so without colour. */
+.key[aria-pressed='true'] {
+  transform: translateY(0.22em);
+  box-shadow: 0 0.12em 0.25em -0.12em rgb(0 0 0 / 0.45);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.32em;
+}
+
 a.key:active,
 button.key:active,
 .key[data-state='now'] {
