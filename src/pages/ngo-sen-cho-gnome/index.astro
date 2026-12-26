@@ -51,7 +51,20 @@ const toc = [
       Trong “Gõ chữ”, click “Chữ đã học” để mở trang xem và quên chữ đã học.
     </li>
     <li>Chuyển mã chữ TCVN3, VNI đang bôi đen sang Unicode trong app GTK và Firefox.</li>
-    <li>Gõ tắt, kể cả khi đang gõ tiếng Anh. Xem <a href="/ngo-sen-cho-gnome/huong-dan/go-tat/">khi nào gõ tắt bung</a>.</li>
+    <li>
+      Xoá dấu cách sau một từ rồi gõ tiếp để sửa như khi gõ liền. Nếu app cho đọc chữ trong ô, Ngó Sen cũng
+      có thể sửa từ trước khi bạn xoá lùi qua nhiều dấu cách hoặc cả những từ phía sau.
+    </li>
+    <li><kbd>w</kbd> (Telex) hoặc <kbd>7</kbd> (VNI) đổi vần <code>ông</code>, <code>ôc</code> thành <code>ưng</code>, <code>ưc</code> và giữ dấu thanh.</li>
+    <li>
+      “Tự viết hoa đầu câu” và “Tự viết hoa đầu dòng” là hai mục riêng trong “Gõ nhanh › Dấu câu và viết hoa”.
+      Cả hai tắt sẵn khi cài mới. Nếu đã bật tự viết hoa trước khi cập nhật, cả hai vẫn bật.
+      Ngó Sen không tự viết hoa khi app báo đó là ô email.
+    </li>
+    <li>
+      Đặt “Dùng khi” cho từng từ gõ tắt, kể cả từ muốn bung khi tắt tiếng Việt. Xem
+      <a href="/ngo-sen-cho-gnome/huong-dan/go-tat/">khi nào gõ tắt bung</a>.
+    </li>
     <li>Sao lưu và khôi phục bằng cùng định dạng JSON với bản fcitx5.</li>
     <li>Trang “Kiểm tra máy” kiểm tra IBus, nguồn nhập và biến môi trường.</li>
   </ul>
@@ -77,15 +90,16 @@ const toc = [
     <li>
       Bản IBus bỏ qua bước sửa dấu cách bấm sớm hoặc trễ một phím.
     </li>
+    <li>
+      Trong Firefox, khi gõ rất nhanh qua <kbd>Enter</kbd>, chữ đầu dòng mới có thể nhảy lên dòng trước.
+      Lỗi hay gặp ngay sau khi sửa chữ bằng <kbd>Backspace</kbd>.
+    </li>
+    <li>
+      Lỗi hỏi, ngã vẫn có thể sót ngay trước <kbd>Enter</kbd>. Gõ <code>this</code> ở đầu dòng vẫn ra <code>thí</code>.
+      Sau một từ tiếng Anh, <code>this</code> giữ nguyên, như trong <code>I think this</code>.
+    </li>
   </ul>
-  <p>
-    Xem thêm lỗi trong Firefox, khi bấm <kbd>Enter</kbd> và khi tắt tiện ích GNOME ở
-    <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.12.0-1`}>ghi chú release 1.12.0-1</a>.
-  </p>
-  <p>
-    Gõ <code>this</code> ở đầu dòng vẫn ra <code>thí</code>. Sau một từ tiếng Anh, <code>this</code> giữ nguyên,
-    như trong <code>I think this</code>.
-  </p>
+  <p>Xem thêm các lỗi khi tắt tiện ích GNOME và kết quả test trong <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.13.0-1`}>ghi chú release 1.13.0-1</a>.</p>
 
   <h2 id="cai">Cài</h2>
   <p>
@@ -96,7 +110,10 @@ const toc = [
   </p>
 
   <h2 id="huong-dan">Hướng dẫn</h2>
-  <p>Các bước của hướng dẫn gốc được test trên Ubuntu 26.04 GNOME với version 1.11.0-1; phần đã đổi được test lại với version 1.12.0-1. Chú thích ảnh ghi version đã dùng.</p>
+  <p>
+    Hướng dẫn gốc được test trên Ubuntu 26.04 GNOME với version 1.11.0-1. Các bước cập nhật cho version
+    1.12.0-1 cũng được test trên hệ này. Chú thích ảnh ghi version đã dùng.
+  </p>
   <ul>
     {GNOME_GUIDE.map((page) => (
       <li><a href={page.href}>{page.label}</a> <span>{page.summary}</span></li>

@@ -24,20 +24,22 @@ const toc = [
     Chữ viết tắt khi chat tắt sẵn khi cài mới, người dùng cũ giữ thiết lập đã chọn. Khi bật, <code>ko</code> bung thành <code>không</code>.
   </p>
   <p>
-    Trong terminal, chữ viết tắt không bung, trừ khi bật “Cả trong terminal, kèm sửa phím
+    Chữ viết tắt khi chat chỉ bung trong terminal nếu bật “Cả trong terminal, kèm sửa phím
     gõ nhầm” (tắt sẵn). Công tắc này chỉ có tác dụng ở chế độ Gõ Sen, trong các terminal mà Ngó Sen nhận ra lúc hỏi
     mật khẩu (như GNOME Terminal, Konsole, xfce4-terminal), không có tác dụng ở terminal trong VS Code hay trình
     duyệt. Khi bật, chữ viết tắt bung lúc gõ dấu cách, cả trong lệnh: <code>cd ko</code> rồi
     <kbd>Space</kbd> thành <code>cd không</code>.
   </p>
+  <p>Gõ tắt có ký hiệu như <code>&gt;=</code> vẫn không bung trong terminal. Trong ô mật khẩu, gõ tắt không bung.</p>
 
   <h2 id="them">Thêm một gõ tắt</h2>
-  <p>Vào “Cài đặt Ngó Sen › Gõ nhanh”. Ở cửa sổ GTK, các ô thêm nằm trong “Gõ tắt của bạn”, ngay trên danh sách.</p>
+  <p>Vào “Cài đặt Ngó Sen › Gõ nhanh”. Các ô thêm nằm ngay trên danh sách, trong nhóm “Gõ tắt của bạn” ở cửa sổ GTK.</p>
   <ol class="steps">
-    <li>Click vào ô “Chữ tắt (ví dụ: kg)” rồi gõ <code>kg</code>.</li>
+    <li>Gõ <code>kg</code> vào ô “Chữ tắt:” ở Qt hoặc “Chữ tắt (ví dụ: kg)” ở GTK.</li>
     <li>
-      Click vào ô “Thay bằng (ví dụ: khô gà)” rồi gõ <code>khô gà</code>.
+      Gõ <code>khô gà</code> vào ô “Thay bằng:” ở Qt hoặc “Thay bằng (ví dụ: khô gà)” ở GTK.
     </li>
+    <li>Ở “Dùng khi:” trong Qt hoặc “Dùng khi” trong GTK, để “Cả hai” cho ví dụ này.</li>
     <li>
       Click “Thêm”. Cửa sổ hiện “Đã lưu “Gõ tắt”.” kèm nút “Hoàn tác”. Gõ tắt dùng được ngay.
       Gõ <code>kg</code> giữa câu rồi bấm <kbd>Space</kbd> sẽ ra <code>khô gà</code>.
@@ -45,14 +47,15 @@ const toc = [
   </ol>
   <Shot
     name="guide-macro"
-    width={560}
-    height={162}
-    alt="Ô Chữ tắt có kg, ô Thay bằng có khô gà và nút Thêm đã sáng."
-    caption="Hai ô thêm gõ tắt trong cửa sổ GTK đã điền “kg” và “khô gà”, chưa click “Thêm”. Linux Mint 22.1 Cinnamon, version 1.21.0-1."
+    width={651}
+    height={161}
+    alt="Ô “Chữ tắt:” có kg, ô “Thay bằng:” có khô gà, “Dùng khi:” đặt ở “Cả hai” và có nút “Thêm”. Dòng dưới ghi “Gõ tiếng Anh” là lúc đang tắt tiếng Việt."
+    caption="Thêm “kg” để bung thành “khô gà” với “Dùng khi” đặt ở “Cả hai”. Bản Qt, version 1.22.0-1."
   />
 
   <p>
-    Từ version 1.19.0-1, hai ô này trong cửa sổ GTK giữ nguyên chữ bạn gõ, kể cả khi “Tự viết hoa đầu câu và đầu dòng” đang bật.
+    Từ version 1.19.0-1, hai ô nhập chữ trong cửa sổ GTK giữ nguyên chữ bạn gõ, kể cả khi bật tự viết hoa.
+    Nếu sau khi cập nhật có dòng nhắc dưới “Dùng khi”, hãy khởi động lại fcitx5 để lưu được mức “Gõ tiếng Việt” hoặc “Gõ tiếng Anh”.
   </p>
 
   <h2 id="chu-hoa">Chữ hoa</h2>
@@ -88,11 +91,13 @@ const toc = [
     Khi lưu, Ngó Sen ghi riêng các từ gõ tắt của bạn vào file văn bản theo định dạng Unikey.
     Dòng đầu là <code>;DO NOT DELETE THIS LINE*** version=1 ***</code>. Nếu đã lưu <code>kg</code> thành
     <code>Khô gà</code>, file ghi <code>kg:Khô gà</code>. Unikey, EVKey và ibus-bamboo đều mở được file này.
+    Ngó Sen lưu cả mức “Dùng khi” cho lần nhập lại.
   </p>
   <ol class="steps">
     <li>
       Click “Nhập…” trong GTK hoặc “Nhập từ tệp…” trong Qt rồi chọn file gõ tắt. File của Unikey có tên <code>ukmacro.txt</code>, của EVKey là
-      <code>evkmacro.txt</code>.
+      <code>evkmacro.txt</code>. Từ version 1.22.0-1, Ngó Sen đọc được cả file do EVKey 6.2.1 tự lưu. Nếu bỏ qua
+      từ gõ tắt có nội dung nhiều dòng, cửa sổ báo số dòng.
     </li>
     <li>
       Nếu đã lưu <code>kg</code> thành <code>khô gà</code> rồi thêm file <code>ukmacro.txt</code> có hai dòng
@@ -128,7 +133,8 @@ const toc = [
   <p>
     Khi đã bật, trong xed, gõ <code>ok ko</code> rồi bấm <kbd>Space</kbd> ra
     <code>ok không</code>. Bấm <kbd>Backspace</kbd> ngay sau dấu cách để lấy lại <code>ok ko</code>.
-    Ở lần gõ sau, <code>ko</code> vẫn bung thành <code>không</code>. Nếu đang bật “Tự viết hoa đầu câu và đầu dòng”, chữ đầu ô trống thành chữ hoa, trừ khi app báo ô đó không muốn tự viết hoa.
+    Ở lần gõ sau, <code>ko</code> vẫn bung thành <code>không</code>. Nếu đang bật “Tự viết hoa đầu dòng”, chữ đầu ô trống
+    thành chữ hoa khi app cho phép.
   </p>
   <ol class="steps">
     <li>
@@ -163,15 +169,22 @@ const toc = [
 
   <h2 id="che-do-tat">Gõ tắt khi gõ tiếng Anh</h2>
   <p>
-    Khi cài mới, gõ tắt vẫn bung sau khi dùng phím chuyển Anh/Việt để gõ tiếng Anh, trừ terminal, trình soạn code
-    như VS Code và app đặt ở <a href="/huong-dan/che-do-go/">chế độ “Tắt”</a> trong menu <kbd>`</kbd>.
-    Mục “Cho phép gõ tắt trong chế độ "Tắt"” đã bỏ khỏi cửa sổ cài đặt, người dùng cũ giữ thiết lập đã chọn.
+    “Gõ tiếng Anh” trong “Dùng khi” là lúc bạn đã tắt tiếng Việt bằng phím chuyển Anh/Việt.
+    Trên máy cài mới, từ đặt “Cả hai” cũng bung lúc này, kể cả từ mới thêm có ký hiệu.
+    Gõ tắt khi tắt tiếng Việt không chạy trong terminal, trình soạn code như VS Code và app đặt ở
+    <a href="/huong-dan/che-do-go/">chế độ “Tắt”</a> trong menu <kbd>`</kbd>.
+  </p>
+  <p>
+    Từ đã lưu trước khi cập nhật giữ mức “Cả hai”, riêng từ có ký hiệu giữ “Gõ tiếng Việt”.
+    Nếu máy vẫn dùng thiết lập cũ chặn gõ tắt khi tắt tiếng Việt, “Cả hai” chỉ bung lúc bật tiếng Việt.
+    Bạn vẫn có thể đặt từng từ ở mức “Gõ tiếng Anh” để bung khi tắt tiếng Việt.
   </p>
   <p>
     Từ version 1.19.0-1, khi tắt tiếng Việt, Ngó Sen thay hết chữ đã gõ nếu bung gõ tắt.
     Đặt gõ tắt <code>không</code> thành <code>X</code>, gõ <code>khoong</code> rồi bấm <kbd>Space</kbd> ra
-    <code>X</code>. Chữ ngoài bảng gõ tắt giữ nguyên như gõ. Đã test trong Firefox, Chrome và LibreOffice Writer
-    trên Ubuntu 24.04 GNOME (X11). Trong Firefox, gõ tắt chỉ bung khi ô báo đúng chữ đó ngay trước con trỏ.
+    <code>X</code> nếu từ được phép bung. Ví dụ này đã được test với version 1.19.0-1 trong Firefox, Chrome và
+    LibreOffice Writer trên Ubuntu 24.04 GNOME (X11). Trong Firefox, gõ tắt chỉ bung khi ô báo đúng chữ đó ngay trước con trỏ.
+    Với version 1.22.0-1, từ như <code>usa</code> cũng bung nếu đã đặt gõ tắt cho nó. Chữ ngoài bảng giữ nguyên như gõ.
   </p>
 
   <h2 id="giu-nguyen">Giữ nguyên chữ đang gõ</h2>

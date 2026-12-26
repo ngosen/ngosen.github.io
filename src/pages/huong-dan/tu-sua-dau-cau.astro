@@ -17,8 +17,9 @@ const toc = [
   qtNote={false}
 >
   <p slot="lede">
-    Nhóm “Dấu câu và viết hoa” trên trang “Gõ nhanh” có hai mục “Hai dấu cách ra dấu chấm” và “Tự viết hoa đầu câu và đầu dòng”.
-    Cả hai tắt sẵn khi cài mới, người dùng cũ giữ thiết lập đã chọn.
+    Nhóm “Dấu câu và viết hoa” trên trang “Gõ nhanh” có “Hai dấu cách ra dấu chấm”, “Tự viết hoa đầu câu” và
+    “Tự viết hoa đầu dòng”. Cả ba tắt sẵn khi cài mới. Nếu đã bật tự viết hoa trước khi cập nhật,
+    cả hai mục viết hoa vẫn bật.
     <a href="/huong-dan/cuu-chu-cuu-dau/">Cứu dấu</a> nằm ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”.
   </p>
 
@@ -30,14 +31,10 @@ const toc = [
   <Shot
     name="guide-fast"
     width={603}
-    height={141}
-    alt="Nhóm Dấu câu và viết hoa: Hai dấu cách ra dấu chấm và Tự viết hoa đầu câu và đầu dòng đều chưa chọn."
-    caption="Nhóm “Dấu câu và viết hoa” trên trang “Gõ nhanh”, để mặc định. Bản Qt, version 1.21.0-1."
+    height={206}
+    alt="Ba ô “Hai dấu cách ra dấu chấm”, “Tự viết hoa đầu câu” và “Tự viết hoa đầu dòng” đều chưa chọn."
+    caption="Nhóm “Dấu câu và viết hoa” trên trang “Gõ nhanh”, để mặc định. Bản Qt, version 1.22.0-1."
   />
-
-  <p>
-    Nếu “Tự viết hoa đầu câu và đầu dòng” đang bật, các ví dụ dưới đây gõ ở đầu ô trống sẽ có chữ đầu viết hoa, nếu app cho phép.
-  </p>
 
   <h2 id="gach-dai">Hai gạch nối ra gạch dài</h2>
   <p>Vào “Cài đặt Ngó Sen › Nâng cao › Khác” rồi chọn “Hai gạch nối ra gạch dài”. Mục này tắt sẵn.</p>
@@ -53,26 +50,23 @@ const toc = [
 
   <h2 id="viet-hoa">Viết hoa đầu câu</h2>
   <p>
-    Với “Tự viết hoa đầu câu và đầu dòng”, sau <code>.</code>, <code>!</code> hoặc <code>?</code> và
-    một dấu cách, chữ gõ tiếp theo thành chữ hoa: <code>ban! tooi</code> ra <code>ban! Tôi</code>,
-    <code>ban? tooi</code> ra <code>ban? Tôi</code>.
+    “Tự viết hoa đầu câu” viết hoa chữ đầu sau <code>.</code>, <code>!</code> hoặc <code>?</code> và một dấu cách.
+    Khi chỉ bật mục này, <code>ban! tooi</code> ra <code>ban! Tôi</code>, <code>ban? tooi</code> ra <code>ban? Tôi</code>.
   </p>
   <p>
     Bật cùng “Hai dấu cách ra dấu chấm” thì chữ sau hai dấu cách cũng viết hoa: <code>tooi</code>,
     <kbd>Space</kbd>, <kbd>Space</kbd>, <code>ddi</code> ra <code>tôi. Đi</code>.
   </p>
-  <p>
-    Từ version 1.5.1, trong app GTK như xed, chữ đầu dòng sau <kbd>Enter</kbd> cũng viết hoa, kể cả khi dòng trên
-    không có dấu chấm: <code>ban tooi</code>, <kbd>Enter</kbd>, <code>xin</code> ra <code>Xin</code> ở dòng mới.
-  </p>
   <h2 id="dau-dong">Viết hoa đầu văn bản và đầu dòng</h2>
   <p>
-    Cũng với “Tự viết hoa đầu câu và đầu dòng”, gõ
-    <code>xin chaof</code>, <kbd>Enter</kbd>, <code>ban</code> trong ô trống của xed thì ra
+    “Tự viết hoa đầu dòng” viết hoa ở đầu ô trống và sau <kbd>Enter</kbd>, kể cả khi dòng trên không có dấu chấm.
+    Ngó Sen đã viết hoa sau <kbd>Enter</kbd> trong app GTK như xed từ version 1.5.1.
+    Trong ô trống của xed, gõ <code>xin chaof</code>, bấm <kbd>Enter</kbd> rồi gõ <code>ban</code> thì ra
     <code>Xin chào</code> và <code>Ban</code> ở dòng mới.
   </p>
   <p>
-    Việc nhận ra đầu ô trống và đầu dòng không áp dụng ở thanh địa chỉ, ô mật khẩu hay app không cho bộ gõ đọc chữ trong ô. Trên GNOME 47
+    Ngó Sen không tự viết hoa khi app báo đó là ô email.
+    Ngó Sen không nhận ra đầu ô trống và đầu dòng ở thanh địa chỉ, ô mật khẩu hay app không cho bộ gõ đọc chữ trong ô. Trên GNOME 47
     trở lên, Chrome và app tương tự chưa viết hoa ở ô trống.
   </p>
   <p>

@@ -208,6 +208,12 @@ const toc = [
     <code>are</code> lùi còn <code>ar</code> không thành <code>ả</code>.
   </p>
   <TypedExample id="reopen-word" label="Ví dụ Backspace mở lại từ vừa gõ để sửa" />
+  <p>
+    Từ version 1.22.0-1, xoá dấu cách sau một từ rồi gõ tiếp cho kết quả như khi gõ liền.
+    Nếu app cho Ngó Sen đọc chữ trong ô, bạn cũng có thể xoá lùi qua nhiều dấu cách hoặc cả những từ phía sau rồi sửa tiếp từ trước.
+  </p>
+  <TypedExample id="back-fix" label="Xoá dấu cách rồi thêm dấu sắc để sửa đây thành đấy" />
+  <p>Trong Firefox trên X11, nếu bấm <kbd>Enter</kbd> ngay sau khi sửa chữ rồi gõ tiếp thật nhanh, đôi lúc dấu xuống dòng bị mất.</p>
   <TypedExample id="backspace-raw" label="Ví dụ Backspace trên chữ đang hiện phím thô" />
 
   <h3 id="go-tieng-anh">Gõ từ và tên tiếng Anh</h3>
@@ -215,7 +221,7 @@ const toc = [
     Bạn có thể gõ những từ thường gặp như <code>is</code>, <code>of</code>, <code>now</code> và
     <code>virus</code> mà vẫn bật tiếng Việt. Tên tiếng Anh như <code>Russia</code> giữ đủ chữ đúp.
     Tên viết hoa như <code>Mary</code> và <code>Luis</code> cũng giữ nguyên khi đứng giữa câu.
-    Theo <a href={`${REPO}/blob/ngosen-1.21.0-1/README.md`}>README của version 1.21.0-1</a>,
+    Theo <a href={`${REPO}/blob/ngosen-1.22.0-1/README.md`}>README của version 1.22.0-1</a>,
     trong 9.884 từ tiếng Anh phổ biến, 94,3% hiện đúng ngay khi gõ và 97,5% hiện đúng sau <kbd>Space</kbd>.
   </p>
   <p>Xem thêm câu mẫu ở trang <a href="/go-tieng-viet-lan-tieng-anh/">Gõ tiếng Việt lẫn tiếng Anh</a>.</p>
@@ -413,6 +419,11 @@ const toc = [
     ở Qt hoặc “Sơ đồ phím tuỳ chỉnh” ở GTK, bật “Sơ đồ phím tuỳ chỉnh” rồi chọn “Custom” ở “Kiểu gõ”.
   </p>
   <p>
+    Với Telex, gõ thêm <kbd>w</kbd> để đổi vần <code>ông</code> thành <code>ưng</code>, <code>ôc</code> thành <code>ưc</code>.
+    VNI dùng <kbd>7</kbd>. Dấu thanh giữ nguyên.
+  </p>
+  <TypedExample id="ong-ung" label="Gõ thêm w để đổi công thành cưng" />
+  <p>
     Xem thêm ở bài <a href="/huong-dan/sua-khi-go-sai/">Sửa khi gõ sai</a> và{' '}
     <a href="/huong-dan/keymap/">Tự đặt phím bỏ dấu</a>.
   </p>
@@ -444,15 +455,21 @@ const toc = [
     caption="Thẻ “Sơ đồ phím” với “Sơ đồ phím tuỳ chỉnh” đã chọn và bảng Telex. Bản Qt, version 1.21.0-1."
   />
 
-  <h3>Gạch dài, hai dấu cách thành dấu chấm và tự viết hoa</h3>
+  <h3>Gạch dài, dấu chấm và viết hoa đầu câu hoặc đầu dòng</h3>
   <p>
     “Hai gạch nối ra gạch dài” tắt sẵn ở “Cài đặt Ngó Sen › Nâng cao › Khác”
     (<code>a--b</code> thành <code>a—b</code>, riêng trong terminal và thanh địa chỉ <code>git push --force</code> giữ
-    nguyên <code>--</code>). Nhóm “Cài đặt Ngó Sen › Gõ nhanh › Dấu câu và viết hoa” có “Hai dấu cách ra dấu chấm”
-    (giữa dòng, <code>ban</code> rồi hai dấu cách ra <code>ban. </code>) và “Tự viết hoa đầu câu và đầu dòng”, cả hai tắt sẵn khi mới cài.
-    Người dùng cũ giữ thiết lập đã chọn. Khi bật tự viết hoa, Ngó Sen viết hoa sau
-    dấu <code>.</code>, <code>!</code>, <code>?</code> kèm dấu cách, sau <kbd>Enter</kbd> và ở đầu ô trống
-    (<code>ban. tooi</code> ra <code>ban. Tôi</code>, <code>xin</code> ra <code>Xin</code> ở ô trống). Việc nhận ra đầu ô trống và đầu dòng cần app báo chữ trong ô, nên không chạy ở thanh địa chỉ, ô mật khẩu và một số app.
+    nguyên <code>--</code>).
+  </p>
+  <p>
+    Nhóm “Cài đặt Ngó Sen › Gõ nhanh › Dấu câu và viết hoa” có ba mục. “Hai dấu cách ra dấu chấm” đổi hai dấu cách
+    sau một từ thành một dấu chấm và một dấu cách. “Tự viết hoa đầu câu” viết hoa sau <code>.</code>, <code>!</code>
+    hoặc <code>?</code> kèm dấu cách. “Tự viết hoa đầu dòng” viết hoa ở đầu ô trống và sau <kbd>Enter</kbd>.
+    Cả ba tắt sẵn khi cài mới. Nếu đã bật tự viết hoa trước khi cập nhật, cả hai mục viết hoa vẫn bật.
+  </p>
+  <p>
+    Nhận ra đầu ô trống và đầu dòng cần app báo chữ trong ô, nên không chạy ở thanh địa chỉ, ô mật khẩu và một số app.
+    Ngó Sen không tự viết hoa khi app báo đó là ô email.
     Lệnh trong terminal giữ nguyên (mới test trên lõi gõ với terminal giả lập, chưa test trong app thật). Trên GNOME 47 trở lên, Chrome và
     app tương tự chưa viết hoa ở ô trống.
     Từ version 1.19.0-1, Ngó Sen giữ nguyên chữ gõ trong ô nhập và ô tìm kiếm của cửa sổ cài đặt GTK (trừ ô “Gõ vào đây để thử”),
@@ -745,7 +762,8 @@ const toc = [
   <h3>Phím chuyển Anh/Việt, Mọi app / Từng app và ngosen-toggle</h3>
   <p>
     Ngó Sen có phím riêng chuyển Anh/Việt: cài mới dùng <kbd>Ctrl</kbd>+<kbd>Shift</kbd> và bật sẵn tiếng Việt (máy
-    cập nhật giữ phím và trạng thái cũ, thường là <kbd>Ctrl</kbd>+<kbd>Space</kbd>). Ở tiếng Anh, chữ gõ ra như không có bộ gõ, nhưng gõ tắt mặc định vẫn bung, trừ trong terminal, trình soạn code như VS Code và app đặt Tắt. Với <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, dùng bên trái hay phải, bấm phím nào trước cũng được và giữ tới một giây
+    cập nhật giữ phím và trạng thái cũ, thường là <kbd>Ctrl</kbd>+<kbd>Space</kbd>). Khi tắt tiếng Việt, chữ ngoài bảng gõ tắt
+    giữ nguyên như đã gõ. Với <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, dùng bên trái hay phải, bấm phím nào trước cũng được và giữ tới một giây
     vẫn tính. Mặc định, “Phím chuyển áp dụng cho” đặt ở “Mọi app”. Vào “Cài đặt Ngó Sen › Gõ chữ”
     để đổi “Phím chuyển Anh/Việt”. Trong nhóm “Phím” ở cuối trang “Theo từng app”, chọn “Từng app” ở
     “Phím chuyển áp dụng cho” để mỗi app nhớ riêng.
@@ -780,7 +798,7 @@ const toc = [
   <p>
     Từ viết tắt bung thành cụm đầy đủ khi bấm <kbd>Space</kbd>, hoặc bấm <kbd>Enter</kbd> ngay sau từ gõ tắt trong ô
     chat. “Dùng gõ tắt” bật sẵn ở “Cài đặt Ngó Sen › Gõ nhanh” (menu khay có mục “Gõ tắt”).
-    Chặn bung gõ tắt bằng phím chốt chữ (mặc định <kbd>Ctrl</kbd>).
+    Chặn bung gõ tắt bằng phím chốt chữ (mặc định <kbd>Ctrl</kbd>). Gõ tắt không bung trong ô mật khẩu.
   </p>
   <p>
     “Gõ tắt chữ hoa” (bật sẵn) đổi chữ hoa theo cách gõ từ viết tắt: <code>Kg</code> ra <code>Khô gà</code>,
@@ -791,22 +809,29 @@ const toc = [
     bài <a href="/huong-dan/go-tat/">Gõ tắt một cụm từ hay dùng</a>.
   </p>
   <p>
-    Mặc định gõ tắt vẫn bung khi chuyển sang tiếng Anh bằng phím chuyển Anh/Việt, trừ terminal, trình soạn code như VS Code
-    và app đặt “Tắt” trong menu <kbd>`</kbd>. Máy cập nhật giữ thiết lập cũ. Từ version 1.19.0-1, khi gõ tắt bung lúc gõ tiếng Anh,
-    Ngó Sen thay hết chữ gõ khi
-    bung gõ tắt, còn chữ ngoài bảng gõ tắt giữ nguyên. Đặt <code>không</code> thành <code>X</code>, gõ
+    Trong “Gõ nhanh”, mục “Dùng khi” cho chọn từng từ bung ở “Cả hai”, “Gõ tiếng Việt” hoặc “Gõ tiếng Anh”.
+    “Gõ tiếng Anh” là lúc tiếng Việt đã được tắt bằng phím chuyển Anh/Việt. Từ đã lưu giữ mức “Cả hai”, riêng từ có
+    ký hiệu giữ mức “Gõ tiếng Việt”. Nếu máy giữ thiết lập cũ chặn gõ tắt khi tắt tiếng Việt, “Cả hai” chỉ bung khi bật
+    tiếng Việt. Từ đặt riêng “Gõ tiếng Anh” vẫn dùng được khi tắt tiếng Việt, trừ trong terminal, trình soạn code như VS Code
+    và app đặt “Tắt” trong menu <kbd>`</kbd>.
+  </p>
+  <p>
+    Khi tắt tiếng Việt, chữ như <code>usa</code> giữ nguyên nếu bạn không đặt gõ tắt cho nó.
+    Từ version 1.19.0-1, Ngó Sen thay hết chữ đã gõ khi bung gõ tắt. Đặt <code>không</code> thành <code>X</code>, gõ
     <code>khoong</code> rồi <kbd>Space</kbd> ra <code>X</code> trong Firefox, Chrome và LibreOffice Writer
-    trên Ubuntu 24.04 GNOME (X11). Trong Firefox, gõ tắt chỉ bung khi ô báo đúng chữ đó ngay trước con trỏ.
+    ở lượt test trên Ubuntu 24.04 GNOME (X11). Trong Firefox, gõ tắt chỉ bung khi ô báo đúng chữ đó ngay trước con trỏ.
   </p>
   <p>
     Trang “Gõ nhanh” có “Nhập từ tệp…” (cửa sổ GTK ghi “Nhập…”) để mang danh sách gõ tắt từ Unikey, EVKey hoặc
     ibus-bamboo sang (<code>ukmacro.txt</code>, <code>evkmacro.txt</code>), và “Lưu ra tệp…” (“Lưu…”) để lưu danh sách
-    thành file mà cả ba bộ gõ đó mở được. Chữ bạn đã có mà file ghi khác thì giữ nghĩa của bạn, trừ khi bạn chọn
+    thành file mà cả ba bộ gõ đó mở được. Từ version 1.22.0-1, Ngó Sen nhập được cả <code>evkmacro.txt</code> do
+    EVKey 6.2.1 tự lưu. Nếu bỏ qua từ gõ tắt có nội dung nhiều dòng, cửa sổ báo số dòng. Chữ bạn đã có mà file ghi khác thì giữ nghĩa của bạn, trừ khi bạn chọn
     “Dùng nghĩa trong tệp”; “Hoàn tác” trả bảng về như trước.
   </p>
   <p>
     Từ viết tắt có thể gồm ký hiệu trên bàn phím, như <code>&gt;=</code> ra <code>≥</code>, <code>+-</code> ra <code>±</code>,
     hoặc trộn chữ không dấu, số và ký hiệu, như <code>g.h</code> ra <code>GitHub</code> và <code>G.H</code> ra <code>GITHUB</code>.
+    Với “Dùng khi”, bạn có thể cho từ mới thêm có ký hiệu bung cả khi tắt tiếng Việt.
     Từ viết tắt không có dấu cách hay dấu hai chấm và không bắt đầu bằng <code>#</code> hoặc <code>;</code>.
     Nếu phần chữ trước ký hiệu đã là một gõ tắt, phần đó bung trước. Cụm có chữ bị Telex đổi trong lúc gõ, như
     <code>dd</code> thành <code>đ</code>, cũng không bung cả cụm.
