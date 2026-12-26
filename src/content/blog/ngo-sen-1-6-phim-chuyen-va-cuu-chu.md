@@ -2,16 +2,17 @@
 title: "Ngó Sen 1.6 thêm phím chuyển Anh/Việt, Cứu chữ và Cứu dấu"
 description: "Version 1.6.0-1 có phím chuyển Anh/Việt riêng, Cứu chữ khi quên bật tiếng Việt và Cứu dấu cho chữ đang bôi đen."
 pubDate: 2026-10-26
-updatedDate: 2026-12-24
+updatedDate: 2026-12-26
 outdated: >-
   Bài viết về version 1.6.0-1. Từ version 1.13.0-1, máy cài mới bật sẵn tiếng Việt và phím chuyển Anh/Việt
   mặc định áp dụng cho mọi app. Muốn mỗi app nhớ riêng, vào “Cài đặt Ngó Sen › Theo từng app › Phím” và chọn
   “Từng app” ở “Phím chuyển áp dụng cho”. Muốn đổi phím, tìm “Phím chuyển Anh/Việt” trên trang “Gõ chữ”.
   Công tắc Cứu chữ đã bỏ từ version 1.15.0-1. Trong version 1.21.0-1, “Cứu dấu: sửa dấu chữ đang bôi đen”
   và “Phím chốt chữ: nhấp Ctrl” nằm trong “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”. Nếu máy còn dùng Shift
-  hoặc Alt làm phím chốt chữ, tên mục sẽ hiện phím đó. “Tự viết hoa đầu câu và đầu dòng” nằm trong
-  “Cài đặt Ngó Sen › Gõ nhanh › Dấu câu và viết hoa”. Mục này tắt sẵn khi cài mới từ version 1.20.0-1
-  và đã bỏ khỏi menu khay.
+  hoặc Alt làm phím chốt chữ, tên mục sẽ hiện phím đó. Từ version 1.22.0-1, vào
+  “Cài đặt Ngó Sen › Gõ nhanh › Dấu câu và viết hoa” để chọn riêng “Tự viết hoa đầu câu” và “Tự viết hoa đầu dòng”.
+  Cả hai tắt sẵn khi cài mới. Nếu đã bật tự viết hoa trước khi cập nhật, cả hai vẫn bật.
+  Từ version 1.20.0-1, menu khay không còn mục tự viết hoa.
 ---
 
 Ngó Sen version 1.6.0-1 đã phát hành. Hai thay đổi chính là phím riêng chuyển Anh/Việt và hai tuỳ chọn

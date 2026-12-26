@@ -36,6 +36,64 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.22.0-1',
+    date: '25/12/2026',
+    summary:
+      'Bạn có thể chọn khi nào từng từ gõ tắt bung. Xoá dấu cách rồi gõ tiếp để sửa chữ trước như khi gõ liền. “Tự viết hoa đầu câu” và “Tự viết hoa đầu dòng” nay là hai mục riêng. Nếu đã bật viết hoa tự động, cả hai vẫn bật.',
+    changes: [
+      {
+        claim: 'Mỗi từ gõ tắt có mục “Dùng khi” với ba lựa chọn “Cả hai”, “Gõ tiếng Việt” và “Gõ tiếng Anh”.',
+        source: 'Ở trang “Gõ nhanh”. “Gõ tiếng Anh” là khi bạn đã tắt tiếng Việt bằng phím chuyển Anh/Việt. Từ gõ tắt cũ dùng “Cả hai”. Từ cũ có ký hiệu vẫn dùng “Gõ tiếng Việt”.',
+        pr: 1649,
+      },
+      {
+        claim: 'Xoá dấu cách rồi gõ tiếp để sửa chữ trước như khi gõ liền. Gõ `ddaay`, bấm Space, Backspace rồi gõ `s` ra `đấy`.',
+        source: 'Từ tiếng Anh vẫn nhận thêm chữ cái, như `down` thành `downs`.',
+        pr: 1632,
+      },
+      {
+        claim: '“Tự viết hoa đầu câu” và “Tự viết hoa đầu dòng” nay là hai mục riêng. Chữ đầu giữ nguyên khi app báo đó là ô email.',
+        source: 'Ở “Gõ nhanh › Dấu câu và viết hoa”. Cài mới thì cả hai tắt. Nếu đã bật viết hoa tự động thì cả hai vẫn bật.',
+        pr: 1658,
+      },
+      {
+        claim: 'Gõ `w` (Telex) hoặc `7` (VNI) để đổi vần `ông`, `ôc` thành `ưng`, `ưc` và giữ dấu thanh.',
+        source: 'Gõ Telex `coongw` ra `cưng`. Dùng được cả khi vừa xoá dấu cách sau chữ.',
+        pr: 1637,
+      },
+      {
+        claim: 'Gõ tắt không bung trong ô mật khẩu.',
+        source: 'Ô mật khẩu giữ nguyên nội dung bạn gõ dù đang bật hay tắt tiếng Việt.',
+        pr: 1647,
+      },
+      {
+        claim: 'Trang “Gõ nhanh” nhập được file `evkmacro.txt` do EVKey 6.2.1 tự lưu.',
+        source: 'Cửa sổ báo rõ dòng nào bị bỏ qua vì nội dung gõ tắt có nhiều dòng.',
+        pr: 1662,
+      },
+      {
+        claim: 'Từ gõ tắt mới có ký hiệu như `>=` có thể bung cả khi tắt tiếng Việt.',
+        source: 'Từ có ký hiệu vẫn không bung trong terminal.',
+        pr: 1645,
+      },
+      {
+        claim: 'Xoá lùi qua nhiều dấu cách hoặc cả chữ phía sau rồi gõ tiếp vẫn sửa được nguyên âm và `đ` của chữ trước.',
+        source: 'App cần cho Ngó Sen đọc chữ trong ô. Chẳng hạn, xoá `cung ban` về `cung` rồi gõ `w` ra `cưng`.',
+        pr: 1644,
+      },
+      {
+        claim: 'Khi tắt tiếng Việt, chữ như `usa` giữ nguyên nếu không có gõ tắt áp dụng. Nếu đã đặt gõ tắt cho `usa`, chữ này bung được như các từ khác.',
+        source: 'Phím `s` trong `usa` không còn cản gõ tắt khi tiếng Việt đã tắt.',
+        pr: 1639,
+      },
+      {
+        claim: 'Ví dụ của “Phím chốt chữ” nay chỉ cách lấy chữ Việt từ một từ tiếng Anh trùng phím Telex.',
+        source: 'Gõ `is` rồi bấm và thả Ctrl để ra `í`.',
+        pr: 1646,
+      },
+    ],
+  },
+  {
     version: '1.21.0-1',
     date: '24/12/2026',
     summary:
@@ -3839,7 +3897,8 @@ export const LEVELS_NOTE =
   ' Các gói version 1.20.0-1 do CI build từ lần đẩy 269a73d1 của PR phát hành #1561 được test ngày 22/12/2026 trên CachyOS (KDE Plasma 6.7, gói Arch) và Ubuntu 26.04 (GNOME 50, gói deb “resolute”), cả hai dùng Wayland. Trước khi nâng cấp từ version 1.19.0-1, đổi sang bỏ dấu kiểu cũ, chọn Shift làm phím chốt chữ, bật Đoán dấu trong terminal, thêm gõ tắt “ko” thành “không” và một thiết lập theo app. Các cài đặt này đều giữ nguyên trên cả hai máy. Sửa chữ gõ sai vẫn bật, Teencode, Vim mode và Ký hiệu LaTeX vẫn hiện trong menu \\`. Khi thêm Ngó Sen trong fcitx5-configtool ở tài khoản người dùng mới trên cả hai máy, Sửa chữ gõ sai, Bung chữ viết tắt khi chat, Tự viết hoa và ba mục hiển thị trên đều tắt sẵn. Khôi phục tệp sao lưu từ version 1.19.0-1 trên cả hai máy lấy lại được cài đặt, gõ tắt và thiết lập theo app. Phần gợi ý emoji và gợi ý chữ trong tệp được bỏ qua mà không có thông báo. Trên KDE, chọn Tắt cho KWrite trong menu \\` thì gõ “vieejt” vẫn ra “vieejt”. Bấm Ctrl+Shift mở được menu, bấm 1 bỏ chế độ Tắt rồi gõ “vieejt” ra “việt”. Trên CachyOS chuyển sang phiên Plasma X11, ở tài khoản người dùng mới bấm Ctrl+Shift rồi gõ “tieengs vieejt nguowif dduowcj khoong” trong KWrite ra “tiếng việt người được không”. Lần này chưa test bản IBus, trình duyệt và các app văn phòng, và chưa chạy install.sh trên hai máy này. Test cài đặt trên CI đã pass trên 15 hệ thống (#1557), các hệ thống còn lại chỉ mới build package.' +
   ' Version 1.20.1-1 được test ngày 22/12/2026 với các gói do CI build từ lần đẩy 20a3dc7d của PR phát hành #1566. Lần đẩy sau chỉ sửa phần chữ phát hành và thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau khoảng 0,09 giây, mỗi app gõ 6 dòng “huowngs hwngs tieengs vieetj cos daaus truwowngf” để ra “hướng hứng tiếng việt có dấu trường”. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute” cài đè lên version 1.20.0-1), WordCraft 0.20.2 đúng 6/6 dòng khi tắt extension của Ngó Sen và 6/6 dòng khi bật, GNOME Text Editor 50.1 đúng 6/6 dòng. Trên CachyOS (KDE Plasma 6.7, fcitx5 5.1.23, gói Arch), KWrite đúng 6/6 dòng trong phiên Wayland và 6/6 dòng trong phiên X11 khi mở app với “QT_IM_MODULE=fcitx”. Nâng cấp từ version 1.20.0-1 trên CachyOS và từ version 1.19.0-1 trên Ubuntu giữ nguyên các cài đặt đã đổi. Khôi phục tệp sao lưu từ version 1.19.0-1 lấy lại được cài đặt, gõ tắt và thiết lập theo app, đồng thời báo phần gợi ý emoji đã bỏ. Trang Học, dòng trạng thái đầu trang Gõ chữ và khôi phục tệp từ Ngó Sen cho Windows chỉ mới qua test tự động, chưa mở thử trong cửa sổ cài đặt với gói này. Chưa test hai gói AUR, bản IBus, VNI, trình duyệt, các app văn phòng và “install.sh”.' +
   ' Version 1.20.2-1 được test ngày 23/12/2026 với các gói do CI build từ lần đẩy “cf379a69” của PR phát hành #1576. Lần đẩy sau chỉ thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau khoảng 0,1 giây, gõ dòng “huowngs hwngs tieengs vieetj cos daaus truwowngf” để ra “hướng hứng tiếng việt có dấu trường”. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”, tắt extension của Ngó Sen), Notepad trong Proton 11.0-3 đúng 10/10 dòng, Notepad trong Wine 12.0-rc2 đúng 10/10 dòng, GNOME Text Editor đúng 6/6 dòng. Bật Teencode cho GNOME Text Editor rồi gõ “gofr gofs vowers cerfs” ra “gỏ gó vowers cerfs”. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch), KWrite đúng 6/6 dòng trong phiên Wayland và 6/6 dòng trong phiên X11 khi mở app với “QT_IM_MODULE=fcitx”. Nâng cấp từ version 1.20.1-1 trên Ubuntu và từ version 1.20.0-1 trên CachyOS giữ nguyên các cài đặt. Thay đổi về gõ tắt có ký hiệu chưa test lại với gói này. Chưa test game chạy qua Proton, Wine trên KDE, bản IBus, VNI, trình duyệt, các app văn phòng và “install.sh”.' +
-  ' Version 1.21.0-1 được test ngày 24/12/2026 với các gói do CI build từ lần đẩy “b370345d” của PR phát hành #1625. Lần đẩy sau chỉ thêm ghi chú test này và rút gọn một ví dụ ở trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây, mỗi vòng 14 dòng có từ nhiều dấu, chữ nhầm hỏi/ngã, từ và tên tiếng Anh, Backspace rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”) test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch) test KWrite, Firefox, kitty và Konsole trong phiên Wayland, KWrite, Firefox và kitty trong phiên X11. kitty trên X11 gõ được tiếng Việt sau khi đăng nhập lại. Không app nào mất chữ hay rối chữ. Ba điểm còn lại: Firefox trên KDE Wayland có lúc không trả lại chữ đã gõ khi bấm Backspace sau khi sửa hỏi/ngã (6/18 lần khi gõ lặp “ddi choor”, dấu cách, Backspace) và một lần không sửa “Choor”; chữ nhầm hỏi/ngã ngay trước Enter chưa được sửa ở phần lớn app (“mowf sawnr” rồi Enter ra “mờ sẳn”); “this” ở đầu dòng ra “thí” vì “thí” cũng là từ tiếng Việt. Nâng cấp từ version 1.20.2-1 trên cả hai máy giữ nguyên cài đặt, gõ tắt và luật theo app. Chưa test với gói này: game chạy qua Wine hoặc Proton, voz.vn, Helium, Naver Whale, Yandex Browser, VNI, bản IBus và “install.sh”.';
+  ' Version 1.21.0-1 được test ngày 24/12/2026 với các gói do CI build từ lần đẩy “b370345d” của PR phát hành #1625. Lần đẩy sau chỉ thêm ghi chú test này và rút gọn một ví dụ ở trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây, mỗi vòng 14 dòng có từ nhiều dấu, chữ nhầm hỏi/ngã, từ và tên tiếng Anh, Backspace rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”) test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch) test KWrite, Firefox, kitty và Konsole trong phiên Wayland, KWrite, Firefox và kitty trong phiên X11. kitty trên X11 gõ được tiếng Việt sau khi đăng nhập lại. Không app nào mất chữ hay rối chữ. Ba điểm còn lại: Firefox trên KDE Wayland có lúc không trả lại chữ đã gõ khi bấm Backspace sau khi sửa hỏi/ngã (6/18 lần khi gõ lặp “ddi choor”, dấu cách, Backspace) và một lần không sửa “Choor”; chữ nhầm hỏi/ngã ngay trước Enter chưa được sửa ở phần lớn app (“mowf sawnr” rồi Enter ra “mờ sẳn”); “this” ở đầu dòng ra “thí” vì “thí” cũng là từ tiếng Việt. Nâng cấp từ version 1.20.2-1 trên cả hai máy giữ nguyên cài đặt, gõ tắt và luật theo app. Chưa test với gói này: game chạy qua Wine hoặc Proton, voz.vn, Helium, Naver Whale, Yandex Browser, VNI, bản IBus và “install.sh”.' +
+  ' Version 1.22.0-1 được test ngày 25/12/2026 với các gói do CI build từ lần đẩy “e1f8a66e” của PR phát hành #1664. Lần đẩy sau chỉ thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây. Mỗi vòng có 21 dòng gồm từ nhiều dấu, chữ nhầm hỏi/ngã, từ và tên tiếng Anh, gõ tắt theo từng mức “Dùng khi” và xoá lùi rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”), test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch), test KWrite, Firefox, kitty và Konsole trên Wayland, cùng KWrite, Firefox và kitty trên X11. Các app trên đều cho kết quả đúng khi xoá lùi về chữ trước, đổi “ông” sang “ưng” và dùng các mức “Dùng khi”. Khi tắt tiếng Việt trong GNOME Text Editor và KWrite, từ đặt “Gõ tiếng Anh” bung, từ đặt “Gõ tiếng Việt” giữ nguyên. Từ gõ tắt có ký hiệu như “>=” vẫn không bung trong terminal. Nâng cấp từ version 1.21.0-1 giữ nguyên cài đặt, gõ tắt và luật theo app trên cả hai máy. Trên X11, Firefox đôi lúc mất dấu xuống dòng khi bấm Enter ngay sau chữ đang được sửa rồi gõ tiếp thật nhanh (2/9 lần, version 1.21.0-1 là 5/9). Phần lớn app chưa sửa chữ nhầm hỏi/ngã ngay trước Enter. Ở đầu dòng, “this” vẫn ra “thí” và “qq” vẫn ra “q”.';
 // Mirrors the "Máy ARM 64-bit" row of packaging/release-notes.md, which spans several distros and cores.
 export const ARM_NOTE = {
   packages:
@@ -3883,7 +3942,7 @@ export const DISTRIBUTIONS: Distribution[] = [
   {
     name: 'Ubuntu 26.04',
     level: 'daily',
-    basis: 'Kubuntu (KDE Plasma, Wayland). Trên máy ảo GNOME đã test 9 app với bản tự build. Version 1.20.2-1 và 1.21.0-1 được test trên GNOME 50 Wayland.',
+    basis: 'Kubuntu (KDE Plasma, Wayland). Trên máy ảo GNOME đã test 9 app với bản tự build. Version 1.20.2-1, 1.21.0-1 và 1.22.0-1 được test trên GNOME 50 Wayland.',
     file: 'fcitx5-ngosen_*_resolute_amd64.deb',
     core: 'Rust',
   },
@@ -3897,7 +3956,7 @@ export const DISTRIBUTIONS: Distribution[] = [
   {
     name: 'Arch, CachyOS',
     level: 'vm',
-    basis: '5 app ở chế độ Gõ Sen trên máy ảo CachyOS (Hyprland). Version 1.20.2-1 và 1.21.0-1 được test trên CachyOS (KDE Plasma, Wayland và X11).',
+    basis: '5 app ở chế độ Gõ Sen trên máy ảo CachyOS (Hyprland). Version 1.20.2-1, 1.21.0-1 và 1.22.0-1 được test trên CachyOS (KDE Plasma, Wayland và X11).',
     file: 'fcitx5-ngosen-*-x86_64.pkg.tar.zst',
     core: 'Rust',
   },
@@ -4013,11 +4072,11 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
   },
   {
     title: 'Phím chốt chữ',
-    text: 'Bấm rồi thả Ctrl để giữ từ đang gõ, không tự khôi phục hay bung gõ tắt. Ở chế độ Gõ Sen, bấm tiếp để đổi qua lại giữa chữ có dấu và đúng phím đã gõ. Ô “Nhấp Ctrl để giữ nguyên chữ” bật sẵn ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”.',
+    text: 'Bấm rồi thả Ctrl để giữ từ đang gõ, không tự sửa hay bung gõ tắt. Ở chế độ Gõ Sen, bấm tiếp để đổi qua lại giữa chữ có dấu và phím đã gõ. Với từ tiếng Anh trùng phím Telex, bấm rồi thả Ctrl một lần để lấy chữ Việt, như is thành í. Ô “Phím chốt chữ: nhấp Ctrl” bật sẵn ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”.',
   },
   {
     title: 'Gõ tắt',
-    text: 'Mặc định, gõ tắt theo chữ hoa. Nếu đặt “ko” thành “không” thì gõ “Ko” sẽ ra “Không”; gõ chữ thường thì giữ chữ hoa bạn đã viết (“blackpink” ra “BLACKPINK”). Trang “Gõ nhanh” nhập và lưu danh sách dùng chung với Unikey, EVKey và ibus-bamboo. Mặc định khi cài mới, gõ tắt vẫn bung khi chuyển sang tiếng Anh, trừ terminal, trình soạn code như VS Code và app đặt Tắt trong menu `. Máy đã dùng Ngó Sen từ trước giữ lựa chọn cũ.',
+    text: 'Ở trang “Gõ nhanh”, mỗi từ gõ tắt có mục “Dùng khi” với ba lựa chọn “Cả hai”, “Gõ tiếng Việt” và “Gõ tiếng Anh”. “Gõ tiếng Anh” là lúc tắt tiếng Việt bằng phím chuyển Anh/Việt. Khi tiếng Việt đã tắt, gõ tắt không bung trong terminal, trình soạn code như VS Code hoặc app đặt “Tắt” trong menu `. Mặc định, nếu đặt “ko” thành “không” thì gõ “Ko” ra “Không”. Gõ “blackpink” vẫn ra “BLACKPINK” nếu bạn đã viết hoa nội dung gõ tắt. Cùng trang này có chỗ nhập và lưu danh sách dùng chung với UniKey, EVKey và ibus-bamboo.',
   },
   {
     title: 'Chữ viết tắt khi chat',
@@ -4320,6 +4379,12 @@ export const GNOME_GUIDE = [
 // Releases of the IBus edition, newest first: the opening paragraph of each CHANGELOG.md entry in
 // ngosen/ibus-ngosen, without its download link. Add an entry here when that repository releases.
 export const IBUS_RELEASES: { version: string; date: string; summary: string }[] = [
+  {
+    version: '1.13.0-1',
+    date: '25/12/2026',
+    summary:
+      'Chọn được từng từ gõ tắt bung khi gõ tiếng Anh, tiếng Việt hoặc cả hai. Xoá dấu cách rồi gõ tiếp để sửa chữ trước như khi gõ liền. Dùng lõi Ngó Sen `ngosen-1.22.0-1`.',
+  },
   {
     version: '1.12.0-1',
     date: '24/12/2026',

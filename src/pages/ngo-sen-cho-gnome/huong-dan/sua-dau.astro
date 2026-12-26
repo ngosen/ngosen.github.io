@@ -3,6 +3,7 @@ import Guide from '../../../layouts/Guide.astro';
 import Shot from '../../../components/Shot.astro';
 
 const toc = [
+  { id: 'xoa-dau-cach', label: 'Xoá dấu cách rồi gõ tiếp' },
   { id: 'cuu-dau', label: 'Click sau chữ để sửa dấu' },
   { id: 'gioi-han', label: 'Khi Cứu dấu không chạy' },
   { id: 'boi-den', label: 'Bôi đen chữ rồi gõ phím dấu' },
@@ -19,6 +20,18 @@ const toc = [
   <p slot="lede">
     Cứu dấu sửa dấu của một chữ đã gõ: click ngay sau chữ rồi gõ phím dấu. Cách này cần Gõ Sen và ô báo được
     chữ quanh con trỏ.
+  </p>
+
+  <h2 id="xoa-dau-cach">Xoá dấu cách rồi gõ tiếp</h2>
+  <p>
+    Gõ <code>ddaay</code> bằng Telex, bấm <kbd>Space</kbd> rồi <kbd>Backspace</kbd>. Gõ tiếp <kbd>s</kbd> để
+    sửa thành <code>đấy</code>. Nếu ô nhập cho Ngó Sen đọc chữ, bạn cũng có thể sửa từ trước sau khi xoá lùi
+    qua nhiều dấu cách hoặc cả những từ phía sau.
+  </p>
+  <p>
+    Trong GNOME Text Editor, sau khi xoá cả từ phía sau, thêm <kbd>w</kbd> vào <code>cung</code> đôi lúc vẫn
+    ra <code>cungw</code>. Trong Firefox, gõ rất nhanh qua <kbd>Enter</kbd> ngay sau khi sửa chữ có thể làm
+    chữ đầu dòng mới nhảy lên dòng trước.
   </p>
 
   <h2 id="cuu-dau">Click sau chữ để sửa dấu</h2>

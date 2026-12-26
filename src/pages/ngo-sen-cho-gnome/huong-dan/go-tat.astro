@@ -6,6 +6,7 @@ const toc = [
   { id: 'them', label: 'Thêm một gõ tắt' },
   { id: 'tieng-anh', label: 'Gõ tắt khi đang gõ tiếng Anh' },
   { id: 'danh-sach', label: 'Tìm và xoá gõ tắt' },
+  { id: 'nhap', label: 'Nhập gõ tắt từ file' },
 ];
 ---
 
@@ -17,7 +18,7 @@ const toc = [
 >
   <p slot="lede">
     Gõ tắt đổi một từ viết tắt thành cụm từ đầy đủ khi bấm <kbd>Space</kbd>. Công tắc “Dùng gõ tắt” nằm
-    trong nhóm “Gõ tắt” ở trang “Gõ nhanh”.
+    trong nhóm “Gõ tắt” ở trang “Gõ nhanh”. Gõ tắt không bung trong ô mật khẩu.
   </p>
 
   <h2 id="them">Thêm một gõ tắt</h2>
@@ -27,6 +28,7 @@ const toc = [
     <li>
       Ở ô “Thay bằng (ví dụ: khô gà)”, gõ <code>không gì</code>. Với Telex, gõ <code>khoong gif</code> để ra cụm này.
     </li>
+    <li>Ở “Dùng khi”, để “Cả hai” cho ví dụ này.</li>
     <li>Click “Thêm”. Danh sách có dòng <code>kg / không gì</code>, và thông báo đã lưu có nút “Hoàn tác”.</li>
     <li>Trong Text Editor, gõ <code>kg</code> rồi bấm <kbd>Space</kbd> để ra <code>không gì</code>.</li>
   </ol>
@@ -40,15 +42,30 @@ const toc = [
 
   <h2 id="tieng-anh">Gõ tắt khi đang gõ tiếng Anh</h2>
   <p>
-    Từ version 1.11.0-1, cửa sổ cài đặt không còn mục “Gõ tắt cả khi đang gõ tiếng Anh”. Khi mới cài, gõ tắt vẫn
-    bung lúc gõ tiếng Anh, trừ trong terminal, trình soạn code như VS Code và app đã chọn “Tắt” ở menu
-    <kbd>`</kbd>. Máy đã dùng Ngó Sen từ trước giữ lựa chọn cũ: trên máy test nâng từ version 1.7.0-1, mục này
-    đang tắt, nên gõ <code>kg</code> rồi <kbd>Space</kbd> lúc thanh trên cùng hiện E vẫn giữ <code>kg</code>.
+    Với “Dùng khi”, bạn có thể đặt từng từ ở “Cả hai”, “Gõ tiếng Việt” hoặc “Gõ tiếng Anh”. “Gõ tiếng Anh”
+    là lúc bạn đã tắt tiếng Việt bằng phím chuyển Anh/Việt. Trên máy cài mới, “Cả hai” cũng bung lúc này.
+    Gõ tắt khi tắt tiếng Việt không chạy trong terminal, trình soạn code như VS Code và app đã chọn “Tắt”
+    ở menu <kbd>`</kbd>.
+  </p>
+  <p>
+    Từ đã lưu giữ mức “Cả hai”, riêng từ có ký hiệu giữ “Gõ tiếng Việt”. Bạn có thể cho từ mới thêm có ký hiệu
+    như <code>&gt;=</code> bung khi tắt tiếng Việt. Gõ tắt có ký hiệu vẫn không bung trong terminal.
+  </p>
+  <p>
+    Từ version 1.11.0-1, cửa sổ cài đặt không còn mục “Gõ tắt cả khi đang gõ tiếng Anh”.
+    Máy giữ thiết lập cũ chặn gõ tắt khi tắt tiếng Việt thì “Cả hai” chỉ bung lúc bật tiếng Việt.
+    Từ đặt riêng ở “Gõ tiếng Anh” vẫn bung khi tắt tiếng Việt.
   </p>
 
   <h2 id="danh-sach">Tìm và xoá gõ tắt</h2>
   <p>
     Dưới các ô thêm từ có ô “Tìm từ gõ tắt...” và danh sách. Mỗi dòng có nút hình thùng rác. Thay đổi được
     lưu ngay. Thông báo ở đáy cửa sổ có nút “Hoàn tác”.
+  </p>
+
+  <h2 id="nhap">Nhập gõ tắt từ file</h2>
+  <p>
+    Vào “Ngó Sen › Gõ nhanh › Tệp gõ tắt”. Nút “Nhập…” nhận file gõ tắt của Unikey, EVKey và ibus-bamboo,
+    kể cả <code>evkmacro.txt</code> do EVKey 6.2.1 tự lưu. Cửa sổ báo số dòng nếu bỏ qua từ gõ tắt có nội dung nhiều dòng.
   </p>
 </Guide>

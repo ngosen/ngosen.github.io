@@ -17,6 +17,8 @@ const moreChanges = RELEASE.changes.length - shownChanges.length;
 
 // Every line is a user-visible change from CHANGELOG.md in the main repository; `pr` is its pull request.
 const notFixed = [
+  'Trên X11, Firefox đôi lúc mất dấu xuống dòng khi bấm Enter ngay sau chữ đang được sửa rồi gõ tiếp thật nhanh.',
+  'Phần lớn app chưa sửa chữ nhầm hỏi/ngã ngay trước Enter. Ở đầu dòng, gõ this vẫn ra thí.',
   'Khi chạy ngoài X11, game dùng SDL không nhận forward key nên gõ ra chữ không dấu.',
   'VS Code bản snap gõ ra Telex thô. Cách chữa tạm là cho nó gõ qua XIM, và khi đó khoảng một câu trong mười có một chữ sai dấu.',
   'GNOME 50.0 đến 50.3 làm mất phím do bộ gõ gửi tới app. Extension của Ngó Sen đưa các phím đó tới app.',
@@ -133,9 +135,8 @@ const jsonLd = {
         <h2 id="telex-tieu-de">Nên dùng chế độ nào</h2>
         <p>
           Dùng <strong>Gõ Sen</strong> làm chế độ gõ chính. Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và bảng mã”, chọn
-          “Gõ Sen” ở hàng “Chế độ gõ”. Gõ Sen dùng được cho hầu hết app: gõ nhanh không mất chữ, gõ đúng trong
-          trình duyệt, thanh địa chỉ, Facebook, app Electron như Zalo và terminal. Từ version 0.5.0, Ngó Sen không
-          còn dùng uinput.
+          “Gõ Sen” ở hàng “Chế độ gõ”. Gõ Sen dùng được cho hầu hết app, từ trình duyệt, thanh địa chỉ và Facebook
+          đến app Electron như Zalo và terminal. Từ version 0.5.0, Ngó Sen không còn dùng uinput.
         </p>
         <p>
           Chế độ <strong>“Gạch chân”</strong> (preedit) hiện chữ gạch chân trong lúc gõ, dành cho app không hợp

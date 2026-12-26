@@ -1,5 +1,5 @@
 {
-  "version": "ngosen-1.21.0-1",
+  "version": "ngosen-1.22.0-1",
   "examples": {
     "forgot-hat": {
       "keys": "tienf Nguyenx ruouj ",
@@ -1479,6 +1479,34 @@
         "chổ "
       ],
       "final": "chổ "
+    },
+    "back-fix": {
+      "keys": "ddaay <s ",
+      "steps": [
+        "d",
+        "đ",
+        "đa",
+        "đâ",
+        "đây",
+        "đây ",
+        "đây",
+        "đấy",
+        "đấy "
+      ],
+      "final": "đấy "
+    },
+    "ong-ung": {
+      "keys": "coongw ",
+      "steps": [
+        "c",
+        "co",
+        "cô",
+        "côn",
+        "công",
+        "cưng",
+        "cưng "
+      ],
+      "final": "cưng "
     }
   }
 }
