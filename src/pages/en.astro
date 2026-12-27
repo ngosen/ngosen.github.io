@@ -33,8 +33,8 @@ const levels: Record<Level, string> = {
     <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and open it from the Windows account you
     will type in. The installer is unsigned, so if SmartScreen warns you, choose “More info” and then
     “Run anyway”. Windows asks for administrator permission as soon as the installer opens.
-    New installs keep your Windows shortcuts. With the default Windows settings, use <kbd>Win</kbd>+<kbd>Space</kbd>
-    or <kbd>Alt</kbd>+<kbd>Shift</kbd> to switch between Ngó Sen and the English keyboard. To change them, open
+    New installs use “Theo Windows” and keep your Windows shortcuts. With the default shortcuts, press
+    <kbd>Win</kbd>+<kbd>Space</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd> to switch between Ngó Sen and the English keyboard. To change the shortcut, open
     “Gõ chữ › Phím chuyển Anh/Việt” in the settings window and choose <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd>,
     <kbd>Win</kbd>+<kbd>Space</kbd> only, <kbd>Alt</kbd>+<kbd>Z</kbd> or a shortcut of your own. The last two need the Ngó Sen
     background program running. Updating from 1.5.0 keeps <kbd>Ctrl</kbd>+<kbd>Shift</kbd> if you already use it.
@@ -43,13 +43,12 @@ const levels: Record<Level, string> = {
     to open the settings window. If you have hidden the icon, open “Ngó Sen” from the Start menu
     instead. If the number row types ă, â, ê or ô, Windows still holds its old Vietnamese keyboard; restart
     or sign out and back in once.
-    Version 1.7.0 adds those two shortcut choices and corrects common mix-ups of the hỏi and ngã tones when you press
-    <kbd>Space</kbd>. Press <kbd>Backspace</kbd> right after to get your word back. Macro shortcuts with digits or symbols
-    now work in Excel, and formulas starting with <code>=</code> are no longer given Vietnamese marks.
-    You can also set the typing method or character encoding for each app, or turn Vietnamese off in that app.
-    Version 1.7.1 restores <code>VIE</code> to the Windows taskbar, removing the duplicate <code>V</code>, and hides
-    the Ngó Sen icon in Windows style when you select “Không hiện” (Hide). In the old style, the
-    <code>V</code>/<code>E</code> icon stays visible even with Hide selected, and a single click switches keyboards.
+    Version 1.8.1 puts language switching under “Gõ chữ › Cách chuyển Anh/Việt”. “Theo Windows” switches between the
+    Windows keyboards. “Kiểu UniKey” replaces “Kiểu cũ” and switches <code>V</code>/<code>E</code> inside Ngó Sen while Windows
+    shows <code>ENG</code>. “Chỉ Ngó Sen” also switches inside Ngó Sen and removes the Windows English keyboard from the list.
+    The <code>V</code>/<code>E</code> icon stays visible in both modes, even if you select “Không hiện” (Hide).
+    This release adds multiline message templates and fixes mixed-language typing so a phrase like <code>I think this</code>
+    stays as typed with the default settings.
     After updating, close and reopen any open apps or sign out and back in so those apps load the new version. See
     <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary) and report bugs in
     <a href={`${WIN_REPO}/issues/new/choose`}>its issue tracker</a>. </p>

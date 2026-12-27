@@ -4269,6 +4269,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.8.1',
+    date: '27/12/2026',
+    summary:
+      'Mục “Cách chuyển Anh/Việt” ở trang “Gõ chữ” có ba lựa chọn gồm “Theo Windows”, “Kiểu UniKey” và “Chỉ Ngó Sen”. “Gõ nhanh” có mẫu tin nhắn nhiều dòng, tối đa 2.000 ký tự mỗi mẫu, và nhập được file `evkmacro.txt`. “Ưu tiên từ tiếng Anh trùng phím” mặc định tắt, nên Telex gõ riêng `is` ra `í`. Gõ `he is` vẫn giữ nguyên cả cụm. “Tự viết hoa đầu câu” và “Tự viết hoa đầu dòng” là hai mục riêng. Sửa lỗi mất dấu trong thanh địa chỉ Firefox khi trình duyệt điền sẵn địa chỉ. Chữ tiếng Việt gõ trong UltraViewer đi thẳng sang máy đang điều khiển. Gõ tắt không bung trong ô mật khẩu.',
+  },
+  {
     version: '1.7.1',
     date: '25/12/2026',
     summary:

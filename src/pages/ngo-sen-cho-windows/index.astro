@@ -42,21 +42,18 @@ const toc = [
   <h2 id="go-chu">Gõ hằng ngày</h2>
   <ul>
     <li>
-      Ngó Sen luôn gõ tiếng Việt và <a href="/go-tieng-viet-lan-tieng-anh/">giữ nguyên từ tiếng Anh nhận ra được</a>.
-      Muốn gõ hẳn tiếng Anh, chuyển sang bàn phím tiếng Anh (ENG) của Windows.
-      Cài mới giữ phím của Windows. Với thiết lập mặc định của Windows, dùng <kbd>Win</kbd>+<kbd>Space</kbd>
-      hoặc <kbd>Alt</kbd>+<kbd>Shift</kbd>. Nếu đang dùng <kbd>Ctrl</kbd>+<kbd>Shift</kbd> ở version 1.5.0,
-      cập nhật vẫn giữ phím đó. Muốn đổi, vào “Gõ chữ › Phím chuyển Anh/Việt” để chọn “Ctrl+Shift”, “Alt+Shift”,
+      Ngó Sen <a href="/go-tieng-viet-lan-tieng-anh/">giữ nguyên từ tiếng Anh nhận ra được</a> khi đang gõ tiếng Việt.
+      Ở cách chuyển mặc định “Theo Windows”, chọn Ngó Sen để gõ tiếng Việt và bàn phím <code>ENG</code> của Windows để gõ tiếng Anh.
+      Cài mới giữ phím của Windows, mặc định là <kbd>Win</kbd>+<kbd>Space</kbd> và <kbd>Alt</kbd>+<kbd>Shift</kbd>.
+      Cập nhật giữ phím đang dùng. Muốn chuyển giữa <code>V</code> và <code>E</code> ngay trong Ngó Sen, chọn “Kiểu UniKey”
+      hoặc “Chỉ Ngó Sen” trong <a href="#cua-so">“Gõ chữ › Cách chuyển Anh/Việt”</a>.
+      Muốn đổi phím, vào “Gõ chữ › Phím chuyển Anh/Việt” để chọn “Ctrl+Shift”, “Alt+Shift”,
       “Chỉ Win+Space”, “Alt+Z (như UniKey)” hoặc “Phím khác…”. Hai mục cuối cần click “Dùng phím này” để xác nhận.
       Phím tự chọn cần có <kbd>Ctrl</kbd> hoặc <kbd>Alt</kbd>. Cả “Alt+Z” và phím tự chọn cần chương trình nền của Ngó Sen đang chạy
-      và thay cho phím của Windows đang dùng để đổi Anh/Việt. <kbd>Win</kbd>+<kbd>Space</kbd> vẫn dùng được.
+      và thay cho phím của Windows đang dùng để đổi Anh/Việt. <kbd>Win</kbd>+<kbd>Space</kbd> vẫn mở danh sách bàn phím của Windows.
       Bạn cũng có thể click biểu tượng cạnh đồng hồ để đổi tiếng.
       Biểu tượng hiện <code>V</code> khi gõ tiếng Việt và <code>E</code> khi gõ tiếng Anh. Click chuột phải vào đó
       để đổi nhanh kiểu gõ, bảng mã, bật/tắt gõ tắt hoặc mở “Cài đặt…”.
-    </li>
-    <li>
-      Khi đổi tiếng, một ô nhỏ hiện trong hai giây ở góc dưới bên phải màn hình. Vào “Nâng cao › Báo khi đổi Anh / Việt”
-      để chọn góc khác hoặc chọn “Không hiện”.
     </li>
     <li>
       Để đổi dấu thanh giữa từ đã gõ, dùng chuột hoặc phím mũi tên đưa con trỏ vào giữa từ rồi bấm phím thêm dấu Telex.
@@ -73,6 +70,10 @@ const toc = [
     <li>
       Bấm rồi thả riêng <kbd>Ctrl</kbd> để chốt từ đang gõ. Với Telex, gõ <code>d</code>, chốt chữ rồi gõ
       thêm <code>d</code> thì ra <code>dd</code>.
+    </li>
+    <li>
+      Bấm <kbd>w</kbd> trong Telex hoặc <kbd>7</kbd> trong VNI để đổi vần <code>ông</code> thành <code>ưng</code>
+      và <code>ôc</code> thành <code>ưc</code>. Ví dụ, gõ <code>coongw</code> ra <code>cưng</code>.
     </li>
     <li>
       Khi bấm <kbd>Space</kbd> hoặc dấu câu không dùng để thêm dấu, Ngó Sen trả từ tiếng Anh bị đổi dấu
@@ -92,7 +93,7 @@ const toc = [
     <li>
       Gõ tắt bung cụm chữ bằng <kbd>Space</kbd> hoặc dấu câu. <kbd>Enter</kbd> cũng bung gõ tắt ở nơi
       sửa chữ tại chỗ hoặc dùng composition. Trong terminal, Notepad++ và các app được sửa qua cửa sổ của chúng,
-      <kbd>Enter</kbd> không bung gõ tắt. Gõ tắt không chạy trong ô tìm kiếm của Start và các app chạy cách ly (app-container).
+      <kbd>Enter</kbd> không bung gõ tắt. Gõ tắt không chạy trong ô mật khẩu, ô tìm kiếm của Start và các app chạy cách ly (app-container).
     </li>
     <li>
       Chữ tắt có thể chứa số, như <code>h2o</code>, kể cả khi nhập hoặc khôi phục từ file. Trong Notepad, Chrome
@@ -121,17 +122,42 @@ const toc = [
       hay VISCII. Phím tắt chuyển mã đoạn chữ đang chọn trong app được tắt sẵn.
     </li>
     <li>
-      Chọn “Thoát Ngó Sen” ở cuối menu của biểu tượng để chuyển sang tiếng Anh và tắt biểu tượng.
+      Chọn “Thoát Ngó Sen” ở cuối menu của biểu tượng để tắt chương trình nền và ẩn biểu tượng.
       Ngó Sen vẫn nằm trong danh sách bàn phím của Windows. Muốn hiện lại biểu tượng, mở “Ngó Sen” từ menu Start.
     </li>
   </ul>
 
   <h3 id="gioi-han">Giới hạn đã biết</h3>
   <ul>
+    <li>
+      Ở “Chỉ Ngó Sen”, nếu máy có cả English (United States) và English (United Kingdom), bàn phím của mục tiếng Anh còn lại
+      vẫn có trong danh sách. Windows giữ ít nhất một bàn phím cho mỗi ngôn ngữ.
+    </li>
+    <li>
+      Ở “Chỉ Ngó Sen”, sau khi chọn “Thoát Ngó Sen”, chỉ <kbd>Ctrl</kbd>+<kbd>Shift</kbd> còn đổi được <code>V</code>/<code>E</code>
+      trong hầu hết app. Phím này không đổi được trong ô tìm kiếm của menu Start. Ngó Sen không nhớ lần đổi đó sau khi bạn đăng xuất.
+      Khi chọn cách chuyển khác, bạn có thể phải đặt lại phím riêng từng dùng để đổi ngôn ngữ của Windows.
+    </li>
+    <li>
+      Nếu dùng <kbd>Alt</kbd>+<kbd>Shift</kbd> với “Kiểu UniKey” hoặc “Chỉ Ngó Sen”, hãy click biểu tượng cạnh đồng hồ để chuyển Anh/Việt
+      trong app chạy bằng quyền quản trị. Hai cách chuyển này chưa được test với Remote Desktop.
+    </li>
+    <li>
+      Khi tắt “Ưu tiên từ tiếng Anh trùng phím”, tên riêng trông giống chữ Việt không dấu có thể làm từ <code>is</code> theo sau thành
+      <code>í</code>. Nếu bật “Đoán dấu”, <code>Windows 11 is</code> có thể thành <code>Windows 11 í</code>.
+      Sau chữ Việt gõ không dấu như <code>hoc</code>, từ như <code>most</code> có thể giữ nguyên tiếng Anh.
+    </li>
+    <li>
+      Mẫu nhiều dòng không bung trong cửa sổ lệnh, ô Excel, ô địa chỉ, game và ô mật khẩu. Nếu app mất hơn 3 giây để dán,
+      chữ gõ trong lúc chờ có thể nằm trước mẫu. Mẫu nhiều dòng chưa được test với Messenger, Slack và Teams.
+    </li>
+    <li>
+      Trong UltraViewer, nếu dùng phím mũi tên đưa con trỏ về chữ đã gõ rồi bấm phím thêm dấu, phím đó sẽ ra chữ cái.
+    </li>
     <li>Trên Windows 10, ô biểu tượng cạnh tên <code>Ngó Sen</code> trong danh sách bàn phím để trống.</li>
     <li>
-      Ở “Kiểu cũ (như UniKey)” trên Windows 11, nếu click đúp lần đầu khi biểu tượng vừa chạy, bàn phím có thể tự đổi
-      Anh/Việt sau khi bạn đóng cửa sổ cài đặt. Click biểu tượng một lần để đổi lại.
+      Ở “Kiểu UniKey” trên Windows 11, lần click đúp đầu tiên khi biểu tượng vừa chạy có thể làm bàn phím tự đổi Anh/Việt
+      sau khi bạn đóng cửa sổ cài đặt. Click biểu tượng một lần để đổi lại.
     </li>
     <li>
       Nếu đã chọn “Không hiện” cho “Biểu tượng trên thanh tác vụ” và bàn phím <code>Ngó Sen</code> đã bị gỡ khỏi danh sách trước khi đăng nhập,
@@ -143,7 +169,7 @@ const toc = [
     </li>
     <li>Trong Telegram, nếu click ngay sau một từ rồi bấm phím thêm dấu, dấu sẽ không ghép vào từ đó.</li>
     <li>Trong WPS, nếu bấm <kbd>Backspace</kbd> rồi bấm phím thêm dấu quá nhanh, dấu có thể rơi vào chữ cái khác.</li>
-    <li>Nếu chuyển sang tiếng Anh trong khoảng 3 giây đầu sau khi mở khoá máy, Ngó Sen có thể tự chuyển lại sang tiếng Việt một lần.</li>
+    <li>Nếu chuyển sang bàn phím tiếng Anh của Windows trong khoảng 3 giây đầu sau khi mở khoá máy, Ngó Sen có thể tự chuyển lại sang tiếng Việt một lần.</li>
     <li>Trên trang web có định dạng chữ, đổi dấu giữa từ có thể làm mất định dạng riêng của một vài chữ cái cạnh con trỏ.</li>
     <li>
       Khi dùng “Gõ ngắn”, <kbd>Backspace</kbd> chỉ trả lại chữ gõ ngắn nếu bấm ngay sau phím gõ thừa.
@@ -161,26 +187,33 @@ const toc = [
     </li>
     <li>
       Trong Notepad trên Windows 10, nếu đặt con trỏ giữa <code>li</code> và <code>t</code> rồi bấm <kbd>s</kbd>,
-      chữ có thể thành <code>lít</code> dù bạn định gõ <code>list</code>.
+      chữ có thể thành <code>lít</code> dù bạn định gõ <code>list</code>. Trong ô nhập đã đủ số ký tự, bấm lại phím dấu có thể
+      không bỏ được dấu vừa thêm.
     </li>
     <li>
       Trong AutoCAD 2027, câu trả lời gõ ở dòng lệnh, chẳng hạn tên lớp, giữ nguyên các phím đã gõ.
-      Muốn đặt tên lớp bằng tiếng Việt, dùng ô nhập riêng.
+      Muốn đặt tên lớp bằng tiếng Việt, dùng ô nhập riêng. Trong ô văn bản MTEXT, nếu gõ <code>tường</code>, bấm
+      <kbd>Backspace</kbd> hai lần rồi gõ <code>ngf</code>, chữ có thể thành <code>tuơngf</code>.
     </li>
     <li>
       Trong Excel, công thức bắt đầu bằng <code>+</code> hoặc <code>-</code> vẫn chịu quy tắc gõ tiếng Việt.
-      Ô định dạng văn bản bắt đầu bằng <code>=</code> có thể bị đọc như công thức.
+      Ô định dạng văn bản bắt đầu bằng <code>=</code> hoặc tên trang tính có dấu ngoặc kép có thể bị đọc như công thức.
       Sau khi click vào công thức có dấu ngoặc kép, từ đầu tiên bạn gõ vẫn có thể nhận dấu tiếng Việt.
+    </li>
+    <li>
+      Trong Excel, chữ tắt có số hoặc ký hiệu có thể giữ nguyên nếu Excel đưa chữ cái đầu vào ô trước khi Ngó Sen xử lý xong,
+      hoặc nếu bạn dừng hơn 1,5 giây ngay sau ký hiệu đầu ô. Hai trường hợp này chưa gặp khi test.
+    </li>
+    <li>
+      Trên Windows 11, nếu dùng mật khẩu của tài khoản quản trị khác để cấp quyền cài đặt, cửa sổ Terminal có thể hiện khoảng 5 giây.
     </li>
   </ul>
 
   <h2 id="cua-so">Cửa sổ cài đặt</h2>
   <p>
     Mở “Ngó Sen” từ menu Start hoặc click chuột phải vào biểu tượng cạnh đồng hồ rồi chọn “Cài đặt…”.
-    Click đúp biểu tượng đó cũng mở cửa sổ mà không đổi bàn phím, trừ
-    <a href="#gioi-han">trường hợp ở “Kiểu cũ (như UniKey)” trên Windows 11</a>.
-    Cửa sổ có 8 trang. Thay đổi được lưu và áp dụng ngay. Khi đổi cách báo Anh/Việt trên thanh tác vụ,
-    Windows mất khoảng hai giây để cập nhật và một số app đang mở có thể cần đóng rồi mở lại.
+    Bạn cũng có thể click đúp biểu tượng để mở cửa sổ. Xem <a href="#gioi-han">lỗi đổi bàn phím khi click đúp ở “Kiểu UniKey” trên Windows 11</a>.
+    Thay đổi được lưu và áp dụng ngay.
   </p>
   <ul>
     <li>
@@ -192,19 +225,35 @@ const toc = [
       cả những chữ bạn hay gõ không dấu, và lưu dữ liệu trên máy.
       Click “Xem chữ đã học” để mở “Chữ đã học”, xem, tìm và quên từng chữ.
       Click “Quên hết…” rồi xác nhận để xoá dữ liệu đã học.
+      Mục “Cách chuyển Anh/Việt” nằm ngay dưới “Phím chuyển Anh/Việt” và có ba lựa chọn.
+      <ul>
+        <li>“Theo Windows” là mặc định. Windows chuyển giữa bàn phím <code>VIE</code> và <code>ENG</code>.</li>
+        <li>
+          “Kiểu UniKey” giữ Windows ở <code>ENG</code>. Ngó Sen tự chuyển giữa <code>V</code> và <code>E</code>, rồi nhớ lựa chọn
+          sau khi khoá máy hoặc khởi động lại.
+        </li>
+        <li>
+          “Chỉ Ngó Sen” dùng Ngó Sen để gõ cả hai tiếng và bỏ bàn phím tiếng Anh của Windows khỏi danh sách.
+          Bàn phím đó trở lại khi chọn cách chuyển khác hoặc gỡ Ngó Sen.
+        </li>
+      </ul>
     </li>
     <li>
-      “Gõ nhanh” có công tắc “Dùng gõ tắt” và bảng gõ tắt có thể tìm, nhập và xuất file. Ở đây cũng có mục
+      “Gõ nhanh” có công tắc “Dùng gõ tắt” và bảng gõ tắt có thể tìm, nhập và xuất file. Mục “Nhập từ tệp” đọc được file
+      <code>evkmacro.txt</code> do EVKey lưu. Bạn có thể soạn mẫu tin nhắn nhiều dòng, tối đa 2.000 ký tự mỗi mẫu.
+      Ngó Sen dán cả mẫu một lần rồi trả lại nội dung bạn đã sao chép. Ở đây cũng có mục
       “Bung chữ viết tắt khi chat” và danh sách chữ giữ nguyên. Trang này còn có “Gõ w ra ư”, “Gõ [ ] ra ơ ư”
       và hai tuỳ chọn gõ ngắn cho Telex và VNI,
       gồm “Âm cuối một phím” (<code>khoog</code> thành <code>không</code>) và “Phụ âm đầu một phím”
       (<code>zi</code> thành <code>đi</code>), cả hai đều tắt sẵn. Lỡ gõ thừa một phím như <code>fairb</code>, bấm <kbd>Backspace</kbd>
-      ngay để lấy lại <code>phải</code>. Trang này cũng có “Hai dấu cách ra dấu chấm”
-      và “Tự viết hoa đầu câu và đầu dòng”, đều tắt sẵn. Muốn bật hoặc tắt “Viết hoa theo chữ tắt”, click chuột phải
+      ngay để lấy lại <code>phải</code>. Khi cài mới, “Hai dấu cách ra dấu chấm”, “Tự viết hoa đầu câu” và “Tự viết hoa đầu dòng” đều tắt sẵn.
+      Nếu trước đó đã bật tự viết hoa, cả hai mục viết hoa đều bật sau khi cập nhật. Muốn bật hoặc tắt “Viết hoa theo chữ tắt”, click chuột phải
       vào biểu tượng cạnh đồng hồ.
     </li>
     <li>
       “Nâng cao” gom các tuỳ chọn vào từng nhóm có thể mở ra khi cần.
+      Trong nhóm “Sửa chữ”, mục “Ưu tiên từ tiếng Anh trùng phím” tắt sẵn. Với Telex, gõ riêng <code>is</code> ra <code>í</code>.
+      Cụm <code>he is</code> giữ nguyên. Bật mục này nếu muốn ưu tiên tiếng Anh khi gõ riêng những từ như <code>is</code>.
       “Đoán dấu” tắt sẵn vì có thể đổi cả chữ bạn cố ý gõ không dấu, như <code>mac</code>. Khi bật,
       <code>toi di hoc</code> có thể thành <code>toi đi học</code>. Bấm <kbd>Backspace</kbd> ngay sau dấu cách
       để lấy lại chữ đã gõ. Đoán chữ không chạy trong Word, PowerPoint, terminal (kể cả terminal trong VS Code),
@@ -213,11 +262,8 @@ const toc = [
       “Bảng mã”, “Cách bỏ dấu” để đổi giữa kiểu mới (<code>hoà</code>, <code>thuý</code>) và kiểu cũ,
       cùng “Hai gạch nối ra gạch dài”. Trong mục “Dùng Chữ của tôi”, click “Xem và thêm chữ” để mở trang riêng.
       Khi bật, những chữ bạn thêm vào như <code>tbong</code> sẽ không bị sửa thành chữ khác. Mục “Biểu tượng trên thanh tác vụ” cho chọn “Biểu tượng màu”,
-      “Chữ một màu” hoặc “Không hiện”. Mục “Báo khi đổi Anh / Việt” chỉnh ô báo ở góc màn hình.
-      Trong nhóm “Khác”, mục “Báo Anh / Việt trên thanh tác vụ” mặc định là “Theo Windows (VIE / ENG)”, hiện <code>VIE</code>
-      khi gõ tiếng Việt và <code>ENG</code> khi gõ tiếng Anh. Chọn “Không hiện” ở kiểu này thì biểu tượng Ngó Sen cạnh đồng hồ ẩn hẳn.
-      Với “Kiểu cũ (như UniKey)”, Ngó Sen nằm trong mục tiếng Anh và thanh tác vụ luôn hiện <code>ENG</code>.
-      Biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ vẫn hiện kể cả khi chọn “Không hiện”, để bạn biết đang gõ tiếng nào.
+      “Chữ một màu” hoặc “Không hiện”. Chọn “Không hiện” khi dùng “Theo Windows” thì biểu tượng cạnh đồng hồ ẩn đi.
+      Với “Kiểu UniKey” và “Chỉ Ngó Sen”, biểu tượng <code>V</code>/<code>E</code> vẫn hiện khi chọn “Không hiện”.
     </li>
     <li>
       “Theo từng app” cho chọn kiểu gõ, bảng mã hoặc tắt tiếng Việt riêng cho từng app. Click “Thêm app…” để chọn
@@ -245,8 +291,8 @@ const toc = [
       “Giới thiệu” có version, trang web, nơi báo lỗi qua Messenger và GitHub, ghi công và công tắc “Báo khi có bản mới” bật sẵn.
       Ngó Sen kiểm tra version mới trên GitHub tối đa một lần mỗi ngày và chỉ báo một lần cho mỗi version mới.
       Click vào thông báo để mở trang tải. Ngó Sen không tự tải hay cài đặt version mới.
-      GitHub chỉ thấy địa chỉ IP như khi mở trang bằng trình duyệt, không nhận chữ đã gõ. Bạn có thể tắt công tắc này;
-      nếu quản trị viên đã tắt cho mọi người dùng trên máy thì công tắc bị mờ.
+      GitHub chỉ thấy địa chỉ IP khi Ngó Sen kiểm tra version mới. Bạn có thể tắt công tắc này. Nếu quản trị viên đã tắt
+      cho mọi người dùng trên máy thì công tắc bị mờ.
     </li>
   </ul>
 
