@@ -4269,6 +4269,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.8.2',
+    date: '27/12/2026',
+    summary:
+      'Chữ tắt có thể bắt đầu bằng `#` hoặc `;`, như `#dc`, `;tk` và `;;`, kể cả khi nhập từ file. Dòng `#hn:Hà Nội` trong file của UniKey được nhập thành chữ tắt `#hn`. Trong file gõ tắt của ibus-bamboo, các dòng bắt đầu bằng `#` hoặc `;` là ghi chú và được bỏ qua.',
+  },
+  {
     version: '1.8.1',
     date: '27/12/2026',
     summary:
