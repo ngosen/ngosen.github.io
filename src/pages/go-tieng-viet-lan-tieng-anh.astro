@@ -60,7 +60,7 @@ const optional = [
       viết này trên Linux, bật “Teencode” cho app, xem cách bật trong <a href="/huong-dan/che-do-go/">bản fcitx5</a> hoặc
       <a href="/ngo-sen-cho-gnome/huong-dan/che-do-go/">bản IBus</a>.
     </p>
-    <p class="measure">Trong 9.884 từ tiếng Anh phổ biến, <strong>97,5%</strong> hiện đúng ngay sau khi bấm Space và 94,3% hiện đúng khi đang gõ. Số liệu từ <a href={`${REPO}/blob/ngosen-1.21.0-1/README.md`}>README của bản Linux 1.21.0-1</a>.</p>
+    <p class="measure">Trong 9.974 từ tiếng Anh phổ biến, <strong>97,5%</strong> hiện đúng ngay sau khi bấm Space và 94,1% hiện đúng khi đang gõ. Số liệu từ <a href={`${REPO}/blob/ngosen-1.23.0-1/README.md`}>README của bản Linux, version 1.23.0-1</a>.</p>
   </section>
   <section class="wrap sec" aria-labelledby="tu-sua-chu">
     <h2 id="tu-sua-chu">Sửa chữ khi bấm Space</h2>
@@ -112,6 +112,10 @@ const optional = [
     <h2 id="doan-sai">Khi Ngó Sen đoán nhầm</h2>
     <dl class="fix">
       <div><dt>Ngó Sen vừa sửa nhầm</dt><dd>Trong hầu hết app, bấm <kbd>Backspace</kbd> ngay sau Space để lấy lại chữ đã gõ.</dd></div>
+      <div>
+        <dt>Trên Linux, gõ riêng <q>is</q>, <q>of</q>, <q>now</q> ra <q>í</q>, <q>ò</q>, <q>nơ</q></dt>
+        <dd>Cả cụm <q>he is</q> và <q>right now</q> giữ nguyên. Muốn ưu tiên tiếng Anh cho từ trùng phím như <q>is</q>, bật “Ưu tiên từ tiếng Anh trùng phím” trong “Nâng cao”. Gõ <kbd>noww</kbd> để ra <q>now</q> khi đứng riêng.</dd>
+      </div>
       <div><dt><q>this</q> ở đầu dòng ra <q>thí</q></dt><dd>Trong Telex, phím s thêm dấu sắc. Gõ <kbd>thiss</kbd> để ra <q>this</q>. Trên Linux, <q>this</q> đứng sau một từ tiếng Anh thì được giữ nguyên.</dd></div>
       <div><dt><q>may gio</q> thành <q>may go</q></dt><dd>Khi bật “Sửa chữ gõ sai”, Ngó Sen có thể đổi cả chữ bạn cố ý gõ không dấu. Nếu hay gõ như vậy, bạn có thể tắt mục này.</dd></div>
     </dl>

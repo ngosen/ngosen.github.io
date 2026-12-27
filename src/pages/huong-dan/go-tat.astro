@@ -30,7 +30,7 @@ const toc = [
     duyệt. Khi bật, chữ viết tắt bung lúc gõ dấu cách, cả trong lệnh: <code>cd ko</code> rồi
     <kbd>Space</kbd> thành <code>cd không</code>.
   </p>
-  <p>Gõ tắt có ký hiệu như <code>&gt;=</code> vẫn không bung trong terminal. Trong ô mật khẩu, gõ tắt không bung.</p>
+  <p>Gõ tắt có ký hiệu như <code>&gt;=</code> và gõ tắt nhiều dòng giữ nguyên chữ đã gõ trong terminal. Trong ô mật khẩu, gõ tắt không bung.</p>
 
   <h2 id="them">Thêm một gõ tắt</h2>
   <p>Vào “Cài đặt Ngó Sen › Gõ nhanh”. Các ô thêm nằm ngay trên danh sách, trong nhóm “Gõ tắt của bạn” ở cửa sổ GTK.</p>
@@ -56,6 +56,10 @@ const toc = [
   <p>
     Từ version 1.19.0-1, hai ô nhập chữ trong cửa sổ GTK giữ nguyên chữ bạn gõ, kể cả khi bật tự viết hoa.
     Nếu sau khi cập nhật có dòng nhắc dưới “Dùng khi”, hãy khởi động lại fcitx5 để lưu được mức “Gõ tiếng Việt” hoặc “Gõ tiếng Anh”.
+  </p>
+  <p>
+    Trong “Gõ nhanh”, “Soạn mẫu nhiều dòng…” mở trang soạn để lưu mẫu tin nhắn tối đa 2.000 ký tự.
+    Chữ tắt có thể bắt đầu bằng <code>#</code> hoặc <code>;</code>, như <code>#dc</code> và <code>;tk</code>.
   </p>
 
   <h2 id="chu-hoa">Chữ hoa</h2>
@@ -93,11 +97,11 @@ const toc = [
     <code>Khô gà</code>, file ghi <code>kg:Khô gà</code>. Unikey, EVKey và ibus-bamboo đều mở được file này.
     Ngó Sen lưu cả mức “Dùng khi” cho lần nhập lại.
   </p>
+  <p>Từ version 1.23.0-1, Ngó Sen giữ đủ các dòng của mẫu khi nhập hoặc lưu file gõ tắt, kể cả file EVKey.</p>
   <ol class="steps">
     <li>
       Click “Nhập…” trong GTK hoặc “Nhập từ tệp…” trong Qt rồi chọn file gõ tắt. File của Unikey có tên <code>ukmacro.txt</code>, của EVKey là
-      <code>evkmacro.txt</code>. Từ version 1.22.0-1, Ngó Sen đọc được cả file do EVKey 6.2.1 tự lưu. Nếu bỏ qua
-      từ gõ tắt có nội dung nhiều dòng, cửa sổ báo số dòng.
+      <code>evkmacro.txt</code>. Từ version 1.22.0-1, Ngó Sen đọc được cả file do EVKey 6.2.1 tự lưu.
     </li>
     <li>
       Nếu đã lưu <code>kg</code> thành <code>khô gà</code> rồi thêm file <code>ukmacro.txt</code> có hai dòng

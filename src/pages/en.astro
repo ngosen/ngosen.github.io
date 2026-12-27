@@ -10,6 +10,9 @@ const levels: Record<Level, string> = {
   vm: 'Tested',
   built: 'Builds only',
 };
+
+const releaseNotes = `${REPO}/releases/tag/ngosen-1.23.0-1`;
+const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
 ---
 
 <Page
@@ -101,45 +104,39 @@ const levels: Record<Level, string> = {
 
   <h2 id="release">Version {RELEASE.version}</h2>
   <p>
-    Each macro on “Gõ nhanh” (Quick typing) now has a “Dùng khi” (Use when) setting. Choose “Cả hai” (Both),
-    “Gõ tiếng Việt” (Typing Vietnamese) or “Gõ tiếng Anh” (Typing English). For “Gõ tiếng Anh”, use the
-    English/Vietnamese switch key to turn Vietnamese off. Existing macros keep “Cả hai”, except those with
-    symbols, which keep “Gõ tiếng Việt”. New macros with symbols can also expand with Vietnamese off.
-    Symbol shortcuts such as <code>&gt;=</code> still stay as typed in terminals. Password fields keep all text as typed.
-    The macro list now accepts <code>evkmacro.txt</code> from EVKey 6.2.1. When Vietnamese is off, <code>usa</code>
-    stays as typed unless a macro applies. A macro for <code>usa</code> now expands like any other.
-    See <a href={`${REPO}/pull/1649`}>#1649</a>, <a href={`${REPO}/pull/1645`}>#1645</a>,
-    <a href={`${REPO}/pull/1647`}>#1647</a>, <a href={`${REPO}/pull/1662`}>#1662</a> and
-    <a href={`${REPO}/pull/1639`}>#1639</a>.
+    On “Gõ nhanh” (Quick typing), “Soạn mẫu nhiều dòng…” (Compose a multiline template) opens an editor for
+    messages of up to 2,000 characters. Pasting a multiline message into “Thay bằng” (Replace with) also opens it.
+    Macro shortcuts can start with <code>#</code> or <code>;</code>, including in imports and backups. Importing and
+    exporting macros preserves line breaks, including in EVKey files. Multiline shortcuts stay as typed in terminals
+    so the terminal does not run each line as a command.
   </p>
   <p>
-    Delete the space after a word and keep typing to edit it as if you had typed it in one go. Type
-    <code>ddaay</code>, press Space and Backspace, then type <code>s</code> to get <code>đấy</code>. You can also
-    delete several spaces or whole words to get back to an earlier word if the app lets Ngó Sen read the field.
-    Type <code>w</code> in Telex or <code>7</code> in VNI to change <code>ông</code> or <code>ôc</code> to
-    <code>ưng</code> or <code>ưc</code> and keep the tone mark. In Telex, <code>coongw</code> gives <code>cưng</code>.
-    See <a href={`${REPO}/pull/1632`}>#1632</a>, <a href={`${REPO}/pull/1644`}>#1644</a> and
-    <a href={`${REPO}/pull/1637`}>#1637</a>.
+    In Telex, <code>is</code> and <code>if</code> typed on their own give <code>í</code> and <code>ì</code>, even after
+    an update. Phrases such as <code>he is</code> and <code>Windows is</code> stay as typed. To prefer English for words
+    like <code>is</code>, turn on “Ưu tiên từ tiếng Anh trùng phím” in “Nâng cao” (Advanced).
+    On their own, <code>now</code>, <code>see</code>, <code>tree</code> and <code>seen</code> give
+    <code>nơ</code>, <code>sê</code>, <code>trê</code> and <code>sên</code>. <code>right now</code> stays as typed,
+    and <code>noww</code> gives <code>now</code>. The updated English word list keeps <code>Arizona</code> as typed.
+    <code>didn't</code>, <code>isn't</code> and <code>off</code> also come out as typed.
+    <a href="/go-tieng-viet-lan-tieng-anh/">More examples of mixed typing</a> (in Vietnamese).
   </p>
   <p>
-    “Tự viết hoa đầu câu” (Capitalize the start of a sentence) and “Tự viết hoa đầu dòng” (Capitalize the start
-    of a line) are separate switches under “Gõ nhanh › Dấu câu và viết hoa” (Quick typing › Punctuation and capitals).
-    Both are off on a new install. If automatic capitalization was on before the update, both stay on.
-    Ngó Sen skips capitalization when the app reports an email field. See <a href={`${REPO}/pull/1658`}>#1658</a>.
+    On Wayland, Ngó Sen sends long macro expansions and converted text to Chrome in chunks to prevent crashes.
+    If the selection exceeds 4,000 bytes, Ngó Sen asks you to convert it in smaller sections. If you switch fields
+    while converting a long passage, you can return to the end and press the conversion shortcut again to insert the rest.
+    On NixOS, the flake can use prebuilt packages from <code>ngosen.cachix.org</code>.
+    See the <a href={releaseNotes}>fcitx5 release notes</a>.
   </p>
   <p>
-    <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.13.0-1`}>IBus version 1.13.0-1</a> uses the same typing core
-    and includes the new macro and capitalization settings. On GNOME Wayland, “Khởi động lại IBus” (Restart IBus)
-    on “Kiểm tra máy” (Machine check) now keeps Vietnamese input working in older X11 apps and games.
-    See <a href={`${IBUS_REPO}/pull/314`}>ibus-ngosen#314</a>.
+    IBus version 1.14.0-1 uses the 1.23.0-1 typing core. In Firefox, the first letter after Enter now stays on the
+    new line when you type quickly. For long selections, Ngó Sen asks you to press the conversion shortcut again
+    before converting when the app sends only part of the text, or after Ctrl+A in Text Editor. The IBus edition
+    can also be installed on NixOS using a flake and prebuilt packages. See the <a href={ibusReleaseNotes}>IBus release notes</a>.
   </p>
   <p>
     Version 1.21.0-1 added “Sửa lỗi hỏi, ngã” (Fix mixed-up hỏi and ngã) under “Gõ chữ › Sửa lỗi gõ”
     (Typing › Fixing typos). It is on by default. Pressing Space can change <code>chổ</code> to <code>chỗ</code>.
-    Backspace right after Space usually brings back what you typed. Many common English words and names,
-    such as <code>is</code> and <code>Russia</code>, also stay as typed with Vietnamese on. With Ctrl as the key
-    that keeps a word as typed, type <code>is</code> and tap Ctrl to get <code>í</code>.
-    <a href="/go-tieng-viet-lan-tieng-anh/">More examples of mixed typing</a> (in Vietnamese).
+    Backspace right after Space usually brings back what you typed.
   </p>
   <p>
     Version 1.21.0-1 also moved “Theo từng app” (Per app) to the sidebar and gave “Chữ đã học” (Learned words)
@@ -1011,6 +1008,24 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     See the <a href={`${REPO}/releases/tag/ngosen-1.22.0-1`}>fcitx5 release notes</a>.
   </p>
   <p>
+    Version 1.23.0-1 was tested on 27 December 2026 with CI packages from release PR #1699. The tests used Gõ Sen
+    and Telex, with real key presses 70 ms apart and 20 to 28 lines per run. On Ubuntu 26.04 (GNOME 50 Wayland,
+    fcitx5 5.1.19, <code>resolute</code> deb), the tests covered GNOME Text Editor, Firefox, LibreOffice Writer and
+    Ptyxis. On CachyOS (KDE Plasma 6.7, fcitx5 5.1.23, Arch package), they covered KWrite, Firefox, kitty and
+    Konsole on Wayland, and KWrite, Firefox and kitty on X11.
+  </p>
+  <p>
+    The typing tests used build <code>4057aaa9</code> except for kitty and Konsole on Wayland. Those two apps,
+    text conversion, the update and the English preference were tested on build <code>b048d4b3</code>, before the
+    fix for <code>NAT is enabled</code> coming out as <code>NAT í enabled</code>. The later NixOS changes did not
+    affect typing, so the typing tests were not repeated. The tests got overlapping English and Telex words, <code>didn't</code>, <code>off</code> and
+    multiline templates right. In terminals, multiline shortcuts and shortcuts with symbols stayed as typed.
+    With the English preference on in KWrite, <code>is</code>, <code>of</code> and <code>if</code> stayed as typed.
+    In GNOME Text Editor, the conversion shortcut handled an 8,400-character selection after Ctrl+A. Both machines
+    kept settings, macros and per-app rules when updating from 1.22.0-1. The tests did not cover a NixOS machine,
+    other desktops, Chrome or long text in Chrome. See the <a href={releaseNotes}>fcitx5 release notes</a>.
+  </p>
+  <p>
     Testing for version 1.12.0-1 of the IBus edition used a CI package on an Ubuntu 26.04 virtual machine with GNOME 50 Wayland,
     IBus 1.5.34 and settings carried over from version 1.7. With Gõ Sen and the GNOME extension on, the
     typing and Backspace test passed 21 of 21 runs in each of Firefox, the Firefox address bar, Chrome,
@@ -1030,8 +1045,18 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     See the <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.13.0-1`}>IBus release notes</a>.
   </p>
   <p>
-    NixOS uses the repository's flake instead of the one-line installer; the snippet is in the
-    <a href={`${REPO}#nixos`}>README</a>. CI builds it, runs the tests and loads the addon into fcitx5 on Xvfb.
+    Testing for IBus version 1.14.0-1 used a CI package on Ubuntu 26.04 with GNOME 50 Wayland, IBus 1.5.34 and
+    the Ngó Sen extension on. Firefox web pages and the address bar, Chrome web pages, GNOME Text Editor,
+    LibreOffice Writer, Ptyxis and Konsole each got 21 of 21 runs right. Froala on Chrome got 20 of 21.
+    The 16 new test lines passed 32 of 32 in GNOME Text Editor and 64 of 64 in Firefox. The 14 older lines,
+    typed eight times in Firefox at 140 ms per key, passed 96 of 112 on both 1.13.0-1 and 1.14.0-1.
+    In GNOME Text Editor with Vietnamese off, the macro cases passed 6 of 6. The update kept existing settings.
+    The test did not cover the conversion shortcut with this package, NixOS, other desktops or X11 sessions.
+    See the <a href={ibusReleaseNotes}>IBus release notes</a>.
+  </p>
+  <p>
+    On NixOS, use the repository's flake. The <a href={`${REPO}/blob/ngosen-1.23.0-1/README.md#nixos`}>README</a>
+    includes the configuration for downloading prebuilt packages.
   </p>
 
   <h2 id="known-issues">Known issues</h2>
@@ -1046,11 +1071,14 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     work but have not been tested closely.
   </p>
   <p>
-    With fcitx5, Firefox on X11 can miss a line break if you press Enter right after editing a word and keep typing
-    very fast. This happened in 2 of 9 runs on 1.22.0-1 and 5 of 9 on 1.21.0-1. Most apps still leave mixed-up hỏi
-    and ngã marks unchanged right before Enter. In either edition, <code>this</code> at the start of a line still gives
-    <code>thí</code>, a Vietnamese word. It stays <code>this</code> right after an English word, as in
-    <code>I think this</code>. In the fcitx5 test, <code>qq</code> at the start of a line still gave <code>q</code>.
+    With fcitx5, <code>is</code> can give <code>í</code> after a person's name that is itself a Vietnamese word, as in
+    <code>Lan is here</code>. Turning on “Ưu tiên từ tiếng Anh trùng phím” gives English priority. After a Vietnamese word,
+    <code>of</code> still stays as typed. It gives <code>ò</code> at the start of a sentence. In Writer, after the app
+    capitalizes the first word of a sentence, deleting the space and typing more keys can fail to change that word.
+    In Firefox on KDE Wayland, <code>chổ</code> can change back to <code>chỗ</code> after you restore it with Backspace.
+    At the start of a line, <code>this</code> still gives <code>thí</code>. In version 1.22.0-1, Firefox on X11 sometimes
+    missed a line break when Enter came right after editing a word and typing went on very fast.
+    See the <a href={releaseNotes}>fcitx5 release notes</a>.
   </p>
   <p>
     In the IBus edition, Backspace right after Space can undo a hỏi/ngã correction. It cannot undo
@@ -1058,13 +1086,14 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     IBus also skips correction of a Space typed one key
     early or late. IBus 1.5.32 through 1.5.34 can drop Vietnamese letters in XIM apps such as LibreOffice
     with its X11 interface, in either mode. IBus 1.5.35 fixed that.
-    In Firefox, at around 70 ms per key, the first letter typed after Enter can jump to the previous line.
-    It happens more often just after editing a word with Backspace. Both IBus 1.12.0-1 and 1.13.0-1 showed it.
-    After deleting a whole word to get back to <code>cung</code>, typing <code>w</code> can still give <code>cungw</code>
-    in GNOME Text Editor. Froala on Chrome can still produce <code>to án</code> at around 21 ms per key.
+    At the start of a line, <code>this</code> can give <code>thí</code>. A mixed-up hỏi or ngã can stay uncorrected
+    just before Enter. After deleting a whole word to get back to <code>cung</code>, typing <code>w</code> can still give
+    <code>cungw</code>. Froala on Chrome can still produce <code>to án</code> at around 21 ms per key. In Firefox,
+    <code>dduowcj</code> came out as <code>đươcj</code> once in 30 runs. IBus does not yet accept macro shortcuts
+    that start with <code>#</code> or <code>;</code>.
     With the GNOME extension off, backing into the previous word and adding a tone can give you
     <code>toans</code> in place of <code>toán</code>. See the
-    <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.13.0-1`}>IBus 1.13.0-1 release notes</a>.
+    <a href={ibusReleaseNotes}>IBus 1.14.0-1 release notes</a>.
   </p>
   <p>
     On Linux, Ngó Sen has two editions. The fcitx5 edition runs on GNOME, KDE Plasma, Xfce, Sway, Hyprland
