@@ -14,11 +14,18 @@ const nixConfig = [
   '  fcitx5.addons = [ inputs.ngosen.packages.${pkgs.stdenv.hostPlatform.system}.default ];',
   '};',
 ].join('\n');
+const nixCache = [
+  '# configuration.nix',
+  'nix.settings = {',
+  '  substituters = [ "https://ngosen.cachix.org" ];',
+  '  trusted-public-keys = [ "ngosen.cachix.org-1:Jw9PFe+fgcd9L3cXu4CiaN1Vk0ifrrApj+1pXcl/AzU=" ];',
+  '};',
+].join('\n');
 const nixBuild = [
   'git clone -b main https://github.com/ngosen/ngosen.git',
   'cd ngosen',
-  'nix build          # build gói và chạy test, kết quả ở ./result',
-  'nix flake check    # thêm bước nạp addon vào fcitx5 trên màn hình X ảo',
+  'nix build          # build gói, không chạy test, kết quả ở ./result',
+  'nix flake check    # chạy bộ test và nạp addon vào fcitx5 trên màn hình X ảo',
 ].join('\n');
 const nixLocal = 'inputs.ngosen.url = "git+file:///home/ten-ban/ngosen";';
 const reloadConfig =
@@ -163,13 +170,22 @@ unshare -Urn ctest --test-dir build-test`}</code></pre>
   <h2 id="nixos">NixOS</h2>
   <p>
     Lệnh cài không dùng cho NixOS. Trên NixOS, thêm flake của repo Ngó Sen vào cấu hình rồi đưa
-    gói vào addon của fcitx5. Gói được build từ source trong repo, kèm lõi Rust.
+    gói vào addon của fcitx5. Nếu dùng IBus, xem <a href="/ngo-sen-cho-gnome/cai-dat/#nixos">cách cài bản IBus trên NixOS</a>.
   </p>
+  <p>
+    Từ version 1.23.0, máy tải được bản build sẵn cho x86_64 và ARM 64-bit thay vì tự build. Thêm repo này vào cấu hình
+    trước, rồi chạy <code>sudo nixos-rebuild switch</code>:
+  </p>
+  <pre tabindex="0"><code>{nixCache}</code></pre>
+  <p>Sau đó thêm Ngó Sen và chạy lại lệnh trên:</p>
   <pre tabindex="0"><code>{nixInput}</code></pre>
   <pre tabindex="0"><code>{nixConfig}</code></pre>
-  <p>Áp cấu hình xong thì khởi động lại fcitx5 bằng <code>fcitx5 -rd</code>.</p>
   <p>
-    Gói NixOS được CI build, chạy test và nạp addon vào fcitx5 trên màn hình X ảo (Xvfb). Gặp lỗi thì
+    Đừng đặt <code>inputs.ngosen.inputs.nixpkgs.follows</code>, vì khi đó máy vẫn phải tự build.
+    Áp cấu hình xong thì khởi động lại fcitx5 bằng <code>fcitx5 -rd</code>.
+  </p>
+  <p>
+    CI build gói NixOS, chạy test và nạp addon vào fcitx5 trên màn hình X ảo (Xvfb). Gặp lỗi thì
     <a href={`${REPO}/issues`}>mở issue</a>.
   </p>
   <h3 id="nixos-tu-build">NixOS: tự build từ bản clone</h3>

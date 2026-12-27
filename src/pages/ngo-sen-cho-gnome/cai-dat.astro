@@ -3,12 +3,31 @@ import Page from '../../layouts/Page.astro';
 import Shot from '../../components/Shot.astro';
 import { GNOME_PAGES, IBUS_REPO, INSTALL_COMMAND } from '../../data/site';
 
+// Copied from the README; kept as strings because `{` and `${` would be read as Astro expressions.
+const nixCache = [
+  '# configuration.nix',
+  'nix.settings = {',
+  '  substituters = [ "https://ngosen.cachix.org" ];',
+  '  trusted-public-keys = [ "ngosen.cachix.org-1:Jw9PFe+fgcd9L3cXu4CiaN1Vk0ifrrApj+1pXcl/AzU=" ];',
+  '};',
+].join('\n');
+const nixInput = '# flake.nix\ninputs.ibus-ngosen.url = "github:ngosen/ibus-ngosen";';
+const nixConfig = [
+  '# configuration.nix, với inputs truyền qua specialArgs',
+  'i18n.inputMethod = {',
+  '  enable = true;',
+  '  type = "ibus";',
+  '  ibus.engines = [ inputs.ibus-ngosen.packages.${pkgs.stdenv.hostPlatform.system}.default ];',
+  '};',
+].join('\n');
+
 const toc = [
   { id: 'lenh-cai', label: 'Cài bằng lệnh cài' },
   { id: 'goi', label: 'Cài bằng tay' },
   { id: 'tren-gnome', label: 'Thêm nguồn nhập trên GNOME' },
   { id: 'desktop-khac', label: 'Cinnamon, Xfce và KDE Plasma' },
   { id: 'kho-goi', label: 'Cài từ repo gói' },
+  { id: 'nixos', label: 'NixOS' },
   { id: 'tu-fcitx5', label: 'Từ bản fcitx5 sang' },
   { id: 'sang-fcitx5', label: 'Chuyển sang bản fcitx5' },
   { id: 'go', label: 'Gỡ' },
@@ -145,6 +164,17 @@ sudo dnf install ibus-ngosen`}</code></pre>
   <pre tabindex="0"><code>yay -S ibus-ngosen-bin</code></pre>
   <p>Muốn test mã mới trên nhánh <code>next</code>, dùng gói <code>ibus-ngosen-git</code> và cập nhật bằng <code>yay -Syu --devel</code>.</p>
   <p>Cài xong, <a href="#tren-gnome">thêm nguồn nhập trên GNOME</a> hoặc làm theo các bước cho <a href="#desktop-khac">Cinnamon, Xfce và KDE Plasma</a>.</p>
+
+  <h2 id="nixos">NixOS</h2>
+  <p>
+    Lệnh cài không dùng cho NixOS. Từ version 1.14.0, máy tải được bản build sẵn cho x86_64 và ARM 64-bit thay vì tự build.
+    Thêm repo này vào cấu hình trước, rồi chạy <code>sudo nixos-rebuild switch</code>:
+  </p>
+  <pre tabindex="0"><code>{nixCache}</code></pre>
+  <p>Sau đó thêm Ngó Sen và chạy lại lệnh trên:</p>
+  <pre tabindex="0"><code>{nixInput}</code></pre>
+  <pre tabindex="0"><code>{nixConfig}</code></pre>
+  <p>Đừng đặt <code>inputs.ibus-ngosen.inputs.nixpkgs.follows</code>, vì khi đó máy vẫn phải tự build.</p>
 
   <h2 id="tu-fcitx5">Từ bản fcitx5 sang</h2>
   <p>
