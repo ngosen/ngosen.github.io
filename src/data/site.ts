@@ -4368,6 +4368,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.8.3',
+    date: '27/12/2026',
+    summary:
+      'Cuộn trong cửa sổ cài đặt đã mượt. Nút bật/tắt trượt khi bấm, thanh “Đã lưu” trượt lên và danh sách thả xuống hiện dần. Cửa sổ bỏ qua các hiệu ứng này khi bạn tắt hiệu ứng chuyển động trong Windows. Chữ tắt có số hoặc ký hiệu bung được trong Google Docs và nhiều ô soạn thảo trên web hơn. Chữ tắt có ký hiệu cũng bung được sau khi xoá một từ có dấu bằng `Backspace`. Trên trang web chạy chậm, Ngó Sen đợi dán xong mẫu nhiều dòng rồi mới trả lại nội dung đã sao chép để trang khỏi dán nhầm. Sau khi cập nhật, trình cài đặt báo các app đang mở vẫn dùng version cũ và hỏi có khởi động lại máy không. Phím tắt một chữ trong GIMP dùng được khi Ngó Sen đang ở chế độ tiếng Việt.',
+  },
+  {
     version: '1.8.2',
     date: '27/12/2026',
     summary:
