@@ -3,6 +3,8 @@ import Page from '../../layouts/Page.astro';
 import InlineCode from '../../components/InlineCode.astro';
 import { GNOME_GUIDE, GNOME_PAGES, IBUS_RELEASES, IBUS_REPO } from '../../data/site';
 
+const latest = IBUS_RELEASES[0];
+const releaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-${latest.version}`;
 const toc = [
   { id: 'khac-gi', label: 'Tính năng' },
   { id: 'loi-con-lai', label: 'Lỗi còn gặp' },
@@ -42,15 +44,19 @@ const toc = [
       <kbd>Backspace</kbd> ngay sau đó để lấy lại <code>chổ</code>.
     </li>
     <li>
-      Ngó Sen giữ nguyên các từ tiếng Anh như <code>is</code>, <code>of</code>, <code>now</code> và tên như
-      <code>Mary</code> giữa câu. Muốn gõ <code>í</code> hoặc <code>nơ</code>, gõ <code>is</code> hoặc
-      <code>now</code>, bấm <kbd>Backspace</kbd> rồi gõ lại phím cuối.
+      Với Telex, gõ riêng <code>is</code>, <code>if</code>, <code>now</code> ra <code>í</code>, <code>ì</code>, <code>nơ</code>.
+      Cả cụm <code>he is</code>, <code>Windows is</code> và <code>right now</code> giữ nguyên.
+      Muốn ưu tiên tiếng Anh cho từ trùng phím như <code>is</code>, bật “Ưu tiên từ tiếng Anh trùng phím” trong “Nâng cao”.
+      Gõ <code>noww</code> để ra <code>now</code> khi đứng riêng.
     </li>
     <li>
       Cửa sổ cài đặt có “Đoán dấu”, “Sửa chữ gõ sai”, “Chữ viết tắt khi chat” và “Gõ ngắn”.
       Trong “Gõ chữ”, click “Chữ đã học” để mở trang xem và quên chữ đã học.
     </li>
-    <li>Chuyển mã chữ TCVN3, VNI đang bôi đen sang Unicode trong app GTK và Firefox.</li>
+    <li>
+      Chuyển mã chữ TCVN3, VNI đang bôi đen sang Unicode trong app GTK và Firefox. Khi app chỉ gửi một phần đoạn cần chuyển
+      hoặc khi chọn cả bài bằng <kbd>Ctrl</kbd>+<kbd>A</kbd> trong Text Editor, Ngó Sen hỏi lại trước khi chuyển mã.
+    </li>
     <li>
       Xoá dấu cách sau một từ rồi gõ tiếp để sửa như khi gõ liền. Nếu app cho đọc chữ trong ô, Ngó Sen cũng
       có thể sửa từ trước khi bạn xoá lùi qua nhiều dấu cách hoặc cả những từ phía sau.
@@ -91,15 +97,20 @@ const toc = [
       Bản IBus bỏ qua bước sửa dấu cách bấm sớm hoặc trễ một phím.
     </li>
     <li>
-      Trong Firefox, khi gõ rất nhanh qua <kbd>Enter</kbd>, chữ đầu dòng mới có thể nhảy lên dòng trước.
-      Lỗi hay gặp ngay sau khi sửa chữ bằng <kbd>Backspace</kbd>.
+      Lỗi hỏi, ngã vẫn có thể sót ngay trước <kbd>Enter</kbd>. Gõ <code>this</code> ở đầu dòng vẫn ra <code>thí</code>.
     </li>
     <li>
-      Lỗi hỏi, ngã vẫn có thể sót ngay trước <kbd>Enter</kbd>. Gõ <code>this</code> ở đầu dòng vẫn ra <code>thí</code>.
-      Sau một từ tiếng Anh, <code>this</code> giữ nguyên, như trong <code>I think this</code>.
+      Sau khi xoá cả chữ phía sau, gõ thêm <kbd>w</kbd> vào <code>cung</code> đôi lúc vẫn ra <code>cungw</code>.
+      Trong Froala trên Chrome, gõ khoảng 21 mili giây mỗi phím có thể ra <code>to án</code>.
+    </li>
+    <li>Trong 30 lượt gõ <code>dduowcj</code> trên Firefox, một lượt ra <code>đươcj</code>. Chưa rõ nguyên nhân.</li>
+    <li>Chữ tắt bắt đầu bằng <code>#</code> hoặc <code>;</code> chưa dùng được trong bản IBus.</li>
+    <li>
+      Khi tắt tiện ích GNOME của Ngó Sen, xoá lùi vào chữ vừa gõ rồi thêm dấu có thể ra <code>toans</code> trong
+      Firefox, Chrome, GNOME Text Editor và Writer. Bật tiện ích thì gõ ra <code>toán</code>.
     </li>
   </ul>
-  <p>Xem thêm các lỗi khi tắt tiện ích GNOME và kết quả test trong <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.13.0-1`}>ghi chú release 1.13.0-1</a>.</p>
+  <p>Xem kết quả test trong <a href={releaseNotes}>ghi chú release {latest.version}</a>.</p>
 
   <h2 id="cai">Cài</h2>
   <p>
@@ -107,6 +118,7 @@ const toc = [
     rồi cài bằng trình quản lý gói. Cả hai cách có trong <a href="/ngo-sen-cho-gnome/cai-dat/">hướng dẫn cài và gỡ</a>.
     Có gói cho Debian 13, Kali, Ubuntu 24.04 trở lên, Fedora 43, 44 và 45, Arch, CachyOS và openSUSE Tumbleweed.
     Linux Mint 22 dùng gói của Ubuntu 24.04.
+    Trên NixOS, cài bằng flake theo <a href="/ngo-sen-cho-gnome/cai-dat/#nixos">mục NixOS</a>.
   </p>
 
   <h2 id="huong-dan">Hướng dẫn</h2>
@@ -122,10 +134,10 @@ const toc = [
 
   <h2 id="version">Version mới nhất</h2>
   <p>
-    Version {IBUS_RELEASES[0].version}, ngày{' '}
-    <time datetime={IBUS_RELEASES[0].date.split('/').reverse().join('-')}>{IBUS_RELEASES[0].date}</time>.
+    Version {latest.version}, ngày{' '}
+    <time datetime={latest.date.split('/').reverse().join('-')}>{latest.date}</time>.
   </p>
-  <p><InlineCode text={IBUS_RELEASES[0].summary} /></p>
+  <p><InlineCode text={latest.summary} /></p>
   <p>
     Xem <a href="/ngo-sen-cho-gnome/ban-phat-hanh/">các version</a> hoặc
     <a href={`${IBUS_REPO}/releases/latest`}>tải gói của release mới nhất</a>.

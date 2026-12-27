@@ -218,30 +218,31 @@ const toc = [
 
   <h3 id="go-tieng-anh">Gõ từ và tên tiếng Anh</h3>
   <p>
-    Bạn có thể gõ những từ thường gặp như <code>is</code>, <code>of</code>, <code>now</code> và
-    <code>virus</code> mà vẫn bật tiếng Việt. Tên tiếng Anh như <code>Russia</code> giữ đủ chữ đúp.
-    Tên viết hoa như <code>Mary</code> và <code>Luis</code> cũng giữ nguyên khi đứng giữa câu.
-    Theo <a href={`${REPO}/blob/ngosen-1.22.0-1/README.md`}>README của version 1.22.0-1</a>,
-    trong 9.884 từ tiếng Anh phổ biến, 94,3% hiện đúng ngay khi gõ và 97,5% hiện đúng sau <kbd>Space</kbd>.
+    Những từ như <code>door</code>, <code>virus</code> giữ nguyên khi đang bật tiếng Việt. Tên tiếng Anh như
+    <code>Russia</code> giữ đủ chữ đúp. Tên viết hoa như <code>Mary</code> và <code>Luis</code> cũng giữ nguyên khi đứng giữa câu.
+    Theo <a href={`${REPO}/blob/ngosen-1.23.0-1/README.md`}>README của version 1.23.0-1</a>,
+    trong 9.974 từ tiếng Anh phổ biến, 94,1% hiện đúng ngay khi gõ và 97,5% hiện đúng sau <kbd>Space</kbd>.
   </p>
   <p>Xem thêm câu mẫu ở trang <a href="/go-tieng-viet-lan-tieng-anh/">Gõ tiếng Việt lẫn tiếng Anh</a>.</p>
-  <TypedExample id="english-common" label="Các từ tiếng Anh is, now và of" />
   <TypedExample id="english-more" label="Các từ tiếng Anh honor, virus, visa, tips và reset" />
   <TypedExample id="english-names" label="Giữ chữ đúp trong tên tiếng Anh" />
   <TypedExample id="name-in-sentence" label="Gõ tên tiếng Anh giữa câu tiếng Việt" />
   <p>
-    Các từ như <code>this</code>, <code>has</code> và <code>last</code> giữ nguyên ngay sau một từ tiếng Anh.
+    Các từ như <code>is</code>, <code>now</code>, <code>this</code>, <code>has</code> và <code>last</code> giữ nguyên ngay sau một từ tiếng Anh.
     Ở đầu dòng, <code>this</code> vẫn ra chữ tiếng Việt <code>thí</code>. Muốn giữ <code>this</code> ở đó,
     gõ đúp phím dấu, như <code>thiss</code>.
   </p>
+  <TypedExample id="english-common" label="Giữ is và now trong câu he is good right now" />
   <TypedExample id="english-after" label="Gõ this sau một từ tiếng Anh" />
   <TypedExample id="this-first" label="Gõ this ở đầu dòng" />
   <p>
-    Với <code>is</code> và <code>now</code>, bấm <kbd>Backspace</kbd> để xoá chữ cái cuối rồi gõ lại phím đó.
-    Làm vậy với chữ <code>y</code> trong <code>Mary</code> thì tên vẫn giữ nguyên.
+    Với Telex, gõ riêng <code>is</code>, <code>if</code>, <code>of</code> ra <code>í</code>, <code>ì</code>, <code>ò</code>.
+    Muốn ưu tiên tiếng Anh cho từ trùng phím như <code>is</code>, bật “Ưu tiên từ tiếng Anh trùng phím” trong “Nâng cao”.
+    Các từ <code>now</code>, <code>see</code>, <code>tree</code>, <code>seen</code> đứng riêng ra <code>nơ</code>, <code>sê</code>,
+    <code>trê</code>, <code>sên</code>. Gõ đúp phím dấu để giữ chữ tiếng Anh, như <code>noww</code> ra <code>now</code>.
   </p>
-  <TypedExample id="retype-last" label="Xoá chữ cái cuối của is rồi gõ lại" />
-  <TypedExample id="retype-now" label="Xoá chữ cái cuối của now rồi gõ lại" />
+  <TypedExample id="telex-word-alone" label="Gõ is now ra í nơ" />
+  <TypedExample id="english-doubled" label="Gõ noww ra now" />
   <TypedExample id="english-kept" label="Gõ đúp phím dấu để giữ từ tiếng Anh" />
 
   <h3>Tự khôi phục từ gõ sai và từ điển tuỳ chỉnh</h3>
@@ -801,6 +802,10 @@ const toc = [
     Chặn bung gõ tắt bằng phím chốt chữ (mặc định <kbd>Ctrl</kbd>). Gõ tắt không bung trong ô mật khẩu.
   </p>
   <p>
+    Trong “Gõ nhanh”, “Soạn mẫu nhiều dòng…” mở trang soạn để lưu cả tin nhắn, tối đa 2.000 ký tự mỗi mẫu.
+    Dán cả đoạn vào ô “Thay bằng” cũng mở trang soạn. Trong terminal, gõ tắt nhiều dòng giữ nguyên chữ đã gõ.
+  </p>
+  <p>
     “Gõ tắt chữ hoa” (bật sẵn) đổi chữ hoa theo cách gõ từ viết tắt: <code>Kg</code> ra <code>Khô gà</code>,
     <code>KG</code> ra <code>KHÔ GÀ</code>. Mục này chỉnh bằng khoá <code>CapitalizeMacro</code> trong <code>~/.config/fcitx5/conf/ngosen.conf</code>,
     xem cách chỉnh ở bài <a href="/huong-dan/cach-dat-dau/">Chọn cách đặt dấu</a>. Từ version 1.16, gõ chữ thường thì giữ nguyên chữ hoa bạn đã lưu:
@@ -825,14 +830,16 @@ const toc = [
     Trang “Gõ nhanh” có “Nhập từ tệp…” (cửa sổ GTK ghi “Nhập…”) để mang danh sách gõ tắt từ Unikey, EVKey hoặc
     ibus-bamboo sang (<code>ukmacro.txt</code>, <code>evkmacro.txt</code>), và “Lưu ra tệp…” (“Lưu…”) để lưu danh sách
     thành file mà cả ba bộ gõ đó mở được. Từ version 1.22.0-1, Ngó Sen nhập được cả <code>evkmacro.txt</code> do
-    EVKey 6.2.1 tự lưu. Nếu bỏ qua từ gõ tắt có nội dung nhiều dòng, cửa sổ báo số dòng. Chữ bạn đã có mà file ghi khác thì giữ nghĩa của bạn, trừ khi bạn chọn
-    “Dùng nghĩa trong tệp”; “Hoàn tác” trả bảng về như trước.
+    EVKey 6.2.1 tự lưu. Version 1.23.0-1 giữ đủ các dòng khi nhập hoặc lưu gõ tắt, kể cả với file EVKey.
+    Ngó Sen cũng đọc được file <code>.tsv</code> của Ngó Sen cho Windows có mẫu dài hoặc có emoji. Chữ bạn đã có mà file ghi khác
+    thì giữ nghĩa của bạn, trừ khi bạn chọn “Dùng nghĩa trong tệp”. “Hoàn tác” trả bảng về như trước.
   </p>
   <p>
     Từ viết tắt có thể gồm ký hiệu trên bàn phím, như <code>&gt;=</code> ra <code>≥</code>, <code>+-</code> ra <code>±</code>,
     hoặc trộn chữ không dấu, số và ký hiệu, như <code>g.h</code> ra <code>GitHub</code> và <code>G.H</code> ra <code>GITHUB</code>.
     Với “Dùng khi”, bạn có thể cho từ mới thêm có ký hiệu bung cả khi tắt tiếng Việt.
-    Từ viết tắt không có dấu cách hay dấu hai chấm và không bắt đầu bằng <code>#</code> hoặc <code>;</code>.
+    Từ viết tắt có thể bắt đầu bằng <code>#</code> hoặc <code>;</code>, như <code>#dc</code> và <code>;tk</code>.
+    Từ viết tắt không có dấu cách hay dấu hai chấm.
     Nếu phần chữ trước ký hiệu đã là một gõ tắt, phần đó bung trước. Cụm có chữ bị Telex đổi trong lúc gõ, như
     <code>dd</code> thành <code>đ</code>, cũng không bung cả cụm.
   </p>

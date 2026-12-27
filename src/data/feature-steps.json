@@ -1,5 +1,5 @@
 {
-  "version": "ngosen-1.22.0-1",
+  "version": "ngosen-1.23.0-1",
   "examples": {
     "forgot-hat": {
       "keys": "tienf Nguyenx ruouj ",
@@ -283,20 +283,31 @@
       "final": "chỗ của "
     },
     "english-common": {
-      "keys": "is now of ",
+      "keys": "he is good right now ",
       "steps": [
-        "i",
-        "is",
-        "is ",
-        "is n",
-        "is no",
-        "is now",
-        "is now ",
-        "is now o",
-        "is now of",
-        "is now of "
+        "h",
+        "he",
+        "he ",
+        "he i",
+        "he is",
+        "he is ",
+        "he is g",
+        "he is go",
+        "he is gô",
+        "he is good",
+        "he is good ",
+        "he is good r",
+        "he is good ri",
+        "he is good rig",
+        "he is good righ",
+        "he is good right",
+        "he is good right ",
+        "he is good right n",
+        "he is good right no",
+        "he is good right now",
+        "he is good right now "
       ],
-      "final": "is now of "
+      "final": "he is good right now "
     },
     "english-after": {
       "keys": "I think this ",
@@ -409,28 +420,29 @@
       ],
       "final": "tôi gặp Mary Luis "
     },
-    "retype-last": {
-      "keys": "is<s ",
+    "telex-word-alone": {
+      "keys": "is now ",
       "steps": [
         "i",
-        "is",
-        "i",
         "í",
-        "í "
+        "í ",
+        "í n",
+        "í no",
+        "í nơ",
+        "í nơ "
       ],
-      "final": "í "
+      "final": "í nơ "
     },
-    "retype-now": {
-      "keys": "now<w ",
+    "english-doubled": {
+      "keys": "noww ",
       "steps": [
         "n",
         "no",
-        "now",
-        "no",
         "nơ",
-        "nơ "
+        "now",
+        "now "
       ],
-      "final": "nơ "
+      "final": "now "
     },
     "this-first": {
       "keys": "this ",
@@ -460,7 +472,7 @@
       "keys": "order traf suwax nhes ",
       "steps": [
         "o",
-        "or",
+        "ỏ",
         "ord",
         "orde",
         "order",
@@ -818,7 +830,7 @@
       "keys": "issue nayf fix roofi ",
       "steps": [
         "i",
-        "is",
+        "í",
         "is",
         "isu",
         "isue",
