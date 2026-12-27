@@ -4200,12 +4200,14 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
 ];
 
 // Shown on the home page for both platforms: every item is stated in the README of ngosen/ngosen and
-// the README of ngosen/wingosen, with examples both give (maintainer-approved, 17 December 2026).
+// the README of ngosen/wingosen, with examples both give (maintainer-approved, 17 December 2026). The message
+// macros come from the release notes of 1.23.0-1 and Windows 1.8.1 (maintainer-approved, 27 December 2026).
 export const SHARED_HIGHLIGHTS: ({ title: string } & ({ text: string } | { href: string }))[] = [
-  // The first three have a block of their own right below the hero (HomeFeatures.astro).
+  // The linked ones have a block of their own right below the hero (HomeFeatures.astro).
   { title: 'Gõ tiếng Việt lẫn tiếng Anh', href: '#go-tron' },
   { title: 'Tự sửa chữ khi bấm Space', href: '#tu-sua' },
   { title: 'Gõ thẳng, không gạch chân', href: '#khong-gach' },
+  { title: 'Gõ tắt cả tin nhắn', href: '#go-tat-tin-nhan' },
   {
     title: 'Phím chốt chữ',
     text: 'Bấm rồi thả Ctrl để chốt từ đang gõ.',

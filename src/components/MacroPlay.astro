@@ -1,0 +1,218 @@
+---
+// A shorthand typed key by key, then Space putting the whole message in its place. The shorthand and
+// the message are ones a visitor could save, not output of the typing core.
+interface Props {
+  shorthand: string;
+  message: string[];
+}
+
+const { shorthand, message } = Astro.props;
+---
+
+<div class="mp" data-macro={shorthand}>
+  <p class="visually-hidden">Gõ “{shorthand}” rồi bấm Space, tin nhắn hiện ra: {message.join(' ')}</p>
+  <div aria-hidden="true">
+    <div class="board">
+      {[...shorthand].map((key) => <span class="key k" data-cap>{key}</span>)}
+      <span class="key k space" data-cap>Space</span>
+    </div>
+    <div class="paper">
+      <p class="typed" data-typed><span data-text></span><span class="caret"></span></p>
+      <div class="message" data-message data-on>
+        {message.map((line, index) => (
+          <p>{line}{index === message.length - 1 && <span class="caret" />}</p>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <p><slot /></p>
+    <button type="button" class="key" data-macro-toggle hidden>Chạy lại</button>
+  </div>
+</div>
+
+<style>
+  .mp {
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow:
+      0 0 0 1px var(--paper-edge),
+      0 1.4rem 2rem -1.4rem rgb(0 0 0 / 0.35);
+  }
+
+  .board {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.9rem clamp(1rem, 3vw, 1.75rem) 1.05rem;
+    background: var(--enamel);
+  }
+
+  .k {
+    min-width: 1.65em;
+    text-transform: none;
+    padding: 0.22em 0.42em 0.18em;
+    border-bottom-width: 0.22em;
+    border-radius: 0.32em;
+    font-size: 0.92rem;
+    cursor: default;
+    transition:
+      transform 120ms var(--ease-out),
+      box-shadow 120ms var(--ease-out),
+      opacity 200ms var(--ease-out);
+  }
+
+  .space {
+    min-width: 9em;
+    margin-left: 0.6rem;
+  }
+
+  .k[data-state='todo'] {
+    opacity: 0.62;
+  }
+
+  .k[data-state='now'] {
+    transform: translateY(0.18em);
+    box-shadow: 0 0.12em 0.25em -0.12em rgb(0 0 0 / 0.45);
+  }
+
+  /* Both states share one cell, so the paper keeps the height of the message. */
+  .paper {
+    display: grid;
+    padding: clamp(1.1rem, 3vw, 1.75rem) clamp(1rem, 3vw, 1.75rem) 0.9rem;
+    font-family: var(--font-typed);
+    font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem);
+    line-height: 1.4;
+    word-spacing: -0.12em;
+  }
+
+  .typed,
+  .message {
+    grid-area: 1 / 1;
+    min-width: 0;
+    visibility: hidden;
+  }
+
+  .message {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  [data-on] {
+    visibility: visible;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.09em;
+    margin-left: 0.06em;
+    background: var(--ribbon);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    min-height: 2.75rem;
+    padding: 0 clamp(1rem, 3vw, 1.75rem) 1.1rem;
+  }
+
+  .foot p {
+    flex: 1 1 14rem;
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .foot .key {
+    min-width: 6.5em;
+    min-height: 2.75rem;
+  }
+
+  .foot .key:focus-visible {
+    outline-color: var(--ribbon-text);
+  }
+
+  .foot .key[hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const KEY_MS = 260;
+  // Long enough to read the shorthand before the message takes its place.
+  const PAUSE_MS = 700;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-macro]')) {
+    const shorthand = root.dataset.macro ?? '';
+    const typed = root.querySelector<HTMLElement>('[data-typed]');
+    const text = root.querySelector<HTMLElement>('[data-text]');
+    const message = root.querySelector<HTMLElement>('[data-message]');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-macro-toggle]');
+    const caps = [...root.querySelectorAll<HTMLElement>('[data-cap]')];
+    if (!typed || !text || !message || !toggle) continue;
+
+    let timer: number | undefined;
+    let playing = false;
+
+    const showMessage = (on: boolean) => {
+      message.toggleAttribute('data-on', on);
+      typed.toggleAttribute('data-on', !on);
+    };
+
+    const finish = () => {
+      window.clearTimeout(timer);
+      playing = false;
+      toggle.textContent = 'Chạy lại';
+      for (const cap of caps) delete cap.dataset.state;
+      showMessage(true);
+    };
+
+    const press = (index: number) => {
+      const previous = caps[index - 1];
+      if (previous) delete previous.dataset.state;
+      const cap = caps[index];
+      if (!cap) return finish();
+      cap.dataset.state = 'now';
+      if (index < shorthand.length) text.textContent = shorthand.slice(0, index + 1);
+      else showMessage(true);
+      timer = window.setTimeout(() => press(index + 1), index === shorthand.length - 1 ? PAUSE_MS : KEY_MS);
+    };
+
+    const start = () => {
+      window.clearTimeout(timer);
+      playing = true;
+      toggle.textContent = 'Dừng';
+      text.textContent = '';
+      showMessage(false);
+      for (const cap of caps) cap.dataset.state = 'todo';
+      timer = window.setTimeout(() => press(0), PAUSE_MS);
+    };
+
+    toggle.hidden = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches && playing) finish();
+    });
+
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        seen.disconnect();
+        if (!playing && !reducedMotion.matches) start();
+      },
+      { threshold: 0.6 },
+    );
+    if (!reducedMotion.matches) seen.observe(root);
+
+    toggle.addEventListener('click', () => {
+      seen.disconnect();
+      if (playing) finish();
+      else start();
+    });
+  }
+</script>

@@ -1,5 +1,6 @@
 ---
 import featureSteps from '../data/feature-steps.json';
+import MacroPlay from './MacroPlay.astro';
 import MixedCompare from './MixedCompare.astro';
 
 const { examples } = featureSteps;
@@ -47,6 +48,23 @@ const fixes = ['extra-key', 'split-space', 'hoi-nga-word'] as const;
       <a class="key" href="/go-khong-gach-chan/">Xem cách gõ thẳng</a>
     </div>
   </div>
+  <div class="lead flip">
+    <div class="say">
+      <h2 id="go-tat-tin-nhan">Gõ tắt cả tin nhắn</h2>
+      <p>Đặt một chữ tắt cho mẫu tin nhắn nhiều dòng, tối đa 2.000 ký tự. Gõ chữ tắt rồi bấm Space, cả mẫu hiện ra.</p>
+      <a class="key" href="/huong-dan/go-tat/#mau-nhieu-dong">Xem cách đặt gõ tắt</a>
+    </div>
+    <MacroPlay
+      shorthand="gmc"
+      message={[
+        'Chào bạn, shop mở cửa từ 8 giờ đến 20 giờ.',
+        'Bạn cho mình xin tên và địa chỉ nhé.',
+        'Shop sẽ báo lại trong ngày.',
+      ]}
+    >
+      Có ở bản fcitx5 trên Linux và bản Windows. Chữ tắt gmc là ví dụ tự đặt. Trong terminal, mẫu nhiều dòng không bung.
+    </MacroPlay>
+  </div>
 </section>
 
 <style>
@@ -64,6 +82,10 @@ const fixes = ['extra-key', 'split-space', 'hoi-nga-word'] as const;
     display: grid;
     gap: 1.75rem clamp(2rem, 5vw, 4.5rem);
     align-items: center;
+  }
+
+  .flip {
+    margin-top: clamp(3rem, 7vw, 5rem);
   }
 
   p {
@@ -162,6 +184,14 @@ const fixes = ['extra-key', 'split-space', 'hoi-nga-word'] as const;
   @media (min-width: 62rem) {
     .lead {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .flip {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .flip .say {
+      order: 1;
     }
 
     .pair {
