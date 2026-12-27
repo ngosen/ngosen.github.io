@@ -4370,6 +4370,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.8.4',
+    date: '27/12/2026',
+    summary:
+      'Sửa lỗi Ngó Sen biến mất khỏi danh sách bàn phím của Windows sau mỗi lần khởi động lại trên một số máy. Với “Theo Windows”, Ngó Sen tự thêm lại sau khoảng 10 giây kể từ lúc đăng nhập hoặc lúc biến mất khỏi danh sách.',
+  },
+  {
     version: '1.8.3',
     date: '27/12/2026',
     summary:
