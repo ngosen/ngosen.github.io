@@ -10,7 +10,10 @@ const { shorthand, message } = Astro.props;
 ---
 
 <div class="mp" data-macro={shorthand}>
-  <p class="visually-hidden">Gõ “{shorthand}” rồi bấm Space, tin nhắn hiện ra: {message.join(' ')}</p>
+  <div class="visually-hidden">
+    <p>Gõ “{shorthand}” rồi bấm Space, tin nhắn hiện ra:</p>
+    {message.map((line) => <p>{line}</p>)}
+  </div>
   <div aria-hidden="true">
     <div class="board">
       {[...shorthand].map((key) => <span class="key k" data-cap>{key}</span>)}
@@ -27,7 +30,7 @@ const { shorthand, message } = Astro.props;
   </div>
   <div class="foot">
     <p><slot /></p>
-    <button type="button" class="key" data-macro-toggle hidden>Chạy lại</button>
+    <button type="button" class="key" data-macro-toggle>Chạy lại</button>
   </div>
 </div>
 
@@ -44,7 +47,8 @@ const { shorthand, message } = Astro.props;
 
   .board {
     display: flex;
-    gap: 0.3rem;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.3rem;
     padding: 0.9rem clamp(1rem, 3vw, 1.75rem) 1.05rem;
     background: var(--enamel);
   }
@@ -64,8 +68,7 @@ const { shorthand, message } = Astro.props;
   }
 
   .space {
-    min-width: 9em;
-    margin-left: 0.6rem;
+    min-width: min(9em, 100%);
   }
 
   .k[data-state='todo'] {
@@ -128,17 +131,19 @@ const { shorthand, message } = Astro.props;
     color: var(--ink-muted);
   }
 
+  /* Keeps its room before the script runs, so nothing below moves when it appears. */
   .foot .key {
     min-width: 6.5em;
     min-height: 2.75rem;
+    visibility: hidden;
+  }
+
+  .foot .key[data-ready] {
+    visibility: visible;
   }
 
   .foot .key:focus-visible {
     outline-color: var(--ribbon-text);
-  }
-
-  .foot .key[hidden] {
-    display: none;
   }
 </style>
 
@@ -176,7 +181,10 @@ const { shorthand, message } = Astro.props;
       const previous = caps[index - 1];
       if (previous) delete previous.dataset.state;
       const cap = caps[index];
-      if (!cap) return finish();
+      if (!cap) {
+        seen.disconnect();
+        return finish();
+      }
       cap.dataset.state = 'now';
       if (index < shorthand.length) text.textContent = shorthand.slice(0, index + 1);
       else showMessage(true);
@@ -193,7 +201,7 @@ const { shorthand, message } = Astro.props;
       timer = window.setTimeout(() => press(0), PAUSE_MS);
     };
 
-    toggle.hidden = false;
+    toggle.setAttribute('data-ready', '');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     reducedMotion.addEventListener('change', () => {
       if (reducedMotion.matches && playing) finish();
@@ -201,9 +209,10 @@ const { shorthand, message } = Astro.props;
 
     const seen = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        seen.disconnect();
-        if (!playing && !reducedMotion.matches) start();
+        const visible = entries.at(-1)?.isIntersecting ?? false;
+        // Scrolled away mid-run: settle, and play from the start on return.
+        if (!visible && playing) finish();
+        else if (visible && !playing && !reducedMotion.matches) start();
       },
       { threshold: 0.6 },
     );
