@@ -5,7 +5,7 @@ Static Astro site for `ngosen.github.io`. Product context is in `PRODUCT.md`; th
 
 ## Commands
 
-Defined in `package.json`: `npm run dev`, `npm run build`, `npm run check:telex`. There is no linter
+Defined in `package.json`: `npm run dev`, `npm run build`, `npm run check:telex`, `npm run check:bian`. There is no linter
 or unit-test runner; `npm run build` type-checks content frontmatter and fails on a broken page.
 
 ## Rules that are easy to break
@@ -50,6 +50,12 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   source. It has no network permission, but voice input goes through Google and learned words can go into Android's
   backup, so do not write that nothing leaves the phone. Name no tested phones. Do not label the edition or swipe
   typing as experimental (maintainer's decision, 25 December 2026). `SHARED_HIGHLIGHTS` covers Linux and Windows only.
+- `/bian/` is the practice page for BiAn, a typing method that is not in any release yet (maintainer-approved exception,
+  28 December 2026). It is one self-contained file built from `src/bian/` by `src/pages/bian/index.html.ts`, outside the
+  site layout. It stays out of the nav and the sitemap and carries `noindex` until a release has BiAn, and says it only
+  works on that page. Say "fewer keys", never "faster": nobody has been timed. `#bai-1` to `#bai-8` open the lessons and
+  must not change. Its counts come from Ngó Sen's own licensed tables, credited in its footer; never bring back counts
+  from text without a licence. Run `npm run check:bian` after a change.
 - The home page hero lists `SHARED_HIGHLIGHTS`: features stated in both the README of `ngosen/ngosen` and
   the README of `ngosen/wingosen`, with examples both give (maintainer-approved, 17 December 2026); the first
   four link to the blocks below the hero. “Gõ tắt cả tin nhắn” comes from the release notes of 1.23.0-1 and Windows 1.8.1
