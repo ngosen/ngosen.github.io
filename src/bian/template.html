@@ -16,25 +16,37 @@
 <link rel="canonical" href="https://ngosen.github.io/bian/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
+/*FONTS*/
 /* VOICE everyday learning tool, calm and exact
    IDEA a keyboard sticker sheet: each key prints what it means at the slot you are typing
    PICTURE the typing paper with its underlined word, and a keyboard whose labels change with every key
    COLOUR Ngó Sen enamel green band, keycap cream, lotus pink for vowels, blue for finals
-   TYPE system font, as Ngó Sen ships no font (stacked tones need the system's own)
+   TYPE the site's faces: Xanh Mono for titles, Barlow for text, Barlow Condensed for keys
    LAYOUT laptop: paper and keyboard left, switches right; phone: title, paper, keyboard, switches */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101614);--ink:light-dark(#17201d,#e6eee9);--mute:light-dark(#56635e,#9fb0a9);--band:light-dark(#1c6b5f,#0f2f29);--onband:#f0f5ee;--paper:light-dark(#fbf8f0,#18221f);--cap:light-dark(#f1ead9,#24312c);--capink:light-dark(#17201d,#e6eee9);--on:light-dark(#1c6b5f,#5cc2ad);--nu:light-dark(#b8325f,#f08bb0);--fi:light-dark(#2456b0,#8fb4ff);--tone:light-dark(#6b4b12,#e7c27a);--line:light-dark(#dfe5e1,#2a3631);--soft:light-dark(#eef4f1,#17201d);--ok:light-dark(#17803d,#6bd38f);--bad:light-dark(#c0262d,#ff8a8f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101614);--ink:light-dark(#17201d,#e6eee9);--mute:light-dark(#56635e,#9fb0a9);--band:light-dark(#1c6b5f,#145247);--nk:light-dark(#f1ead9,#e9e2d0);--skirt:light-dark(#c5bba3,#b0a68e);--ribbon:light-dark(#c2301c,#d0432c);--onband:#f0f5ee;--paper:light-dark(#fbf8f0,#18221f);--cap:light-dark(#f1ead9,#24312c);--capink:light-dark(#17201d,#e6eee9);--on:light-dark(#1c6b5f,#5cc2ad);--nu:light-dark(#b8325f,#f08bb0);--fi:light-dark(#2456b0,#8fb4ff);--tone:light-dark(#6b4b12,#e7c27a);--line:light-dark(#dfe5e1,#2a3631);--soft:light-dark(#eef4f1,#17201d);--ok:light-dark(#17803d,#6bd38f);--bad:light-dark(#c0262d,#ff8a8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px}
 .band{padding-block:clamp(24px,3.5vw,52px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .top{background:var(--band);color:var(--onband)}
-h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:650}
+h1,h2,.brand{font-family:"Xanh Mono","DejaVu Sans Mono",ui-monospace,monospace;font-weight:400;word-spacing:-.28em}
+h1{font-size:clamp(36px,4.6vw,54px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
 h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px}
 h3{font-size:19px;margin:22px 0 6px}
-.home{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.site{background:var(--band);color:var(--onband);padding:16px max(5vw,16px) 0}
+.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px}
+.site ul,.scroll ul{list-style:none;margin:0;padding:0;display:flex;gap:10px 8px}
+.site ul{flex-wrap:wrap}
+.brand{font-size:27px;line-height:1;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.site li a,.scroll a{display:flex;align-items:center;justify-content:center;padding:.32em .78em .22em;background:var(--nk);color:#15191a;border-radius:.3em;border-bottom:.24em solid var(--skirt);font:600 15px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap;box-shadow:0 .45em .6em -.3em rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.site li a:hover,.scroll a:hover{transform:translateY(.08em)}
+.site li a[aria-current]{transform:translateY(.22em);box-shadow:inset 0 -.14em 0 var(--ribbon)}
+.scroll a[aria-current]{transform:translateY(.18em);box-shadow:0 .12em .25em -.12em rgba(0,0,0,.45);text-decoration:underline 2px;text-underline-offset:.32em}
+.site a:focus-visible,.scroll a:focus-visible{outline:3px solid var(--onband);outline-offset:2px}
+.top.band{padding-top:clamp(24px,3vw,40px)}
 .lede.lead{font-size:clamp(19px,2vw,22px);line-height:1.4;font-weight:600;opacity:1;margin-bottom:10px}
 .lede{margin:0 0 20px;max-width:62ch;opacity:.92}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}
@@ -98,9 +110,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .r2{padding-left:2.5%}.r3{padding-left:7.5%}
 .space{grid-column:5 / span 10}
 .space b{font-size:15px!important}
-nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
-nav.scroll a:hover{background:var(--soft)}
+.scroll{position:sticky;top:0;z-index:5;background:var(--band);box-shadow:0 .5rem .6rem -.45rem rgba(0,0,0,.45)}
+.scroll ul{overflow-x:auto;scrollbar-width:none;padding:7px max(5vw,16px) 11px;gap:6px}
+.scroll li{flex:none}.scroll a{min-height:44px;font-size:16px}
+@media(min-width:1378px){.scroll ul{padding-inline:calc(50vw - 620px)}}
 section{border-bottom:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
 .cols p,.lesson p{margin:6px 0 10px;max-width:68ch}
@@ -154,7 +167,7 @@ body.touch .key.L-tone b{font-size:11px;letter-spacing:-.4px}
 body.touch .key.cb b{font-size:13px;letter-spacing:-.5px}
 body.touch .key i{font-size:11px;left:3px;top:2px}
 .key.tk b{font-size:19px!important}.key.tk.on-shift{box-shadow:0 0 0 3px #f2c94c}
-body.touch button{min-height:44px}body.touch nav.scroll a{padding-block:11px}body.touch summary{min-height:44px;padding-block:9px}body.touch select{min-height:44px}
+body.touch button{min-height:44px}body.touch summary{min-height:44px;padding-block:9px}body.touch select{min-height:44px}
 .kbdone{display:none;margin-left:auto}
 body.touch.kbopen .kbwrap{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;background:var(--band);color:var(--onband);padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(0,0,0,.3)}
 body.touch.kbopen .kbwrap .kb{max-width:none}
@@ -182,7 +195,15 @@ textarea.paper[hidden],.paper[hidden],.dkb[hidden]{display:none}
 button[aria-pressed=true].own{background:var(--on);color:var(--bg);border-color:var(--on)}
 .dbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:15px}
 .done{color:var(--ok);font-weight:600}
-.tbls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tbls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr);gap:16px 32px}
+.tbl h3{font-size:16px;margin:0 0 6px;padding-bottom:5px;border-bottom:2px solid currentColor}
+.tbl ul{list-style:none;margin:0;padding:0;columns:2;column-gap:20px}
+.tbl.one ul{columns:1}
+.tbl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;align-items:center;break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--line);line-height:1.25}
+.tbl li kbd{justify-self:start}
+.tbl small{display:block;color:var(--mute);font-size:13px}
+.tbl.last{display:grid;gap:14px;align-content:start}
+.only-ph{display:none}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
 th{font-size:14px;color:var(--mute);font-weight:600}
@@ -199,17 +220,24 @@ input[type=search]{font:inherit;font-size:17px;width:100%;max-width:520px;min-he
 details{margin-top:16px}
 summary{cursor:pointer;font-weight:600;min-height:32px}
 footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
-@media(max-width:1000px){.tbls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.tbls{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl.last{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.tbl.one ul{columns:2}}
 @media(max-width:820px){.grid,.lgrid,.cols,.learn{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.key{min-height:46px;padding:2px}.key i{font-size:11px;left:3px}.row{gap:3px}.kb{gap:4px}.paper{font-size:20px}.tbls{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.key{min-height:46px;padding:2px}.key i{font-size:11px;left:3px}.row{gap:3px}.kb{gap:4px}.paper{font-size:20px}.tbls{grid-template-columns:minmax(0,1fr);gap:6px}
+.tbl.last{grid-template-columns:minmax(0,1fr);gap:6px}.tbl ul,.tbl.one ul{columns:3;column-gap:12px}
+.tbl li{grid-template-columns:24px minmax(0,1fr);gap:0 6px;padding:2px 0;font-size:15px;line-height:1.2}.tbl small,.only-wide{display:none}.only-ph{display:inline}
+.tbl h3{font-size:15px;margin-bottom:2px;padding-bottom:2px}.tbl .cap{font-size:13px;line-height:1.3;margin-top:3px}
+#bang-phim{padding-block:8px 10px}#bang-phim h2{margin-bottom:4px}#bang-phim .wrap>p{margin:0 0 8px;font-size:14px;line-height:1.35}
+.site{padding:12px 12px 0}.site .wrap{gap:10px 32px}.site ul{gap:8px 5px}.site li a{min-height:44px;padding-inline:.5em;font-size:12.8px;letter-spacing:.02em}
+.scroll ul{padding-inline:12px}.scroll a{font-size:14px;padding-inline:.6em}
+.top.band{padding-top:20px}}
 @media(prefers-reduced-motion:reduce){.caret{animation:none}.key{transition:none}}
 </style>
 </head>
 <body data-layout="mem">
+<div class="site"><div class="wrap"><a class="brand" href="/" aria-label="Ngó Sen, về trang chủ">Ngó Sen</a><nav aria-label="Các trang chính"><ul><!--MENU--></ul></nav></div></div>
 <main>
 <header class="band top">
 <div class="wrap">
-  <a class="home" href="/">Ngó Sen</a>
   <h1>Gõ thử BiAn</h1>
   <p class="lede lead">BiAn: gõ ít hơn Telex khoảng một phần ba số phím.</p>
   <p class="lede">Kiểu gõ Bình An: mỗi chữ gõ theo một thứ tự cố định, phụ âm đầu, nguyên âm, âm cuối, rồi phím kết. Bấm vào tờ giấy và gõ. Bàn phím bên dưới đổi nhãn theo phím bạn vừa bấm.</p>
@@ -245,9 +273,9 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
 </div>
 </header>
 
-<nav class="scroll" aria-label="Mục lục">
-  <a href="#bat-dau">Bắt đầu</a><a href="#meo-nho">Mẹo nhớ</a><a href="#hoc-phim">Học phím</a><a href="#bai-hoc">Tám bài học</a><a href="#luyen-cau">Luyện câu</a><a href="#bang-phim">Bảng phím</a><a href="#tra-ma">Tra mã</a>
-</nav>
+<nav class="scroll" id="toc" aria-label="Mục lục"><ul>
+  <li><a href="#bat-dau">Bắt đầu</a></li><li><a href="#meo-nho">Mẹo nhớ</a></li><li><a href="#hoc-phim">Học phím</a></li><li><a href="#bai-hoc">Tám bài học</a></li><li><a href="#luyen-cau">Luyện câu</a></li><li><a href="#bang-phim">Bảng phím</a></li><li><a href="#tra-ma">Tra mã</a></li>
+</ul></nav>
 
 <section class="band" id="bat-dau"><div class="wrap">
   <h2>Bắt đầu: một chữ là bốn phím theo thứ tự</h2>
@@ -422,7 +450,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
 
 <section class="band" id="bang-phim"><div class="wrap">
   <h2>Bảng phím</h2>
-  <p>Chỉ liệt kê phím đổi nghĩa; phím còn lại giữ nguyên chữ của nó.<span class="only-mem"> Chữ nhỏ là mẹo nhớ.</span></p>
+  <p><span class="only-wide">Chỉ liệt kê phím đổi nghĩa; phím còn lại giữ nguyên chữ của nó.</span><span class="only-ph">Chỉ liệt kê phím đổi nghĩa.</span><span class="only-mem"> <span class="only-wide">Chữ nhỏ là mẹo nhớ.</span><span class="only-ph">Mẹo nhớ ở <a href="#meo-nho" style="color:inherit">phần trên</a>.</span></span></p>
   <div class="tbls" id="tbls"></div>
 </div></section>
 
@@ -888,14 +916,14 @@ $("s-topic").onchange = () => {
 function tables() {
   const L = lay(), same = { onset: "bcghlmnrstvx", nucleus: "aeiou", final: "cmnpt" };
   const T = [["onset", "Phụ âm đầu", "on", L.ONSET], ["nucleus", "Nguyên âm", "nu", L.NUCLEUS], ["final", "Âm cuối", "fi", L.FINAL]];
-  $("tbls").innerHTML = T.map(([slot, name, c, t]) => `<div><table><thead><tr><th>Phím</th><th>${name}</th></tr></thead><tbody>` +
-    Object.entries(t).filter(([k, v]) => k !== v).sort().map(([k, v]) => {
-      const h = hint(slot, v);
-      return `<tr><td class="k"><kbd>${k}</kbd></td><td style="color:var(--${c});font-weight:650">${esc(v === "o" ? "o (vần oo: boong)" : show(slot, v))}${h ? `<small>${esc(h)}</small>` : ""}</td></tr>`;
-    }).join("") + `</tbody></table><p class="cap">Giữ nguyên: ${[...same[slot]].join(" ")}${slot === "onset" && L.ONSET.p === "p" ? " p" : ""}${slot === "final" && L.FINAL.y === "y" ? " i y u o (viết sao gõ vậy: ay, ai, au, ao)" : ""}</p></div>`).join("") +
-    `<div><table><thead><tr><th>Phím</th><th>Phím kết</th></tr></thead><tbody><tr><td class="k"><kbd>␣</kbd></td><td>không dấu</td></tr>` +
-    Object.entries(TN).map(([k, v]) => `<tr><td class="k"><kbd>${k}</kbd></td><td style="color:var(--tone);font-weight:650">${v}</td></tr>`).join("") +
-    `</tbody></table><p class="cap">Số, dấu câu, Enter cũng kết chữ như dấu cách.</p></div>`;
+  const row = (k, color, name, tip) => `<li><kbd>${k}</kbd><span><b style="color:${color}">${name}</b>${tip ? `<small>${esc(tip)}</small>` : ""}</span></li>`;
+  const box = (name, color, rows, cap, more = "") => `<div class="tbl ${more}"><h3 style="color:${color}">${name}</h3><ul>${rows.join("")}</ul><p class="cap">${cap}</p></div>`;
+  const [on, nu, fi] = T.map(([slot, name, c, t]) => box(name, `var(--${c})`,
+    Object.entries(t).filter(([k, v]) => k !== v).sort().map(([k, v]) => row(k, `var(--${c})`, esc(v === "o" ? "o (vần oo: boong)" : show(slot, v)), hint(slot, v))),
+    `Giữ nguyên: ${[...same[slot]].join(" ")}${slot === "onset" && L.ONSET.p === "p" ? " p" : ""}${slot === "final" && L.FINAL.y === "y" ? " i y u o (viết sao gõ vậy: ay, ai, au, ao)" : ""}`,
+    slot === "final" ? "one" : ""));
+  const tones = box("Phím kết", "var(--tone)", [row("␣", "inherit", "không dấu"), ...Object.entries(TN).map(([k, v]) => row(k, "var(--tone)", v))], "Số, dấu câu, Enter cũng kết chữ như dấu cách.", "one");
+  $("tbls").innerHTML = on + nu + `<div class="tbl last">${fi}${tones}</div>`;
   const vis = c => c.replace(/_/g, "␣");
   $("l5").innerHTML = Object.entries(L.SC5).map(([c, w]) => `<span><kbd>${esc(vis(c))}</kbd> ${esc(w)}</span>`).join("");
   $("lg").innerHTML = comboList(L);
@@ -1027,6 +1055,19 @@ pick(cur);
 refreshAll();
 if (own.on) setOwn(true);
 openHash();
+{ // The key of the section being read stays down.
+  const toc = $("toc"), row = toc.querySelector("ul"), links = [...toc.querySelectorAll("a")], secs = links.map(a => $(a.hash.slice(1)));
+  let now, queued = false;
+  const mark = () => {
+    queued = false;
+    const at = secs.findLastIndex(s => s.getBoundingClientRect().top <= toc.offsetHeight + innerHeight * .25), next = links[at];
+    if (next === now) return;
+    now?.removeAttribute("aria-current"); next?.setAttribute("aria-current", "location"); now = next;
+    if (next && !row.contains(document.activeElement)) row.scrollLeft = next.offsetLeft - (row.clientWidth - next.offsetWidth) / 2;
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(mark); } };
+  addEventListener("scroll", queue, { passive: true }); addEventListener("resize", queue); mark();
+}
 if (touch) $("warn").textContent = "Chạm vào ô gõ thì bàn phím của trang hiện ở đáy màn hình. Trên điện thoại hợp để nhớ phím; muốn quen tay thì tập trên máy tính.", $("warn").classList.add("show");
 }
 </script>
