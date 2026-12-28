@@ -64,7 +64,7 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   from text without a licence. Run `npm run check:bian` after a change.
 - The home page hero lists `SHARED_HIGHLIGHTS`: features stated in both the README of `ngosen/ngosen` and
   the README of `ngosen/wingosen`, with examples both give (maintainer-approved, 17 December 2026); the first
-  four link to the blocks below the hero. “Gõ tắt cả tin nhắn” comes from the release notes of 1.23.0-1 and Windows 1.8.1
+  three link to the blocks below the hero. Do not list typing without an underline there: some Windows apps still show one (maintainer, 28 December 2026). “Gõ tắt cả tin nhắn” comes from the release notes of 1.23.0-1 and Windows 1.8.1
   (maintainer-approved, 27 December 2026); it is in the fcitx5 and Windows editions, not IBus, and names no chat apps. Check it when either README changes. Its install strip has the Linux command and rows linking to the
   Windows and Android install steps; the Linux copy key stays the only ribbon key.
 - `/go-tieng-viet-lan-tieng-anh/` and the blocks under the hero (`HomeFeatures.astro`) cover Linux and Windows
