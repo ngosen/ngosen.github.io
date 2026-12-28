@@ -136,7 +136,7 @@ for (const [lv, words, sp] of [...drills, ...sents])
     eq(`${layout}: type ${best} for ${w}`, out.toLowerCase(), w.toLowerCase());
    }
   }
-// Level 4: onset keys then ";" type a fixed phrase. A tone or combined key that could still start a phrase waits.
+// Level 4: onset keys then ";" type a fixed phrase. Words show as they are typed; only the phrase key changes them.
 const P7 = { ...G6, l7: true };
 for (const [keys, want] of [["on;", "thế nào"], ["caj;", "có chuyện gì"], ["ajv;", "chuyện gì vậy"], ["aj;", "chuyện gì"],
   ["tcd;", "tất cả đều"], ["bco;", "bạn có thể"], ["Kbj;", "Không bao giờ"]])
@@ -144,12 +144,12 @@ for (const [keys, want] of [["on;", "thế nào"], ["caj;", "có chuyện gì"],
 let badPhrase = [];
 for (const [c, p] of Object.entries(BiAn.LAYOUTS.mem.PHRASE)) if (typed(c + ";", P7) !== p + "·") badPhrase.push(c);
 eq("all phrases type", badPhrase.join(" "), "");
-eq("phrase reopen caj", typed("caj;<", P7), "[caj]");
-eq("phrase reopen caj again", typed("caj;<;", P7), "có chuyện gì·");
-eq("held backspace caj<", typed("caj<", P7), "[ca]");
 for (const keys of ["caj ", "aj ", "kld ", "dnb ", "lsd ", "kbjo ", "ajvb ", "bjs ", "on "])
   eq(`no phrase key types as before: ${keys}`, typed(keys, P7), typed(keys, G6));
-{ const e = new BiAn.Editor(P7); for (const k of "qq;") e.key(k); eq("no phrase: ; does nothing", e.text + "|" + e.keys.join(""), "|qq"); }
+for (const [keys, want] of [["dj", "được·"], ["dj;", "đơn giản·"], ["dj;<", "được;"], ["klg;", "không;"], ["klg;<", "không"], ["qq;", "qq;"],
+  ["cosdj;", "có đơn giản·"], ["Dj;", "Đơn giản·"], ["dj ;", "được ;"], ["dj;on;", "đơn giản thế nào·"], ["dj;l<<", "được;"]])
+  eq(`phrase key ${keys}`, typed(keys, P7), want);
+eq("ctrl after a phrase", typed("dj;", P7, [3]), "được;");
 eq("; with nothing typed is a mark", typed("on;;", P7), "thế nào;");
 eq("phrase off: ; ends the word", typed("on;", G6), typed("on", G6).replace(/\[.*\]$/, "") + typed("on ", G6).trim() + ";");
 // Double space: onset key, space, space swaps in that key's second word; needs the shortcut switch.
@@ -174,7 +174,7 @@ eq("cap after a new line", typed("ban\nban ", C4), "Ban\nBan ");
 eq("cap off", typed("ban ", M4), "ban ");
 eq("cap leaves raw keys", typed("qqq ", C4), "qqq ");
 { const e = new BiAn.Editor(P7); for (const k of "caj;") e.key(k); eq("phrase counts its words", e.done + "/" + e.words, "4/3");
-  e.key("Backspace"); eq("reopened phrase uncounts its words", e.words, 0); }
+  e.key("Backspace"); eq("a phrase taken back uncounts its words", e.words, 1); }
 eq("cap phrase", typed("on;", { ...P7, cap: true }), "Thế nào·");
 // English words: told apart at the space; Ctrl switches the word just typed between Vietnamese and the raw keys.
 const E6 = { ...P7, sp: true, eng: true };
@@ -191,7 +191,7 @@ eq("ctrl undoes the switch after the space", tap("test ^", E6), "té ta ");
 eq("ctrl undoes the switch, then English again", tap("test ^^", E6), "test ");
 eq("ctrl after backspacing the space", tap("of <^", E6), "of");
 eq("ctrl after a space is still Telex", tap("cs ^kroong ", E6), "có krông ");
-eq("ctrl on a phrase", tap("on;^", E6), "on");
+eq("ctrl on a phrase", tap("on;^", E6), "thưa;");
 eq("a Vietnamese word reopened by hand is left alone", tap("cos <<", E6), tap("cos <<", { ...E6, eng: false }));
 eq("a letter of an English word retyped", tap("test <<t ", E6), "test ");
 eq("an English word made longer", tap("test <s ", E6), "tests ");

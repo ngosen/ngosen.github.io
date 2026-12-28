@@ -35,6 +35,7 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px}
 h3{font-size:19px;margin:22px 0 6px}
 .home{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.lede.lead{font-size:clamp(19px,2vw,22px);line-height:1.4;font-weight:600;opacity:1;margin-bottom:10px}
 .lede{margin:0 0 20px;max-width:62ch;opacity:.92}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}
 .paper{background:var(--paper);color:var(--ink);border-radius:10px;padding:18px 20px;min-height:170px;max-height:300px;overflow-y:auto;font-size:23px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;outline:none}
@@ -176,6 +177,9 @@ body.touch.kbopen{padding-bottom:360px}
 .t.ok{border-color:var(--ok)}.t.ok b{color:var(--ok)}
 .t.bad{border-color:var(--bad)}.t.bad b{color:var(--bad)}
 .t.bad code{visibility:visible;color:var(--bad)}
+textarea.paper{display:block;width:100%;border:0;font:inherit;font-size:19px;line-height:1.6;resize:vertical}
+textarea.paper[hidden],.paper[hidden],.dkb[hidden]{display:none}
+button[aria-pressed=true].own{background:var(--on);color:var(--bg);border-color:var(--on)}
 .dbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:15px}
 .done{color:var(--ok);font-weight:600}
 .tbls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
@@ -207,9 +211,10 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
 <div class="wrap">
   <a class="home" href="/">Ngó Sen</a>
   <h1>Gõ thử BiAn</h1>
+  <p class="lede lead">BiAn: gõ ít hơn Telex khoảng một phần ba số phím.</p>
   <p class="lede">Kiểu gõ Bình An: mỗi chữ gõ theo một thứ tự cố định, phụ âm đầu, nguyên âm, âm cuối, rồi phím kết. Bấm vào tờ giấy và gõ. Bàn phím bên dưới đổi nhãn theo phím bạn vừa bấm.</p>
   <p class="lede"><b>BiAn hiện chỉ gõ thử được trên trang này, chưa có trong bản Ngó Sen nào.</b></p>
-  <div class="warn" id="warn">Bộ gõ tiếng Việt đang bật nên trang không nhận được phím. Hãy chuyển bộ gõ sang tiếng Anh (Ngó Sen: phím đổi Anh/Việt, thường là Ctrl+Shift), rồi gõ lại. Trang tự đổi phím ra chữ.</div>
+  <div class="warn" id="warn">Bộ gõ tiếng Việt đang bật nên trang không nhận được phím. Hãy chuyển bộ gõ sang tiếng Anh (Ngó Sen: phím đổi Anh/Việt, thường là Ctrl+Shift), rồi gõ lại. Trang tự đổi phím ra chữ. Nếu đang bật BiAn thật, vào bài học hoặc Luyện câu, bấm "Dùng bộ gõ của máy".</div>
   <div class="grid">
     <div>
       <div class="paper" id="pad" tabindex="0" role="textbox" aria-label="Tờ giấy gõ thử BiAn" aria-multiline="true"></div>
@@ -388,14 +393,15 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
         <h3>Cụm chữ cố định (cấp 4)</h3>
         <p>Cụm hay đi liền nhau gõ bằng phím đầu của từng chữ rồi phím cụm <kbd>;</kbd> (trên điện thoại là phím <b>cụm</b> bên trái phím cách). Phím đầu là phụ âm đầu theo bảng đã học, nên mã không phải học thuộc: chỉ cần nhớ cụm nào có trong danh sách.</p>
         <div class="ex" id="phrase-keys"></div>
-        <p>Có khi phím thứ hai, thứ ba của mã là phím dấu hoặc phím gộp (<kbd>j</kbd> trong <kbd>caj;</kbd>). Trang giữ phím đó lại chờ phím cụm; gõ phím khác thì nó kết chữ như thường. Bấm phím cụm mà không ra cụm nào thì phím không làm gì. Quên cụm thì gõ từng chữ vẫn đúng. Đủ 300 cụm ở mục Tra mã; bài này tự bật cấp 4.</p>
+        <p>Có khi phím thứ hai, thứ ba của mã là phím dấu hoặc phím gộp (<kbd>j</kbd> trong <kbd>caj;</kbd>). Chữ vẫn hiện ngay: <kbd>dj</kbd> ra "được", bấm <kbd>;</kbd> liền sau mới đổi thành "đơn giản". Backspace hoặc nhấp Ctrl ngay sau đó trả lại "được;". Mã không có cụm thì phím này là dấu chấm phẩy: <kbd>klg;</kbd> ra "không;". Quên cụm thì gõ từng chữ vẫn đúng. Đủ 300 cụm ở mục Tra mã; bài này tự bật cấp 4.</p>
       </div>
     </div>
     <div class="drill">
       <div class="targets" id="d-t"></div>
       <div class="paper small" id="d-pad" tabindex="0" role="textbox" aria-label="Ô bài tập"></div>
+      <textarea class="paper small" id="d-own" rows="2" hidden aria-label="Ô bài tập, dùng bộ gõ của máy" placeholder="Bật bộ gõ của máy rồi gõ các chữ ở trên" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
       <div class="dkb"><div class="kbhead"><span class="now" id="d-now"></span></div><div class="kb" id="d-kb"></div></div>
-      <div class="dbar"><button id="d-hint">Hiện mã</button><button id="d-again">Làm lại</button><span id="d-msg" role="status"></span></div>
+      <div class="dbar"><button id="d-hint">Hiện mã</button><button id="d-again">Làm lại</button><button class="own" aria-pressed="false">Dùng bộ gõ của máy</button><span id="d-msg" role="status"></span></div>
     </div>
   </div>
 </div></section>
@@ -408,8 +414,9 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
   <div class="drill">
     <div class="targets" id="s-t"></div>
     <div class="paper small" id="s-pad" tabindex="0" role="textbox" aria-label="Ô luyện câu"></div>
+    <textarea class="paper small" id="s-own" rows="2" hidden aria-label="Ô luyện câu, dùng bộ gõ của máy" placeholder="Bật bộ gõ của máy rồi gõ các chữ ở trên" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
       <div class="dkb"><div class="kbhead"><span class="now" id="s-now"></span></div><div class="kb" id="s-kb"></div></div>
-    <div class="dbar"><button id="s-hint">Hiện mã</button><button id="s-next">Câu khác</button><button id="s-again">Làm lại</button><span id="s-msg" role="status"></span></div>
+    <div class="dbar"><button id="s-hint">Hiện mã</button><button id="s-next">Câu khác</button><button id="s-again">Làm lại</button><button class="own" aria-pressed="false">Dùng bộ gõ của máy</button><span id="s-msg" role="status"></span></div>
   </div>
 </div></section>
 
@@ -421,13 +428,13 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
 
 <section class="band" id="tra-ma"><div class="wrap">
   <h2>Tra mã</h2>
-  <p>Gõ hoặc dán chữ tiếng Việt (ô này dùng bộ gõ bình thường của bạn). Mỗi chữ hiện cách gõ ngắn nhất theo bảng và công tắc đang bật.</p>
+  <p>Gõ hoặc dán chữ tiếng Việt (ô này dùng bộ gõ bình thường của bạn). Gõ không dấu cũng được: <kbd>duoc</kbd> ra "được", "dược" và các chữ khác dấu. Mỗi chữ hiện cách gõ ngắn nhất theo bảng và công tắc đang bật.</p>
   <input type="search" id="q" placeholder="ví dụ: hôm nay trời đẹp" aria-label="Chữ cần tra">
   <div class="found" id="found"></div>
   <details open><summary>Lối tắt cấp 2</summary><div class="list" id="l5"></div></details>
   <details><summary>Cách hai lần</summary><p>Phím đầu, cách, cách: chữ vừa hiện đổi thành chữ dưới đây. Mỗi phím đầu có một chữ, chọn theo số phím bớt được trong văn diễn đàn và hội thoại.</p><div class="list" id="sp"></div></details>
   <details><summary>Phím gộp âm cuối, cấp 3</summary><div class="list" id="lg"></div></details>
-  <details><summary>Cụm chữ cố định, cấp 4</summary><p>Phím đầu (phụ âm đầu theo bảng) của từng chữ rồi <kbd>;</kbd>; trên điện thoại là phím <b>cụm</b> bên trái phím cách. Không ra cụm nào thì phím không làm gì. Cụm chọn theo văn diễn đàn và hội thoại, xếp theo số phím bớt được.</p><div class="list" id="l7"></div></details>
+  <details><summary>Cụm chữ cố định, cấp 4</summary><p>Phím đầu (phụ âm đầu theo bảng) của từng chữ rồi <kbd>;</kbd>; trên điện thoại là phím <b>cụm</b> bên trái phím cách. Không có cụm thì phím này là dấu chấm phẩy. Cụm chọn theo văn diễn đàn và hội thoại, xếp theo số phím bớt được.</p><div class="list" id="l7"></div></details>
 </div></section>
 
 </main>
@@ -476,14 +483,13 @@ const hints = (() => {
   const val = (t, k) => t[k] === "" ? "∅" : t[k] === "+i" ? "i/y" : t[k] === "+u" ? "u/o" : t[k] ?? k;
   function phraseList(ed) {
     const ps = ed.phrases();
-    return ps.length ? `<p class="ht">${ed.held.length ? "Đang chờ phím cụm" : "Hoặc cụm (cấp 4)"}: bấm <kbd>;</kbd></p><div class="opts">` +
+    return ps.length ? `<p class="ht">Hoặc cụm (cấp 4): bấm <kbd>;</kbd></p><div class="opts">` +
       ps.slice(0, 8).map(([c, w]) => `<span><kbd>${esc(c)}</kbd> <span class="w">${esc(w)}</span></span>`).join("") + "</div>" : "";
   }
   function content(ed) {
     if (ed.en || ed.telex) return "";
     const ag = ed.again();
     if (ag) return `<p class="ht">Cách lần nữa</p><div class="opts"><span><kbd>␣</kbd> <b class="tn">${esc(ag)}</b></span></div>`;
-    if (ed.held.length) return phraseList(ed) + `<p class="ht">Gõ phím khác thì <kbd>${esc(ed.held.join(""))}</kbd> kết chữ như thường</p>`;
     const L = ed.lay(), o = ed.o(), lk = ed.lower(), n = lk.length, slot = SLOTS[Math.min(n, 2)];
     const T = { onset: L.ONSET, nucleus: L.NUCLEUS, final: L.FINAL }[slot];
     let next = L.next(lk, o);
@@ -568,7 +574,7 @@ function bind(el, ed, after) {
     if (e.isComposing || e.key === "Process" || e.keyCode === 229) { $("warn").classList.add("show"); return; }
     if (e.key === "Control") { ctrlAlone = !e.shiftKey && !e.altKey && !e.metaKey; return; }
     ctrlAlone = false;
-    if (e.ctrlKey && e.key === " ") { e.preventDefault(); ed.en = !ed.en; ed.keys = []; ed.held = []; ed.telex = false; ed.fresh(); after(); hints.schedule(el, ed); return; }
+    if (e.ctrlKey && e.key === " ") { e.preventDefault(); ed.en = !ed.en; ed.keys = []; ed.telex = false; ed.fresh(); after(); hints.schedule(el, ed); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (ed.key(e.key)) { e.preventDefault(); $("warn").classList.remove("show"); after(e.key); hints.schedule(el, ed); }
   });
@@ -602,7 +608,7 @@ const NOW = { onset: "Phím kế tiếp: phụ âm đầu", nucleus: "Phím kế
 function drawKb(ed, hit) {
   const role = ed.en ? "en" : ed.role(), n = ed.keys.length, L = ed.lay(), o = ed.o();
   const to = !touch && ed.kb || "kb", lk = ed.lower();
-  const stuck = n && !ed.en && !ed.telex && !ed.held.length && !L.next(lk, o).length && !ed.combos().length && !ed.ends().some(([, w]) => w) && !ed.phrases().length;
+  const stuck = n && !ed.en && !ed.telex && !L.next(lk, o).length && !ed.combos().length && !ed.ends().some(([, w]) => w) && !ed.phrases().length;
   $(to === "kb" ? "kbnow" : to.replace("kb", "now")).textContent = stuck ? "Chưa ra chữ nào: Backspace để sửa" : role === "nucleus" && o.l5 ? NOW.nucleus + " hoặc phím kết" : NOW[role];
   // Touch rows follow a phone keyboard: shift and backspace flank z-m, so practice carries over.
   const shift = `<div class="key tk side${shiftOnce ? " on-shift" : ""}" data-tap="Shift"><b>⇧</b></div>`;
@@ -646,7 +652,7 @@ $("b-clear").onclick = () => {
   setCleared(back ? null : old || null);
   freshPad(); $("pad").focus();
 };
-$("b-en").onclick = () => { pad.en = !pad.en; pad.keys = []; pad.held = []; pad.telex = false; freshPad(); $("pad").focus(); };
+$("b-en").onclick = () => { pad.en = !pad.en; pad.keys = []; pad.telex = false; freshPad(); $("pad").focus(); };
 $("b-copy").onclick = async () => { try { await navigator.clipboard.writeText(pad.text); $("b-copy").textContent = "Đã chép"; } catch { $("b-copy").textContent = "Không chép được"; } setTimeout(() => $("b-copy").textContent = "Chép chữ", 1500); };
 $("pad").addEventListener("focus", () => drawKb(pad));
 
@@ -738,20 +744,39 @@ if (matchMedia("(max-width:820px)").matches) $("opt-box").open = false;
 const phraseCode = p => Object.entries(lay().PHRASE).find(([, w]) => w === p.toLowerCase())?.[0];
 // Drills: a row of target words checked one by one against what was typed.
 const canon = w => { const l = clean(w.toLowerCase()); return BiAn.strip(l) + BiAn.toneOf(l); };
+// The page turns keys into words itself, so a Vietnamese input method must be off. Someone who already uses BiAn on
+// this computer practises with it instead: a plain text box, checked by the words that appear in it.
+const own = { on: store.get("own", false), drills: [] };
+function setOwn(on, drill) {
+  own.on = on; store.set("own", on);
+  if (on) { hints.hide(); document.body.classList.remove("kbopen"); }
+  for (const d of own.drills) { d.button.setAttribute("aria-pressed", on); d.show(); }
+  drill?.focus();
+}
 function Drill(p, getWords, getOpts, onDone) {
   const ed = new BiAn.Editor(getOpts);
   ed.kb = p + "-kb";
   let showCodes = false, fired = false;
-  const box = $(p + "-pad");
+  const box = $(p + "-pad"), ownBox = $(p + "-own");
   const paint = () => {
     // A target is one word, or a phrase typed in one go; words are checked one by one either way.
     const targets = getWords(), o = getOpts(), words = targets.flatMap(x => x.split(" "));
     const best = x => { const c = x.includes(" ") && phraseCode(x); return c ? { code: c + BiAn.PHRASE_KEY, len: c.length + 1 } : shortest(x, o); };
     // Every word already in the text is finished; the one in the preedit is the current target.
-    const typed = ed.text.split(/\s+/).filter(x => /[\p{L}\d]/u.test(x));
+    const text = own.on ? ownBox.value.normalize("NFC") : ed.text;
+    const typed = text.split(/\s+/).filter(x => /[\p{L}\d]/u.test(x));
+    // The word at the caret may still be changing: count it only once it is right.
+    if (own.on && typed.length && !/\s$/.test(text) && canon(typed[typed.length - 1]) !== canon(words[typed.length - 1] || "")) typed.pop();
     // A word that one more space will swap for the target is not finished yet.
-    const ag = ed.again();
+    const ag = !own.on && ed.again();
     if (ag && typed.length && canon(ag) === canon(words[typed.length - 1] || "")) typed.pop();
+    // dj reads "được" until ";" makes it the phrase the target asks for.
+    for (let i = 0, w = 0; !own.on && i < targets.length; w += targets[i++].split(" ").length) {
+      const code = targets[i].includes(" ") && phraseCode(targets[i]);
+      if (!code || typed.length <= w) continue;
+      const hit = ed.codes().find(x => code.startsWith(x.code.toLowerCase()) && ed.text.slice(0, x.start).split(/\s+/).filter(Boolean).length === w);
+      if (hit) typed.length = w;
+    }
     let at = 0;
     $(p + "-t").innerHTML = targets.map(w => {
       const s = best(w), part = w.split(" "), from = at;
@@ -764,7 +789,7 @@ function Drill(p, getWords, getOpts, onDone) {
     const all = typed.length >= words.length && words.every((w, i) => canon(typed[i] || "") === canon(w));
     if (all) {
       const ideal = targets.reduce((a, w) => a + best(w).len, 0);
-      $(p + "-msg").innerHTML = `<span class="done">Xong!</span> ${ed.done} phím cho ${words.length} chữ; ngắn nhất là ${ideal} phím.`;
+      $(p + "-msg").innerHTML = `<span class="done">Xong!</span> ` + (own.on ? `Ngắn nhất là ${ideal} phím cho ${words.length} chữ.` : `${ed.done} phím cho ${words.length} chữ; ngắn nhất là ${ideal} phím.`);
       if (!fired) { fired = true; if (onDone) onDone(); }
     } else $(p + "-msg").textContent = typed.length ? `Đúng ${typed.filter((t, i) => words[i] && canon(t) === canon(words[i])).length}/${words.length} chữ` : "";
     if (!touch || box === document.activeElement) drawKb(ed);
@@ -778,8 +803,15 @@ function Drill(p, getWords, getOpts, onDone) {
     e.preventDefault(); box.focus({ preventScroll: true }); tapKey(key.dataset.tap);
   });
   $(p + "-hint").onclick = () => { showCodes = !showCodes; $(p + "-hint").textContent = showCodes ? "Ẩn mã" : "Hiện mã"; paint(); };
-  $(p + "-again").onclick = () => { ed.reset(); fired = false; paint(); box.focus(); };
-  return { ed, paint, reset() { ed.reset(); fired = false; paint(); } };
+  $(p + "-again").onclick = () => { reset(); paint(); focus(); };
+  const reset = () => { ed.reset(); ownBox.value = ""; fired = false; };
+  const focus = () => (own.on ? ownBox : box).focus();
+  ownBox.addEventListener("input", paint);
+  own.drills.push({ button: ownBox.closest(".drill").querySelector(".own"), focus, show() {
+    box.hidden = own.on; ownBox.hidden = !own.on; ownBox.closest(".drill").querySelector(".dkb").hidden = own.on;
+    reset(); paint();
+  } });
+  return { ed, paint, focus, reset() { reset(); paint(); } };
 }
 
 // Lessons.
@@ -847,7 +879,7 @@ function fillSent() {
 const sent = Drill("s", () => ss.cur.s.split(" "), () => ({ ...opts, fix: false }), () => {
   ss.done.add(ss.cur.id); store.set("sent-done", [...ss.done]); fillSent();
 });
-$("s-next").onclick = () => { nextSent(); sent.reset(); $("s-pad").focus(); };
+$("s-next").onclick = () => { nextSent(); sent.reset(); sent.focus(); };
 $("s-topic").onchange = () => {
   ss.topic = +$("s-topic").value; store.set("sent-topic", ss.topic); ss.cur = null; nextSent(); fillSent(); sent.reset();
 };
@@ -870,9 +902,22 @@ function tables() {
   $("sp").innerHTML = Object.entries(L.AGAIN).map(([k, w]) => `<span><kbd>${esc(k)}␣␣</kbd> ${esc(w)}</span>`).join("");
   $("l7").innerHTML = Object.entries(L.PHRASE).map(([c, w]) => `<span><kbd>${esc(c)};</kbd> ${esc(w)}</span>`).join("");
 }
+// Typed without marks, a word stands for every real word it could be, most used first.
+const noMarks = w => w.toLowerCase().replace(/đ/g, "d").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const bare = w => /^[a-z]+$/i.test(w);
+let byBare = null;
+function unmarked(w, max) {
+  if (!byBare) {
+    byBare = {};
+    for (const x of DATA.dict.split(" ")) (byBare[noMarks(x)] ??= []).push(x);
+    for (const l of Object.values(byBare)) l.sort((a, b) => (DATA.freq[b] || 0) - (DATA.freq[a] || 0));
+  }
+  const l = (byBare[w.toLowerCase()] || []).filter(x => lay().encode(x, opts).length).slice(0, max);
+  return l.length ? l : [w];
+}
 function lookup() {
   const words = $("q").value.normalize("NFC").split(/[\s,.!?;:]+/).filter(Boolean).slice(0, 40);
-  $("found").innerHTML = words.map(w => {
+  $("found").innerHTML = words.flatMap(w => bare(w) ? unmarked(w, words.length > 1 ? 4 : 10) : [w]).map(w => {
     const c = lay().encode(w, opts);
     const s = c.length ? c.map(x => `<span><kbd>${esc(x.code)}</kbd> <span class="lv">${x.level === 1 ? "gõ đủ" : "cấp " + x.level}</span></span>`).join(" ") : '<span class="lv">Không có mã: nhấp Ctrl rồi gõ Telex</span>';
     return `<div class="fw"><b>${esc(w)}</b>${s}</div>`;
@@ -977,8 +1022,10 @@ function fillCov() {
 
 
 function refreshAll() { fillText(); fillCov(); tables(); freshPad(); drill.paint(); fillSent(); sent.paint(); lookup(); learn.paint(); }
+for (const d of own.drills) d.button.onclick = () => setOwn(!own.on, d);
 pick(cur);
 refreshAll();
+if (own.on) setOwn(true);
 openHash();
 if (touch) $("warn").textContent = "Chạm vào ô gõ thì bàn phím của trang hiện ở đáy màn hình. Trên điện thoại hợp để nhớ phím; muốn quen tay thì tập trên máy tính.", $("warn").classList.add("show");
 }
