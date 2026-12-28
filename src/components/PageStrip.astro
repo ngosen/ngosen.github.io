@@ -107,7 +107,8 @@ const { items } = Astro.props;
       next?.setAttribute('aria-current', 'location');
       current = next;
       // Only the row moves; scrollIntoView could move the page as well.
-      if (next) row.scrollLeft = next.offsetLeft - (row.clientWidth - next.offsetWidth) / 2;
+      // A key with keyboard focus must stay in view, so the row waits.
+      if (next && !row.contains(document.activeElement)) row.scrollLeft = next.offsetLeft - (row.clientWidth - next.offsetWidth) / 2;
     };
     let queued = false;
     const queue = () => {
@@ -121,5 +122,23 @@ const { items } = Astro.props;
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     mark();
+
+    // Fonts change the height of what is above a section after the browser has jumped to it.
+    // Line it up again, unless the reader has already moved.
+    const arrived = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (arrived) {
+      let moved = false;
+      const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      const stop = () => (moved = true);
+      for (const name of events) window.addEventListener(name, stop, { passive: true, once: true });
+      const loaded = new Promise<void>((done) => {
+        if (document.readyState === 'complete') done();
+        else window.addEventListener('load', () => done(), { once: true });
+      });
+      Promise.all([loaded, document.fonts.ready]).then(() => {
+        if (!moved && strip.offsetHeight) arrived.scrollIntoView({ block: 'start' });
+        for (const name of events) window.removeEventListener(name, stop);
+      });
+    }
   }
 </script>

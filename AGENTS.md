@@ -33,7 +33,7 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   `ngosen/ibus-ngosen` (maintainer-approved exception, 28 October 2026, renewed 9 November 2026).
   `IBUS_RELEASES` copies the opening paragraph of each entry in that changelog; add one per release there.
   Guide pages use `Guide.astro` with `edition="gnome"` and follow the usage-guide rules below; their
-  screenshots are named `gnome-*`. The chooser on the home page and the ledes of `/cai-dat/` and `/huong-dan/`
+  screenshots are named `gnome-*`. The IBus card on `/linux/` and the ledes of `/cai-dat/` and `/huong-dan/`
   point to the section. Neither edition is presented as the better one. install.sh installs the fcitx5
   edition by default and the IBus edition with --ibus (since 1.9.1); the install guide describes the
   edition choice, everything else on /cai-dat/ and /huong-dan/ describes the fcitx5 edition.

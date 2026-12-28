@@ -4265,8 +4265,7 @@ export const SHARED_HIGHLIGHTS: ({ title: string } & ({ text: string } | { href:
   }, // linux:82–84 win:104
 ];
 
-// Mirrors the opening paragraph of README.md; the IBus branch is linked on the home page.
-// Mirrors the top of the README on main.
+// Mirrors the top of the README on main: `text` opens the chooser on the home page, `linux` opens /linux/.
 export const SCOPE = {
   title: 'Chọn theo máy của bạn',
   text: 'Ngó Sen có bản cho Linux, Windows và Android, dùng chung một lõi gõ.',
