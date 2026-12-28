@@ -15,16 +15,21 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   add numbers, tested systems or dates that are not there. "Builds" is not "works": keep the tested levels exact.
 - `src/data/site.ts` mirrors the release notes of the main repository. Change them together. On each
   release, add an entry at the top of `RELEASES` (user-visible changes only, picked from
-  `CHANGELOG.md`); the home page shows the first eight changes of the first entry, so put the headline
+  `CHANGELOG.md`); the home page shows the first three changes of the first entry, so put the headline
   changes first, and `/ban-phat-hanh/` lists them all.
 - Pull requests up to release 1.0.0-1 live in the archived fork `ngosen/ngosen-fork-archive`; the
   repository was recreated outside the old fork network and numbers its pull requests from #1
   again. Old entries carry `prRepo: ARCHIVE_REPO`; new release entries leave it out.
 - Page text is Vietnamese except for `/en/` and `/en/typing-without-preedit/`; code, comments and commit messages are English.
   The bilingual typing-without-preedit page takes facts from `docs/typing-without-preedit.md` on `main` of the main repository, including how Ngó Sen deletes text (maintainer-approved exception, 20 October 2026).
+- `/linux/` is the page for Linux, reached from the "Linux" nav key: the two editions side by side, tested distros, the
+  install command, typing modes, the settings window and the list of what is not fixed. The home page keeps only what
+  concerns every platform; Linux-only content goes to `/linux/`. The home page forwards its old anchors there.
+- On phones the home page and `/linux/` have a strip of section keys (`PageStrip.astro`). Four keys at most, and no
+  label that the site menu already uses.
 - `/ngo-sen-cho-gnome/` is the section for the IBus edition ("Ngó Sen bản IBus"): an overview, an install page,
   a releases page and a usage guide, listed in `GNOME_PAGES` and `GNOME_GUIDE` (`src/data/site.ts`) and reached
-  from the "Bản IBus" nav key. Its facts come from `README.md` and `CHANGELOG.md` on `main` of
+  from `/linux/`, whose nav key stays lit there. Its facts come from `README.md` and `CHANGELOG.md` on `main` of
   `ngosen/ibus-ngosen` (maintainer-approved exception, 28 October 2026, renewed 9 November 2026).
   `IBUS_RELEASES` copies the opening paragraph of each entry in that changelog; add one per release there.
   Guide pages use `Guide.astro` with `edition="gnome"` and follow the usage-guide rules below; their

@@ -2,28 +2,28 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import HomeFeatures from '../components/HomeFeatures.astro';
-import InstallStrip from '../components/InstallStrip.astro';
 import InlineCode from '../components/InlineCode.astro';
-import TelexBoard from '../components/TelexBoard.astro';
-import { ANDROID_DOWNLOAD, ANDROID_RELEASE, ANDROID_REPO, DISTRIBUTIONS, LEVELS, LEVELS_NOTE, RELEASE, REPO, SCOPE, WIN_RELEASES, WIN_REPO, type Level } from '../data/site';
+import PageStrip from '../components/PageStrip.astro';
+import { ANDROID_DOWNLOAD, ANDROID_RELEASE, ANDROID_REPO, IBUS_RELEASES, RELEASE, REPO, SCOPE, WIN_RELEASES, WIN_REPO } from '../data/site';
 import { formatDay, getPosts } from '../lib/posts';
 
 const posts = (await getPosts()).slice(0, 3);
-const levels = Object.keys(LEVELS) as Level[];
 // A large release would push the rest of the page far down; /ban-phat-hanh/ lists every change.
-const SHOWN_CHANGES = 8;
+const SHOWN_CHANGES = 3;
 const shownChanges = RELEASE.changes.slice(0, SHOWN_CHANGES);
 const moreChanges = RELEASE.changes.length - shownChanges.length;
 
-// Every line is a user-visible change from CHANGELOG.md in the main repository; `pr` is its pull request.
-const notFixed = [
-  'Trên X11, Firefox đôi lúc mất dấu xuống dòng khi bấm Enter ngay sau chữ đang được sửa rồi gõ tiếp thật nhanh.',
-  'Phần lớn app chưa sửa chữ nhầm hỏi/ngã ngay trước Enter. Ở đầu dòng, gõ this vẫn ra thí.',
-  'Khi chạy ngoài X11, game dùng SDL không nhận forward key nên gõ ra chữ không dấu.',
-  'VS Code bản snap gõ ra Telex thô. Cách chữa tạm là cho nó gõ qua XIM, và khi đó khoảng một câu trong mười có một chữ sai dấu.',
-  'GNOME 50.0 đến 50.3 làm mất phím do bộ gõ gửi tới app. Extension của Ngó Sen đưa các phím đó tới app.',
-  'Với fcitx5 5.1.19 trở về trước, chế độ “Gạch chân” có thể mất chữ đang gõ khi click trong app dùng IBus để nối với fcitx5, như Chrome, Chromium và app Electron trên GNOME Wayland hoặc app GTK dùng module ibus trên X11. fcitx5 5.1.20 đã sửa lỗi này.',
-  'Kiểu gõ được dùng và test hằng ngày là Telex. VNI và các kiểu khác dùng được nhưng chưa test kỹ.',
+const others = [
+  { name: 'Bản IBus trên Linux', href: '/ngo-sen-cho-gnome/ban-phat-hanh/', ...IBUS_RELEASES[0] },
+  { name: 'Windows', href: '/ngo-sen-cho-windows/ban-phat-hanh/', ...WIN_RELEASES[0] },
+  { name: 'Android', href: '/ngo-sen-cho-android/', ...ANDROID_RELEASE },
+];
+
+const strip = [
+  { id: 'lam-duoc-gi', label: 'Làm được gì' },
+  { id: 'chon-ban', label: 'Chọn bản' },
+  { id: 'version-moi', label: 'Version mới' },
+  { id: 'ghi-chep', label: 'Ghi chép' },
 ];
 
 // WebSite gives Google the site name; without it a github.io page is shown as "GitHub".
@@ -76,290 +76,55 @@ const jsonLd = {
   wordmark={false}
   jsonLd={jsonLd}
 >
+  <script is:inline>
+    // Sections that moved to /linux/; old links keep working.
+    (() => {
+      const moved = {
+        'tren-linux': '',
+        'may-nao': '#may-nao',
+        cai: '#cai',
+        'cua-so-cai-dat': '#cua-so-cai-dat',
+        'chua-sua': '#chua-sua',
+        'telex-tieu-de': '#che-do',
+      };
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (Object.hasOwn(moved, id)) location.replace(`/linux/${moved[id]}`);
+    })();
+  </script>
   <Hero />
+  <PageStrip items={strip} />
   <HomeFeatures />
 
-  <section class="scope wrap" id="chi-cho-fcitx5" aria-labelledby="scope-tieu-de">
+  <section class="scope wrap" id="chon-ban" aria-labelledby="chi-cho-fcitx5">
     <div class="intro">
-      <h2 id="scope-tieu-de">{SCOPE.title}</h2>
-      <p>{SCOPE.text}</p>
-      <p><a href="/ngo-sen-cho-windows/">Ngó Sen cho Windows</a> · <a href="/ngo-sen-cho-android/">Ngó Sen cho Android</a> · <a href="/go-khong-gach-chan/">Cách người Việt gõ, và cách giúp.</a></p>
+      <h2 id="chi-cho-fcitx5">{SCOPE.title}</h2>
+      <p>{SCOPE.text} <a href="/go-khong-gach-chan/">Cách người Việt gõ, và cách giúp.</a></p>
     </div>
     <div class="editions">
-      <article class="sheet edition" aria-labelledby="ban-fcitx5">
-        <h3 id="ban-fcitx5">Ngó Sen bản fcitx5</h3>
-        <p>
-          Chạy trên fcitx5, dùng được trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri. Tính năng mới có ở bản này
-          trước.
-        </p>
-        <a class="key" href="/cai-dat/">Cài bản fcitx5</a>
-      </article>
-      <article class="sheet edition" aria-labelledby="ban-gnome">
-        <h3 id="ban-gnome">Ngó Sen bản IBus</h3>
-        <p>
-          Chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Hai bản dùng chung lõi gõ
-          nên gần như mọi tính năng có ở cả hai. Tính năng mới đến bản IBus chậm hơn một chút.
-        </p>
-        <a class="key" href="/ngo-sen-cho-gnome/">Xem bản IBus</a>
+      <article class="sheet edition" aria-labelledby="ban-linux">
+        <h3 id="ban-linux">Linux</h3>
+        <p>Chạy trên fcitx5 hoặc IBus. Xem distro nào đã test, lệnh cài và nên dùng chế độ gõ nào.</p>
+        <a class="key" href="/linux/">Xem bản Linux</a>
       </article>
       <article class="sheet edition" aria-labelledby="ban-windows">
-        <h3 id="ban-windows">Ngó Sen cho Windows</h3>
-        <p>
-          Gõ qua TSF có sẵn của Windows và dùng chung lõi gõ với bản Linux. Chạy trên Windows 10
-          (1903 trở lên) và Windows 11, đều là x64.
-        </p>
+        <h3 id="ban-windows">Windows</h3>
+        <p>Gõ qua TSF có sẵn của Windows. Chạy trên Windows 10 (1903 trở lên) và Windows 11, đều là x64.</p>
         <a class="key" href="/ngo-sen-cho-windows/">Xem bản Windows</a>
       </article>
       <article class="sheet edition" aria-labelledby="ban-android">
-        <h3 id="ban-android">Ngó Sen cho Android</h3>
+        <h3 id="ban-android">Android</h3>
         <p>
-          Bàn phím trên điện thoại và máy tính bảng, gõ Telex hoặc VNI, dùng chung lõi gõ với bản Linux.
-          Trên máy tính bảng xoay ngang, phím cao hơn và trải hết chiều rộng. Chạy trên Android 8 trở lên.
+          Bàn phím trên điện thoại và máy tính bảng, gõ Telex hoặc VNI. Trên máy tính bảng xoay ngang, phím cao hơn và
+          trải hết chiều rộng. Chạy trên Android 8 trở lên.
         </p>
         <a class="key" href="/ngo-sen-cho-android/">Xem bản Android</a>
       </article>
     </div>
   </section>
 
-  <section class="linux-band wrap" id="tren-linux" aria-labelledby="tren-linux-tieu-de">
-    <h2 id="tren-linux-tieu-de">Trên Linux</h2>
-    <p>
-      Các mục từ đây tới hết phần cài đặt dành cho Linux; lệnh cài và cửa sổ cài đặt là của bản fcitx5. Bản
-      <a href="/ngo-sen-cho-windows/">Windows</a> và bản <a href="/ngo-sen-cho-android/">Android</a> có trang riêng.
-    </p>
-  </section>
-
-  <section class="telex" aria-labelledby="telex-tieu-de">
-    <div class="wrap">
-      <div class="telex-head">
-        <h2 id="telex-tieu-de">Nên dùng chế độ nào</h2>
-        <p>
-          Dùng <strong>Gõ Sen</strong> làm chế độ gõ chính. Vào “Cài đặt Ngó Sen › Nâng cao › Chế độ và bảng mã”, chọn
-          “Gõ Sen” ở hàng “Chế độ gõ”. Gõ Sen dùng được cho hầu hết app, từ trình duyệt, thanh địa chỉ và Facebook
-          đến app Electron như Zalo và terminal. Từ version 0.5.0, Ngó Sen không còn dùng uinput.
-        </p>
-        <p>
-          Chế độ <strong>“Gạch chân”</strong> (preedit) hiện chữ gạch chân trong lúc gõ, dành cho app không hợp
-          với Gõ Sen.
-        </p>
-      </div>
-      <h3 class="board-title">Telex nằm ở những phím này</h3>
-      <p class="board-note">Phím mờ chỉ gõ ra chữ của nó; phím đậm còn thêm dấu hoặc bỏ dấu.</p>
-      <TelexBoard />
-      <dl class="telex-notes">
-        <div>
-          <dt>Dấu thanh</dt>
-          <dd>
-            Gõ sau nguyên âm: <kbd>s</kbd> sắc, <kbd>f</kbd> huyền, <kbd>r</kbd> hỏi, <kbd>x</kbd> ngã,
-            <kbd>j</kbd> nặng. <kbd>as</kbd> ra á.
-          </dd>
-        </div>
-        <div>
-          <dt>Mũ, móc, trăng, gạch</dt>
-          <dd>
-            <kbd>aa</kbd> â, <kbd>ee</kbd> ê, <kbd>oo</kbd> ô, <kbd>aw</kbd> ă, <kbd>ow</kbd> ơ,
-            <kbd>uw</kbd> ư, <kbd>dd</kbd> đ.
-          </dd>
-        </div>
-        <div>
-          <dt>Bỏ dấu</dt>
-          <dd><kbd>z</kbd> bỏ dấu thanh vừa gõ: <kbd>asz</kbd> ra a.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="settings wrap" id="cua-so-cai-dat" aria-labelledby="cai-dat-tieu-de">
-    <div class="intro">
-      <h2 id="cai-dat-tieu-de">Cửa sổ cài đặt</h2>
-      <p>
-        Cửa sổ cài đặt có hai bản, Qt và GTK. GNOME, Linux Mint (Cinnamon) và Xfce mở bản GTK,
-        các desktop khác mở bản Qt. Cửa sổ dùng giao diện sáng, tối của máy trên KDE và GNOME; đổi gì lưu
-        ngay, có nút “Hoàn tác”. Ảnh bản GTK và cách đổi bản ở trang
-        <a href="/huong-dan/cua-so-cai-dat/">Chọn cửa sổ cài đặt Qt hay GTK</a>.
-      </p>
-      <p>
-        Cột trái có “Gõ chữ”, “Gõ nhanh”, “Nâng cao”, “Theo từng app”, “Chuyển mã”, “Có gì mới &amp; mẹo”,
-        “Kiểm tra máy” và “Giới thiệu”. Trang “Chữ đã học” mở từ nhóm “Học” trên trang “Gõ chữ”.
-        Ô “Tìm cài đặt” tìm được cả khi gõ không dấu. “Sao lưu…” và “Khôi phục…” nằm ở
-        thanh dưới của bản Qt và trong menu của bản GTK.
-      </p>
-      <p>
-        Trang “Có gì mới &amp; mẹo” ghi cách dùng các tính năng mới và mẹo gõ; sau khi cập nhật lên version có
-        tính năng mới, một thông báo hiện một lần để mở trang này.
-      </p>
-      <p>
-        Vào “Cài đặt Ngó Sen › Theo từng app” để <a href="/huong-dan/che-do-go/#rieng-mot-app">đặt chế độ gõ</a>,
-        kiểu gõ hay bảng mã riêng cho từng app.
-      </p>
-    </div>
-    <div class="shots">
-      <figure class="shot shot--main">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="/screenshots/settings-dark.png" />
-          <img
-            src="/screenshots/settings-light.png"
-            width="750"
-            height="548"
-            loading="lazy"
-            alt="Cửa sổ cài đặt Ngó Sen bản Qt, trang Gõ chữ: Kiểu gõ Telex, Phím chuyển Anh/Việt Ctrl Shift và nhóm Sửa lỗi gõ."
-          />
-        </picture>
-        <figcaption>Trang “Gõ chữ” của bản Qt, chụp với version 1.21.0-1. Ảnh sáng hay tối tuỳ theo máy đang mở trang này.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="/screenshots/saved-dark.png" />
-          <img
-            src="/screenshots/saved-light.png"
-            width="750"
-            height="500"
-            loading="lazy"
-            alt="Học từ chữ bạn gõ vừa tắt; dòng “Đã lưu “Học từ chữ bạn gõ”.” ở cuối trang Gõ chữ, bên phải là nút Hoàn tác."
-          />
-        </picture>
-        <figcaption>Mỗi lần lưu hiện dòng “Đã lưu” kèm nút “Hoàn tác”. Bản Qt, version 1.21.0-1.</figcaption>
-      </figure>
-      <figure class="shot">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="/screenshots/undone-dark.png" />
-          <img
-            src="/screenshots/undone-light.png"
-            width="750"
-            height="500"
-            loading="lazy"
-            alt="Dòng “Đã hoàn tác.” ở cuối trang Gõ chữ, Học từ chữ bạn gõ được bật lại."
-          />
-        </picture>
-        <figcaption>Click “Hoàn tác” để lấy lại cài đặt trước đó. Bản Qt, version 1.21.0-1.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="can-it-run wrap" id="may-nao" aria-labelledby="may-nao-tieu-de">
-    <div class="intro">
-      <h2 id="may-nao-tieu-de">Máy tôi có chạy được không?</h2>
-      <p>
-        Lệnh cài chọn được gói cho các distro dưới đây trên máy x86_64. Riêng Fedora, Ubuntu, Debian và Kali có
-        cả gói cho máy ARM 64-bit. Build được gói chưa có
-        nghĩa là gõ được, nên mỗi distro mang một dấu ghi nó đã được thử tới đâu.
-      </p>
-      <dl class="legend">
-        {
-          levels.map((level) => (
-            <div>
-              <dt>
-                <span class="stamp" data-level={level}>
-                  {LEVELS[level].label}
-                </span>
-              </dt>
-              <dd>{LEVELS[level].meaning}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-    <div class="sheet tested-sheet">
-      <table>
-        <caption class="visually-hidden">Các distro và mức đã thử của từng distro</caption>
-        <thead>
-          <tr>
-            <th scope="col">Distro</th>
-            <th scope="col">Đã thử tới đâu</th>
-            <th scope="col">Dựa trên</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            DISTRIBUTIONS.map((item) => (
-              <tr>
-                <th scope="row">{item.name}</th>
-                <td class="level">
-                  <span class="stamp" data-level={item.level}>
-                    {LEVELS[item.level].label}
-                  </span>
-                </td>
-                <td class="basis">{item.basis}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-      <p class="sheet-note">
-        Chép theo ghi chú của version {RELEASE.version}, ngày {RELEASE.date}.
-        <a href="/cai-dat/#da-test">Đã test những gì ở từng version</a>. Distro khác thì
-        <a href="/cai-dat/nang-cao/#tu-build">tự build từ source</a>.
-      </p>
-    </div>
-  </section>
-
-  <section class="install" id="cai" aria-labelledby="cai-tieu-de">
-    <div class="wrap install-head">
-      <h2 id="cai-tieu-de">Cài trên Linux bằng một dòng lệnh</h2>
-      <p>
-        Lệnh này tìm gói build sẵn cho đúng distro của máy trong release mới nhất, hỏi lại rồi mới
-        tải, so hash SHA-256 của file tải về, rồi cài bằng trình quản lý gói của máy. Cấu hình
-        cũ giữ nguyên. Riêng version 1.15.3 tắt Đoán dấu khi cập nhật, kể cả khi bạn đã bật.
-      </p>
-    </div>
-    <InstallStrip />
-    <div class="wrap">
-      <p class="install-manual">
-        Không muốn chạy lệnh qua curl? Tải gói <code>.rpm</code>, <code>.deb</code> hoặc
-        <code>.pkg.tar.zst</code> ở <a href={`${REPO}/releases/latest`}>release mới nhất</a>, so hash
-        với file <code>SHA256SUMS</code> rồi cài bằng trình quản lý gói.
-        <a href="/cai-dat/nang-cao/#tai-tay">Chọn đúng file cho từng distro</a>.
-      </p>
-      <p class="install-manual">
-        Trên GNOME, KDE Plasma (Wayland), Xfce, Cinnamon và MATE, lệnh cài tự đặt fcitx5 làm bộ gõ và thêm Ngó
-        Sen. Cài mới bật sẵn tiếng Việt, danh sách bộ gõ chỉ có Ngó Sen. Cài xong đăng xuất rồi đăng nhập lại,
-        sau đó bấm rồi thả Ctrl+Shift như UniKey để chuyển Anh/Việt; biểu tượng khay hiện V khi gõ tiếng Việt.
-        Máy đã cài Ngó Sen giữ phím chuyển cũ, thường là Ctrl+Space. Muốn đổi phím, vào “Cài đặt Ngó Sen › Gõ chữ”,
-        tìm ô “Phím chuyển Anh/Việt”.
-        <a href="/cai-dat/#mot-dong-lenh">Lệnh cài làm những gì</a>.
-      </p>
-      <h3 class="after-title">Trên desktop khác hoặc khi cài gói bằng tay, còn ba việc</h3>
-      <ol class="after">
-        <li>
-          <span class="key" aria-hidden="true">1</span>
-          <div>
-            <p>Khởi động lại fcitx5.</p>
-            <pre tabindex="0"><code>fcitx5 -rd</code></pre>
-            <p>Trên KDE Wayland: đăng xuất rồi đăng nhập lại thay cho lệnh trên, vì fcitx5 bật bằng <code>fcitx5 -rd</code> không gõ được trong app Qt như Kate, Dolphin.</p>
-          </div>
-        </li>
-        <li>
-          <span class="key" aria-hidden="true">2</span>
-          <div>
-            <p>Mở “Cấu hình Fcitx 5” bằng <code>fcitx5-configtool</code>, vào tab bộ gõ và thêm “Ngó Sen” vào danh sách.</p>
-          </div>
-        </li>
-        <li>
-          <span class="key" aria-hidden="true">3</span>
-          <div>
-            <p>
-              Nếu cài gói bằng tay trên KDE Wayland: vào System Settings, mục Virtual Keyboard, chọn “Fcitx 5”.
-            </p>
-          </div>
-        </li>
-      </ol>
-      <div class="install-notes">
-        <p>
-          Trên GNOME 46 đến 51, lệnh cài tự bật <a href="/cai-dat/#ubuntu-26-04">extension sửa lỗi gõ</a>.
-          Cài từ repo hoặc gói tải về thì đăng xuất rồi đăng nhập lại, sau đó chạy một lần
-          <code>gnome-extensions enable forward-keys@ngosen.github.io</code>.
-        </p>
-        <p>
-          <strong>Gỡ:</strong> chạy lệnh cài với <code>--uninstall</code>. Trên GNOME, lệnh này trả lại
-          những gì lệnh cài đã đổi. <a href="/cai-dat/#go">Lệnh gỡ và cách gỡ tay</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="measured wrap" aria-labelledby="da-do-tieu-de">
+  <section class="measured wrap" id="version-moi" aria-labelledby="da-do-tieu-de">
     <div class="sheet report">
-      <h2 id="da-do-tieu-de">Version <span class="version">{RELEASE.version}</span> đổi gì</h2>
+      <h2 id="da-do-tieu-de">Bản Linux <span class="version">{RELEASE.version}</span> đổi gì</h2>
       <ul>
         {
           shownChanges.map((line) => (
@@ -376,23 +141,30 @@ const jsonLd = {
         {
           moreChanges > 0 && (
             <>
-              Còn {moreChanges} thay đổi khác của version này ở{' '}
-              <a href={`/ban-phat-hanh/#ban-${RELEASE.version}`}>trang Các release</a>.{' '}
+              <a href={`/ban-phat-hanh/#ban-${RELEASE.version}`}>Còn {moreChanges} thay đổi khác</a>.{' '}
             </>
           )
         }
-        Các version trước: xem trang <a href="/ban-phat-hanh/">Các release</a>.
+        <a href="/linux/#chua-sua">Những lỗi chưa sửa</a>.
       </p>
     </div>
-    <div class="sheet open-items">
-      <h3 id="chua-sua"><span class="struck">Chưa sửa</span></h3>
+    <div class="sheet others">
+      <h3>Các bản khác</h3>
       <ul>
-        {notFixed.map((line) => <li>{line}</li>)}
+        {
+          others.map((item) => (
+            <li>
+              <a href={item.href}>{item.name}</a>
+              <span class="others-version">{item.version}</span>
+              <time datetime={item.date.split('/').reverse().join('-')}>{item.date}</time>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>
 
-  <section class="notes wrap" aria-labelledby="ghi-chep-tieu-de">
+  <section class="notes wrap" id="ghi-chep" aria-labelledby="ghi-chep-tieu-de">
     <h2 id="ghi-chep-tieu-de">Ghi chép</h2>
     <ul>
       {
@@ -420,158 +192,10 @@ const jsonLd = {
     font-size: var(--step-3);
   }
 
-  .linux-band {
-    padding-block: 0 clamp(1.5rem, 4vw, 2.5rem);
-  }
-
-  .linux-band p {
-    max-width: 44rem;
-  }
-
   .sheet-note {
     margin-top: 1.4rem;
     font-size: var(--step--1);
     color: var(--ink-muted);
-  }
-
-  /* Settings window: screenshots lie on the desk like sheets. */
-  .settings {
-    padding-block: clamp(3.5rem, 9vw, 7rem) 0;
-    display: grid;
-    gap: 2.25rem;
-  }
-
-  .shots {
-    display: grid;
-    gap: 1.75rem 1.5rem;
-  }
-
-  .shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 2px;
-    box-shadow:
-      0 0 0 1px var(--paper-edge),
-      0 1.4rem 2rem -1.4rem rgb(0 0 0 / 0.35);
-  }
-
-  .shot figcaption {
-    margin-top: 0.7rem;
-    font-size: var(--step--1);
-    color: var(--ink-muted);
-    max-width: 52ch;
-  }
-
-  /* Which machines */
-  .can-it-run {
-    padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 8vw, 6rem);
-    display: grid;
-    gap: 2.25rem;
-  }
-
-  .intro p {
-    margin-top: 1rem;
-    max-width: 46ch;
-  }
-
-  .legend {
-    margin-top: 1.8rem;
-    display: grid;
-    gap: 1rem;
-    --stamp-ground: var(--desk);
-  }
-
-  .legend dd {
-    margin-top: 0.3rem;
-    font-size: var(--step--1);
-    color: var(--ink-muted);
-    max-width: 44ch;
-  }
-
-  .tested-sheet {
-    padding: clamp(1.1rem, 3.5vw, 2.25rem) clamp(1.1rem, 3.5vw, 2.5rem) clamp(1.4rem, 3.5vw, 2.25rem);
-  }
-
-  .tested-sheet thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .tested-sheet tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.25rem 1rem;
-    padding-block: 0.8rem;
-    border-bottom: 1px solid var(--paper-edge);
-  }
-
-  .tested-sheet th,
-  .tested-sheet td {
-    padding: 0;
-    border: 0;
-  }
-
-  .tested-sheet tbody th {
-    font-family: var(--font-typed);
-    font-weight: 400;
-    font-size: var(--step-1);
-    letter-spacing: 0;
-    text-transform: none;
-  }
-
-  .tested-sheet .basis {
-    grid-column: 1 / -1;
-    font-size: var(--step--1);
-    color: var(--ink-muted);
-  }
-
-  /* Telex keyboard */
-  .telex {
-    background: var(--enamel);
-    color: var(--on-enamel);
-    padding-block: clamp(3rem, 8vw, 6rem);
-  }
-
-  .telex-head {
-    margin-bottom: clamp(1.75rem, 4vw, 3rem);
-  }
-
-  .telex-head p {
-    margin-top: 1rem;
-    max-width: 58ch;
-    color: var(--on-enamel-muted);
-  }
-
-  .telex-notes {
-    margin-top: clamp(2rem, 4vw, 3rem);
-    display: grid;
-    gap: 1.5rem 3rem;
-  }
-
-  .telex-notes dt {
-    font-family: var(--font-legend);
-    font-weight: 600;
-    font-size: var(--step-1);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .telex-notes dd {
-    margin-top: 0.3rem;
-    max-width: 40ch;
-    color: var(--on-enamel-muted);
-  }
-
-  .telex-notes kbd {
-    padding: 0.05em 0.35em;
-    border-radius: 0.25em;
-    background: var(--cap);
-    color: var(--cap-ink);
   }
 
   /* Measured results */
@@ -592,7 +216,7 @@ const jsonLd = {
   }
 
   .report ul,
-  .open-items ul {
+  .others ul {
     list-style: none;
     padding: 0;
   }
@@ -618,83 +242,43 @@ const jsonLd = {
     max-width: 62ch;
   }
 
-  .open-items {
+  .others {
     padding: clamp(1.25rem, 3.5vw, 2rem);
   }
 
-  .open-items h3 {
-    font-family: var(--font-legend);
-    font-weight: 600;
+  .others h3 {
     font-size: var(--step-1);
-    letter-spacing: 0.06em;
-    word-spacing: normal;
-    text-transform: uppercase;
   }
 
-  .struck {
-    display: inline-block;
-    padding: 0.1em 0.6em 0.05em;
-    border: 2px solid currentColor;
-    border-radius: 3px;
-    color: var(--ribbon-text);
-    transform: rotate(-2deg);
-  }
-
-  .open-items ul {
-    margin-top: 1.1rem;
+  .others li {
     display: grid;
-    gap: 0.9rem;
-    font-family: var(--font-typed);
-    line-height: 1.5;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 1rem;
+    align-items: baseline;
+    padding-block: 0.8rem;
   }
 
-  /* Install */
-  .install {
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  .others li + li {
+    border-top: 1px solid var(--paper-edge);
   }
 
-  .install-head {
-    padding-bottom: 1.8rem;
-  }
-
-  .install-head p {
-    margin-top: 1rem;
-    max-width: var(--measure);
-  }
-
-  .install-head code {
-    padding: 0.08em 0.3em;
-    background: var(--paper);
-    border-radius: 2px;
-  }
-
-  .after-title {
-    margin-top: clamp(2rem, 5vw, 3rem);
-    font-size: var(--step-2);
-  }
-
-  .after {
-    list-style: none;
-    padding: 0;
-    margin-top: 1.4rem;
-    display: grid;
-    gap: 1.5rem 2.5rem;
-  }
-
-  .after li {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1rem;
-    align-items: start;
-  }
-
-  .after .key {
-    cursor: default;
-    font-size: 1.15rem;
-  }
-
-  .after pre {
+  .others ul {
     margin-top: 0.6rem;
+  }
+
+  .others a {
+    padding-block: 0.4rem;
+  }
+
+  .others-version {
+    font-family: var(--font-typed);
+  }
+
+  .others time {
+    grid-column: 1 / -1;
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
   }
 
   /* Blog */
@@ -747,22 +331,6 @@ const jsonLd = {
   }
 
   @media (min-width: 44rem) {
-    .shots {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .shot--main {
-      grid-column: 1 / -1;
-    }
-
-    .telex-notes {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .after {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
     .notes li {
       grid-template-columns: 7rem minmax(0, 1fr);
     }
@@ -773,46 +341,30 @@ const jsonLd = {
   }
 
   @media (min-width: 62rem) {
-    .settings,
-    .can-it-run {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: start;
-    }
-
-    .intro {
-      position: sticky;
-      top: 2rem;
-    }
-
     .measured {
       grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
       gap: 0;
     }
 
     /* The second sheet lies on top of the first, slightly turned, as a note left on a report. */
-    .open-items {
+    .others {
       margin: 5.5rem 0 0 -2.5rem;
       transform: rotate(1.2deg);
     }
   }
 
-  /* Scope: fcitx5 only */
+  /* The editions: same sheet, same key, none ranked above the others. */
   .scope {
-    padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 8vw, 6rem);
+    padding-block: clamp(3.5rem, 9vw, 7rem) 0;
     display: grid;
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .scope .intro p {
+    margin-top: 1rem;
     max-width: 62ch;
   }
 
-  .scope .intro p + p {
-    margin-top: 0.8rem;
-  }
-
-  /* Linux on the first row, Windows and Android on the second: same sheet, same key, none ranked above the others. */
   .editions {
     display: grid;
     gap: 1.25rem;
@@ -835,62 +387,9 @@ const jsonLd = {
     margin-top: auto;
   }
 
-  @media (min-width: 44rem) {
+  @media (min-width: 52rem) {
     .editions {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  /* Modes and the Telex board */
-  .telex-head p + p {
-    margin-top: 0.8rem;
-  }
-
-  .board-title {
-    font-size: var(--step-2);
-  }
-
-  .board-note {
-    margin: 0.5rem 0 1.4rem;
-    color: var(--on-enamel-muted);
-  }
-
-  .install-manual {
-    margin-top: 1.2rem;
-    max-width: var(--measure);
-  }
-
-  .install-manual code,
-  .install-notes code {
-    padding: 0.08em 0.3em;
-    background: var(--paper);
-    border-radius: 2px;
-  }
-
-  .install-notes {
-    margin-top: clamp(2rem, 5vw, 3rem);
-    display: grid;
-    gap: 0.9rem;
-    max-width: var(--measure);
-  }
-
-  .install-notes code {
-    padding: 0.08em 0.3em;
-    background: var(--paper);
-    border-radius: 2px;
-    overflow-wrap: anywhere;
-  }
-
-  @media (min-width: 62rem) {
-    .scope {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: clamp(2.5rem, 5vw, 5rem);
-      align-items: start;
-    }
-
-    .scope .intro {
-      position: sticky;
-      top: 2rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

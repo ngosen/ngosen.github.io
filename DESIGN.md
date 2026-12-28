@@ -284,12 +284,13 @@ a 1px ink rule and one text column capped at 68ch, with 1.1rem between blocks an
 second-level heading. The blog index is a column of sheets sharing one left edge; stepping them
 sideways read as misalignment.
 
-The home page alternates grounds: enamel hero with the ink install strip closing it, desk with a paper
-table, enamel Telex band, desk with the settings window screenshots, desk with two overlapping sheets, a second full-width install strip, then
-open desk for the post list. Vertical rhythm between sections is `clamp(3.5rem, 9vw, 7rem)`; enamel
+The home page alternates grounds: enamel hero with the ink install strip closing it, open desk with paper
+demos, three edition sheets, two overlapping sheets, then open desk for the post list. `/linux/` opens on enamel
+with the two edition sheets lying across its edge, then desk with a paper table, the ink install strip, the enamel
+Telex band, desk with the settings window and the "Chưa sửa" sheet. Vertical rhythm between sections is `clamp(3.5rem, 9vw, 7rem)`; enamel
 bands pad `clamp(3rem, 8vw, 6rem)`.
 
-Sheets may overlap and turn slightly where one is a note left on another (the "Chưa sửa" sheet lies on
+Sheets may overlap and turn slightly where one is a note left on another (the "Các bản khác" sheet lies on
 the report at 1.2 degrees, from 62rem up). Body text never rotates below that width.
 
 Screenshots of the app lie flat on the desk like sheets: the Sheet on desk shadow, 2px corners, no
@@ -298,7 +299,8 @@ taken from the real window, never mocked up. Inside a guide page a screenshot is
 muted caption naming the system and the version it shows.
 
 Responsive behaviour is structural:
-- **Below 30rem:** nav keys shrink and tighten so all five fit in two rows.
+- **Below 30rem:** nav keys shrink and tighten so they fit in two rows, three on the narrowest phones.
+- **Below 44rem:** the home page and `/linux/` get the page strip (see Page strip).
 - **Below 40rem:** the hero's demo keys sit on a 12-column grid with the pause/replay key placed in the
   grid's second row; the install guide's table drops its header row and stacks each system as a block.
 - **From 44rem:** three-column groups (Telex notes, post-install steps); post lists gain a date column.
@@ -403,6 +405,14 @@ A row of ivory keycaps on the enamel header, wrapping as needed, with the wordma
 page except the home page, where the hero sheet carries it. The current page's key stays pressed and
 shows a ribbon line along its bottom edge. The footer is the ink strip: provenance in ivory, a note in
 muted text, and a row of legend-type links.
+
+### Page strip
+Phones only (below 44rem), on the home page and `/linux/`: one row of at most four keys on enamel, right after
+the opening section, that sticks to the top of the screen for the rest of the page. Each key goes to a section.
+- **Current section:** its key is down and underlined, with no ribbon line, which marks the current page only.
+- **Labels** never repeat a label of the site menu, whose keys go to other pages.
+- **Enlarged text** scrolls the row sideways; the strip never grows to a second row over the page.
+- It is the one surface that stays over the page while scrolling, with the contact shadow of a key.
 
 ### On-page index
 A read page with several sections gets a slip: a small sheet on the desk listing its `h2` and `h3`
