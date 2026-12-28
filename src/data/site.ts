@@ -36,6 +36,48 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.23.1-1',
+    date: '28/12/2026',
+    summary: 'Sửa lỗi gõ tắt trên trang web, nhất là mẫu nhiều dòng và từ gõ tắt bắt đầu bằng #.',
+    changes: [
+      {
+        claim: 'Mẫu gõ tắt nhiều dòng nay ra đủ dòng sau chữ đã có trong ô chat Messenger và các trang dùng cùng khung soạn (Lexical).',
+        source: 'Trước đây chỉ còn dòng đầu. Chrome trên X11 vẫn còn lỗi này. Xem thêm #1711 và #1712.',
+        pr: 1706,
+      },
+      {
+        claim: 'Từ gõ tắt có ký hiệu như `#dc` nay bung được ngay đầu một ô vừa bấm vào.',
+        source: 'Trước đây có lúc phải bấm Enter hoặc phím cách trước.',
+        pr: 1705,
+      },
+      {
+        claim: 'Từ gõ tắt bắt đầu bằng ký hiệu như `#dc` nay bung được trong Google Docs trên Chrome chạy Wayland.',
+        source: 'Trước đây chỉ bung được trên X11.',
+        pr: 1708,
+      },
+      {
+        claim: 'Trong Tiptap và Quill trên Chrome chạy Wayland, chữ gõ ngay sau mẫu nhiều dòng nay hiện đúng chỗ.',
+        source: 'Trước đây chữ gõ tiếp chèn vào giữa mẫu. Chrome trên X11 vẫn còn lỗi này.',
+        pr: 1706,
+      },
+      {
+        claim: 'Mẫu nhiều dòng trong ô soạn thảo của trang web trên Firefox nay xuống dòng đúng.',
+        source: 'Trước đây các dòng có thể dính thành một.',
+        pr: 1706,
+      },
+      {
+        claim: 'Với Telex, gõ thêm một `e` để bỏ dấu mũ trong từ tiếng Anh nay ra đúng từ: `keeep` ra `keep`.',
+        source: 'Trước đây ra `kêep`.',
+        pr: 1709,
+      },
+      {
+        claim: 'Trên NixOS, lệnh cài hoặc gỡ nay chỉ tới mục NixOS trong README, nơi có cách tải bản build sẵn.',
+        source: '',
+        pr: 1704,
+      },
+    ],
+  },
+  {
     version: '1.23.0-1',
     date: '27/12/2026',
     summary:
@@ -3997,7 +4039,8 @@ export const LEVELS_NOTE =
   ' Version 1.20.2-1 được test ngày 23/12/2026 với các gói do CI build từ lần đẩy “cf379a69” của PR phát hành #1576. Lần đẩy sau chỉ thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau khoảng 0,1 giây, gõ dòng “huowngs hwngs tieengs vieetj cos daaus truwowngf” để ra “hướng hứng tiếng việt có dấu trường”. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”, tắt extension của Ngó Sen), Notepad trong Proton 11.0-3 đúng 10/10 dòng, Notepad trong Wine 12.0-rc2 đúng 10/10 dòng, GNOME Text Editor đúng 6/6 dòng. Bật Teencode cho GNOME Text Editor rồi gõ “gofr gofs vowers cerfs” ra “gỏ gó vowers cerfs”. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch), KWrite đúng 6/6 dòng trong phiên Wayland và 6/6 dòng trong phiên X11 khi mở app với “QT_IM_MODULE=fcitx”. Nâng cấp từ version 1.20.1-1 trên Ubuntu và từ version 1.20.0-1 trên CachyOS giữ nguyên các cài đặt. Thay đổi về gõ tắt có ký hiệu chưa test lại với gói này. Chưa test game chạy qua Proton, Wine trên KDE, bản IBus, VNI, trình duyệt, các app văn phòng và “install.sh”.' +
   ' Version 1.21.0-1 được test ngày 24/12/2026 với các gói do CI build từ lần đẩy “b370345d” của PR phát hành #1625. Lần đẩy sau chỉ thêm ghi chú test này và rút gọn một ví dụ ở trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây, mỗi vòng 14 dòng có từ nhiều dấu, chữ nhầm hỏi/ngã, từ và tên tiếng Anh, Backspace rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”) test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch) test KWrite, Firefox, kitty và Konsole trong phiên Wayland, KWrite, Firefox và kitty trong phiên X11. kitty trên X11 gõ được tiếng Việt sau khi đăng nhập lại. Không app nào mất chữ hay rối chữ. Ba điểm còn lại: Firefox trên KDE Wayland có lúc không trả lại chữ đã gõ khi bấm Backspace sau khi sửa hỏi/ngã (6/18 lần khi gõ lặp “ddi choor”, dấu cách, Backspace) và một lần không sửa “Choor”; chữ nhầm hỏi/ngã ngay trước Enter chưa được sửa ở phần lớn app (“mowf sawnr” rồi Enter ra “mờ sẳn”); “this” ở đầu dòng ra “thí” vì “thí” cũng là từ tiếng Việt. Nâng cấp từ version 1.20.2-1 trên cả hai máy giữ nguyên cài đặt, gõ tắt và luật theo app. Chưa test với gói này: game chạy qua Wine hoặc Proton, voz.vn, Helium, Naver Whale, Yandex Browser, VNI, bản IBus và “install.sh”.' +
   ' Version 1.22.0-1 được test ngày 25/12/2026 với các gói do CI build từ lần đẩy “e1f8a66e” của PR phát hành #1664. Lần đẩy sau chỉ thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây. Mỗi vòng có 21 dòng gồm từ nhiều dấu, chữ nhầm hỏi/ngã, từ và tên tiếng Anh, gõ tắt theo từng mức “Dùng khi” và xoá lùi rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”), test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch), test KWrite, Firefox, kitty và Konsole trên Wayland, cùng KWrite, Firefox và kitty trên X11. Các app trên đều cho kết quả đúng khi xoá lùi về chữ trước, đổi “ông” sang “ưng” và dùng các mức “Dùng khi”. Khi tắt tiếng Việt trong GNOME Text Editor và KWrite, từ đặt “Gõ tiếng Anh” bung, từ đặt “Gõ tiếng Việt” giữ nguyên. Từ gõ tắt có ký hiệu như “>=” vẫn không bung trong terminal. Nâng cấp từ version 1.21.0-1 giữ nguyên cài đặt, gõ tắt và luật theo app trên cả hai máy. Trên X11, Firefox đôi lúc mất dấu xuống dòng khi bấm Enter ngay sau chữ đang được sửa rồi gõ tiếp thật nhanh (2/9 lần, version 1.21.0-1 là 5/9). Phần lớn app chưa sửa chữ nhầm hỏi/ngã ngay trước Enter. Ở đầu dòng, “this” vẫn ra “thí” và “qq” vẫn ra “q”.' +
-  ' Version 1.23.0-1 được test ngày 27/12/2026 bằng các gói do CI build từ PR phát hành #1699. Gói “4057aaa9” được dùng cho các lượt gõ, trừ kitty và Konsole trên Wayland. Hai app đó, phím chuyển mã, việc nâng cấp và mục “Ưu tiên từ tiếng Anh trùng phím” được test trên gói “b048d4b3”, trước khi sửa lỗi “NAT is enabled” ra “NAT í enabled”. Phần cho NixOS được thêm sau và không đổi cách gõ, nên các gói không được gõ lại. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây, mỗi vòng từ 20 đến 28 dòng có từ nhiều dấu, từ tiếng Anh trùng phím, mẫu nhiều dòng, chữ tắt bắt đầu bằng # hoặc ; và thao tác xoá lùi rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”), test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma 6.7, fcitx5 5.1.23, gói Arch), test KWrite, Firefox, kitty và Konsole trên Wayland, cùng KWrite, Firefox và kitty trên X11. Từ tiếng Anh trùng phím, “didn\'t”, “off” và mẫu nhiều dòng ra đúng trong các bài test. Trong terminal, mẫu nhiều dòng và chữ tắt có ký hiệu như “;tk” giữ nguyên. Khi bật “Ưu tiên từ tiếng Anh trùng phím” trong KWrite, “is”, “of”, “if” giữ nguyên. Phím chuyển mã trong GNOME Text Editor chuyển đúng đoạn 8.400 ký tự sau Ctrl+A. Cả hai máy giữ cài đặt, gõ tắt và luật theo app khi nâng cấp từ 1.22.0-1. Ở version này, sau tên người cũng là một chữ tiếng Việt như “Lan” trong “Lan is here”, “is” ra “í”. Có thể bật “Ưu tiên từ tiếng Anh trùng phím” nếu hay gõ tiếng Anh. Ba lỗi còn lại có từ 1.22.0. “of” sau một từ tiếng Việt vẫn ra “of” và chỉ ra “ò” khi đứng đầu câu. Trong Writer, chữ đầu câu do Writer tự viết hoa có lúc không sửa được khi xoá dấu cách rồi gõ tiếp. Trong Firefox trên KDE Wayland, “chổ” đã lấy lại bằng Backspace đôi lúc vẫn bị sửa thành “chỗ”. Chưa test máy NixOS thật, các desktop khác, Chrome và đoạn trên 4.000 byte trong Chrome với gói này.';
+  ' Version 1.23.0-1 được test ngày 27/12/2026 bằng các gói do CI build từ PR phát hành #1699. Gói “4057aaa9” được dùng cho các lượt gõ, trừ kitty và Konsole trên Wayland. Hai app đó, phím chuyển mã, việc nâng cấp và mục “Ưu tiên từ tiếng Anh trùng phím” được test trên gói “b048d4b3”, trước khi sửa lỗi “NAT is enabled” ra “NAT í enabled”. Phần cho NixOS được thêm sau và không đổi cách gõ, nên các gói không được gõ lại. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây, mỗi vòng từ 20 đến 28 dòng có từ nhiều dấu, từ tiếng Anh trùng phím, mẫu nhiều dòng, chữ tắt bắt đầu bằng # hoặc ; và thao tác xoá lùi rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”), test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma 6.7, fcitx5 5.1.23, gói Arch), test KWrite, Firefox, kitty và Konsole trên Wayland, cùng KWrite, Firefox và kitty trên X11. Từ tiếng Anh trùng phím, “didn\'t”, “off” và mẫu nhiều dòng ra đúng trong các bài test. Trong terminal, mẫu nhiều dòng và chữ tắt có ký hiệu như “;tk” giữ nguyên. Khi bật “Ưu tiên từ tiếng Anh trùng phím” trong KWrite, “is”, “of”, “if” giữ nguyên. Phím chuyển mã trong GNOME Text Editor chuyển đúng đoạn 8.400 ký tự sau Ctrl+A. Cả hai máy giữ cài đặt, gõ tắt và luật theo app khi nâng cấp từ 1.22.0-1. Ở version này, sau tên người cũng là một chữ tiếng Việt như “Lan” trong “Lan is here”, “is” ra “í”. Có thể bật “Ưu tiên từ tiếng Anh trùng phím” nếu hay gõ tiếng Anh. Ba lỗi còn lại có từ 1.22.0. “of” sau một từ tiếng Việt vẫn ra “of” và chỉ ra “ò” khi đứng đầu câu. Trong Writer, chữ đầu câu do Writer tự viết hoa có lúc không sửa được khi xoá dấu cách rồi gõ tiếp. Trong Firefox trên KDE Wayland, “chổ” đã lấy lại bằng Backspace đôi lúc vẫn bị sửa thành “chỗ”. Chưa test máy NixOS thật, các desktop khác, Chrome và đoạn trên 4.000 byte trong Chrome với gói này.' +
+  ' Version 1.23.1-1 được test bằng cách gõ tự động trên máy ảo Ubuntu 24.04 (GNOME), dùng Telex ở chế độ Gõ Sen, với Chrome 156 và Firefox 159. Trên Wayland, mẫu nhiều dòng sau chữ có sẵn ra đúng trong Lexical (khung soạn Messenger dùng) trên cả hai trình duyệt, trong Tiptap trên Chrome và trong ô soạn thảo thường trên Firefox. “#dc” bung ở đầu ô trên cả hai trình duyệt và trong Google Docs trên Chrome. Chrome trên cả Wayland và X11 cho “keeep” ra “keep” và “queeem” ra “quê em”. Lỗi còn lại: Chrome trên X11 chỉ giữ dòng đầu của mẫu trong Lexical, còn trong Tiptap chữ gõ tiếp bị chèn vào giữa mẫu. Firefox trên X11 thỉnh thoảng chỉ giữ dòng đầu trong Lexical. Trong Lexical và Tiptap, Firefox chưa bung “#dc” khi xoá hết một từ rồi gõ; trong Tiptap, mẫu còn mất dòng trống ở giữa. Chưa test trực tiếp trên Messenger, KDE, các distro khác, máy ARM và lệnh cài trên NixOS.';
 // Mirrors the "Máy ARM 64-bit" row of packaging/release-notes.md, which spans several distros and cores.
 export const ARM_NOTE = {
   packages:
