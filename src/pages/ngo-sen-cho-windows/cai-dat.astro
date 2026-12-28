@@ -36,6 +36,11 @@ const toc = [
     quản trị khác, Ngó Sen vẫn được thêm vào tài khoản bạn đang dùng.
   </p>
   <p>
+    Khi cài hoặc gỡ Ngó Sen, một cửa sổ dòng lệnh nhỏ hiện lên rồi tự đóng. Trong lúc trình cài đặt đang thay đổi file,
+    nút đóng cửa sổ tạm khoá. Nếu phần mềm diệt virus xoá <code>ngosen-tray.exe</code> trong lúc cài, Ngó Sen vẫn cài xong
+    và gõ được. Bạn chỉ thiếu biểu tượng cạnh đồng hồ và thông báo khi có version mới.
+  </p>
+  <p>
     Trình cài đặt ghi nhật ký từng bước. Nếu cài lỗi, hộp thoại báo lỗi chỉ chỗ file nhật ký, thường là
     <code>C:\Program Files\NgoSen Setup\setup.log</code>. Nếu cài thành công, file nằm ở <code>C:\Program Files\NgoSen\setup.log</code>.
     Nhật ký không chứa chữ bạn đã gõ. Khi báo lỗi cài đặt, gửi kèm file này.
@@ -59,7 +64,7 @@ const toc = [
     <li>
       Phần của tài khoản thêm Ngó Sen vào danh sách bộ gõ tiếng Việt và menu Start, áp dụng cài đặt
       và bật chương trình nền hiện biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ,
-      trừ khi bạn đã tắt “Khởi động cùng Windows”. Trình cài đặt giữ phím chuyển ngôn ngữ đang dùng.
+      trừ khi bạn đã tắt “Khởi động cùng Windows”. Khi cập nhật, trình cài đặt giữ phím chuyển ngôn ngữ đang dùng.
     </li>
   </ul>
   <p>
@@ -70,18 +75,21 @@ const toc = [
 
   <h2 id="sau-khi-cai">Sau khi cài</h2>
   <p>
+    Sau khi cài lần đầu, Ngó Sen hỏi một lần bạn muốn chuyển Anh/Việt theo cách nào. Chọn “Giống UniKey” để dùng
+    <kbd>Ctrl</kbd>+<kbd>Shift</kbd> với biểu tượng <code>V</code>/<code>E</code> cạnh đồng hồ, hoặc chọn “Theo Windows” để dùng
+    <kbd>Win</kbd>+<kbd>Space</kbd>. Đóng cửa sổ thì cách chuyển giữ nguyên. Khi cập nhật, Ngó Sen bỏ qua câu hỏi này.
+  </p>
+  <p>
     Sau khi cập nhật, hãy đóng rồi mở lại các app đang mở hoặc đăng xuất rồi đăng nhập lại. Các app đang mở
     vẫn dùng version Ngó Sen cũ cho đến lúc đó. Trình cài đặt hỏi bạn có muốn khởi động lại máy không và chọn sẵn “No” (Không).
-    Nếu đang dùng “Kiểu cũ”, Ngó Sen tự đổi sang “Kiểu UniKey”
-    khi cập nhật. Hãy đóng rồi mở lại app đã mở từ trước để chuyển sang <code>E</code> ngay trong Ngó Sen.
-    Lần cập nhật này cũng dọn mục “Vietnamese - US” thừa của “Kiểu UniKey” trong danh sách <kbd>Win</kbd>+<kbd>Space</kbd>.
+    Nếu đang dùng “Kiểu cũ”, Ngó Sen tự đổi sang “Kiểu UniKey” khi cập nhật.
   </p>
   <p>
     Nếu hàng phím số gõ ra ă, â, ê, ô thì Windows vẫn giữ bàn phím tiếng Việt cũ. Khởi động lại hoặc đăng xuất
     rồi đăng nhập lại một lần. Trình cài đặt và trang “Kiểm tra máy” sẽ nhắc khi cần.
   </p>
   <p>
-    Cài mới dùng “Theo Windows”. Chọn Ngó Sen để gõ tiếng Việt và bàn phím tiếng Anh của Windows để gõ tiếng Anh.
+    Với “Theo Windows”, chọn Ngó Sen để gõ tiếng Việt và bàn phím tiếng Anh của Windows để gõ tiếng Anh.
     Với phím mặc định của Windows, bấm <kbd>Win</kbd>+<kbd>Space</kbd> hoặc <kbd>Alt</kbd>+<kbd>Shift</kbd>. Nếu đang dùng
     <kbd>Ctrl</kbd>+<kbd>Shift</kbd> ở version 1.5.0, cập nhật vẫn giữ phím đó. Bạn có thể click biểu tượng
     <code>V</code>/<code>E</code> cạnh đồng hồ để đổi tiếng, click đúp để mở cửa sổ cài đặt. Nếu biểu tượng nằm trong mục

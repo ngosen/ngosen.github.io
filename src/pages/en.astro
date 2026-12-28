@@ -36,7 +36,8 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
     <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and open it from the Windows account you
     will type in. The installer is unsigned, so if SmartScreen warns you, choose “More info” and then
     “Run anyway”. Windows asks for administrator permission as soon as the installer opens.
-    New installs use “Theo Windows” and keep your Windows shortcuts. With the default shortcuts, press
+    On first install, Ngó Sen asks once whether to use “Giống UniKey” or “Theo Windows” and skips the question on updates.
+    With “Theo Windows” and the default shortcuts, press
     <kbd>Win</kbd>+<kbd>Space</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd> to switch between Ngó Sen and the English keyboard. To change the shortcut, open
     “Gõ chữ › Phím chuyển Anh/Việt” in the settings window and choose <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd>,
     <kbd>Win</kbd>+<kbd>Space</kbd> only, <kbd>Alt</kbd>+<kbd>Z</kbd> or a shortcut of your own. The last two need the Ngó Sen
@@ -58,6 +59,8 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
     The installer warns that open apps still use the old version after an update and asks whether to restart, with “No” selected by default.
     In version 1.8.4, with “Theo Windows” selected, Ngó Sen puts itself back in the Windows keyboard list
     if it goes missing on its own, about 10 seconds after sign-in or after it disappears.
+    Version 1.9.0 adds Cứu chữ to apply Vietnamese accents to text typed before switching to <code>V</code> and lets you use
+    macros in English mode, both with “Kiểu UniKey” or “Chỉ Ngó Sen”.
     After updating, close and reopen any open apps or sign out and back in so those apps load the new version. See
     <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary) and report bugs in
     <a href={`${WIN_REPO}/issues/new/choose`}>its issue tracker</a>. </p>
