@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check:telex": "node tools/telex-wasm/check.mjs"
+    "check:telex": "node tools/telex-wasm/check.mjs",
+    "check:bian": "node src/bian/test.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
