@@ -4412,6 +4412,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.9.0',
+    date: '28/12/2026',
+    summary:
+      'Ngó Sen cho Windows version 1.9.0 thêm Cứu chữ và cho phép dùng chữ tắt cả khi gõ tiếng Anh. Khi cài lần đầu, Ngó Sen hỏi bạn muốn chuyển Anh/Việt theo cách nào. Version này cũng sửa một số lỗi.',
+  },
+  {
     version: '1.8.4',
     date: '27/12/2026',
     summary:

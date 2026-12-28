@@ -44,8 +44,8 @@ const toc = [
     <li>
       Ngó Sen <a href="/go-tieng-viet-lan-tieng-anh/">giữ nguyên từ tiếng Anh nhận ra được</a> khi đang gõ tiếng Việt.
       Ở cách chuyển mặc định “Theo Windows”, chọn Ngó Sen để gõ tiếng Việt và bàn phím <code>ENG</code> của Windows để gõ tiếng Anh.
-      Cài mới giữ phím của Windows, mặc định là <kbd>Win</kbd>+<kbd>Space</kbd> và <kbd>Alt</kbd>+<kbd>Shift</kbd>.
-      Cập nhật giữ phím đang dùng. Muốn chuyển giữa <code>V</code> và <code>E</code> ngay trong Ngó Sen, chọn “Kiểu UniKey”
+      Với cách này, phím mặc định là <kbd>Win</kbd>+<kbd>Space</kbd> và <kbd>Alt</kbd>+<kbd>Shift</kbd>.
+      Muốn chuyển giữa <code>V</code> và <code>E</code> ngay trong Ngó Sen, chọn “Kiểu UniKey”
       hoặc “Chỉ Ngó Sen” trong <a href="#cua-so">“Gõ chữ › Cách chuyển Anh/Việt”</a>.
       Muốn đổi phím, vào “Gõ chữ › Phím chuyển Anh/Việt” để chọn “Ctrl+Shift”, “Alt+Shift”,
       “Chỉ Win+Space”, “Alt+Z (như UniKey)” hoặc “Phím khác…”. Hai mục cuối cần click “Dùng phím này” để xác nhận.
@@ -54,6 +54,15 @@ const toc = [
       Bạn cũng có thể click biểu tượng cạnh đồng hồ để đổi tiếng.
       Biểu tượng hiện <code>V</code> khi gõ tiếng Việt và <code>E</code> khi gõ tiếng Anh. Click chuột phải vào đó
       để đổi nhanh kiểu gõ, bảng mã, bật/tắt gõ tắt hoặc mở “Cài đặt…”.
+    </li>
+    <li>
+      “Cứu chữ” thêm dấu khi bạn quên bật tiếng Việt. Gõ <code>tieengs vieetj</code> rồi chuyển sang <code>V</code>,
+      chữ sẽ thành <code>tiếng việt</code>. Bấm <kbd>Esc</kbd> trong 5 giây để lấy lại chữ đã gõ.
+      Tính năng này chỉ có ở “Kiểu UniKey” và “Chỉ Ngó Sen”, bật sẵn cả khi cập nhật.
+      Ngó Sen chỉ đổi khi tất cả các từ vừa gõ đều thành chữ có dấu và không có từ tiếng Anh thông dụng.
+      Khi click, bấm <kbd>Enter</kbd> hoặc phím mũi tên, Ngó Sen tính lại từ đầu.
+      Cứu chữ không chạy trong ô mật khẩu, ô nhập số, ô địa chỉ, cửa sổ lệnh, trình soạn code như VS Code và Notepad++,
+      Excel, LibreOffice, Telegram, Zalo, app Java hay Notepad của Windows 10.
     </li>
     <li>
       Để đổi dấu thanh giữa từ đã gõ, dùng chuột hoặc phím mũi tên đưa con trỏ vào giữa từ rồi bấm phím thêm dấu Telex.
@@ -96,12 +105,20 @@ const toc = [
       <kbd>Enter</kbd> không bung gõ tắt. Gõ tắt không chạy trong ô mật khẩu, ô tìm kiếm của Start và các app chạy cách ly (app-container).
     </li>
     <li>
+      Trong “Gõ nhanh”, mỗi chữ tắt có mục “Dùng khi” với ba lựa chọn “Cả hai”, “Gõ tiếng Việt” và “Gõ tiếng Anh”.
+      Ở <code>E</code>, chữ tắt đặt “Gõ tiếng Anh” bung cả khi công tắc “Dùng cả khi gõ tiếng Anh” đang tắt.
+      Chữ tắt đặt “Cả hai” chỉ bung ở <code>E</code> khi bật công tắc này. Công tắc bật sẵn khi cài mới và tắt sau khi cập nhật.
+      Gõ tắt ở <code>E</code> chỉ có với “Kiểu UniKey” và “Chỉ Ngó Sen”, dùng được cả trong Notepad++.
+      Ở <code>E</code>, chữ tắt giữ nguyên trong cửa sổ riêng tư, cửa sổ lệnh, trình soạn code như VS Code, Excel, game,
+      ô địa chỉ, ô nhập số và app đặt “Luôn tắt”.
+    </li>
+    <li>
       Chữ tắt có thể chứa số, như <code>h2o</code>, hoặc bắt đầu bằng <code>#</code> hay <code>;</code>, như <code>#dc</code>
-      và <code>;tk</code>, kể cả khi nhập hoặc khôi phục từ file. Trong Notepad, Chrome
-      và VS Code, chữ tắt như <code>h2o</code> và <code>g.h</code> bung được bằng <kbd>Enter</kbd> hoặc dấu câu phù hợp.
-      Các chữ tắt này dùng được trong Word và PowerPoint. Trong Windows Terminal, PowerShell và cmd, gõ chữ tắt ngay
+      và <code>;tk</code>, kể cả khi nhập hoặc khôi phục từ file. Khi gõ tiếng Việt, bạn có thể bung chữ tắt như
+      <code>h2o</code> và <code>g.h</code> bằng <kbd>Enter</kbd> hoặc dấu câu phù hợp trong Notepad, Chrome và VS Code.
+      Các chữ tắt này dùng được trong Word và PowerPoint. Ở <code>V</code> trong Windows Terminal, PowerShell và cmd, gõ chữ tắt ngay
       sau một dấu cách hoặc lần xuống dòng rồi bấm <kbd>Space</kbd> để bung. Terminal trong VS Code giữ nguyên các chữ tắt này.
-      Trong Excel, chữ tắt có số hoặc ký hiệu như <code>h2o</code>, <code>g.h</code> và <code>&gt;=</code> bung được khi bấm
+      Khi gõ tiếng Việt trong Excel, chữ tắt có số hoặc ký hiệu như <code>h2o</code>, <code>g.h</code> và <code>&gt;=</code> bung được khi bấm
       <kbd>Space</kbd> hoặc <kbd>Enter</kbd>, kể cả khi nhập nội dung ô ở thanh công thức.
       Chữ tắt kết thúc bằng chữ cái hoặc số còn bung được bằng dấu câu. <kbd>Tab</kbd> và các phím mũi tên giữ nguyên chữ tắt.
       Chữ tắt có số hoặc ký hiệu cũng bung được trong Google Docs và nhiều ô soạn thảo trên web.
@@ -132,6 +149,19 @@ const toc = [
 
   <h3 id="gioi-han">Giới hạn đã biết</h3>
   <ul>
+    <li>
+      Cứu chữ có thể đổi một từ tiếng Anh gõ riêng như <code>teen</code> thành <code>tên</code>.
+      Trong 7 lần test ở Firefox, có một lần bấm <kbd>Esc</kbd> mà chữ cũ không trở lại.
+      Ngay sau khi cập nhật, lần đầu chuyển sang <code>V</code> trong app mở đầu tiên không đổi chữ đã gõ.
+    </li>
+    <li>
+      Trong Word, Cứu chữ không giữ được bản sao dự phòng của clipboard nếu bạn vừa chép chữ từ chính app này.
+      Cứu chữ chưa được test riêng với app Electron như Discord và Slack.
+    </li>
+    <li>
+      Chữ tắt không bung trong ô nhập một dòng kiểu cũ như ô “Find” của Notepad++, dù đang gõ tiếng Việt hay tiếng Anh.
+      Khi gõ tiếng Việt trong Notepad++, chữ tắt chỉ gồm ký hiệu như <code>&gt;=</code> cũng không bung.
+    </li>
     <li>
       Với “Theo Windows”, nếu bạn tự gỡ Ngó Sen khỏi danh sách bàn phím trong khoảng một phút đầu sau khi đăng nhập,
       Ngó Sen có thể tự trở lại một lần.
@@ -301,7 +331,8 @@ const toc = [
     </li>
     <li>
       “Giới thiệu” có version, trang web, nơi báo lỗi qua Messenger và GitHub, ghi công và công tắc “Báo khi có bản mới” bật sẵn.
-      Ngó Sen kiểm tra version mới trên GitHub tối đa một lần mỗi ngày và chỉ báo một lần cho mỗi version mới.
+      Khi bật, chương trình nền gọi <code>ngosen-update.exe</code> để kiểm tra version mới trên GitHub tối đa một lần mỗi ngày
+      và Ngó Sen chỉ báo một lần cho mỗi version mới.
       Click vào thông báo để mở trang tải. Ngó Sen không tự tải hay cài đặt version mới.
       GitHub chỉ thấy địa chỉ IP khi Ngó Sen kiểm tra version mới. Bạn có thể tắt công tắc này. Nếu quản trị viên đã tắt
       cho mọi người dùng trên máy thì công tắc bị mờ.
