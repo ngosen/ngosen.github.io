@@ -11,7 +11,7 @@ const levels: Record<Level, string> = {
   built: 'Builds only',
 };
 
-const releaseNotes = `${REPO}/releases/tag/ngosen-1.23.0-1`;
+const releaseNotes = `${REPO}/releases/tag/ngosen-1.23.1-1`;
 const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
 ---
 
@@ -1028,7 +1028,8 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     With the English preference on in KWrite, <code>is</code>, <code>of</code> and <code>if</code> stayed as typed.
     In GNOME Text Editor, the conversion shortcut handled an 8,400-character selection after Ctrl+A. Both machines
     kept settings, macros and per-app rules when updating from 1.22.0-1. The tests did not cover a NixOS machine,
-    other desktops, Chrome or long text in Chrome. See the <a href={releaseNotes}>fcitx5 release notes</a>.
+    other desktops, Chrome or long text in Chrome.
+    See the <a href={`${REPO}/releases/tag/ngosen-1.23.0-1`}>fcitx5 release notes</a>.
   </p>
   <p>
     Testing for version 1.12.0-1 of the IBus edition used a CI package on an Ubuntu 26.04 virtual machine with GNOME 50 Wayland,
@@ -1048,6 +1049,14 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     In GNOME Text Editor with Vietnamese off, the macro cases passed 6 of 6. The update kept existing settings.
     Other desktops and X11 sessions were outside this test.
     See the <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.13.0-1`}>IBus release notes</a>.
+  </p>
+  <p>
+    Version 1.23.1-1 was tested with automated typing in an Ubuntu 24.04 virtual machine (GNOME), using Gõ Sen and
+    Telex with Chrome 156 and Firefox 159. On Wayland, multiline macros after existing text came out right in Lexical
+    (the editor Messenger uses) in both browsers, in Tiptap on Chrome and in a plain editable box on Firefox.
+    <code>#dc</code> expanded at the start of a field in both browsers and in Google Docs on Chrome. Messenger itself,
+    KDE, other distributions, ARM machines and the installer on NixOS were not tested.
+    See the <a href={releaseNotes}>fcitx5 release notes</a>.
   </p>
   <p>
     Testing for IBus version 1.14.0-1 used a CI package on Ubuntu 26.04 with GNOME 50 Wayland, IBus 1.5.34 and
@@ -1083,6 +1092,9 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     In Firefox on KDE Wayland, <code>chổ</code> can change back to <code>chỗ</code> after you restore it with Backspace.
     At the start of a line, <code>this</code> still gives <code>thí</code>. In version 1.22.0-1, Firefox on X11 sometimes
     missed a line break when Enter came right after editing a word and typing went on very fast.
+    In Chrome on X11, a multiline macro after existing text keeps only its first line in Lexical, and in Tiptap the next
+    letters land inside the macro. Firefox on X11 sometimes keeps only the first line in Lexical. In Lexical and Tiptap on
+    Firefox, <code>#dc</code> does not expand after you delete a whole word, and Tiptap drops blank lines inside a macro.
     See the <a href={releaseNotes}>fcitx5 release notes</a>.
   </p>
   <p>
