@@ -56,8 +56,9 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   backup, so do not write that nothing leaves the phone. Name no tested phones. Do not label the edition or swipe
   typing as experimental (maintainer's decision, 25 December 2026). `SHARED_HIGHLIGHTS` covers Linux and Windows only.
 - `/bian/` is the practice page for BiAn, a typing method that is not in any release yet (maintainer-approved exception,
-  28 December 2026). It is one self-contained file built from `src/bian/` by `src/pages/bian/index.html.ts`, outside the
-  site layout. It is in the nav and the sitemap (`customPages` in `astro.config.mjs`) at the maintainer's request, and says at the
+  28 December 2026). It is one file built from `src/bian/` by `src/pages/bian/index.html.ts`, outside the
+  site layout; it takes the menu from `NAV` and the site fonts, and repeats the key styles of `SiteHeader.astro`. Its key
+  table must fit one screen on a laptop (1280×800) and a common phone (360×740). It is in the nav and the sitemap (`customPages` in `astro.config.mjs`) at the maintainer's request, and says at the
   top that BiAn only works on that page until a release has it. Say "fewer keys", never "faster": nobody has been timed. `#bai-1` to `#bai-8` open the lessons and
   must not change. Its counts come from Ngó Sen's own licensed tables, credited in its footer; never bring back counts
   from text without a licence. Run `npm run check:bian` after a change.
