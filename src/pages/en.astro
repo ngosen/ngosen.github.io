@@ -130,7 +130,12 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
     If the selection exceeds 4,000 bytes, Ngó Sen asks you to convert it in smaller sections. If you switch fields
     while converting a long passage, you can return to the end and press the conversion shortcut again to insert the rest.
     On NixOS, the flake can use prebuilt packages from <code>ngosen.cachix.org</code>.
-    See the <a href={releaseNotes}>fcitx5 release notes</a>.
+    See the <a href={`${REPO}/releases/tag/ngosen-1.23.0-1`}>1.23.0 release notes</a>.
+  </p>
+  <p>
+    Version 1.23.1 fixes macros in web pages: multiline macros after existing text in Lexical editors, and macros that
+    start with a symbol, such as <code>#dc</code>, at the start of a field and in Google Docs on Chrome under Wayland.
+    In Telex, <code>keeep</code> now gives <code>keep</code>. See the <a href={releaseNotes}>1.23.1 release notes</a>.
   </p>
   <p>
     IBus version 1.14.0-1 uses the 1.23.0-1 typing core. In Firefox, the first letter after Enter now stays on the
