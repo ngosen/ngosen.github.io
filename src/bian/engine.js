@@ -199,7 +199,7 @@ const BiAn = (() => {
   class Editor {
     constructor(opts) { this.opts = opts; this.reset(); }
     reset() {
-      this.text = ""; this.keys = []; this.held = []; this.pending = false; this.telex = false; this.en = false;
+      this.text = ""; this.keys = []; this.pending = false; this.telex = false; this.en = false;
       this.last = null; this.presses = 0; this.done = 0; this.words = 0;
       this.prevEn = 0; this.closed = null; this.undo = null; this.fresh();
     }
@@ -219,14 +219,14 @@ const BiAn = (() => {
       const t = this.text.trimEnd();
       return !t || SENTENCE_END.includes(t[t.length - 1]) || /\n\s*$/.test(this.text);
     }
-    word(w, keys, held = [], raw = false) {
+    word(w, keys, raw = false) {
       if (this.pending) this.text += " ";
       this.pending = false;
       if (!raw && this.o().cap && this.atSentenceStart()) w = w.charAt(0).toUpperCase() + w.slice(1);
       const start = this.text.length;
       this.text += w;
       const n = raw ? 1 : w.split(" ").length;   // a phrase counts as its words
-      this.last = { start, end: this.text.length, keys: keys.slice(), held: held.slice(), n };
+      this.last = { start, end: this.text.length, keys: keys.slice(), n };
       this.run.segs.push({ at: this.run.at, start, word: w.toLowerCase(), n });
       this.run.at = this.run.keys.length;
       this.words += n;
@@ -253,7 +253,7 @@ const BiAn = (() => {
       s.on = !s.on;
       this.text = this.text.slice(0, s.from) + (s.on ? s.en : s.vn) + tail;
       if (this.run.end !== undefined) this.run.end = this.text.length - tail.length;
-      this.last = s.on ? { start: s.from, end: s.from + s.en.length, keys: [], held: [], n: 1, raw: true } : s.last;
+      this.last = s.on ? { start: s.from, end: s.from + s.en.length, keys: [], n: 1, raw: true } : s.last;
       this.pending = !s.on && !tail && s.pending;
       this.words += s.on ? -s.n : s.n;
       this.prevEn = s.on ? 1 : 0;
@@ -293,7 +293,7 @@ const BiAn = (() => {
           if (fixed) this.last.fixed = true;
           if (tone) { this.pending = true; return; }
         } else {
-          this.word(keys.join("") + (tone ? ch : ""), keys, [], true);
+          this.word(keys.join("") + (tone ? ch : ""), keys, true);
           if (tone) return;
         }
       }
@@ -303,12 +303,12 @@ const BiAn = (() => {
       else if (end !== "tab") this.text += ch;
     }
     backspace() {
-      if (this.held.length) { this.held.pop(); return; }
+      if (this.unphrase()) return;
       if (this.keys.length) { this.keys.pop(); this.run.keys.pop(); if (!this.keys.length) this.telex = false; return; }
       if (this.telex) { this.telex = false; return; }
       const L = this.last;
       if (L && L.keys.length && this.text.length === L.end) {
-        this.text = this.text.slice(0, L.start); this.keys = L.keys; this.held = L.held; this.pending = false; this.last = null; this.words -= L.n;
+        this.text = this.text.slice(0, L.start); this.keys = L.keys; this.pending = false; this.last = null; this.words -= L.n;
         this.fresh(false, [...L.keys]);   // the user is fixing the word by hand, so leave it to them
         return;
       }
@@ -328,7 +328,7 @@ const BiAn = (() => {
     }
     // Ctrl alone. Right after a word: switch it between Vietnamese and the keys as typed. Otherwise: one Telex word.
     ctrlTap() {
-      this.release();
+      if (this.unphrase()) return;
       const u = this.undo;
       this.undo = null;
       if (u && u.presses === this.presses && u.text === this.text) {   // tapped twice: the word is still being typed
@@ -361,13 +361,13 @@ const BiAn = (() => {
         }
       }
       if (this.keys.length && !this.telex && r.segs.length) {   // test: té is out, t still in the buffer
-        const k = this.keys; this.keys = []; this.word(k.join(""), [], [], true);
+        const k = this.keys; this.keys = []; this.word(k.join(""), [], true);
         this.swapRaw(findEnglish(r.keys.join("").toLowerCase(), r.segs, this.prevEn, true));
         return;
       }
       if (this.keys.length && !this.telex) {
         const undo = { before: this.text, pending: this.pending, keys: this.keys, run: { ...r, keys: [...r.keys], segs: [...r.segs] } };
-        this.keys = []; this.word(undo.keys.join(""), [], [], true);
+        this.keys = []; this.word(undo.keys.join(""), [], true);
         this.undo = { ...undo, text: this.text, presses: this.presses };
         return;
       }
@@ -375,41 +375,49 @@ const BiAn = (() => {
       this.fresh(false);
       if (!this.telex && this.keys.length) this.keys = [];
     }
-    // Level 4: the code typed so far, held keys included.
-    code() { return [...this.keys, ...this.held].map(c => c.toLowerCase()).join(""); }
-    // A key that would end the word (a tone or combined key) waits while the code can still become a phrase,
-    // so a phrase whose third key is a tone or combined key costs nothing extra.
-    holds(k) {
-      if (!this.o().l7 || this.telex || !/[a-zA-Z]/.test(k) || !this.keys.length) return false;
-      const ends = this.held.length || this.combo(k) || TONES.includes(k.toLowerCase());
-      return !!ends && this.lay().PREFIX.has(this.code() + k.toLowerCase());
+    // Level 4: the raw keys since each word start of the run, longest first: [{code, start}]. A phrase is typed in
+    // one go, so its code may already have ended a word: dj is "được" until ";" makes it "đơn giản".
+    codes() {
+      const r = this.run;
+      if (!this.o().l7 || this.en || this.telex || r.swap) return [];
+      const at = r.segs.map(x => ({ at: x.at, start: x.start }));
+      if (this.keys.length) at.push({ at: r.at, start: this.text.length + (this.pending ? 1 : 0) });
+      return at.map(x => ({ code: r.keys.slice(x.at).join(""), start: x.start })).filter(x => x.code);
     }
-    // Held keys turn out not to start a phrase: type them as they would have been.
-    release() {
-      const h = this.held;
-      this.held = [];
-      for (const k of h) this.key(k, true);
-    }
+    // The phrase key. What it would give as a semicolon is kept, for Backspace or Ctrl to bring back.
     phrase() {
-      const p = this.lay().PHRASE[this.code()];
-      if (!p) return;   // no phrase: leave the keys for the user to fix
-      const keys = this.keys, held = this.held;
-      this.keys = []; this.held = [];
-      this.fresh(false, [...keys, ...held]);
-      this.word(applyCase(p, caseOf([...keys, ...held])), keys, held);
-      this.pending = true;
+      const hit = this.codes().find(x => this.lay().PHRASE[x.code.toLowerCase()]);
+      if (!hit) return false;
+      const n = this.run.segs.filter(x => x.start >= hit.start).reduce((a, x) => a + x.n, 0), words = this.words - n;
+      const prefix = (this.text + (this.pending ? " " : "")).slice(0, hit.start);
+      this.key(PHRASE_KEY, true);
+      const plain = { text: this.text, words: this.words };
+      this.text = prefix; this.words = words; this.pending = false;
+      this.word(applyCase(this.lay().PHRASE[hit.code.toLowerCase()], caseOf([...hit.code])), []);
+      this.last.plain = plain;
+      this.pending = true; this.closed = null; this.fresh(false);
+      return true;
     }
-    // Returns true when the key was used. replay: a held key typed again, already counted.
+    unphrase() {
+      const L = this.last;
+      if (!L || !L.plain || this.keys.length || !this.pending || this.text.length !== L.end) return false;
+      this.text = L.plain.text; this.words = L.plain.words;
+      this.pending = false; this.last = null; this.fresh(false);
+      return true;
+    }
+    // Returns true when the key was used. replay: a key already counted.
     key(k, replay = false) {
       if (k === "Backspace") { this.backspace(); return true; }
-      if (k === "Escape") { const had = this.keys.length || this.held.length || this.telex; this.keys = []; this.held = []; this.telex = false; this.fresh(false); return !!had; }
-      if (!this.en && this.o().l7 && k === PHRASE_KEY && this.keys.length && !this.telex) { this.presses++; this.phrase(); return true; }
-      if (!replay && this.holds(k)) { this.presses++; this.held.push(k); return true; }
-      if (this.held.length) this.release();
+      if (k === "Escape") { const had = this.keys.length || this.telex; this.keys = []; this.telex = false; this.fresh(false); return !!had; }
+      if (!replay && k === PHRASE_KEY) {
+        this.presses++;
+        if (this.phrase()) { this.done = this.presses; return true; }
+        replay = true;
+      }
       if (this.en) {
         if (k === "Enter") { this.put("\n"); return true; }
         if (k.length !== 1) return false;
-        this.presses++; this.put(k); return true;
+        if (!replay) this.presses++; this.put(k); return true;
       }
       if (k === "Enter") {
         if (this.keys.length) this.finish("enter", "\n"); else { this.settle(); this.pending = false; this.put("\n"); }
@@ -451,7 +459,6 @@ const BiAn = (() => {
     }
     preedit() {
       if (!this.keys.length) return "";
-      if (this.held.length) return this.code();
       const lk = this.lower(), cs = caseOf(this.keys), L = this.lay();
       if (this.telex) return applyCase(telex(lk), cs);
       let s;
@@ -479,7 +486,7 @@ const BiAn = (() => {
     }
     // Combined keys that give a word now: [[key, word]].
     combos() {
-      if (!this.o().lg || this.telex || this.keys.length !== 2 || this.held.length) return [];
+      if (!this.o().lg || this.telex || this.keys.length !== 2) return [];
       const L = this.lay(), cs = caseOf(this.keys);
       return Object.entries(L.COMBO)
         .map(([k, [f, t]]) => [k, L.decode([...this.lower(), f], t, this.o())])
@@ -487,7 +494,7 @@ const BiAn = (() => {
     }
     // What each end key would give now: [[label, word|null]].
     ends() {
-      if (!this.keys.length || this.telex || this.held.length) return [];
+      if (!this.keys.length || this.telex) return [];
       const lk = this.lower(), o = this.o(), cs = caseOf(this.keys), L = this.lay();
       return [["␣", ""], ...[...TONES].map(t => [t, t])].map(([lab, t]) => {
         const w = L.decode(lk, t, o) || (!t ? this.mended() : null);
@@ -496,9 +503,8 @@ const BiAn = (() => {
     }
     // Phrases the code typed so far can still become: [[code, phrase]], most useful first.
     phrases() {
-      if (!this.o().l7 || this.telex || !this.keys.length) return [];
-      const cs = caseOf([...this.keys, ...this.held]);
-      return this.lay().phrases(this.code()).map(([c, p]) => [c, applyCase(p, cs)]);
+      const L = this.lay(), hit = this.codes().find(x => L.PREFIX.has(x.code.toLowerCase()));
+      return hit ? L.phrases(hit.code.toLowerCase()).map(([c, p]) => [c, applyCase(p, caseOf([...hit.code]))]) : [];
     }
     role() { return this.telex ? "telex" : ["onset", "nucleus", "final"][Math.min(this.keys.length, 2)]; }
   }
