@@ -23,6 +23,7 @@ There is no linter or unit-test runner.
 ## Pages
 
 - `/`: home page with the typing demo and the edition chooser.
+- `/linux/`: the two Linux editions, tested distros, install command and typing modes.
 - `/cai-dat/` and `/cai-dat/nang-cao/`: install guide for the fcitx5 edition (`INSTALL_PAGES`).
 - `/huong-dan/`: usage guide, one task per page (`GUIDE`).
 - `/ngo-sen-cho-gnome/`: the IBus edition: overview, install, releases and its own usage guide

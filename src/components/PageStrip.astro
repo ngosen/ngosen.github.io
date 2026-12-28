@@ -1,0 +1,144 @@
+---
+// Phones only: a row of keys that stays at the top of the screen once the page's opening has scrolled past.
+// Place it as a direct child of <main>, right after the opening section, so it sticks for the rest of the page.
+interface Props {
+  items: { id: string; label: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="page-strip" aria-label="Các phần trong trang">
+  <ul>
+    {
+      items.map((item) => (
+        <li>
+          <a class="key" href={`#${item.id}`}>
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .page-strip {
+    display: none;
+  }
+
+  @media (max-width: 43.99rem) {
+    .page-strip {
+      display: block;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--enamel);
+      box-shadow: 0 0.5rem 0.6rem -0.45rem rgb(0 0 0 / 0.45);
+    }
+
+    /* Enlarged text scrolls sideways instead of wrapping: the strip must not grow over the page. */
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 0.35rem;
+      margin: 0;
+      padding: 0.4rem 0.75rem 0.65rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    li {
+      flex: 1 0 auto;
+    }
+
+    .key {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.75rem;
+      padding-inline: 0.5em;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 22rem) {
+      .key {
+        padding-inline: 0.35em;
+        font-size: 0.8125rem;
+      }
+    }
+
+    /* Down and underlined, without the ribbon line: that one marks the current page in the site menu. */
+    .key[aria-current='location'] {
+      transform: translateY(0.18em);
+      box-shadow: 0 0.12em 0.25em -0.12em rgb(0 0 0 / 0.45);
+      text-decoration: underline 2px;
+      text-underline-offset: 0.32em;
+    }
+  }
+</style>
+
+<style is:global>
+  /* A section reached from the strip, or a control reached by Tab, stops below it. */
+  @media (max-width: 43.99rem) {
+    html:has(.page-strip) {
+      scroll-padding-top: 4rem;
+    }
+  }
+</style>
+
+<script>
+  const strip = document.querySelector<HTMLElement>('.page-strip');
+  const row = strip?.querySelector('ul');
+  if (strip && row) {
+    const links = [...strip.querySelectorAll('a')];
+    const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
+    let current: HTMLAnchorElement | undefined;
+    const mark = () => {
+      if (!strip.offsetHeight) return;
+      const line = strip.offsetHeight + window.innerHeight * 0.25;
+      let next: HTMLAnchorElement | undefined;
+      targets.forEach((target, i) => {
+        if (target && target.getBoundingClientRect().top <= line) next = links[i];
+      });
+      if (next === current) return;
+      current?.removeAttribute('aria-current');
+      next?.setAttribute('aria-current', 'location');
+      current = next;
+      // Only the row moves; scrollIntoView could move the page as well.
+      // A key with keyboard focus must stay in view, so the row waits.
+      if (next && !row.contains(document.activeElement)) row.scrollLeft = next.offsetLeft - (row.clientWidth - next.offsetWidth) / 2;
+    };
+    let queued = false;
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        mark();
+      });
+    };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    mark();
+
+    // Fonts change the height of what is above a section after the browser has jumped to it.
+    // Line it up again, unless the reader has already moved.
+    const arrived = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (arrived) {
+      let moved = false;
+      const events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      const stop = () => (moved = true);
+      for (const name of events) window.addEventListener(name, stop, { passive: true, once: true });
+      const loaded = new Promise<void>((done) => {
+        if (document.readyState === 'complete') done();
+        else window.addEventListener('load', () => done(), { once: true });
+      });
+      Promise.all([loaded, document.fonts.ready]).then(() => {
+        if (!moved && strip.offsetHeight) arrived.scrollIntoView({ block: 'start' });
+        for (const name of events) window.removeEventListener(name, stop);
+      });
+    }
+  }
+</script>

@@ -4265,11 +4265,11 @@ export const SHARED_HIGHLIGHTS: ({ title: string } & ({ text: string } | { href:
   }, // linux:82–84 win:104
 ];
 
-// Mirrors the opening paragraph of README.md; the IBus branch is linked on the home page.
-// Mirrors the top of the README on main.
+// Mirrors the top of the README on main: `text` opens the chooser on the home page, `linux` opens /linux/.
 export const SCOPE = {
-  title: 'Linux (fcitx5, IBus), Windows và Android',
-  text: 'Trên Linux, hai bản fcitx5 và IBus dùng chung lõi gõ. Gần như mọi tính năng có ở cả hai, với hai điểm nhỏ chỉ có ở bản fcitx5. Bản fcitx5 chạy trên GNOME, KDE Plasma, Xfce, Sway, Hyprland và niri, nhẹ RAM. Bản IBus chạy trên IBus có sẵn của GNOME, và trên Cinnamon, Xfce, KDE Plasma khi dùng IBus. Tính năng mới đến bản IBus chậm hơn một chút. Ngó Sen cho Windows dùng chung lõi gõ với bản Linux, gõ qua TSF có sẵn của Windows và chạy trên Windows 10 (1903 trở lên) và Windows 11, đều là bản x64. Ngó Sen cho Android là bàn phím trên điện thoại, cũng dùng chung lõi gõ đó và chạy trên Android 8 trở lên. Chọn bản nào là tuỳ máy và tuỳ thích.',
+  title: 'Chọn theo máy của bạn',
+  text: 'Ngó Sen có bản cho Linux, Windows và Android, dùng chung một lõi gõ.',
+  linux: 'Bộ gõ tiếng Việt chạy trên fcitx5 hoặc IBus. Hai bản dùng chung lõi gõ, gần như mọi tính năng có ở cả hai. Chọn bản nào là tuỳ máy và tuỳ thích.',
   ibusRepo: IBUS_REPO,
 };
 
@@ -4747,11 +4747,12 @@ export const IBUS_RELEASES: { version: string; date: string; summary: string }[]
   },
 ];
 
-export const NAV = [
+// `also`: sections that belong to a key without living under its address.
+export const NAV: { href: string; label: string; also?: string }[] = [
   { href: '/tinh-nang/', label: 'Tính năng' },
   { href: '/cai-dat/', label: 'Cài đặt' },
   { href: '/huong-dan/', label: 'Hướng dẫn' },
-  { href: '/ngo-sen-cho-gnome/', label: 'Bản IBus' },
+  { href: '/linux/', label: 'Linux', also: '/ngo-sen-cho-gnome/' },
   { href: '/ngo-sen-cho-windows/', label: 'Windows' },
   { href: '/ngo-sen-cho-android/', label: 'Android' },
   { href: '/bian/', label: 'BiAn' },

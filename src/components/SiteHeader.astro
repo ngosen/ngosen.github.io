@@ -7,7 +7,7 @@ interface Props {
 
 const { wordmark } = Astro.props;
 const here = Astro.url.pathname;
-const isCurrent = (href: string) => here === href || here.startsWith(href);
+const isCurrent = (item: (typeof NAV)[number]) => here.startsWith(item.href) || (item.also !== undefined && here.startsWith(item.also));
 ---
 
 <header class="site-header" lang="vi">
@@ -26,7 +26,7 @@ const isCurrent = (href: string) => here === href || here.startsWith(href);
         {
           NAV.map((item) => (
             <li>
-              <a class="key" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              <a class="key" href={item.href} aria-current={here === item.href ? 'page' : isCurrent(item) ? 'true' : undefined}>
                 {item.label}
               </a>
             </li>
