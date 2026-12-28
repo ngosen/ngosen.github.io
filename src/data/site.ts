@@ -4412,6 +4412,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.9.1',
+    date: '29/12/2026',
+    summary:
+      'Sửa lỗi trình cài đặt đổi định dạng ngày, giờ và số của Windows trên một số máy, lỗi chữ tắt không bung trong Notepad++ và cửa sổ ẩn danh. Nếu phần mềm diệt virus xoá hoặc chặn một file trong lúc cài, trình cài đặt dừng lại và báo tên file.',
+  },
+  {
     version: '1.9.0',
     date: '28/12/2026',
     summary:
