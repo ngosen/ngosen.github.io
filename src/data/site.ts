@@ -4754,6 +4754,7 @@ export const NAV = [
   { href: '/ngo-sen-cho-gnome/', label: 'Bản IBus' },
   { href: '/ngo-sen-cho-windows/', label: 'Windows' },
   { href: '/ngo-sen-cho-android/', label: 'Android' },
+  { href: '/bian/', label: 'BiAn' },
   { href: '/blog/', label: 'Blog' },
   { href: '/en/', label: 'English' },
 ];
