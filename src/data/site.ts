@@ -4249,7 +4249,6 @@ export const SHARED_HIGHLIGHTS: ({ title: string } & ({ text: string } | { href:
   // The linked ones have a block of their own right below the hero (HomeFeatures.astro).
   { title: 'Gõ tiếng Việt lẫn tiếng Anh', href: '#go-tron' },
   { title: 'Tự sửa chữ khi bấm Space', href: '#tu-sua' },
-  { title: 'Gõ thẳng, không gạch chân', href: '#khong-gach' },
   { title: 'Gõ tắt cả tin nhắn', href: '#go-tat-tin-nhan' },
   {
     title: 'Phím chốt chữ',

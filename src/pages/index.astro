@@ -72,7 +72,7 @@ const jsonLd = {
 
 <Base
   title="Ngó Sen: bộ gõ tiếng Việt cho Linux, Windows và Android"
-  description="Ngó Sen là bộ gõ tiếng Việt cho Linux (fcitx5, IBus), Windows và Android. Trên Linux, chế độ Gõ Sen đưa chữ thẳng vào hầu hết app, không gạch chân."
+  description="Ngó Sen là bộ gõ tiếng Việt cho Linux (fcitx5, IBus), Windows và Android. Trên Linux và Windows, Ngó Sen giữ nguyên từ tiếng Anh và tự sửa chữ khi bấm Space."
   wordmark={false}
   jsonLd={jsonLd}
 >
@@ -92,6 +92,7 @@ const jsonLd = {
         'cai-dat-tieu-de': '#cua-so-cai-dat',
         'ban-fcitx5': '#ban-fcitx5',
         'ban-gnome': '#ban-gnome',
+        'khong-gach': '#che-do',
       };
       const id = decodeURIComponent(location.hash.slice(1));
       if (Object.hasOwn(moved, id)) location.replace(`/linux/${moved[id]}`);
