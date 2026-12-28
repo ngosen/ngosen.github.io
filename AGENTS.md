@@ -52,8 +52,8 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   typing as experimental (maintainer's decision, 25 December 2026). `SHARED_HIGHLIGHTS` covers Linux and Windows only.
 - `/bian/` is the practice page for BiAn, a typing method that is not in any release yet (maintainer-approved exception,
   28 December 2026). It is one self-contained file built from `src/bian/` by `src/pages/bian/index.html.ts`, outside the
-  site layout. It stays out of the nav and the sitemap and carries `noindex` until a release has BiAn, and says it only
-  works on that page. Say "fewer keys", never "faster": nobody has been timed. `#bai-1` to `#bai-8` open the lessons and
+  site layout. It is in the nav and the sitemap (`customPages` in `astro.config.mjs`) at the maintainer's request, and says at the
+  top that BiAn only works on that page until a release has it. Say "fewer keys", never "faster": nobody has been timed. `#bai-1` to `#bai-8` open the lessons and
   must not change. Its counts come from Ngó Sen's own licensed tables, credited in its footer; never bring back counts
   from text without a licence. Run `npm run check:bian` after a change.
 - The home page hero lists `SHARED_HIGHLIGHTS`: features stated in both the README of `ngosen/ngosen` and

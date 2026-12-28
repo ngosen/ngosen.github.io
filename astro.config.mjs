@@ -23,6 +23,8 @@ export default defineConfig({
   site,
   integrations: [
     sitemap({
+      // An endpoint, not a page, so the integration does not find it.
+      customPages: [`${site}/bian/`],
       serialize(item) {
         const date = lastmod.get(item.url);
         return date ? { ...item, lastmod: date } : item;
