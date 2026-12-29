@@ -19,10 +19,10 @@ const enc = (w, o) => BiAn.LAYOUTS[o.layout].encode(w, o);
 const cases = [
   [M4, "ban␣ ban, lam␣ lam, laf là, dag␣ đang, saks sách, hhkj hoạch, dqks đắk, buks búk"],
   // Memorable layout, rimes ending in i y u o typed as written (log 2026-12-06-bian-de-nho/220736-3729997).
-  [M4, "vvtj việt, klg␣ không, dncj được, enif người, eayf ngày, eaif ngài, ivuf nhiều, cbr của, iwgx những, uog␣ trong, yah␣ anh, yem␣ em, yvu␣ yêu"],
+  [M4, "vvtj việt, kkg␣ không, dncj được, enif người, eayf ngày, eaif ngài, ivuf nhiều, cbr của, iwgx những, uog␣ trong, yah␣ anh, yem␣ em, yvu␣ yêu"],
   [M4, "ong␣ thương, ungf trường, wvts quyết, dihj định, acnj chuyện, xhy␣ xoay, hh␣ hoa, onor thuở, boog␣ boong, sao␣ sao, sau␣ sau, oif thì, vzyj vậy"],
   [M4, "tay␣ tay, tai␣ tai, mzys mấy, czuf cầu, dzu␣ đâu, ceoj kẹo, keos khéo, ehif ngoài, tbir tuổi, kyur khuỷu, ab␣ chua, mb␣ mua, mvs mía, mn␣ mưa, kc␣ khuya, au␣ chu"],
-  [M4, "miyx mỹ, liys lý, lis lí, mix mĩ, dqks đắk, lqks lắk, qanj kạn, qon␣ kon, qlg␣ kông, wyts quít, wy␣ qui, yiir ỉ, cos có, laf là, tli␣ tôi, tlis tối, viy␣ vy"],
+  [M4, "miyx mỹ, liys lý, lis lí, mix mĩ, dqks đắk, lqks lắk, qanj kạn, qon␣ kon, qkg␣ kông, wyts quít, wy␣ qui, yiir ỉ, cos có, laf là, tki␣ tôi, tkis tối, viy␣ vy"],
   [MY, "lis lý, liys lí"],
   [M5, "k␣ không, dj được, ef người, cs có, lf là, u␣ trong, of thì, q␣ a, qs ý, qf ừ"],
   // gì shares its i with the onset gi, so the gi key alone types it at every level.
@@ -30,11 +30,11 @@ const cases = [
   [M5, "j␣ gì, ja␣ gia, js giá"],
   // Written k before i e ê y: c (the sound) or the free key (the letter) both type it.
   [M4, "cdr kể, qdr kể, cis kí, qis kí, qvns kiến, qeos kéo, qanj kạn, cos có"],
-  [M4, "czn␣ cân, boog␣ boong, xoog␣ xoong, klg␣ không"],
+  [M4, "czn␣ cân, boog␣ boong, xoog␣ xoong, kkg␣ không"],
 ];
 // Level 3: a free third-slot key types final + end key together.
 const G6 = { ...M5, lg: true };
-for (const pair of "kld không, dnb được, cae các, vvb việc, cuv cùng, oaw tháng, coa con, coz còn, uod trong, ddq đến, tll tôi, hal hai".split(", ")) {
+for (const pair of "kkd không, dnb được, cae các, vvb việc, cuv cùng, oaw tháng, coa con, coz còn, uod trong, ddq đến, tkl tôi, hal hai".split(", ")) {
   const [keys, want] = pair.split(" ");
   eq(`combo ${keys}`, typed(keys, G6), want + (/[adl]$/.test(keys) ? " " : "·"));
 }
@@ -50,11 +50,11 @@ eq("no aa", dec([..."caan"], "f", M4), null);
 eq("no ee", dec([..."deen"], "s", M4), null);
 eq("encode bạc", enc("bạc", G6).map(x => x.code + x.level).join(), "bab3,bacj1");
 eq("encode keeps the main code for â", enc("cần", M4).map(x => x.code).join(), "cznf");
-eq("combo off at level 2", typed("kld", M5), "[kld]");
+eq("combo off at level 2", typed("kkd", M5), "[kkd]");
 eq("combo only at the third key", typed("ve ", G6), "ve ");
-eq("combo slip with no word stays raw", typed("klb", G6), "[klb]");
-eq("combo keeps case", typed("KLD", G6), "KHÔNG ");
-eq("combo reopens to full keys", typed("kld<<", G6), "[không]");
+eq("combo slip with no word stays raw", typed("kkb", G6), "[kkb]");
+eq("combo keeps case", typed("KKD", G6), "KHÔNG ");
+eq("combo reopens to full keys", typed("kkd<<", G6), "[không]");
 eq("encode combo", enc("được", G6).map(x => x.code + x.level).join(), "dj2,dnb3,dncj1");
 // Every common word with a combined-key code types back to itself.
 for (const [o, name] of [[G6, "mem"]]) {
@@ -75,16 +75,16 @@ for (const [o, list] of cases)
     eq(code + JSON.stringify(o), dec(keys, tone, o), want);
   }
 
-eq("sentence no spaces after tones", typed("tli dag hocjtvgsvvtj.", M4), "tôi đang học tiếng việt.");
+eq("sentence no spaces after tones", typed("tki dag hocjtvgsvvtj.", M4), "tôi đang học tiếng việt.");
 eq("Binh An", typed("Bihf Yan ", M4), "Bình An ");
 eq("reopen after tone", typed("cos<f", M4), "cò·");
-eq("punct ends", typed("kl. klg.", M4), "khô. không.");
+eq("punct ends", typed("kk. kkg.", M4), "khô. không.");
 eq("raw when no word", typed("Bwk ", M4), "Bwk ");
 eq("caps", typed("CS K ", M5), "CÓ Không ");
 eq("pending + digit", typed("cos1", M4), "có 1");
-eq("Telex one word", typed("Kroong klg ", M4, [0]), "Krông không ");
+eq("Telex one word", typed("Kroong kkg ", M4, [0]), "Krông không ");
 eq("ctrl keeps raw keys", typed("te", M4, [2]) , "te");
-eq("preedit steps", [typed("k", M4), typed("kl", M4), typed("klg", M4), typed("y", M4)].join(" "), "[kh] [khô] [không] [y]");
+eq("preedit steps", [typed("k", M4), typed("kk", M4), typed("kkg", M4), typed("y", M4)].join(" "), "[kh] [khô] [không] [y]");
 eq("preedit of oo", [typed("ka", M4), typed("koo", M4)].join(" "), "[kha] [khoo]");
 eq("no oo for ô", dec([..."koog"], "", M4), null);
 eq("encode", JSON.stringify(enc("người", M5)), JSON.stringify([{ code: "ef", level: 2 }, { code: "enif", level: 1 }]));
@@ -93,8 +93,8 @@ eq("encode kể keeps c", enc("kể", M4).map(x => x.code).join(), "cdr");
 eq("encode gì", enc("gì", M4).map(x => x.code).join(), "j␣,jf,jif");
 eq("type gì", typed("Laf j ", M4), "Là gì ");
 eq("old style", dec(["h", "h"], "f", { old: true, layout: "mem" }), "hòa");
-eq("mem sentence", typed("Tli dag hocjtvgsVvtj", M4), "Tôi đang học tiếng Việt·");
-eq("mem reopen", typed("klg <<<", M4), "[khô]");
+eq("mem sentence", typed("Tki dag hocjtvgsVvtj", M4), "Tôi đang học tiếng Việt·");
+eq("mem reopen", typed("kkg <<<", M4), "[khô]");
 
 // Dropping the final (the old level 4) is gone, also for a browser that saved the switch on.
 const OLD7 = { l5: true, lg: true, l6: true, layout: "mem" };
@@ -102,7 +102,7 @@ eq("no dropped final: chuyện", dec([..."ac"], "j", OLD7), null);
 eq("no dropped final: các has full and combined codes only", enc("các", OLD7).map(x => x.level).join(), "3,1");
 // Hints: every suggested key must lead to its example word: one of its codes (main or alias) starts with what was typed plus that key.
 for (const layout of ["mem"])
-  for (const pre of ["", "e", "ea", "v", "vv", "kl", "o", "on", "d", "y", "id", "u", "q", "qd", "ba", "te", "bo", "boo"]) {
+  for (const pre of ["", "e", "ea", "v", "vv", "kk", "o", "on", "d", "y", "id", "u", "q", "qd", "ba", "te", "bo", "boo"]) {
     const L = BiAn.LAYOUTS[layout], o = { layout };
     for (const x of L.next([...pre], o)) {
       const base = BiAn.strip(x.example), lead = pre + x.key;
@@ -144,9 +144,9 @@ for (const [keys, want] of [["on;", "thế nào"], ["caj;", "có chuyện gì"],
 let badPhrase = [];
 for (const [c, p] of Object.entries(BiAn.LAYOUTS.mem.PHRASE)) if (typed(c + ";", P7) !== p + "·") badPhrase.push(c);
 eq("all phrases type", badPhrase.join(" "), "");
-for (const keys of ["caj ", "aj ", "kld ", "dnb ", "lsd ", "kbjo ", "ajvb ", "bjs ", "on "])
+for (const keys of ["caj ", "aj ", "kkd ", "dnb ", "lsd ", "kbjo ", "ajvb ", "bjs ", "on "])
   eq(`no phrase key types as before: ${keys}`, typed(keys, P7), typed(keys, G6));
-for (const [keys, want] of [["dj", "được·"], ["dj;", "đơn giản·"], ["dj;<", "được;"], ["klg;", "không;"], ["klg;<", "không"], ["qq;", "qq;"],
+for (const [keys, want] of [["dj", "được·"], ["dj;", "đơn giản·"], ["dj;<", "được;"], ["kkg;", "không;"], ["kkg;<", "không"], ["qq;", "qq;"],
   ["cosdj;", "có đơn giản·"], ["Dj;", "Đơn giản·"], ["dj ;", "được ;"], ["dj;on;", "đơn giản thế nào·"], ["dj;l<<", "được;"]])
   eq(`phrase key ${keys}`, typed(keys, P7), want);
 eq("ctrl after a phrase", typed("dj;", P7, [3]), "được;");
@@ -160,7 +160,7 @@ eq("again cap", typed("L  ", S5), "Làm ");
 eq("again once: third space is a space", typed("l   ", S5), "làm  ");
 eq("again off", typed("l  ", M5), typed("l ", M5) + " ");
 eq("again needs shortcuts", typed("l  ", { ...M4, sp: true }), typed("l ", M4) + " ");
-eq("again not after a full word", typed("tli  ", S5), "tôi  ");
+eq("again not after a full word", typed("tki  ", S5), "tôi  ");
 eq("again not after a tone end", typed("cs ", S5), "có ");
 eq("again reopen", typed("l  <<", S5), "[l]");
 eq("again all type", Object.entries(BiAn.LAYOUTS.mem.AGAIN).filter(([k, w]) => typed(k + "  ", S5) !== w + " ").join(), "");
@@ -200,8 +200,8 @@ eq("english cap", tap("test. game ", { ...E6, cap: true }), "Test. Game ");
 { const e = new BiAn.Editor(E6); for (const k of "test ") e.key(k); eq("english counts words", e.words, 1); e.ctrlTap(); const w = e.words; e.ctrlTap(); eq("switching back restores the count", `${w} ${e.words}`, "2 1"); }
 // A word ended without its tone key: mended when one word is far ahead, on the free pad only.
 const F4 = { ...M4, eng: true, fix: true };
-for (const [keys, want] of [["mlt ", "một "], ["cac ", "các "], ["rli ", "rồi "], ["dnc.", "được."], ["Mlt ", "Một "], ["cosmlt ", "có một "],
-  ["mlt ^", "mlt "], ["mlt ^^", "một "], ["mlt <^", "mlt"], ["cac <<j", "cạc·"]])
+for (const [keys, want] of [["mkt ", "một "], ["cac ", "các "], ["rki ", "rồi "], ["dnc.", "được."], ["Mkt ", "Một "], ["cosmkt ", "có một "],
+  ["mkt ^", "mkt "], ["mkt ^^", "một "], ["mkt <^", "mkt"], ["cac <<j", "cạc·"]])
   eq(`mend ${keys}`, tap(keys, F4), want);
 for (const [why, keys] of [["a close call", "hvu "], ["two keys", "vn "], ["English", "set "], ["a name", "ban Jim "], ["capitals", "BQT "]])
   eq(`mend leaves ${why}`, tap(keys, F4), keys);
@@ -214,8 +214,12 @@ for (const s of ["cos.com ", "a@com ", "cos/git "]) eq(`mend leaves an address $
 for (const old of [false, true]) eq(`every word stays Vietnamese, old=${old}`, DATA.dict.split(" ").filter(w => (DATA.freq[w] || 0) > 20 && /[ou][aey]$/.test(w.normalize("NFD").replace(/[\u0300-\u036f]/g, "")))
   .flatMap(w => enc(w, { ...M4, old: true }).slice(0, 1).map(x => x.code.replace("␣", " "))).filter(k => tap(k + (k.endsWith(" ") ? "" : " "), { ...F4, old }) !== tap(k + (k.endsWith(" ") ? "" : " "), { ...F4, old, eng: false })).join(), "");
 eq("a close call stays Vietnamese", tap("on hax ", F4), "thưa hã ".replace("hã", tap("hax ", { ...F4, eng: false }).trim()));
-eq("mend off", tap("mlt ", { ...F4, fix: false }), "mlt ");
-{ const e = new BiAn.Editor(F4); for (const k of "mlt ") e.key(k); eq("mend counts", e.done + "/" + e.words, "4/1"); }
+eq("mend off", tap("mkt ", { ...F4, fix: false }), "mkt ");
+{ const e = new BiAn.Editor(F4); for (const k of "mkt ") e.key(k); eq("mend counts", e.done + "/" + e.words, "4/1"); }
 eq("mend never changes a full code", DATA.dict.split(" ").filter(w => { const c = enc(w, M4).map(x => x.code.replace("␣", " ")); return c.some(k => tap(k, F4) !== tap(k, { ...F4, fix: false })); }).join(), "");
+// The four vowels that changed keys, and abbreviations with đ.
+eq("ô ơ oe oă", typed("mktjmgisklrhpcj", M4), "một mới khoẻ hoặc·");
+for (const [keys, want] of [["ddk ", "đk "], ["DDK ", "ĐK "], ["ddky ", "đky "], ["cosddk ", "có đk "], ["sddt.", "sđt."], ["ddt ", "đt "], ["ddk <", "đk"],
+  ["ddk ^", "đk [Telex]"], ["hdd ", "hdd "], ["ddm ", "đêm "], ["ddn ", "đến "]]) eq(`abbreviation ${keys}`, tap(keys, F4), want);
 console.log(`${n - bad}/${n} passed`);
 process.exit(bad ? 1 : 0);

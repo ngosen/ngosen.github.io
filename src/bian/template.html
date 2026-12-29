@@ -284,7 +284,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
       <label class="sw" id="sw-lg"><input type="checkbox" id="o-lg"><span>Phím gộp âm cuối<small>Cấp 3, cần bật lối tắt: <span data-w="các" data-lv="3"></span>, <span data-w="đang" data-lv="3"></span></small></span></label>
       <label class="sw"><input type="checkbox" id="o-l7"><span>Cụm chữ cố định<small>Cấp 4: phím đầu từng chữ rồi <kbd>;</kbd>: <kbd>on;</kbd> thế nào, <kbd>caj;</kbd> có chuyện gì</small></span></label>
       <label class="sw"><input type="checkbox" id="o-eng"><span>Tự nhận từ tiếng Anh<small>Lúc bấm cách: <kbd>test</kbd>, <kbd>game</kbd> giữ nguyên. Đoán sai thì nhấp Ctrl để đổi</small></span></label>
-      <label class="sw"><input type="checkbox" id="o-fix"><span>Chữa lỗi quên phím dấu<small>Ô gõ thử: <kbd>mlt␣</kbd> ra "một", <kbd>cac␣</kbd> ra "các". Bài tập vẫn bắt gõ đủ mã</small></span></label>
+      <label class="sw"><input type="checkbox" id="o-fix"><span>Chữa lỗi quên phím dấu<small>Ô gõ thử: <kbd>mkt␣</kbd> ra "một", <kbd>cac␣</kbd> ra "các". Bài tập vẫn bắt gõ đủ mã</small></span></label>
       <label class="sw"><input type="checkbox" id="o-cap"><span>Tự viết hoa đầu câu<small>Sau dấu . ! ? và đầu dòng, khỏi bấm Shift</small></span></label>
       <label class="sw"><input type="checkbox" id="o-y"><span>Viết y<small>Mã gọn của lí ra lý</small></span></label>
       <label class="sw"><input type="checkbox" id="o-old"><span>Dấu kiểu cũ<small>hòa, thúy thay vì hoà, thuý</small></span></label>
@@ -319,11 +319,13 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
       <h3>Chữ hoa</h3>
       <p>Giữ Shift ở phím đầu cho chữ hoa đầu: <kbd data-seq="Bình An"></kbd> ra "Bình An". Bật Caps Lock, hoặc giữ Shift suốt chữ, cho cả chữ hoa.</p>
       <h3>Chữ không có mã</h3>
-      <p>Tên riêng như Krông, chữ vay như cacbon, chữ viết tắt như đt: <b>nhấp Ctrl</b> (bấm rồi thả, không kèm phím nào) rồi gõ chữ đó bằng Telex, ví dụ <kbd>kroong</kbd>. Gõ xong một chữ là tự về BiAn. Đang gõ dở mà nhấp Ctrl thì giữ nguyên các phím đã gõ. Muốn gõ Telex ngay sau một chữ vừa có dấu thì bấm cách trước rồi mới nhấp Ctrl.</p>
+      <p>Tên riêng như Krông, chữ vay như cacbon: <b>nhấp Ctrl</b> (bấm rồi thả, không kèm phím nào) rồi gõ chữ đó bằng Telex, ví dụ <kbd>kroong</kbd>. Gõ xong một chữ là tự về BiAn. Đang gõ dở mà nhấp Ctrl thì giữ nguyên các phím đã gõ. Muốn gõ Telex ngay sau một chữ vừa có dấu thì bấm cách trước rồi mới nhấp Ctrl.</p>
+      <h3>Chữ viết tắt có đ</h3>
+      <p>Gõ hai lần <kbd>d</kbd> như Telex: <kbd>ddk␣</kbd> ra "đk", <kbd>ddt␣</kbd> ra "đt", <kbd>sddt␣</kbd> ra "sđt". Vài mã đã là chữ thật thì ra chữ đó, như <kbd>ddm␣</kbd> ra "đêm"; muốn "đm" thì nhấp Ctrl rồi gõ Telex.</p>
       <h3>Từ tiếng Anh</h3>
       <p>Bật "Tự nhận từ tiếng Anh" thì cứ gõ như thường, bấm cách là trang tự giữ nguyên từ tiếng Anh: <kbd>cosgame</kbd> ra "có game". Vài từ ngắn trùng lối tắt vẫn ra chữ Việt, như <kbd>of</kbd> ra "thì" khi bật Lối tắt: <b>nhấp Ctrl trước khi bấm cách</b> (trên điện thoại là phím Telex) để lấy lại "of", nhấp nữa để về "thì". Lỡ cách rồi thì Backspace một cái rồi nhấp Ctrl. Trang vừa tự đổi sang tiếng Anh mà bạn muốn chữ Việt thì nhấp Ctrl ngay sau dấu cách. Gõ cả đoạn tiếng Anh thì bấm Ctrl+Space hoặc nút Tiếng Anh.</p>
       <h3>Quên phím dấu</h3>
-      <p>Gõ đủ ba phím mà quên phím dấu rồi bấm cách, ô gõ thử tự điền chữ hay gặp nhất của mã đó: <kbd>mlt␣</kbd> ra "một", <kbd>cac␣</kbd> ra "các", <kbd>rli␣</kbd> ra "rồi". Trang chỉ chữa khi mã đó chưa là chữ nào và một chữ áp đảo hẳn các chữ còn lại; <kbd>hvu␣</kbd> (hiểu hay hiệu) thì để nguyên cho bạn thấy. Từ tiếng Anh, chữ viết hoa giữa câu và mã hai phím như <kbd>vn</kbd> cũng để nguyên. Chữa sai thì <b>nhấp Ctrl</b> để lấy lại phím đã gõ. Đây là lưới đỡ chứ không phải cách gõ mới: bài tập và luyện câu vẫn chấm theo mã đủ, có phím dấu.</p>
+      <p>Gõ đủ ba phím mà quên phím dấu rồi bấm cách, ô gõ thử tự điền chữ hay gặp nhất của mã đó: <kbd>mkt␣</kbd> ra "một", <kbd>cac␣</kbd> ra "các", <kbd>rki␣</kbd> ra "rồi". Trang chỉ chữa khi mã đó chưa là chữ nào và một chữ áp đảo hẳn các chữ còn lại; <kbd>hvu␣</kbd> (hiểu hay hiệu) thì để nguyên cho bạn thấy. Từ tiếng Anh, chữ viết hoa giữa câu và mã hai phím như <kbd>vn</kbd> cũng để nguyên. Chữa sai thì <b>nhấp Ctrl</b> để lấy lại phím đã gõ. Đây là lưới đỡ chứ không phải cách gõ mới: bài tập và luyện câu vẫn chấm theo mã đủ, có phím dấu.</p>
       <h3>Cái bẫy của người quen Telex</h3>
       <p id="trap"></p>
       <h3>Học theo thứ tự nào</h3>
@@ -348,8 +350,8 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
       <div class="tricks">
         <h3>Nguyên âm và âm cuối</h3>
         <ul>
-          <li><span data-s="nucleus:ư"></span> như Telex. Phím ngay dưới a, e, o là mũ: <span data-s="nucleus:â"></span>, <span data-s="nucleus:ê"></span>, <span data-s="nucleus:ô"></span>. Phím sát bên a, o là trăng, móc: <span data-s="nucleus:ă"></span>, <span data-s="nucleus:ơ"></span>.</li>
-          <li>Vần đôi theo một chữ quen: <span data-s="nucleus:iê"></span> Việt, <span data-s="nucleus:ươ"></span> người, <span data-s="nucleus:uô"></span> buồn, <span data-s="nucleus:oa"></span> hoa, <span data-s="nucleus:oe"></span> khoẻ, <span data-s="nucleus:uyê"></span> chuyện, <span data-s="nucleus:uâ"></span> tuần, <span data-s="nucleus:uy"></span>. Hai vần hiếm học thuộc: <span data-s="nucleus:oă"></span> (ngoặc), <span data-s="nucleus:uê"></span>.</li>
+          <li><span data-s="nucleus:ư"></span> như Telex. Phím ngay dưới a, e, o là mũ: <span data-s="nucleus:â"></span>, <span data-s="nucleus:ê"></span>, <span data-s="nucleus:ô"></span> (chéo xuống bên trái o). <span data-s="nucleus:ă"></span> sát bên a. <span data-s="nucleus:ơ"></span>, vì chữ g đọc là gờ.</li>
+          <li>Vần đôi theo một chữ quen: <span data-s="nucleus:iê"></span> Việt, <span data-s="nucleus:ươ"></span> người, <span data-s="nucleus:uô"></span> buồn, <span data-s="nucleus:oa"></span> hoa, <span data-s="nucleus:oe"></span> loe, <span data-s="nucleus:uyê"></span> chuyện, <span data-s="nucleus:uâ"></span> tuần, <span data-s="nucleus:uy"></span>. <span data-s="nucleus:oă"></span> sát bên o. Một vần hiếm học thuộc: <span data-s="nucleus:uê"></span>.</li>
           <li>Âm cuối như Telex gõ tắt: <span data-s="final:ng"></span>, <span data-s="final:nh"></span>, <span data-s="final:ch"></span>.</li>
           <li>Vần kết bằng i, y, u, o thì viết sao gõ vậy, gõ đúng chữ cái cuối: <span data-w="ngày"></span>, <span data-w="ngài"></span>, <span data-w="sau"></span>, <span data-w="sao"></span>, <span data-w="Mỹ"></span>.</li>
           <li>Vần đôi không có âm cuối, chính tả viết ua, ia, ưa, uya, vẫn gõ phím của uô, iê, ươ, uyê: <span data-w="mua"></span> như muốn, <span data-w="mía"></span> như miếng, <span data-w="mưa"></span> như mười. Gõ <kbd data-seq="chu"></kbd> là ra "chu", không ra "chua".</li>
@@ -442,7 +444,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
         <h3>Cụm chữ cố định (cấp 4)</h3>
         <p>Cụm hay đi liền nhau gõ bằng phím đầu của từng chữ rồi phím cụm <kbd>;</kbd> (trên điện thoại là phím <b>cụm</b> bên trái phím cách). Phím đầu là phụ âm đầu theo bảng đã học, nên mã không phải học thuộc: chỉ cần nhớ cụm nào có trong danh sách.</p>
         <div class="ex" id="phrase-keys"></div>
-        <p>Có khi phím thứ hai, thứ ba của mã là phím dấu hoặc phím gộp (<kbd>j</kbd> trong <kbd>caj;</kbd>). Chữ vẫn hiện ngay: <kbd>dj</kbd> ra "được", bấm <kbd>;</kbd> liền sau mới đổi thành "đơn giản". Backspace hoặc nhấp Ctrl ngay sau đó trả lại "được;". Mã không có cụm thì phím này là dấu chấm phẩy: <kbd>klg;</kbd> ra "không;". Quên cụm thì gõ từng chữ vẫn đúng. Đủ 300 cụm ở mục Tra mã; bài này tự bật cấp 4.</p>
+        <p>Có khi phím thứ hai, thứ ba của mã là phím dấu hoặc phím gộp (<kbd>j</kbd> trong <kbd>caj;</kbd>). Chữ vẫn hiện ngay: <kbd>dj</kbd> ra "được", bấm <kbd>;</kbd> liền sau mới đổi thành "đơn giản". Backspace hoặc nhấp Ctrl ngay sau đó trả lại "được;". Mã không có cụm thì phím này là dấu chấm phẩy: <kbd>kkg;</kbd> ra "không;". Quên cụm thì gõ từng chữ vẫn đúng. Đủ 300 cụm ở mục Tra mã; bài này tự bật cấp 4.</p>
       </div>
     </div>
     <div class="drill">
@@ -473,6 +475,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
   <h2>Bảng phím</h2>
   <p><span class="only-wide">Chỉ liệt kê phím đổi nghĩa; phím còn lại giữ nguyên chữ của nó.</span><span class="only-ph">Chỉ liệt kê phím đổi nghĩa.</span><span class="only-mem"> <span class="only-wide">Chữ nhỏ là mẹo nhớ.</span><span class="only-ph">Mẹo nhớ ở <a href="#meo-nho" style="color:inherit">phần trên</a>.</span></span></p>
   <div class="tbls" id="tbls"></div>
+  <p class="cap">Từ 29/12/2026 bốn nguyên âm đổi phím cho đỡ với tay: <kbd>k</kbd> ô (trước là l), <kbd>g</kbd> ơ (trước là p), <kbd>l</kbd> oe (trước là k), <kbd>p</kbd> oă (trước là g). Các phím khác giữ nguyên.</p>
 </div></section>
 
 <section class="band" id="tra-ma"><div class="wrap">
@@ -514,8 +517,8 @@ const TN = BiAn.TONE_NAME;
 const HINTS = {
   mem: { onset: { "đ": "Telex dd", d: "zui", kh: "k = không", ph: "fải", qu: "wá = quá", gi: "j = gì", p: "pin", "": "y câm", k: "q đọc như k",
       ch: "a e i o u = ch ng nh th tr", ng: "a e i o u = ch ng nh th tr", nh: "a e i o u = ch ng nh th tr", th: "a e i o u = ch ng nh th tr", tr: "a e i o u = ch ng nh th tr" },
-    nucleus: { "ư": "như Telex", "â": "ngay dưới a", "ê": "ngay dưới e", "ô": "ngay dưới o", "ă": "sát bên a", "ơ": "sát bên o", "iê": "Việt", "ươ": "người",
-      "uô": "buồn", oa: "hoa", oe: "khoẻ", "uyê": "chuyện", "uâ": "tuần", uy: "y trong uy", "oă": "ngoặc", "uê": "hiếm, học thuộc" },
+    nucleus: { "ư": "như Telex", "â": "ngay dưới a", "ê": "ngay dưới e", "ô": "dưới o, chéo trái", "ă": "sát bên a", "ơ": "g đọc là gờ", "iê": "Việt", "ươ": "người",
+      "uô": "buồn", oa: "hoa", oe: "loe", "uyê": "chuyện", "uâ": "tuần", uy: "y trong uy", "oă": "sát bên o", "uê": "hiếm, học thuộc" },
     final: { ng: "Telex gõ tắt", nh: "Telex gõ tắt", ch: "Telex gõ tắt", i: "viết sao gõ vậy", y: "viết sao gõ vậy", u: "viết sao gõ vậy", o: "viết sao gõ vậy" } },
 };
 const SHOW = { onset: { "": "không có phụ âm", k: "k (tên riêng)" }, nucleus: {}, final: { "+i": "vần kết i, y", "+u": "vần kết u, o", ch: "ch hoặc k", i: "i (ai, ôi)", y: "y (ay, ây)", u: "u (au, êu)", o: "o (ao, eo)" } };
@@ -980,7 +983,7 @@ const SLOT_CLS = { onset: "on", nucleus: "nu", final: "fi" };
 const KNOWN = 3;                                   // right this many times in a row = learned
 const learn = (() => {
   let item = null, phase = "ask", slotF = store.get("learn-slot", "all"), reveal = false, last = null;
-  const st = () => { const k = "learn-" + opts.layout; const s = store.get(k, { box: {}, fresh: [] }); return s; };
+  const st = () => { const k = "learn-" + opts.layout; const s = store.get(k, { box: {}, fresh: [] }); if (!s.shortReach) { for (const c of "klgp") delete s.box["nucleus:" + c]; s.shortReach = true; save(s); } return s; };   // progress from before ô, ơ, oe and oă changed keys
   const save = s => store.set("learn-" + opts.layout, s);
   const all = () => DATA.layouts[opts.layout].learn.items.map(([slot, key, ex, share]) => ({ id: slot + ":" + key, slot, key, ex, share, v: lay()[slot === "onset" ? "ONSET" : slot === "nucleus" ? "NUCLEUS" : "FINAL"][key] }));
   const pool = () => all().filter(x => slotF === "all" || x.slot === slotF);

@@ -183,6 +183,9 @@ const BiAn = (() => {
     return at;
   }
 
+  // ddk as đk, sddt as sđt: dd before a consonant, in keys with none of a e i o u.
+  const abbreviation = code => /^[b-df-hj-np-tv-z]*$/.test(code) && /^[^d]*dd[^d]/.test(code) ? code.replace("dd", "đ") : null;
+
   const caseOf = chars => {
     const L = chars.filter(c => /[a-zA-Z]/.test(c));
     if (L.length >= 2 && L.every(c => c === c.toUpperCase())) return "upper";
@@ -262,7 +265,7 @@ const BiAn = (() => {
     settle() {
       const r = this.run;
       if (!r.segs.length) { this.fresh(); return; }
-      if (r.auto && !r.swap && this.o().eng) {
+      if (r.auto && !r.swap && !r.abbr && this.o().eng) {
         const keys = r.keys.join("").toLowerCase(), i = findEnglish(keys, r.segs, this.prevEn, false, this.nameLike() ? 0 : VN_FIRST);
         if (i >= 0) this.swapRaw(i);
         else this.prevEn = r.segs.length === 1 && r.segs[0].word === keys && isEnglish(keys) ? 1 : 0;
@@ -288,9 +291,11 @@ const BiAn = (() => {
       } else {
         const tone = end === "tone" ? ch.toLowerCase() : "";
         const w = this.lay().decode(lk, tone, this.o()), fixed = !w && !tone ? this.mended(keys) : null;
-        if (w || fixed) {
-          this.word(applyCase(w || fixed, caseOf(tone ? [...keys, ch] : keys)), keys);
+        const abbr = !w && !tone && !fixed ? abbreviation(lk.join("")) : null;
+        if (w || fixed || abbr) {
+          this.word(applyCase(w || fixed || abbr, caseOf(tone ? [...keys, ch] : keys)), keys);
           if (fixed) this.last.fixed = true;
+          if (abbr) this.run.abbr = true;
           if (tone) { this.pending = true; return; }
         } else {
           this.word(keys.join("") + (tone ? ch : ""), keys, true);
@@ -497,7 +502,7 @@ const BiAn = (() => {
       if (!this.keys.length || this.telex) return [];
       const lk = this.lower(), o = this.o(), cs = caseOf(this.keys), L = this.lay();
       return [["␣", ""], ...[...TONES].map(t => [t, t])].map(([lab, t]) => {
-        const w = L.decode(lk, t, o) || (!t ? this.mended() : null);
+        const w = L.decode(lk, t, o) || (!t ? this.mended() || abbreviation(lk.join("")) : null);
         return [lab, w ? applyCase(w, cs) : null];
       });
     }
