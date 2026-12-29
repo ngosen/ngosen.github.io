@@ -4412,6 +4412,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.9.5',
+    date: '29/12/2026',
+    summary:
+      'Sửa lỗi Ngó Sen mất khỏi danh sách bàn phím sau mỗi lần mở máy, khi có chương trình khác ghi lại danh sách này. Nếu bị mất trong 5 phút đầu sau khi đăng nhập, Ngó Sen tự trở lại, và về tiếng Việt nếu trước đó đang gõ tiếng Việt.',
+  },
+  {
     version: '1.9.4',
     date: '29/12/2026',
     summary:
