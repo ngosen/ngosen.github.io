@@ -54,9 +54,9 @@ h3{font-size:19px;margin:22px 0 6px}
 .vs{background:rgba(0,0,0,.16);border-radius:10px;padding:16px 18px}
 .vs dl{margin:0;display:grid;gap:14px}.vs dt{font-weight:600;margin-bottom:7px}.vs dd{margin:0;display:flex;gap:6px}
 .vs dd kbd{display:grid;place-items:center;min-width:34px;height:34px;font-size:17px}
-.vs .say span{display:grid;justify-items:center;gap:4px;min-width:34px}
-.vs i{font-style:normal;font-weight:600;font-size:15px;background:var(--cap);border-radius:5px;padding:0 7px}
-.vs i.on{color:var(--on)}.vs i.nu{color:var(--nu)}.vs i.fi{color:var(--fi)}.vs i.tn{color:var(--tone)}
+.vs .say span{display:grid;justify-items:center;gap:4px;width:34px}.vs .say i{white-space:nowrap}
+/* Plain text under its key: a boxed or side-by-side label reads as one more key. */
+.vs i{font-style:normal;font-size:15px;line-height:1.2}
 .vs p{margin:12px 0 0;font-size:15px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}
 .paper{background:var(--paper);color:var(--ink);border-radius:10px;padding:18px 20px;min-height:170px;max-height:300px;overflow-y:auto;font-size:23px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text;outline:none}
@@ -239,7 +239,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
 #bang-phim{padding-block:8px 10px}#bang-phim h2{margin-bottom:4px}#bang-phim .wrap>p{margin:0 0 8px;font-size:14px;line-height:1.35}
 .site{padding:12px 12px 0}.site .wrap{gap:10px 32px}.site ul{gap:8px 5px}.site li a{min-height:44px;padding-inline:.5em;font-size:12.8px;letter-spacing:.02em}
 .scroll ul{padding-inline:12px}.scroll a{font-size:14px;padding-inline:.6em}
-.top.band{padding-top:16px}.intro{margin-bottom:12px}.vs{padding:10px 12px}.vs dl{gap:8px}.vs dt{font-size:15px;margin-bottom:4px}.vs dd kbd{min-width:28px;height:28px;font-size:15px}.vs .say span{display:flex}.vs dd.say{gap:10px}.vs p{display:none}}
+.top.band{padding-top:16px}.intro{margin-bottom:12px}.vs{padding:10px 12px}.vs dl{gap:8px}.vs dt{font-size:15px;margin-bottom:4px}.vs dd kbd{min-width:28px;height:28px;font-size:15px}.vs p{display:none}}
 @media(prefers-reduced-motion:reduce){.caret{animation:none}.key{transition:none}}
 </style>
 </head>
@@ -260,7 +260,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
       <div><dt>Gõ chữ “việt” bằng Telex: 6 phím</dt>
         <dd><kbd>v</kbd><kbd>i</kbd><kbd>e</kbd><kbd>e</kbd><kbd>t</kbd><kbd>j</kbd></dd></div>
       <div><dt>Bằng BiAn: 4 phím</dt>
-        <dd class="say"><span><kbd>v</kbd> <i class="on">v</i></span><span><kbd>v</kbd> <i class="nu">iê</i></span><span><kbd>t</kbd> <i class="fi">t</i></span><span><kbd>j</kbd> <i class="tn">nặng</i></span></dd></div>
+        <dd class="say"><span><kbd>v</kbd> <i>v</i></span><span><kbd>v</kbd> <i>iê</i></span><span><kbd>t</kbd> <i>t</i></span><span><kbd>j</kbd> <i>nặng</i></span></dd></div>
     </dl><p>Cùng phím <kbd>v</kbd>: bấm đầu tiên ra v, bấm thứ hai ra iê.</p></div>
   </div>
   <div class="warn" id="warn">Bộ gõ tiếng Việt đang bật nên trang không nhận được phím. Hãy chuyển bộ gõ sang tiếng Anh (Ngó Sen: phím đổi Anh/Việt, thường là Ctrl+Shift), rồi gõ lại. Trang tự đổi phím ra chữ. Nếu đang bật BiAn thật, vào bài học hoặc Luyện câu, bấm "Dùng bộ gõ của máy".</div>
