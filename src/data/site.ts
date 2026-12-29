@@ -4412,6 +4412,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.9.3',
+    date: '29/12/2026',
+    summary:
+      'Sửa lỗi phím số ra chữ ă, â, ê, ô trong ô mật khẩu khi chọn Ngó Sen ở màn hình khoá Windows 10. Sửa lỗi lặp chữ trong WPS Office khi xoá dấu cách rồi bấm phím dấu thật nhanh. Cửa sổ PowerShell không còn hiện khi cài hoặc gỡ. Phần kiểm tra bản mới trở lại trong ngosen-tray.exe.',
+  },
+  {
     version: '1.9.1',
     date: '29/12/2026',
     summary:
