@@ -4412,6 +4412,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.9.4',
+    date: '29/12/2026',
+    summary:
+      'Chọn được Ngó Sen ở màn hình khoá Windows 11 khi dùng “Chỉ Ngó Sen”, nên mật khẩu có số không còn bị gõ sai. Ở đó Ngó Sen để nguyên mọi phím. Trên Windows 10, “Kiểu UniKey” và “Chỉ Ngó Sen” chỉ còn một biểu tượng V/E cạnh đồng hồ; nếu không thấy thì kéo nó ra khỏi mũi tên ^.',
+  },
+  {
     version: '1.9.3',
     date: '29/12/2026',
     summary:
