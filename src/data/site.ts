@@ -4412,6 +4412,12 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.9.7',
+    date: '30/12/2026',
+    summary:
+      'Sửa lỗi Ctrl+Shift chỉ bật được tiếng Việt trong cửa sổ dòng lệnh kiểu cũ, lỗi phím chuyển vẫn là Alt+Shift khi rời “Theo Windows”, và lỗi vẫn hiện thêm VIE khi chọn “Chỉ Ngó Sen”. Với “Chỉ Ngó Sen”, cạnh đồng hồ chỉ còn một chữ V / E. Nếu cập nhật xong vẫn thấy VIE hoặc Ctrl+Shift không ăn, vào trang “Gõ chữ”, chọn “Theo Windows”, chọn lại “Chỉ Ngó Sen” rồi mở lại các app.',
+  },
+  {
     version: '1.9.6',
     date: '29/12/2026',
     summary:
