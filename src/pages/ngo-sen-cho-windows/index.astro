@@ -166,12 +166,20 @@ const toc = [
       Ngó Sen có thể tự trở lại một lần.
     </li>
     <li>
+      Nếu Windows hiển thị bằng tiếng Việt, “Chỉ Ngó Sen” không bỏ được bàn phím tiếng Việt của Windows,
+      nên <kbd>Win</kbd>+<kbd>Space</kbd> vẫn có thể chuyển sang đó.
+    </li>
+    <li>
+      Telex do Windows tự thêm ở version 1.9.6 trở về trước có thể còn lại khi quay về “Kiểu UniKey” hoặc sau khi gỡ Ngó Sen.
+      Bạn có thể gỡ nó trong cài đặt ngôn ngữ của Windows.
+    </li>
+    <li>
       Ở “Chỉ Ngó Sen”, nếu máy có cả English (United States) và English (United Kingdom), bàn phím của mục tiếng Anh còn lại
       vẫn có trong danh sách. Windows giữ ít nhất một bàn phím cho mỗi ngôn ngữ.
     </li>
     <li>
       Ở “Chỉ Ngó Sen”, sau khi chọn “Thoát Ngó Sen”, chỉ <kbd>Ctrl</kbd>+<kbd>Shift</kbd> còn đổi được <code>V</code>/<code>E</code>
-      trong hầu hết app. Phím này không đổi được trong ô tìm kiếm của menu Start. Ngó Sen không nhớ lần đổi đó sau khi bạn đăng xuất.
+      trong hầu hết app. Ngó Sen không nhớ lần đổi đó sau khi bạn đăng xuất.
       Khi chọn cách chuyển khác, bạn có thể phải đặt lại phím riêng từng dùng để đổi ngôn ngữ của Windows.
     </li>
     <li>
@@ -257,7 +265,7 @@ const toc = [
       “Gõ chữ” có công tắc “Gõ tiếng Việt”, mục “Kiểu gõ” và “Phím chuyển Anh/Việt”. Ô “Gõ thử” nằm cuối trang.
       Mục “Khởi động cùng Windows” cho chọn có tự bật biểu tượng cạnh đồng hồ khi đăng nhập hay không.
       Tắt mục này vẫn gõ được tiếng Việt.
-      “Sửa chữ gõ sai” tắt sẵn khi cài mới, máy cập nhật giữ thiết lập cũ. Khi bật, chẳng hạn <code>xem phmi</code>
+      “Sửa lỗi trượt phím” tắt sẵn khi cài mới, máy cập nhật giữ thiết lập cũ. Khi bật, chẳng hạn <code>xem phmi</code>
       thành <code>xem phim</code>. Với “Học từ chữ bạn gõ”, Ngó Sen học từ chữ có dấu bạn gõ,
       cả những chữ bạn hay gõ không dấu, và lưu dữ liệu trên máy.
       Click “Xem chữ đã học” để mở “Chữ đã học”, xem, tìm và quên từng chữ.
@@ -270,8 +278,8 @@ const toc = [
           sau khi khoá máy hoặc khởi động lại.
         </li>
         <li>
-          “Chỉ Ngó Sen” dùng Ngó Sen để gõ cả hai tiếng và bỏ bàn phím tiếng Anh của Windows khỏi danh sách.
-          Bàn phím đó trở lại khi chọn cách chuyển khác hoặc gỡ Ngó Sen.
+          “Chỉ Ngó Sen” dùng Ngó Sen để gõ cả hai tiếng và bỏ bàn phím tiếng Anh, tiếng Việt của Windows khỏi danh sách.
+          Các bàn phím đó trở lại khi chọn cách chuyển khác hoặc gỡ Ngó Sen.
         </li>
       </ul>
     </li>
@@ -295,7 +303,7 @@ const toc = [
       <code>toi di hoc</code> có thể thành <code>toi đi học</code>. Bấm <kbd>Backspace</kbd> ngay sau dấu cách
       để lấy lại chữ đã gõ. Đoán chữ không chạy trong Word, PowerPoint, terminal (kể cả terminal trong VS Code),
       Zalo, app Java và một số app khác. Trang này còn có số lần trả lại trước khi giữ nguyên một chữ như đã gõ,
-      “Tự khôi phục từ gõ sai”, “Phím chốt chữ” (có thể đổi từ <kbd>Ctrl</kbd> sang <kbd>Shift</kbd> hoặc tắt),
+      “Giữ nguyên từ không phải tiếng Việt”, “Phím chốt chữ” (có thể đổi từ <kbd>Ctrl</kbd> sang <kbd>Shift</kbd> hoặc tắt),
       “Bảng mã”, “Cách bỏ dấu” để đổi giữa kiểu mới (<code>hoà</code>, <code>thuý</code>) và kiểu cũ,
       cùng “Hai gạch nối ra gạch dài”. Trong mục “Dùng Chữ của tôi”, click “Xem và thêm chữ” để mở trang riêng.
       Khi bật, những chữ bạn thêm vào như <code>tbong</code> sẽ không bị sửa thành chữ khác. Mục “Biểu tượng trên thanh tác vụ” cho chọn “Biểu tượng màu”,
