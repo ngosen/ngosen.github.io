@@ -149,6 +149,8 @@ kbd{font:600 15px/1 ui-monospace,"DejaVu Sans Mono",monospace;background:var(--c
 .key.goal{box-shadow:0 0 0 3px #f2c94c}
 .learn[hidden],[data-deck-pane][hidden]{display:none}
 .card .csound.word{font-size:clamp(34px,5vw,54px);line-height:1.15;text-wrap:balance}
+.card input{font:inherit;font-size:24px;text-align:center;width:min(280px,100%);min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.card input[hidden]{display:none}
 .slots{display:flex;gap:8px;justify-content:center;min-height:52px;margin:6px 0 2px}
 .slots kbd{display:grid;place-items:center;min-width:44px;height:48px;font-size:22px;border-radius:8px}
 .slots .wait{background:transparent;box-shadow:inset 0 0 0 2px var(--line)}
@@ -409,6 +411,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
           <div class="cslot" id="m-kind"></div>
           <div class="csound word" id="m-word" aria-live="polite"></div>
           <div class="slots" id="m-slots"></div>
+          <input id="m-own" hidden aria-label="Gõ chữ trên thẻ bằng bộ gõ của máy" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
           <div class="cfb" id="m-fb" aria-live="polite"></div>
         </div>
         <div class="lprog" id="m-prog"></div>
@@ -416,7 +419,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
       </div>
       <div>
         <div class="kb" id="m-kb"></div>
-        <div class="dbar"><button id="m-show">Không nhớ, hiện phím</button><button id="m-more" hidden>Học thêm 5 thẻ mới</button><button id="m-reset">Học lại từ đầu</button></div>
+        <div class="dbar"><button id="m-mine" class="own" aria-pressed="false">Dùng bộ gõ của máy</button><button id="m-show">Không nhớ, hiện phím</button><button id="m-more" hidden>Học thêm 5 thẻ mới</button><button id="m-reset">Học lại từ đầu</button></div>
         <p class="cap">Thẻ gõ đúng sẽ hỏi lại sau 1 ngày, rồi 3 ngày, 1 tuần, 2 tuần, 1 tháng. Thẻ gõ sai hỏi lại ngay trong lượt này. Mỗi ngày chỉ thêm ít thẻ mới. Tiến độ nằm trên máy này.</p>
       </div>
     </div>
@@ -1138,8 +1141,9 @@ const cards = (() => {
     combo: "Một phím thay cho hai phím cuối: âm cuối và dấu. Học chín phím trước, rồi gõ vào chữ thật.",
     phrase: "Phím đầu của từng chữ, rồi phím <kbd>;</kbd>. Cụm hay gặp ra trước.",
   };
+  const LEVEL = { short: 2, combo: 3, phrase: 4 };   // the BiAn level a real keyboard needs
   const COMBO_WORDS = { q: "đến muốn lớn", w: "chúng tiếng tháng", e: "các nước khác", a: "trên hơn nhân", d: "công nhưng đang", l: "tôi hai chơi", z: "nhìn cần lần", v: "cùng đường thường", b: "việc học thực" };
-  let deck = store.get("deck", "keys"), queue = [], item = null, phase = "ask", typed = "";
+  let deck = store.get("deck", "keys"), queue = [], item = null, phase = "ask", typed = "", busy = false, odd = "";
   if (!DECKS[deck]) deck = "keys";
   const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
   const load = () => {
@@ -1165,13 +1169,14 @@ const cards = (() => {
     }, made = {};
     return () => made[deck] ??= make[deck](lay()).map(x => ({ ...x, id: x.code }));
   })();
+  const usable = () => all().filter(x => !own.on || x.kind !== "Phím gộp");
   const left = s => {
-    const fresh = all().filter(x => !(x.id in s.box)).slice(0, Math.max(0, s.limit - s.fresh));
-    const due = all().filter(x => x.id in s.box && s.box[x.id][1] <= s.day);
+    const fresh = usable().filter(x => !(x.id in s.box)).slice(0, Math.max(0, s.limit - s.fresh));
+    const due = usable().filter(x => x.id in s.box && s.box[x.id][1] <= s.day);
     return [...due, ...fresh];
   };
   function next() {
-    item = queue.shift() || null; typed = "";
+    item = queue.shift() || null; typed = ""; odd = "";
     phase = !item ? "end" : item.id in load().box ? "ask" : "new";
   }
   const start = () => { queue = left(load()); next(); };
@@ -1207,9 +1212,12 @@ const cards = (() => {
       return `<kbd class="${cls}${open || i < typed.length || phase === "right" ? "" : " wait"}">${open || i < typed.length || phase === "right" ? keyName(k) : "&nbsp;"}</kbd>`;
     }).join("");
     const tip = item ? `<span class="hint">${esc(item.tip)}</span>` : "";
+    const box = $("m-own");
+    box.hidden = !own.on || !item; $("m-mine").setAttribute("aria-pressed", own.on); $("m-card").tabIndex = own.on ? -1 : 0;
     const tomorrow = list.filter(x => s.box[x.id]?.[1] === s.day + 1).length;
     $("m-fb").innerHTML = phase === "new" ? `Thẻ mới, gõ theo để học.<br>${tip}` : phase === "wrong" ? `<span class="bad">Chưa đúng.</span> Gõ lại theo phím hiện ở trên.<br>${tip}` :
       phase === "right" ? `<span class="ok">Đúng</span><br>${tip}` : phase === "end" ? (tomorrow ? `Ngày mai ôn ${tomorrow} thẻ.` : "Quay lại vào ngày mai.") : "Gõ từ trí nhớ.";
+    if (odd) $("m-fb").innerHTML = `<span class="bad">Đúng phím, nhưng máy gõ ra “${esc(odd)}”.</span> Hãy bật kiểu gõ BiAn từ cấp ${LEVEL[deck]}, rồi gõ lại.`;
     const rest = queue.length + (item && phase !== "right" ? 1 : 0);
     $("m-prog").innerHTML = `Hôm nay còn <b>${rest}</b> thẻ. Đã học <b>${seen}/${list.length}</b>, nhớ lâu <b>${known}</b>.`;
     $("m-bar").style.width = seen / list.length * 100 + "%";
@@ -1218,6 +1226,43 @@ const cards = (() => {
     keyboard();
   }
   function fail() { mark(false); again(); phase = "wrong"; typed = ""; paint(); }
+  // A real keyboard types into the box. The keys are checked as they are pressed, then the word it gave.
+  const SETTLE = 500, TWICE = 25;
+  const same = () => $("m-own").value.trim().normalize("NFC").toLowerCase() === item.word.toLowerCase();
+  function empty() { const b = $("m-own"); b.value = ""; if (document.activeElement === b) { b.blur(); b.focus({ preventScroll: true }); } }   // leaving the box makes the keyboard forget the word
+  function finish() {
+    const code = item.code;
+    typed = code.slice(0, -1); busy = false; empty(); press(code.slice(-1));
+  }
+  function settle() {
+    busy = true;
+    const until = performance.now() + SETTLE, done = item;
+    const look = () => {
+      if (item !== done) { busy = false; return; }
+      if (same()) return finish();
+      if (performance.now() < until) return void setTimeout(look, 30);
+      odd = $("m-own").value.trim() || "không gì cả"; typed = ""; busy = false; empty(); paint();
+    };
+    look();
+  }
+  let last = { code: "", at: 0 };
+  $("m-own").addEventListener("keydown", e => {
+    const k = { Space: "_", Semicolon: ";" }[e.code] ?? e.code.match(/^Key([A-Z])$/)?.[1].toLowerCase();
+    if (!k || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    const twice = last.code === e.code && e.timeStamp - last.at < TWICE;   // the same press, handed back by the keyboard
+    last = { code: e.code, at: e.timeStamp };
+    if (twice || !item) return;
+    if (busy || phase === "right") return void e.preventDefault();
+    odd = "";
+    if (k !== item.code[typed.length]) { press(k); busy = true; setTimeout(() => { busy = false; empty(); }, 200); return; }
+    if (typed.length + 1 < item.code.length) press(k); else settle();
+  });
+  $("m-own").addEventListener("input", e => {   // phones do not tell which key was pressed
+    if (busy || !item || phase === "right" || typed || last.code) return;
+    if (same()) finish(); else if (deck !== "phrase" && /\s$/.test(e.target.value)) { if (phase === "ask") fail(); empty(); }
+  });
+  const focus = () => (own.on && item ? $("m-own") : $("m-card")).focus({ preventScroll: true });
+  $("m-mine").onclick = () => setOwn(!own.on, { focus });
   function press(k) {
     if (!/^[a-z;_]$/.test(k) || !item) return false;
     if (phase === "right") return true;
@@ -1237,22 +1282,24 @@ const cards = (() => {
     next(); paint(); return true;
   }
   const open = d => { deck = d; store.set("deck", d); item = null; phase = "ask"; paint(); };
-  $("deck").onclick = e => { const b = e.target.closest("[data-deck]"); if (b) { open(b.dataset.deck); if (deck !== "keys") $("m-card").focus({ preventScroll: true }); } };
-  for (const b of document.querySelectorAll("[data-open-deck]")) b.onclick = () => { open(b.dataset.openDeck); $("hoc-phim").scrollIntoView(); $("m-card").focus({ preventScroll: true }); };
+  $("deck").onclick = e => { const b = e.target.closest("[data-deck]"); if (b) { open(b.dataset.deck); if (deck !== "keys") focus(); } };
+  for (const b of document.querySelectorAll("[data-open-deck]")) b.onclick = () => { open(b.dataset.openDeck); $("hoc-phim").scrollIntoView(); focus(); };
   $("m-card").addEventListener("keydown", e => {
+    if (e.target !== e.currentTarget) return;
     if (e.isComposing || e.key === "Process" || e.keyCode === 229) { $("warn").classList.add("show"); return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (press(e.key === " " ? "_" : e.key.toLowerCase())) e.preventDefault();
   });
   $("m-kb").addEventListener("pointerdown", e => { const key = e.target.closest("[data-tap]"); if (key) { e.preventDefault(); press(key.dataset.tap); } });
-  $("m-show").onclick = () => { if (phase === "ask" && item) fail(); $("m-card").focus({ preventScroll: true }); };
-  $("m-more").onclick = () => { const s = load(); s.limit = s.fresh + 5; save(s); start(); paint(); $("m-card").focus({ preventScroll: true }); };
+  $("m-show").onclick = () => { if (phase === "ask" && item) fail(); focus(); };
+  $("m-more").onclick = () => { const s = load(); s.limit = s.fresh + 5; save(s); start(); paint(); focus(); };
   let armed = 0;
   const disarm = () => { clearTimeout(armed); armed = 0; $("m-reset").textContent = "Học lại từ đầu"; };
   $("m-reset").onclick = () => {
     if (!armed) { $("m-reset").textContent = "Bấm lần nữa để xoá tiến độ"; armed = setTimeout(disarm, 4000); return; }
-    disarm(); store.set("cards-" + deck, { box: {} }); item = null; phase = "ask"; paint(); $("m-card").focus({ preventScroll: true });
+    disarm(); store.set("cards-" + deck, { box: {} }); item = null; phase = "ask"; paint(); focus();
   };
+  own.drills.push({ button: $("m-mine"), focus, show() { if (deck !== "keys") { item = null; phase = "ask"; busy = false; empty(); } paint(); } });
   return { paint };
 })();
 function fillCov() {
