@@ -147,6 +147,23 @@ kbd{font:600 15px/1 ui-monospace,"DejaVu Sans Mono",monospace;background:var(--c
 .lbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px;max-width:520px}
 .lbar i{display:block;height:100%;background:var(--on);transition:width .2s}
 .key.goal{box-shadow:0 0 0 3px #f2c94c}
+.learn[hidden],[data-deck-pane][hidden]{display:none}
+.card .csound.word{font-size:clamp(34px,5vw,54px);line-height:1.15;text-wrap:balance}
+.card input{font:inherit;font-size:24px;text-align:center;width:min(280px,100%);min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.card input[hidden]{display:none}
+.slots{display:flex;gap:8px;justify-content:center;min-height:52px;margin:6px 0 2px}
+.slots kbd{display:grid;place-items:center;min-width:44px;height:48px;font-size:22px;border-radius:8px}
+.slots .wait{background:transparent;box-shadow:inset 0 0 0 2px var(--line)}
+.slots .next{box-shadow:inset 0 0 0 2px var(--on)}
+.slots .good{background:var(--ok);color:var(--bg)}
+.slots .miss{background:var(--bad);color:var(--bg)}
+.how{display:grid;gap:4px 18px;grid-template-columns:auto auto auto auto 1fr;align-items:center;margin:8px 0 14px;font-size:16px;justify-content:start}
+.how span{white-space:nowrap}.how b{font-size:18px}.how .merge{box-shadow:0 0 0 2px var(--fi)}
+.mini{max-width:560px;margin:10px 0 14px}.mini .key{min-height:46px}.mini .key{flex-direction:column;min-height:56px;padding:16px 2px 2px}.mini .key b{font-size:16px}.mini .key small{font-size:12px;line-height:1.1}
+.r-s b{color:var(--on)!important}.r-n b{color:var(--capink)!important}.r-f b{color:var(--fi)!important}
+.semi b{font-size:15px!important}
+body.touch .semi{grid-column:span 4}
+.cards-intro{max-width:68ch;margin:0 0 14px}
 .hintbox{position:fixed;z-index:30;max-width:min(400px,94vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.28);padding:9px 12px 10px;font-size:15px;line-height:1.45}
 .hintbox .ht{margin:2px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
 .hintbox .opts{display:flex;flex-wrap:wrap;gap:3px 12px}
@@ -175,6 +192,7 @@ body.touch .key.long b{font-size:16px;letter-spacing:-.3px}
 body.touch .key.L-tone b{font-size:11px;letter-spacing:-.4px}
 body.touch .key.cb b{font-size:13px;letter-spacing:-.5px}
 body.touch .key i{font-size:11px;left:3px;top:2px}
+body.touch .mini .key{min-height:56px;padding:17px 0 2px}body.touch .mini .key b{font-size:16px}
 .key.tk b{font-size:19px!important}.key.tk.on-shift{box-shadow:0 0 0 3px #f2c94c}
 body.touch button{min-height:44px}body.touch summary{min-height:44px;padding-block:9px}body.touch select{min-height:44px}
 .kbdone{display:none;margin-left:auto}
@@ -232,7 +250,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
 @media(max-width:1000px){.tbls{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl.last{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.tbl.one ul{columns:2}}
 @media(max-width:700px){.intro{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.grid,.lgrid,.cols,.learn{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.key{min-height:46px;padding:2px}.key i{font-size:11px;left:3px}.row{gap:3px}.kb{gap:4px}.paper{font-size:20px}.tbls{grid-template-columns:minmax(0,1fr);gap:6px}
+@media(max-width:600px){#deck{display:grid;grid-template-columns:repeat(4,auto)}#deck button{padding-inline:4px}.how{gap:4px 10px;font-size:15px;grid-template-columns:repeat(4,auto)}.how b{font-size:16px}.how i{display:none}.key{min-height:46px;padding:2px}.key i{font-size:11px;left:3px}.row{gap:3px}.kb{gap:4px}.paper{font-size:20px}.tbls{grid-template-columns:minmax(0,1fr);gap:6px}
 .tbl.last{grid-template-columns:minmax(0,1fr);gap:6px}.tbl ul,.tbl.one ul{columns:3;column-gap:12px}
 .tbl li{grid-template-columns:24px minmax(0,1fr);gap:0 6px;padding:2px 0;font-size:15px;line-height:1.2}.tbl small,.only-wide{display:none}.only-ph{display:inline}
 .tbl h3{font-size:15px;margin-bottom:2px;padding-bottom:2px}.tbl .cap{font-size:13px;line-height:1.3;margin-top:3px}
@@ -295,7 +313,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
 </header>
 
 <nav class="scroll" id="toc" aria-label="Mục lục"><ul>
-  <li><a href="#bat-dau">Bắt đầu</a></li><li><a href="#meo-nho">Mẹo nhớ</a></li><li><a href="#hoc-phim">Học phím</a></li><li><a href="#bai-hoc">Tám bài học</a></li><li><a href="#luyen-cau">Luyện câu</a></li><li><a href="#bang-phim">Bảng phím</a></li><li><a href="#tra-ma">Tra mã</a></li>
+  <li><a href="#bat-dau">Bắt đầu</a></li><li><a href="#meo-nho">Mẹo nhớ</a></li><li><a href="#hoc-phim">Thẻ học</a></li><li><a href="#bai-hoc">Tám bài học</a></li><li><a href="#luyen-cau">Luyện câu</a></li><li><a href="#bang-phim">Bảng phím</a></li><li><a href="#tra-ma">Tra mã</a></li>
 </ul></nav>
 
 <section class="band" id="bat-dau"><div class="wrap">
@@ -362,7 +380,9 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
 </div></section>
 
 <section class="band" id="hoc-phim"><div class="wrap">
-  <h2>Học thuộc từng phím</h2>
+  <h2>Học thuộc bằng thẻ</h2>
+  <div class="tabs" id="deck" role="group" aria-label="Bộ thẻ muốn học"></div>
+  <div data-deck-pane="keys">
   <p>Trang hiện một âm, bạn bấm phím của âm đó, không cần nhìn bàn phím. Phím mới đi theo thứ tự hay gặp: <span id="l-cov"></span> Phím hay sai được hỏi lại nhiều hơn; phím mới chỉ thêm vào khi các phím đang học đã quen. Mỗi ngày vài phút là đủ, trang nhớ chỗ bạn đang học.</p>
   <div class="tabs" id="l-slot" role="group" aria-label="Loại phím muốn học"></div>
   <div class="learn">
@@ -380,6 +400,28 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
       <div class="kb" id="l-kb"></div>
       <div class="dbar"><button id="l-hint">Hiện nhãn phím</button><button id="l-reset">Học lại từ đầu</button></div>
       <p class="cap">Gõ bằng bàn phím thật, hoặc chạm vào bàn phím này (trên điện thoại). Bàn phím ở đây để trống nhãn cho bạn tự nhớ. Bấm sai hoặc gặp phím mới thì phím đúng sáng lên kèm mẹo nhớ.</p>
+    </div>
+  </div>
+  </div>
+  <div data-deck-pane="cards" hidden>
+    <div id="m-intro"></div>
+    <div class="learn">
+      <div>
+        <div class="card" id="m-card" tabindex="0" role="application" aria-label="Thẻ học: gõ các phím của chữ hiện ra">
+          <div class="cslot" id="m-kind"></div>
+          <div class="csound word" id="m-word" aria-live="polite"></div>
+          <div class="slots" id="m-slots"></div>
+          <input id="m-own" hidden aria-label="Gõ chữ trên thẻ bằng bộ gõ của máy" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <div class="cfb" id="m-fb" aria-live="polite"></div>
+        </div>
+        <div class="lprog" id="m-prog"></div>
+        <div class="lbar"><i id="m-bar"></i></div>
+      </div>
+      <div>
+        <div class="kb" id="m-kb"></div>
+        <div class="dbar"><button id="m-mine" class="own" aria-pressed="false">Dùng bộ gõ của máy</button><button id="m-show">Không nhớ, hiện phím</button><button id="m-more" hidden>Học thêm 5 thẻ mới</button><button id="m-reset">Học lại từ đầu</button></div>
+        <p class="cap">Thẻ gõ đúng sẽ hỏi lại sau 1 ngày, rồi 3 ngày, 1 tuần, 2 tuần, 1 tháng. Thẻ gõ sai hỏi lại ngay trong lượt này. Mỗi ngày chỉ thêm ít thẻ mới. Tiến độ nằm trên máy này.</p>
+      </div>
     </div>
   </div>
 </div></section>
@@ -423,6 +465,7 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
       <div class="lesson" data-name="Bài 5: Lối tắt" data-lv="2" data-words="có không là em mà được đi thì đó sao vậy của để người một trong nhiều những ý ừ">
         <h3>Lối tắt chữ hay gặp (cấp 2)</h3>
         <p>Phụ âm đầu rồi phím kết, bỏ qua nguyên âm, ra chữ hay gặp nhất của ô đó. Bài này tự bật lối tắt; ở tờ giấy trên cùng thì bật bằng công tắc.</p>
+        <p><button data-open-deck="short">Học thuộc lối tắt bằng thẻ</button></p>
         <div class="ex"><span data-w="có" data-lv="2"></span><span data-w="không" data-lv="2"></span><span data-w="là" data-lv="2"></span><span data-w="được" data-lv="2"></span><span data-w="đi" data-lv="2"></span><span data-w="người" data-lv="2"></span><span data-w="trong" data-lv="2"></span><span data-w="của" data-lv="2"></span></div>
         <p>Chữ không phụ âm đầu dùng hàng <kbd data-key="onset:"></kbd> (<span data-w="em" data-lv="2"></span>, <span data-w="ở" data-lv="2"></span>) và hàng <kbd data-key="onset:k"></kbd> (<span data-w="ý" data-lv="2"></span>, <span data-w="ừ" data-lv="2"></span>). Có <span id="n5"></span> lối tắt; xem hết ở mục Tra mã. Gõ đủ vẫn ra đúng.</p>
       </div>
@@ -435,14 +478,17 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
       <div class="lesson" data-name="Bài 7: Phím gộp" data-lv="3" data-words="các việc học cùng tháng trên nhìn lần đến lớn đang công sáng tôi hai">
         <h3>Phím gộp âm cuối (cấp 3)</h3>
         <p>Chín phím không dùng ở chỗ âm cuối được giao việc gộp: một phím là âm cuối cộng phím kết, nên chữ chỉ còn ba phím. Chỉ cần nhớ một luật: <b>hàng phím là dấu</b>. Hàng trên là sắc, hàng giữa không dấu, hàng dưới huyền.</p>
-        <div class="ex" id="combo-keys"></div>
+        <div class="how" data-how></div>
+        <div class="kb mini" id="combo-map" role="img" aria-label="Chín phím gộp trên bàn phím: hàng trên sắc, hàng giữa không dấu, hàng dưới huyền"></div>
         <p class="only-mem">Cột phím là âm cuối: <kbd>q</kbd> <kbd>a</kbd> <kbd>z</kbd> là n, <kbd>w</kbd> <kbd>d</kbd> <kbd>v</kbd> là ng, <kbd>e</kbd> là c + sắc, <kbd>l</kbd> là vần kết i. Ngoại lệ duy nhất: <kbd>b</kbd> là c + nặng, vì c không đi với huyền. Âm cuối t không có phím gộp.</p>
         <div class="ex"><span data-w="các" data-lv="3"></span><span data-w="việc" data-lv="3"></span><span data-w="tháng" data-lv="3"></span><span data-w="đang" data-lv="3"></span><span data-w="trên" data-lv="3"></span><span data-w="nhìn" data-lv="3"></span><span data-w="đến" data-lv="3"></span><span data-w="tôi" data-lv="3"></span></div>
         <p>Gõ đủ vẫn ra đúng. Phím gộp chỉ có tác dụng ở phím thứ ba và chỉ khi ra chữ thật, nên gõ trượt mà không ra chữ thì phím vẫn hiện nguyên để sửa. Bài này tự bật cấp 3; ở tờ giấy trên cùng thì bật bằng công tắc.</p>
+        <p><button data-open-deck="combo">Học thuộc phím gộp bằng thẻ</button></p>
       </div>
       <div class="lesson" data-name="Bài 8: Cụm chữ" data-lv="4" data-words="thế nào có thể bây giờ chúng ta sử dụng hôm nay làm gì thời gian bao nhiêu như thế cái gì làm sao như thế nào làm thế nào có chuyện gì không bao giờ không phải là bạn có thể ngày hôm nay để làm gì" data-phrases="thế nào|có thể|bây giờ|chúng ta|sử dụng|hôm nay|làm gì|thời gian|bao nhiêu|như thế|cái gì|làm sao|như thế nào|làm thế nào|có chuyện gì|không bao giờ|không phải là|bạn có thể|ngày hôm nay|để làm gì">
         <h3>Cụm chữ cố định (cấp 4)</h3>
         <p>Cụm hay đi liền nhau gõ bằng phím đầu của từng chữ rồi phím cụm <kbd>;</kbd> (trên điện thoại là phím <b>cụm</b> bên trái phím cách). Phím đầu là phụ âm đầu theo bảng đã học, nên mã không phải học thuộc: chỉ cần nhớ cụm nào có trong danh sách.</p>
+        <p><button data-open-deck="phrase">Học thuộc cụm chữ bằng thẻ</button></p>
         <div class="ex" id="phrase-keys"></div>
         <p>Có khi phím thứ hai, thứ ba của mã là phím dấu hoặc phím gộp (<kbd>j</kbd> trong <kbd>caj;</kbd>). Chữ vẫn hiện ngay: <kbd>dj</kbd> ra "được", bấm <kbd>;</kbd> liền sau mới đổi thành "đơn giản". Backspace hoặc nhấp Ctrl ngay sau đó trả lại "được;". Mã không có cụm thì phím này là dấu chấm phẩy: <kbd>kkg;</kbd> ra "không;". Quên cụm thì gõ từng chữ vẫn đúng. Đủ 300 cụm ở mục Tra mã; bài này tự bật cấp 4.</p>
       </div>
@@ -503,8 +549,11 @@ footer{padding:20px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
 /*ENGINE*/
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const store = { get(k, d) { try { const v = localStorage.getItem("bian-" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem("bian-" + k, JSON.stringify(v)); } catch {} } };
+const kept = new Map();   // progress for this visit where the browser refuses to store it
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("bian-" + k) ?? kept.get(k) ?? null; return v === null ? d : JSON.parse(v); } catch { return kept.has(k) ? JSON.parse(kept.get(k)) : d; } },
+  set(k, v) { const s = JSON.stringify(v); try { localStorage.setItem("bian-" + k, s); kept.delete(k); } catch { kept.set(k, s); } },
+};
 
 const opts = { l5: false, sp: false, lg: false, l7: false, cap: false, eng: true, fix: true, y: false, old: false, layout: "mem", hint: "pause", ...store.get("opts", {}) };
 delete opts.l6;   // saved when level 4 (dropped final) still existed
@@ -723,6 +772,21 @@ const TONE_WORD = { "": "không dấu", s: "sắc", f: "huyền", r: "hỏi", x:
 function comboList(L) {
   return Object.entries(L.COMBO).map(([k, [fk, t]]) => `<span><kbd>${esc(k)}</kbd> ${esc(L.FINAL[fk])} + ${TONE_WORD[t]}</span>`).join("");
 }
+const ROW_TONE = ["r-s", "r-n", "r-f"];
+function comboMap(L) {
+  return ROWS.map((r, i) => `<div class="row r${i + 1}">` + [...r].map(k => {
+    const c = L.COMBO[k];
+    return `<div class="key ${c ? "L-fi " + ROW_TONE[i] : "off"}"><i>${k}</i>${c ? `<b>${esc(L.FINAL[c[0]])}</b><small>${c[1] ? TONE_WORD[c[1]] : "không"}</small>` : ""}</div>`;
+  }).join("") + "</div>").join("");
+}
+// Full code, then the same word with its last two presses on one key.
+function comboHow() {
+  const keys = (code, from, cls) => [...code].map((k, i) => `<kbd${i >= from ? ` class="${cls}"` : ""}>${k}</kbd>`).join(" ");
+  return ["chúng", "trên", "việc"].map(w => {
+    const full = codeFor(w, 1), short = codeFor(w, 3);
+    return `<b>${w}</b><span>${keys(full, 2, "merge")}</span><span class="hint">thành</span><span>${keys(short, 2, "merge")}</span><i class="hint">${TONE_WORD[full.slice(-1).replace("␣", "")]}, âm cuối ${lay().FINAL[full[2]]}</i>`;
+  }).join("");
+}
 function codeFor(w, lv) {
   const c = shortest(w, lvOpts(lv)).code;
   return w[0] !== w[0].toLowerCase() ? c.charAt(0).toUpperCase() + c.slice(1) : c;
@@ -730,7 +794,8 @@ function codeFor(w, lv) {
 const seq = words => words.split(" ").map(w => codeFor(w, 1)).join("").replace(/␣$/, "␣");
 function fillText() {
   document.body.dataset.layout = opts.layout;
-  $("combo-keys").innerHTML = comboList(lay());
+  $("combo-map").innerHTML = comboMap(lay());
+  for (const e of document.querySelectorAll("[data-how]")) e.innerHTML = comboHow();
   $("phrase-keys").innerHTML = document.querySelector("[data-phrases]").dataset.phrases.split("|").map(p => `<span><kbd>${esc(phraseCode(p))};</kbd> ${esc(p)}</span>`).join("");
   $("again-keys").innerHTML = Object.entries(lay().AGAIN).map(([k, w]) => `<span><kbd>${esc(k)}␣␣</kbd> ${esc(w)}</span>`).join("");
   for (const el of document.querySelectorAll("[data-w]")) el.innerHTML = `<kbd>${esc(codeFor(el.dataset.w, +(el.dataset.lv || 1)))}</kbd> ${esc(el.dataset.w)}`;
@@ -1067,13 +1132,183 @@ const learn = (() => {
   };
   return { paint, reset() { item = null; } };
 })();
+// Word cards: the whole code is typed from memory, and each card comes back after a longer gap when it was right.
+const DECKS = { keys: "Từng phím", short: "Lối tắt", combo: "Phím gộp", phrase: "Cụm chữ" };
+const cards = (() => {
+  const GAPS = [0, 1, 3, 7, 14, 30], KNOWN_BOX = 3, NEW_A_DAY = { short: 10, combo: 18, phrase: 10 }, SOON = 3;
+  const INTRO = {
+    short: "Lối tắt là phím phụ âm đầu cộng phím kết, bỏ qua phần giữa. Từ hay gặp ra trước.",
+    combo: "Một phím thay cho hai phím cuối: âm cuối và dấu. Học chín phím trước, rồi gõ vào chữ thật.",
+    phrase: "Phím đầu của từng chữ, rồi phím <kbd>;</kbd>. Cụm hay gặp ra trước.",
+  };
+  const LEVEL = { short: 2, combo: 3, phrase: 4 };   // the BiAn level a real keyboard needs
+  const COMBO_WORDS = { q: "đến muốn lớn", w: "chúng tiếng tháng", e: "các nước khác", a: "trên hơn nhân", d: "công nhưng đang", l: "tôi hai chơi", z: "nhìn cần lần", v: "cùng đường thường", b: "việc học thực" };
+  let deck = store.get("deck", "keys"), queue = [], item = null, phase = "ask", typed = "", busy = false, odd = "";
+  if (!DECKS[deck]) deck = "keys";
+  const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
+  const load = () => {
+    const s = store.get("cards-" + deck, { box: {} }), day = today();
+    return s.day === day ? s : { box: s.box, day, fresh: 0, limit: NEW_A_DAY[deck] };
+  };
+  const save = s => store.set("cards-" + deck, s);
+  const heard = k => lay().ONSET[k] === "" ? "không phụ âm" : lay().ONSET[k] ?? k;
+  const endName = k => k === "_" ? "phím cách" : TONE_WORD[k];
+  const all = (() => {
+    const make = {
+      short: L => Object.entries(L.SC5).map(([code, word]) => ({ word, code, kind: "Lối tắt", tip: `${heard(code[0])} + ${endName(code[1])}` })),
+      phrase: L => Object.entries(L.PHRASE).map(([code, word]) => ({ word, code: code + ";", kind: "Cụm chữ", tip: [...code].map(heard).join(" + ") })),
+      combo: L => {
+        const keys = Object.entries(L.COMBO), name = ([fin, tone]) => `${L.FINAL[fin]} + ${TONE_WORD[tone]}`;
+        const row = k => k === "b" ? "ngoại lệ: c không đi với huyền" : ["hàng trên là sắc", "hàng giữa không dấu", "hàng dưới là huyền"][ROWS.findIndex(r => r.includes(k))];
+        const words = [0, 1, 2].flatMap(i => keys.map(([k, c]) => {
+          const word = COMBO_WORDS[k].split(" ")[i], code = L.encode(word, { lg: true }).find(x => x.level === 3).code;
+          return { word, code, kind: "Chữ có phím gộp", tip: `phím cuối ${k} là ${name(c)}` };
+        }));
+        return [...keys.map(([k, c]) => ({ word: name(c), code: k, kind: "Phím gộp", tip: row(k) })), ...words];
+      },
+    }, made = {};
+    return () => made[deck] ??= make[deck](lay()).map(x => ({ ...x, id: x.code }));
+  })();
+  const usable = () => all().filter(x => !own.on || x.kind !== "Phím gộp");
+  const left = s => {
+    const fresh = usable().filter(x => !(x.id in s.box)).slice(0, Math.max(0, s.limit - s.fresh));
+    const due = usable().filter(x => x.id in s.box && s.box[x.id][1] <= s.day);
+    return [...due, ...fresh];
+  };
+  function next() {
+    item = queue.shift() || null; typed = ""; odd = "";
+    phase = !item ? "end" : item.id in load().box ? "ask" : "new";
+  }
+  const start = () => { queue = left(load()); next(); };
+  const again = () => queue.splice(Math.min(SOON, queue.length), 0, item);
+  function mark(right) {
+    const s = load();
+    if (!(item.id in s.box)) s.fresh++;
+    const box = right ? Math.min((s.box[item.id]?.[0] ?? 0) + 1, GAPS.length - 1) : 0;
+    s.box[item.id] = [box, s.day + GAPS[box]];
+    save(s);
+  }
+  const keyName = k => k === "_" ? "cách" : k;
+  function keyboard() {
+    const want = item && (phase === "new" || phase === "wrong") ? item.code[typed.length] : "";
+    const key = (k, label, cls = "") => `<div class="key ${cls}${k === want ? " goal" : ""}" data-tap="${k}">${cls ? "" : `<i>${k}</i>`}<b>${label}</b></div>`;
+    const semi = deck === "phrase" ? key(";", touch ? "; cụm" : ";", "semi") : "";
+    const space = deck === "short" ? key("_", "cách", "space") : "";
+    $("m-kb").innerHTML = ROWS.map((r, i) => `<div class="row r${i + 1}">` + [...r].map(k => key(k, "")).join("") + (i === 1 && !touch ? semi : "") + "</div>").join("") +
+      (space || (touch && semi) ? `<div class="row">${space || semi}</div>` : "");
+  }
+  function paint() {
+    $("deck").innerHTML = Object.entries(DECKS).map(([k, n]) => `<button data-deck="${k}" aria-pressed="${k === deck}">${n}</button>`).join("");
+    for (const e of document.querySelectorAll("[data-deck-pane]")) e.hidden = (e.dataset.deckPane === "keys") !== (deck === "keys");
+    if (deck === "keys") return;
+    if (!item && phase !== "end") start();
+    $("m-intro").innerHTML = `<p class="cards-intro">${INTRO[deck]}</p>` + (deck === "combo" ? `<div class="how">${comboHow()}</div>` : "");
+    const s = load(), list = all(), seen = list.filter(x => x.id in s.box).length, known = list.filter(x => s.box[x.id]?.[0] >= KNOWN_BOX).length;
+    $("m-kind").textContent = item ? item.kind : "";
+    $("m-word").textContent = item ? item.word : "Xong lượt hôm nay";
+    const open = phase === "new" || phase === "wrong";
+    $("m-slots").innerHTML = !item ? "" : [...item.code].map((k, i) => {
+      const cls = phase === "right" || i < typed.length ? "good" : i === typed.length ? "next" : "";
+      return `<kbd class="${cls}${open || i < typed.length || phase === "right" ? "" : " wait"}">${open || i < typed.length || phase === "right" ? keyName(k) : "&nbsp;"}</kbd>`;
+    }).join("");
+    const tip = item ? `<span class="hint">${esc(item.tip)}</span>` : "";
+    const box = $("m-own");
+    box.hidden = !own.on || !item; $("m-mine").setAttribute("aria-pressed", own.on); $("m-card").tabIndex = own.on ? -1 : 0;
+    const tomorrow = list.filter(x => s.box[x.id]?.[1] === s.day + 1).length;
+    $("m-fb").innerHTML = phase === "new" ? `Thẻ mới, gõ theo để học.<br>${tip}` : phase === "wrong" ? `<span class="bad">Chưa đúng.</span> Gõ lại theo phím hiện ở trên.<br>${tip}` :
+      phase === "right" ? `<span class="ok">Đúng</span><br>${tip}` : phase === "end" ? (tomorrow ? `Ngày mai ôn ${tomorrow} thẻ.` : "Quay lại vào ngày mai.") : "Gõ từ trí nhớ.";
+    if (odd) $("m-fb").innerHTML = `<span class="bad">Đúng phím, nhưng máy gõ ra “${esc(odd)}”.</span> Hãy bật kiểu gõ BiAn từ cấp ${LEVEL[deck]}, rồi gõ lại.`;
+    const rest = queue.length + (item && phase !== "right" ? 1 : 0);
+    $("m-prog").innerHTML = `Hôm nay còn <b>${rest}</b> thẻ. Đã học <b>${seen}/${list.length}</b>, nhớ lâu <b>${known}</b>.`;
+    $("m-bar").style.width = seen / list.length * 100 + "%";
+    $("m-show").hidden = !item; $("m-show").disabled = phase !== "ask";
+    $("m-more").hidden = phase !== "end" || seen === list.length;
+    keyboard();
+  }
+  function fail() { mark(false); again(); phase = "wrong"; typed = ""; paint(); }
+  // A real keyboard types into the box. The keys are checked as they are pressed, then the word it gave.
+  const SETTLE = 500, TWICE = 25;
+  const same = () => $("m-own").value.trim().normalize("NFC").toLowerCase() === item.word.toLowerCase();
+  function empty() { const b = $("m-own"); b.value = ""; if (document.activeElement === b) { b.blur(); b.focus({ preventScroll: true }); } }   // leaving the box makes the keyboard forget the word
+  function finish() {
+    const code = item.code;
+    typed = code.slice(0, -1); busy = false; empty(); press(code.slice(-1));
+  }
+  function settle() {
+    busy = true;
+    const until = performance.now() + SETTLE, done = item;
+    const look = () => {
+      if (item !== done) { busy = false; return; }
+      if (same()) return finish();
+      if (performance.now() < until) return void setTimeout(look, 30);
+      odd = $("m-own").value.trim() || "không gì cả"; typed = ""; busy = false; empty(); paint();
+    };
+    look();
+  }
+  let last = { code: "", at: 0 };
+  $("m-own").addEventListener("keydown", e => {
+    const k = { Space: "_", Semicolon: ";" }[e.code] ?? e.code.match(/^Key([A-Z])$/)?.[1].toLowerCase();
+    if (!k || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    const twice = last.code === e.code && e.timeStamp - last.at < TWICE;   // the same press, handed back by the keyboard
+    last = { code: e.code, at: e.timeStamp };
+    if (twice || !item) return;
+    if (busy || phase === "right") return void e.preventDefault();
+    odd = "";
+    if (k !== item.code[typed.length]) { press(k); busy = true; setTimeout(() => { busy = false; empty(); }, 200); return; }
+    if (typed.length + 1 < item.code.length) press(k); else settle();
+  });
+  $("m-own").addEventListener("input", e => {   // phones do not tell which key was pressed
+    if (busy || !item || phase === "right" || typed || last.code) return;
+    if (same()) finish(); else if (deck !== "phrase" && /\s$/.test(e.target.value)) { if (phase === "ask") fail(); empty(); }
+  });
+  const focus = () => (own.on && item ? $("m-own") : $("m-card")).focus({ preventScroll: true });
+  $("m-mine").onclick = () => setOwn(!own.on, { focus });
+  function press(k) {
+    if (!/^[a-z;_]$/.test(k) || !item) return false;
+    if (phase === "right") return true;
+    if (k !== item.code[typed.length]) {
+      if (phase === "ask") fail(); else { typed = ""; paint(); }
+      return true;
+    }
+    typed += k;
+    if (typed.length < item.code.length) { paint(); return true; }
+    if (phase === "ask") {
+      mark(true); phase = "right"; paint();
+      const done = item;
+      setTimeout(() => { if (item === done && phase === "right") { next(); paint(); } }, 600);
+      return true;
+    }
+    if (phase === "new") { mark(false); again(); }
+    next(); paint(); return true;
+  }
+  const open = d => { deck = d; store.set("deck", d); item = null; phase = "ask"; paint(); };
+  $("deck").onclick = e => { const b = e.target.closest("[data-deck]"); if (b) { open(b.dataset.deck); if (deck !== "keys") focus(); } };
+  for (const b of document.querySelectorAll("[data-open-deck]")) b.onclick = () => { open(b.dataset.openDeck); $("hoc-phim").scrollIntoView(); focus(); };
+  $("m-card").addEventListener("keydown", e => {
+    if (e.target !== e.currentTarget) return;
+    if (e.isComposing || e.key === "Process" || e.keyCode === 229) { $("warn").classList.add("show"); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (press(e.key === " " ? "_" : e.key.toLowerCase())) e.preventDefault();
+  });
+  $("m-kb").addEventListener("pointerdown", e => { const key = e.target.closest("[data-tap]"); if (key) { e.preventDefault(); press(key.dataset.tap); } });
+  $("m-show").onclick = () => { if (phase === "ask" && item) fail(); focus(); };
+  $("m-more").onclick = () => { const s = load(); s.limit = s.fresh + 5; save(s); start(); paint(); focus(); };
+  let armed = 0;
+  const disarm = () => { clearTimeout(armed); armed = 0; $("m-reset").textContent = "Học lại từ đầu"; };
+  $("m-reset").onclick = () => {
+    if (!armed) { $("m-reset").textContent = "Bấm lần nữa để xoá tiến độ"; armed = setTimeout(disarm, 4000); return; }
+    disarm(); store.set("cards-" + deck, { box: {} }); item = null; phase = "ask"; paint(); focus();
+  };
+  own.drills.push({ button: $("m-mine"), focus, show() { if (deck !== "keys") { item = null; phase = "ask"; busy = false; empty(); } paint(); } });
+  return { paint };
+})();
 function fillCov() {
   const L = DATA.layouts[opts.layout].learn, at = x => L.items.findIndex(i => i[3] >= x) + 1;
   $("l-cov").textContent = `với bảng này, chưa học phím nào đã gõ được ${Math.round(L.base * 100)}% chữ thường ngày; thuộc ${at(.5)} phím đầu là được một nửa, ${at(.8)} phím là 80%, ${at(.95)} phím là 95% (trên ${L.items.length} phím đổi nghĩa).`;
 }
 
 
-function refreshAll() { fillText(); fillCov(); tables(); freshPad(); drill.paint(); fillSent(); sent.paint(); lookup(); learn.paint(); }
+function refreshAll() { fillText(); fillCov(); tables(); freshPad(); drill.paint(); fillSent(); sent.paint(); lookup(); learn.paint(); cards.paint(); }
 for (const d of own.drills) d.button.onclick = () => setOwn(!own.on, d);
 pick(cur);
 refreshAll();
