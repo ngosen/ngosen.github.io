@@ -36,7 +36,7 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
     <a href={`${WIN_REPO}/releases/latest`}>latest release</a> and open it from the Windows account you
     will type in. The installer is unsigned, so if SmartScreen warns you, choose “More info” and then
     “Run anyway”. Windows asks for administrator permission as soon as the installer opens.
-    On first install, Ngó Sen asks once whether to use “Giống UniKey” or “Theo Windows” and skips the question on updates.
+    On first install, Ngó Sen asks once whether to use “Chỉ Ngó Sen” or “Theo Windows” and skips the question on updates.
     With “Theo Windows” and the default shortcuts, press
     <kbd>Win</kbd>+<kbd>Space</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd> to switch between Ngó Sen and the English keyboard. To change the shortcut, open
     “Gõ chữ › Phím chuyển Anh/Việt” in the settings window and choose <kbd>Ctrl</kbd>+<kbd>Shift</kbd>, <kbd>Alt</kbd>+<kbd>Shift</kbd>,
@@ -69,7 +69,11 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
     program takes it off the Windows keyboard list in the first minutes after signing in. Version 1.9.6 fixes Windows 11
     losing the keyboard when Ngó Sen is installed right after an uninstall. Version 1.9.7 fixes Ctrl+Shift in the classic
     Command Prompt and after leaving “Theo Windows”. “Chỉ Ngó Sen” now also removes the Windows Vietnamese keyboard, unless
-    Windows is displayed in Vietnamese, and shows a single V / E next to the clock.
+    Windows is displayed in Vietnamese, and shows a single V / E next to the clock. Version 1.9.9 merges “Kiểu UniKey” into
+    “Chỉ Ngó Sen”. If you use “Kiểu UniKey” and your PC meets the requirements, Ngó Sen switches over once after the update and
+    shows a notification. It also fixes the black X next to the Windows 11 clock at sign-in with “Chỉ Ngó Sen”, text jumping
+    around when you type quickly in Firefox, macros not expanding in the Opencode desktop app and a PuTTY crash when it is
+    opened from WinSCP.
     After updating, close and reopen any open apps or sign out and back in so those apps load the new version. See
     <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary) and report bugs in
     <a href={`${WIN_REPO}/issues/new/choose`}>its issue tracker</a>. </p>
