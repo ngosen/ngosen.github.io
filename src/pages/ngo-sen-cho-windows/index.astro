@@ -45,8 +45,8 @@ const toc = [
       Ngó Sen <a href="/go-tieng-viet-lan-tieng-anh/">giữ nguyên từ tiếng Anh nhận ra được</a> khi đang gõ tiếng Việt.
       Ở cách chuyển mặc định “Theo Windows”, chọn Ngó Sen để gõ tiếng Việt và bàn phím <code>ENG</code> của Windows để gõ tiếng Anh.
       Với cách này, phím mặc định là <kbd>Win</kbd>+<kbd>Space</kbd> và <kbd>Alt</kbd>+<kbd>Shift</kbd>.
-      Muốn chuyển giữa <code>V</code> và <code>E</code> ngay trong Ngó Sen, chọn “Kiểu UniKey”
-      hoặc “Chỉ Ngó Sen” trong <a href="#cua-so">“Gõ chữ › Cách chuyển Anh/Việt”</a>.
+      Muốn chuyển giữa <code>V</code> và <code>E</code> ngay trong Ngó Sen, chọn “Chỉ Ngó Sen”
+      trong <a href="#cua-so">“Gõ chữ › Cách chuyển Anh/Việt”</a>.
       Muốn đổi phím, vào “Gõ chữ › Phím chuyển Anh/Việt” để chọn “Ctrl+Shift”, “Alt+Shift”,
       “Chỉ Win+Space”, “Alt+Z (như UniKey)” hoặc “Phím khác…”. Hai mục cuối cần click “Dùng phím này” để xác nhận.
       Phím tự chọn cần có <kbd>Ctrl</kbd> hoặc <kbd>Alt</kbd>. Cả “Alt+Z” và phím tự chọn cần chương trình nền của Ngó Sen đang chạy
@@ -58,7 +58,7 @@ const toc = [
     <li>
       “Cứu chữ” thêm dấu khi bạn quên bật tiếng Việt. Gõ <code>tieengs vieetj</code> rồi chuyển sang <code>V</code>,
       chữ sẽ thành <code>tiếng việt</code>. Bấm <kbd>Esc</kbd> trong 5 giây để lấy lại chữ đã gõ.
-      Tính năng này chỉ có ở “Kiểu UniKey” và “Chỉ Ngó Sen”, bật sẵn cả khi cập nhật.
+      Tính năng này chỉ có ở “Chỉ Ngó Sen” và máy còn giữ “Kiểu UniKey”, bật sẵn cả khi cập nhật.
       Ngó Sen chỉ đổi khi tất cả các từ vừa gõ đều thành chữ có dấu và không có từ tiếng Anh thông dụng.
       Khi click, bấm <kbd>Enter</kbd> hoặc phím mũi tên, Ngó Sen tính lại từ đầu.
       Cứu chữ không chạy trong ô mật khẩu, ô nhập số, ô địa chỉ, cửa sổ lệnh, trình soạn code như VS Code và Notepad++,
@@ -108,7 +108,7 @@ const toc = [
       Trong “Gõ nhanh”, mỗi chữ tắt có mục “Dùng khi” với ba lựa chọn “Cả hai”, “Gõ tiếng Việt” và “Gõ tiếng Anh”.
       Ở <code>E</code>, chữ tắt đặt “Gõ tiếng Anh” bung cả khi công tắc “Dùng cả khi gõ tiếng Anh” đang tắt.
       Chữ tắt đặt “Cả hai” chỉ bung ở <code>E</code> khi bật công tắc này. Công tắc bật sẵn khi cài mới và tắt sau khi cập nhật.
-      Gõ tắt ở <code>E</code> chỉ có với “Kiểu UniKey” và “Chỉ Ngó Sen”, dùng được cả trong Notepad++.
+      Gõ tắt ở <code>E</code> chỉ có với “Chỉ Ngó Sen” và máy còn giữ “Kiểu UniKey”, dùng được cả trong Notepad++.
       Ở <code>E</code>, chữ tắt giữ nguyên trong cửa sổ riêng tư, cửa sổ lệnh, trình soạn code như VS Code, Excel, game,
       ô địa chỉ, ô nhập số và app đặt “Luôn tắt”.
     </li>
@@ -170,7 +170,7 @@ const toc = [
       nên <kbd>Win</kbd>+<kbd>Space</kbd> vẫn có thể chuyển sang đó.
     </li>
     <li>
-      Telex do Windows tự thêm ở version 1.9.6 trở về trước có thể còn lại khi quay về “Kiểu UniKey” hoặc sau khi gỡ Ngó Sen.
+      Bàn phím Vietnamese Telex do Windows tự thêm ở version 1.9.6 trở về trước có thể còn lại sau khi gỡ Ngó Sen.
       Bạn có thể gỡ nó trong cài đặt ngôn ngữ của Windows.
     </li>
     <li>
@@ -183,7 +183,7 @@ const toc = [
       Khi chọn cách chuyển khác, bạn có thể phải đặt lại phím riêng từng dùng để đổi ngôn ngữ của Windows.
     </li>
     <li>
-      Nếu dùng <kbd>Alt</kbd>+<kbd>Shift</kbd> với “Kiểu UniKey” hoặc “Chỉ Ngó Sen”, hãy click biểu tượng cạnh đồng hồ để chuyển Anh/Việt
+      Nếu dùng <kbd>Alt</kbd>+<kbd>Shift</kbd> với “Chỉ Ngó Sen” hoặc “Kiểu UniKey”, hãy click biểu tượng cạnh đồng hồ để chuyển Anh/Việt
       trong app chạy bằng quyền quản trị. Hai cách chuyển này chưa được test với Remote Desktop.
     </li>
     <li>
@@ -201,7 +201,7 @@ const toc = [
     <li>Trong Inkscape, hãy chuyển sang tiếng Anh khi dùng phím tắt một chữ.</li>
     <li>Trên Windows 10, ô biểu tượng cạnh tên <code>Ngó Sen</code> trong danh sách bàn phím để trống.</li>
     <li>
-      Ở “Kiểu UniKey” trên Windows 11, lần click đúp đầu tiên khi biểu tượng vừa chạy có thể làm bàn phím tự đổi Anh/Việt
+      Trên Windows 11 còn giữ “Kiểu UniKey”, lần click đúp đầu tiên khi biểu tượng vừa chạy có thể làm bàn phím tự đổi Anh/Việt
       sau khi bạn đóng cửa sổ cài đặt. Click biểu tượng một lần để đổi lại.
     </li>
     <li>
@@ -257,7 +257,7 @@ const toc = [
   <h2 id="cua-so">Cửa sổ cài đặt</h2>
   <p>
     Mở “Ngó Sen” từ menu Start hoặc click chuột phải vào biểu tượng cạnh đồng hồ rồi chọn “Cài đặt…”.
-    Bạn cũng có thể click đúp biểu tượng để mở cửa sổ. Xem <a href="#gioi-han">lỗi đổi bàn phím khi click đúp ở “Kiểu UniKey” trên Windows 11</a>.
+    Bạn cũng có thể click đúp biểu tượng để mở cửa sổ. Xem <a href="#gioi-han">lỗi đổi bàn phím khi click đúp trên máy còn giữ “Kiểu UniKey”</a>.
     Thay đổi được lưu và áp dụng ngay.
   </p>
   <ul>
@@ -270,18 +270,18 @@ const toc = [
       cả những chữ bạn hay gõ không dấu, và lưu dữ liệu trên máy.
       Click “Xem chữ đã học” để mở “Chữ đã học”, xem, tìm và quên từng chữ.
       Click “Quên hết…” rồi xác nhận để xoá dữ liệu đã học.
-      Mục “Cách chuyển Anh/Việt” nằm ngay dưới “Phím chuyển Anh/Việt” và có ba lựa chọn.
+      Mục “Cách chuyển Anh/Việt” nằm ngay dưới “Phím chuyển Anh/Việt” và có hai lựa chọn.
       <ul>
         <li>“Theo Windows” là mặc định. Windows chuyển giữa bàn phím <code>VIE</code> và <code>ENG</code>.</li>
         <li>
-          “Kiểu UniKey” giữ Windows ở <code>ENG</code>. Ngó Sen tự chuyển giữa <code>V</code> và <code>E</code>, rồi nhớ lựa chọn
-          sau khi khoá máy hoặc khởi động lại.
-        </li>
-        <li>
           “Chỉ Ngó Sen” dùng Ngó Sen để gõ cả hai tiếng và bỏ bàn phím tiếng Anh, tiếng Việt của Windows khỏi danh sách.
-          Các bàn phím đó trở lại khi chọn cách chuyển khác hoặc gỡ Ngó Sen.
+          Ngó Sen nhớ <code>V</code> hay <code>E</code> sau khi khoá máy hoặc khởi động lại.
+          Bàn phím tiếng Anh trở lại khi chọn “Theo Windows”. Khi gỡ Ngó Sen, các bàn phím đã bỏ sẽ trở lại.
         </li>
       </ul>
+      “Kiểu UniKey” chỉ còn hiện trên máy đang dùng cách này mà Ngó Sen không tự chuyển được, như máy có bàn phím UK
+      hoặc ngôn ngữ thứ ba. Với cách này, bạn vẫn chuyển <code>V</code>/<code>E</code> ngay trong Ngó Sen
+      và Windows vẫn giữ bàn phím tiếng Anh.
     </li>
     <li>
       “Gõ nhanh” có công tắc “Dùng gõ tắt” và bảng gõ tắt có thể tìm, nhập và xuất file. Mục “Nhập từ tệp” đọc được file
@@ -308,7 +308,7 @@ const toc = [
       cùng “Hai gạch nối ra gạch dài”. Trong mục “Dùng Chữ của tôi”, click “Xem và thêm chữ” để mở trang riêng.
       Khi bật, những chữ bạn thêm vào như <code>tbong</code> sẽ không bị sửa thành chữ khác. Mục “Biểu tượng trên thanh tác vụ” cho chọn “Biểu tượng màu”,
       “Chữ một màu” hoặc “Không hiện”. Chọn “Không hiện” khi dùng “Theo Windows” thì biểu tượng cạnh đồng hồ ẩn đi.
-      Với “Kiểu UniKey” và “Chỉ Ngó Sen”, biểu tượng <code>V</code>/<code>E</code> vẫn hiện khi chọn “Không hiện”.
+      Với “Chỉ Ngó Sen” hoặc “Kiểu UniKey”, biểu tượng <code>V</code>/<code>E</code> vẫn hiện khi chọn “Không hiện”.
     </li>
     <li>
       “Theo từng app” cho chọn kiểu gõ, bảng mã hoặc tắt tiếng Việt riêng cho từng app. Click “Thêm app…” để chọn
