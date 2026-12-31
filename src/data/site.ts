@@ -4412,7 +4412,7 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
-    version: '1.9.8',
+    version: '1.9.9',
     date: '31/12/2026',
     summary:
       'Gộp “Kiểu UniKey” vào “Chỉ Ngó Sen”. Nếu bạn đang dùng “Kiểu UniKey” và máy đủ điều kiện, Ngó Sen tự chuyển một lần sau khi cập nhật. Sửa lỗi dấu X đen cạnh đồng hồ khi đăng nhập Windows 11 với “Chỉ Ngó Sen” và lỗi chữ nhảy lộn xộn khi gõ nhanh trong Firefox. Gõ tắt nay chạy trong app Opencode cài trên máy. PuTTY không còn bị sập khi mở từ WinSCP.',
