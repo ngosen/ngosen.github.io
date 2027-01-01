@@ -24,6 +24,7 @@ const cases = [
   [M4, "tay␣ tay, tai␣ tai, mzys mấy, czuf cầu, dzu␣ đâu, ceoj kẹo, keos khéo, ehif ngoài, tbir tuổi, kyur khuỷu, ab␣ chua, mb␣ mua, mvs mía, mn␣ mưa, kc␣ khuya, au␣ chu"],
   [M4, "miyx mỹ, liys lý, lis lí, mix mĩ, dqks đắk, lqks lắk, qanj kạn, qon␣ kon, qkg␣ kông, wyts quít, wy␣ qui, yiir ỉ, cos có, laf là, tki␣ tôi, tkis tối, viy␣ vy"],
   [MY, "lis lý, liys lí"],
+  [M5, "e␣ ngay, t␣ tôi, tr tưởng"],
   [M5, "k␣ không, dj được, ef người, cs có, lf là, u␣ trong, of thì, q␣ a, qs ý, qf ừ"],
   // gì shares its i with the onset gi, so the gi key alone types it at every level.
   [M4, "j␣ gì, jf gì, jif gì, ja␣ gia, jis gí"],
@@ -181,13 +182,13 @@ const E6 = { ...P7, sp: true, eng: true };
 const tap = (keys, o) => { const e = new BiAn.Editor(o); for (const k of keys) k === "^" ? e.ctrlTap() : e.key(k === "<" ? "Backspace" : k); return e.text + (e.pending ? "·" : "") + (e.telex ? "[Telex]" : "") + (e.keys.length ? "[" + e.keys.join("") + "]" : ""); };
 for (const [keys, want] of [["test ", "test "], ["code ", "code "], ["Test, ", "Test, "], ["up\n", "up\n"], ["cosgame ", "có game "], ["cosconcerto ", "có concerto "]])
   eq(`english auto ${keys}`, tap(keys, E6), want);
-eq("english off", tap("test ", { ...E6, eng: false }), "té ta ");
+eq("english off", tap("test ", { ...E6, eng: false }), "té tôi ");
 for (const keys of ["of ", "vs ", "cos ", "on;", "tesmu "]) eq(`english leaves Vietnamese ${keys}`, tap(keys, E6), tap(keys, { ...E6, eng: false }));
 eq("ctrl to raw", tap("of^ ", E6), "of ");
 eq("ctrl twice is Vietnamese again", tap("of^^", E6), "thì·");
 eq("ctrl keeps the word before", tap("cosof^", E6), "có of");
 eq("ctrl in the last key", tap("test^", E6), "test");
-eq("ctrl undoes the switch after the space", tap("test ^", E6), "té ta ");
+eq("ctrl undoes the switch after the space", tap("test ^", E6), "té tôi ");
 eq("ctrl undoes the switch, then English again", tap("test ^^", E6), "test ");
 eq("ctrl after backspacing the space", tap("of <^", E6), "of");
 eq("ctrl after a space is still Telex", tap("cs ^kroong ", E6), "có krông ");
