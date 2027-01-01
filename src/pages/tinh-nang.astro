@@ -50,9 +50,9 @@ const toc = [
     trên KDE Wayland, có một lần chữ không được sửa và có lúc <kbd>Backspace</kbd> ngay sau dấu cách không lấy lại chữ đã gõ.
   </p>
 
-  <h3>Sửa chữ gõ sai</h3>
+  <h3>Sửa lỗi trượt phím</h3>
   <p>
-    “Sửa chữ gõ sai” tắt sẵn khi cài mới, máy cập nhật giữ thiết lập cũ. Công tắc nằm ở “Cài đặt Ngó Sen › Gõ chữ › Sửa lỗi gõ”.
+    “Sửa lỗi trượt phím” tắt sẵn khi cài mới, máy cập nhật giữ thiết lập cũ. Công tắc nằm ở “Cài đặt Ngó Sen › Gõ chữ › Sửa lỗi gõ”.
     Ngó Sen sửa chữ gõ trượt phím và giữ đúng dấu bạn gõ: <code>xem phmi</code> ra <code>xem phim</code>,
     <code>mọi mguoifw</code> ra <code>mọi người</code>, <code>retne</code> ra <code>trên</code>. Với Telex,
     Ngó Sen còn xét chữ gõ trượt hai hoặc ba phím sang phím bên cạnh, như <code>rhyws</code> ra <code>thứ</code>.
@@ -67,7 +67,7 @@ const toc = [
     sửa, Ngó Sen giữ nguyên chữ đang hiện. Phần sửa phím đầu chưa test trong app thật trên Linux.
   </p>
   <p>
-    Từ version 1.17, khi gõ Telex, Sửa chữ gõ sai còn sửa dấu cách bấm lệch một phím. Bấm cách sớm làm phím dấu
+    Từ version 1.17, khi gõ Telex, Sửa lỗi trượt phím còn sửa dấu cách bấm lệch một phím. Bấm cách sớm làm phím dấu
     lọt sang chữ sau: <code>truowc sddi</code> ra <code>trước đi</code>, <code>nguoif wddi</code> ra
     <code>người đi</code>. Bấm trễ làm phím đầu của chữ sau dính vào chữ trước: <code>lamfv ieecj</code> ra
     <code>làm việc</code>. Chữ đổi khi gõ xong chữ sau, và chỉ khi dời phím làm cả hai thành chữ; gõ không dấu như
@@ -91,15 +91,15 @@ const toc = [
     <kbd>Space</kbd> hoặc phím ngay sau đó; gõ tiếp thì chữ giữ nguyên. Chữ đầu câu giữ dấu như bạn gõ, vì chưa có chữ nào trước nó.
     Câu đã có chữ bạn tự gõ dấu thì chữ không dấu mà vẫn là một chữ đúng được giữ nguyên: <code>tôi thay pin</code>
     vẫn là <code>thay</code>. Bật thêm Đoán dấu thì chữ được sửa gõ sai cũng được thêm dấu
-    (<code>bàn phmi</code> ra <code>bàn phím</code>). Khi tắt Đoán dấu, Sửa chữ gõ sai giữ nguyên chữ chỉ thiếu dấu thanh.
+    (<code>bàn phmi</code> ra <code>bàn phím</code>). Khi tắt Đoán dấu, Sửa lỗi trượt phím giữ nguyên chữ chỉ thiếu dấu thanh.
     Từ version 1.19.0-1, Đoán dấu xét các chữ xung quanh để giữ từ không dấu khi phù hợp, như <code>hear it</code>
     giữ nguyên, còn <code>toi it khi di</code> vẫn ra <code>ít</code>. Chưa test thay đổi này trong app thật trên Linux.
   </p>
   <p>
-    “Học từ chữ bạn gõ” bật sẵn để Đoán dấu và Sửa chữ gõ sai đoán sát cách bạn viết. Ngó Sen lưu những gì đã học
-    trên máy. Ngó Sen vẫn học chữ có dấu khi bạn tắt “Đoán dấu” và “Sửa chữ gõ sai”. “Sửa lỗi hỏi, ngã” có công tắc riêng.
+    “Học từ chữ bạn gõ” bật sẵn để Đoán dấu và Sửa lỗi trượt phím đoán sát cách bạn viết. Ngó Sen lưu những gì đã học
+    trên máy. Ngó Sen vẫn học chữ có dấu khi bạn tắt “Đoán dấu” và “Sửa lỗi trượt phím”. “Sửa lỗi hỏi, ngã” có công tắc riêng.
     Khi bạn trả một chữ về như đã gõ hai lần, bằng Backspace hoặc phím chốt chữ, Ngó Sen giữ nguyên chữ đó từ lần sau.
-    Khi bật Sửa chữ gõ sai, chữ không dấu chưa biết mà bạn gõ xong để yên hai lần cũng được giữ nguyên.
+    Khi bật Sửa lỗi trượt phím, chữ không dấu chưa biết mà bạn gõ xong để yên hai lần cũng được giữ nguyên.
     Muốn ngừng học thì tắt “Học từ chữ bạn gõ”. Trong nhóm “Học” trên trang “Gõ chữ”, click “Chữ đã học…”
     ở Qt hoặc “Chữ đã học” ở GTK để xem, lưu hoặc nhập chữ đã học.
     Click “Quên” để Ngó Sen xét sửa chữ đó như trước khi học.
@@ -186,7 +186,7 @@ const toc = [
     Tiếng Anh vẫn được ưu tiên: <code>draw</code> giữ nguyên <code>draw</code>, gõ tiếp <code>drawng</code> mới
     thành <code>drăng</code>, và <code>broom</code> vẫn ra <code>broom</code>.
   </p>
-  <p>Mặc định bật theo “Tự khôi phục từ gõ sai”.</p>
+  <p>Mặc định bật theo “Giữ nguyên từ không phải tiếng Việt”.</p>
   <TypedExample id="names" label="Ví dụ gõ địa danh và tên dân tộc" />
 
   <h3>Gõ kéo dài chữ</h3>
@@ -245,15 +245,15 @@ const toc = [
   <TypedExample id="english-doubled" label="Gõ noww ra now" />
   <TypedExample id="english-kept" label="Gõ đúp phím dấu để giữ từ tiếng Anh" />
 
-  <h3>Tự khôi phục từ gõ sai và từ điển tuỳ chỉnh</h3>
+  <h3>Giữ nguyên từ không phải tiếng Việt và từ điển tuỳ chỉnh</h3>
   <p>
-    “Tự khôi phục từ gõ sai” mặc định bật ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”.
+    “Giữ nguyên từ không phải tiếng Việt” mặc định bật ở “Cài đặt Ngó Sen › Nâng cao › Sửa chữ”.
     Tự khôi phục luôn giữ <code>đ</code> khi gõ <code>dd</code> rồi bấm <kbd>Space</kbd>. Ngó Sen cũng giữ nguyên
     một số từ kỹ thuật như <code>docx</code>, <code>const</code> và <code>passwd</code>.
     Để giữ dấu cho tên riêng hay chữ như <code>kạ</code>, vào “Cài đặt Ngó Sen › Nâng cao › Từ điển và sơ đồ phím”.
     Click “Từ điển tuỳ chỉnh…” ở Qt hoặc “Từ điển tuỳ chỉnh” ở GTK rồi bật “Từ điển tuỳ chỉnh”. Sửa đổi có tác dụng ngay. Từ version 1.19.0-1,
-    chữ như <code>frong</code> đã thêm vào từ điển cũng được giữ nguyên khi bật Sửa chữ gõ sai. Tự khôi phục chỉ dùng từ điển tuỳ chỉnh khi
-    “Tự khôi phục từ gõ sai” đang bật; khi bật Đoán dấu, chữ không dấu bạn đã thêm vào từ điển cũng được giữ nguyên. Xem thêm ở bài{' '}
+    chữ như <code>frong</code> đã thêm vào từ điển cũng được giữ nguyên khi bật Sửa lỗi trượt phím. Tự khôi phục chỉ dùng từ điển tuỳ chỉnh khi
+    “Giữ nguyên từ không phải tiếng Việt” đang bật; khi bật Đoán dấu, chữ không dấu bạn đã thêm vào từ điển cũng được giữ nguyên. Xem thêm ở bài{' '}
     <a href="/huong-dan/sua-khi-go-sai/">Sửa khi gõ sai</a> và{' '}
     <a href="/huong-dan/kiem-tra-chinh-ta/">Chữ không có trong từ điển</a>.
   </p>
@@ -334,7 +334,7 @@ const toc = [
     tắt: <code>hòa</code>, <code>khỏe</code>, <code>thúy</code>, <code>tùy</code>). “Gõ tự do” cũng bật sẵn, cho gõ dấu ở cuối từ.
     Cả hai chỉnh trong <code>~/.config/fcitx5/conf/ngosen.conf</code> bằng khoá <code>ModernStyle</code> và <code>FreeMarking</code>.
     Máy cập nhật giữ thiết lập cũ. Muốn xoá dấu thanh thì gõ <code>z</code> ở Telex hay <code>0</code> ở VNI.
-    Từ version 1.19.0-1, chữ được Sửa chữ gõ sai cũng theo kiểu bỏ dấu đã chọn, như <code>tooi kjoer</code>
+    Từ version 1.19.0-1, chữ được Sửa lỗi trượt phím cũng theo kiểu bỏ dấu đã chọn, như <code>tooi kjoer</code>
     ra <code>tôi khỏe</code> khi tắt “Bỏ dấu kiểu mới (oà, uý)”.
   </p>
   <p>
@@ -590,6 +590,14 @@ const toc = [
     </div>
   </figure>
 
+  <h3>Tắt tiếng Việt cho một chương trình trong terminal</h3>
+  <p>
+    Từ version 1.23.6-1, trong <code>nvim</code>, gõ vài phím rồi bấm <kbd>`</kbd> và chọn “Tắt tiếng Việt trong nvim”
+    (<kbd>p</kbd>). Từ đó <code>nvim</code> nhận phím đúng như bạn gõ, còn dấu nhắc lệnh và chương trình khác trong cùng
+    cửa sổ vẫn gõ tiếng Việt. Muốn bật lại, ở <code>nvim</code> bấm phím chuyển Anh/Việt rồi chọn “Gõ lại tiếng Việt trong
+    nvim”. Ngó Sen không nhận ra chương trình chạy qua SSH.
+  </p>
+
   <h3>Tự thích nghi theo app và nhận ra terminal web</h3>
   <p>
     Gõ Sen tự nhận ra cách trình duyệt, terminal, Zalo và LibreOffice nhận chữ để xử lý đúng mà không cần đổi chế độ
@@ -624,7 +632,7 @@ const toc = [
     và không hiện ở app không cho bộ gõ xoá chữ hoặc ô tìm kiếm của GNOME.
   </p>
   <p>
-    Khi bật Sửa chữ gõ sai hoặc Học từ chữ bạn gõ, Cứu chữ vẫn gợi ý dấu cho chữ không dấu dù đã tắt Đoán dấu
+    Khi bật Sửa lỗi trượt phím hoặc Học từ chữ bạn gõ, Cứu chữ vẫn gợi ý dấu cho chữ không dấu dù đã tắt Đoán dấu
     (<code>di hoc</code> → <code>đi học</code>). Bấm <kbd>Enter</kbd> để nhận, <kbd>Tab</kbd> hoặc <kbd>Esc</kbd> để giữ nguyên.
     Trong terminal mặc định không gợi ý dấu.
   </p>
@@ -740,7 +748,7 @@ const toc = [
   <p>
     Đặt “Phím tắt menu chế độ gõ” trong nhóm “Phím” ở cuối trang “Theo từng app”. Phím chọn từng mục và thứ tự
     trong menu cố định. Khi cài mới, menu hiện các mục Teencode, Vim mode và Ký hiệu LaTeX đã bật cho app đó.
-    Máy cập nhật vẫn thấy các mục đã chọn hiện từ trước. Dòng Teencode chỉ hiện khi bật “Tự khôi phục từ gõ sai”.
+    Máy cập nhật vẫn thấy các mục đã chọn hiện từ trước. Dòng Teencode chỉ hiện khi bật “Giữ nguyên từ không phải tiếng Việt”.
   </p>
   <figure class="mode-popup" aria-label="Menu chế độ mở bằng phím dấu huyền ngược">
     <ul class="popup-list">

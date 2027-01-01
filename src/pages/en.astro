@@ -11,7 +11,7 @@ const levels: Record<Level, string> = {
   built: 'Builds only',
 };
 
-const releaseNotes = `${REPO}/releases/tag/ngosen-1.23.1-1`;
+const releaseNotes = `${REPO}/releases/tag/ngosen-1.23.6-1`;
 const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
 ---
 
@@ -115,8 +115,8 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
     change the tone mark of a selected word when the output encoding is Unicode. With “Unicode tổ hợp”
     in a terminal, Gõ Sen displays precomposed letters while you type and switches to combining marks
     when you finish the word.
-    Sửa chữ gõ sai (fixing typing slips) and chat abbreviation expansion are off for new installs. Đoán dấu
-    (diacritic guessing) is off by default. With Telex, Sửa chữ gõ sai also checks two or three slips to nearby
+    Sửa lỗi trượt phím (fixing typing slips) and chat abbreviation expansion are off for new installs. Đoán dấu
+    (diacritic guessing) is off by default. With Telex, Sửa lỗi trượt phím also checks two or three slips to nearby
     keys, such as <code>rhyws</code> for <code>thứ</code>. Technical words such as <code>docx</code>,
     <code>const</code> and <code>passwd</code> stay as typed. A convert hotkey can be set to turn
     selected TCVN3 or VNI text into Unicode (the default target encoding). The “Kiểu gõ” (Input Method) list on
@@ -156,7 +156,17 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
   <p>
     Version 1.23.1 fixes macros in web pages: multiline macros after existing text in Lexical editors, and macros that
     start with a symbol, such as <code>#dc</code>, at the start of a field and in Google Docs on Chrome under Wayland.
-    In Telex, <code>keeep</code> now gives <code>keep</code>. See the <a href={releaseNotes}>1.23.1 release notes</a>.
+    In Telex, <code>keeep</code> now gives <code>keep</code>. See the <a href={`${REPO}/releases/tag/ngosen-1.23.1-1`}>1.23.1 release notes</a>.
+  </p>
+  <p>
+    Versions 1.23.2 to 1.23.5 let you go back to the previous word with Backspace and keep editing it in more apps,
+    including terminals. Two settings have new names: “Sửa lỗi trượt phím” (was “Sửa chữ gõ sai”) and “Giữ nguyên từ
+    không phải tiếng Việt” (was “Tự khôi phục từ gõ sai”).
+  </p>
+  <p>
+    Version 1.23.6 stops most of the flicker when you add marks in web text boxes such as Facebook's, in Chrome on GNOME;
+    the first mark in a box can still flicker. In a terminal, the <code>`</code> menu can turn Vietnamese off for one
+    program, such as <code>nvim</code>. See the <a href={releaseNotes}>1.23.6 release notes</a>.
   </p>
   <p>
     IBus version 1.14.0-1 uses the 1.23.0-1 typing core. In Firefox, the first letter after Enter now stays on the
@@ -218,7 +228,7 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
     <code>0</code> in VNI (<a href={`${REPO}/pull/1536`}>#1536</a>).
   </p>
   <p>
-    On new installs, “Sửa chữ gõ sai” (mistyped-word correction) and “Bung chữ viết tắt khi chat” (chat abbreviation
+    On new installs, “Sửa lỗi trượt phím” (mistyped-word correction) and “Bung chữ viết tắt khi chat” (chat abbreviation
     expansion) are off by default (<a href={`${REPO}/pull/1556`}>#1556</a>, <a href={`${REPO}/pull/1528`}>#1528</a>).
     Version 1.20.0-1 enabled macros with Vietnamese off by default, except in terminals, code editors and apps
     set to “Tắt” (Off) in the <code>`</code> menu. Existing users kept their choices
@@ -1082,7 +1092,14 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     (the editor Messenger uses) in both browsers, in Tiptap on Chrome and in a plain editable box on Firefox.
     <code>#dc</code> expanded at the start of a field in both browsers and in Google Docs on Chrome. Messenger itself,
     KDE, other distributions, ARM machines and the installer on NixOS were not tested.
-    See the <a href={releaseNotes}>fcitx5 release notes</a>.
+    See the <a href={`${REPO}/releases/tag/ngosen-1.23.1-1`}>fcitx5 release notes</a>.
+  </p>
+  <p>
+    Version 1.23.6-1 was tested with automated typing in Gõ Sen on Ubuntu 26.04 (GNOME 50.1, Wayland, extension on).
+    In Facebook's post box on Chrome, 42 of 44 marks went in without a flicker; the other two were the first of each run.
+    Telex and VNI came out right in GNOME Terminal, Konsole, kitty and Ptyxis, as did turning Vietnamese off and on
+    again in Neovim. X11, KDE, niri, GNOME 50.4 and later, other distributions and ARM machines were not tested with
+    this package. See the <a href={releaseNotes}>fcitx5 release notes</a>.
   </p>
   <p>
     Testing for IBus version 1.14.0-1 used a CI package on Ubuntu 26.04 with GNOME 50 Wayland, IBus 1.5.34 and
@@ -1121,7 +1138,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     In Chrome on X11, a multiline macro after existing text keeps only its first line in Lexical, and in Tiptap the next
     letters land inside the macro. Firefox on X11 sometimes keeps only the first line in Lexical. In Lexical and Tiptap on
     Firefox, <code>#dc</code> does not expand after you delete a whole word, and Tiptap drops blank lines inside a macro.
-    See the <a href={releaseNotes}>fcitx5 release notes</a>.
+    See the <a href={`${REPO}/releases/tag/ngosen-1.23.1-1`}>fcitx5 release notes</a>.
   </p>
   <p>
     In the IBus edition, Backspace right after Space can undo a hỏi/ngã correction. It cannot undo
