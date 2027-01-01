@@ -4412,6 +4412,18 @@ export const ANDROID_DOWNLOAD = `${ANDROID_REPO}/releases/download/v${ANDROID_RE
 // Newest first; `summary` copies the release notes of that version in ngosen/wingosen.
 export const WIN_RELEASES: { version: string; date: string; summary: string }[] = [
   {
+    version: '1.10.1',
+    date: '01/01/2027',
+    summary:
+      'Sửa lỗi mất dấu trong Chrome và Firefox: xoá lùi về một từ đã gõ xong, bấm nhầm phím dấu rồi xoá ngay thì từ trở lại đủ dấu, như “được”, “người”. Trong Zalo trên máy tính, các chữ cái không còn bị lẫn khi bạn gõ rất nhanh một từ có dấu ở giữa, như “hãng”.',
+  },
+  {
+    version: '1.10.0',
+    date: '31/12/2026',
+    summary:
+      'Click chuột phải vào biểu tượng Ngó Sen cạnh đồng hồ để mở mục mới “Chuyển mã clipboard sang Unicode”. Mục này tự nhận TCVN3 (ABC), VNI Windows hoặc Unicode. Có công tắc để tắt việc tự bỏ phím thừa và thêm dấu cách. Trong Telegram, ô tìm kiếm hiện kết quả ngay khi gõ. Bạn cũng có thể đặt con trỏ ở cuối một từ đã gõ rồi bấm phím dấu để thêm dấu. Chữ đang gõ trong Telegram và Zed không còn bị gạch chân. Với “Chỉ Ngó Sen”, giữ Ctrl rồi bấm Shift nhiều lần thì mỗi lần bấm đều đổi V / E.',
+  },
+  {
     version: '1.9.9',
     date: '31/12/2026',
     summary:
