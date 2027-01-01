@@ -1143,6 +1143,8 @@ const cards = (() => {
   };
   const LEVEL = { short: 2, combo: 3, phrase: 4 };   // the BiAn level a real keyboard needs
   const COMBO_WORDS = { q: "đến muốn lớn", w: "chúng tiếng tháng", e: "các nước khác", a: "trên hơn nhân", d: "công nhưng đang", l: "tôi hai chơi", z: "nhìn cần lần", v: "cùng đường thường", b: "việc học thực" };
+  // These shortcuts type another word now, so a card learned before starts over.
+  const REWORDED = ["e_", "t_", "tr"];
   let deck = store.get("deck", "keys"), queue = [], item = null, phase = "ask", typed = "", busy = false, odd = "";
   if (!DECKS[deck]) deck = "keys";
   const today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
@@ -1167,7 +1169,7 @@ const cards = (() => {
         return [...keys.map(([k, c]) => ({ word: name(c), code: k, kind: "Phím gộp", tip: row(k) })), ...words];
       },
     }, made = {};
-    return () => made[deck] ??= make[deck](lay()).map(x => ({ ...x, id: x.code }));
+    return () => made[deck] ??= make[deck](lay()).map(x => ({ ...x, id: REWORDED.includes(x.code) ? x.code + "=" + x.word : x.code }));
   })();
   const usable = () => all().filter(x => !own.on || x.kind !== "Phím gộp");
   const left = s => {
