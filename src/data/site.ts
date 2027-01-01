@@ -36,6 +36,221 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.23.6-1',
+    date: '01/01/2027',
+    summary: 'Khi bỏ dấu trên Facebook bằng Chrome trên GNOME, chữ không còn nháy liên tục. Bạn có thể tắt tiếng Việt riêng cho từng chương trình trong terminal.',
+    changes: [
+      {
+        claim: 'Menu mở bằng phím dấu huyền trong terminal có thêm mục “Tắt tiếng Việt trong nvim” (`p`), theo tên chương trình đang gõ.',
+        source: 'Chương trình khác và dấu nhắc lệnh trong cùng cửa sổ vẫn gõ tiếng Việt. Xem thêm #1812 và #1816.',
+        pr: 1811,
+      },
+      {
+        claim: 'Gõ Sen trong ô viết trên trang web như Facebook, mở bằng Chrome trên GNOME: bỏ dấu không còn nháy chữ liên tục, chỉ còn có thể nháy ở lần đầu trong ô.',
+        source: '',
+        pr: 1798,
+      },
+      {
+        claim: 'Terminal, khi bật “Cả trong terminal, kèm sửa phím gõ nhầm”: tên tệp có chữ tắt ở cuối như `foo.ko` nay giữ nguyên.',
+        source: 'Trước đây ra `foo.không`.',
+        pr: 1806,
+      },
+      {
+        claim: 'Terminal, khi bật “Cả trong terminal, kèm sửa phím gõ nhầm”: kiểu gõ VNI nay cũng sửa được hai chữ cái gõ đảo chỗ ở chữ có dấu, như `kha1ch hnag2` ra `khách hàng`.',
+        source: '',
+        pr: 1808,
+      },
+    ],
+  },
+  {
+    version: '1.23.5-1',
+    date: '31/12/2026',
+    summary: 'Giữ đúng chữ khi gõ địa chỉ như barre.com; xoá lùi về chữ trước trong terminal trên GNOME lại sửa tiếp được sau khi gõ ở app khác.',
+    changes: [
+      {
+        claim: 'Kiểu gõ Telex: gõ `barre.com` trong thanh địa chỉ hoặc tên tệp như `barre.txt` trong terminal nay giữ nguyên.',
+        source: 'Version 1.23.4 làm mất một chữ `r`.',
+        pr: 1794,
+      },
+      {
+        claim: 'Gõ Sen trong terminal trên GNOME: vừa gõ ở app khác như Chrome rồi sang terminal, xoá lùi về chữ trước nay sửa tiếp được chữ đó, `banf b` xoá hai lần rồi gõ `s` ra `bán`.',
+        source: 'Trước đây ra `bàns`.',
+        pr: 1796,
+      },
+    ],
+  },
+  {
+    version: '1.23.4-1',
+    date: '31/12/2026',
+    summary: 'Bỏ dấu trong thanh địa chỉ Chrome, Brave trên GNOME phần lớn hiện ngay; giữ dấu khi gõ số sau chữ vừa xoá lùi về; sửa lỗi thừa chữ trong kitty và Konsole.',
+    changes: [
+      {
+        claim: 'Tắt được việc tự bỏ phím thừa và thêm space khi bấm Space, với mọi từ, như `víd` ra `ví`, ở “Nâng cao → Sửa chữ → Tự bỏ phím thừa và thêm space”.',
+        source: 'Mặc định vẫn bật.',
+        pr: 1777,
+      },
+      {
+        claim: 'Kiểu gõ Telex: gõ đúp phím dấu để bỏ dấu trong từ tiếng Anh nay ra đúng từ thường dùng.',
+        source: 'Gõ `casse` ra `case`, `bussy` ra `busy`, trước đây vẫn ra `casse`, `bussy`.',
+        pr: 1775,
+      },
+      {
+        claim: 'Gõ Sen trong Sublime Text cài bằng Snap hoặc Flatpak trên GNOME: xoá lùi về chữ trước nay sửa tiếp được chữ đó, `banf b` xoá hai lần rồi gõ `s` ra `bán`.',
+        source: '',
+        pr: 1779,
+      },
+      {
+        claim: 'Gõ Sen trong kitty và Konsole trên GNOME: quay lại từ `được`, gõ nhầm `f` rồi bấm Backspace nay ra lại `được`.',
+        source: 'Trước đây ra `duơcfđược`.',
+        pr: 1783,
+      },
+      {
+        claim: 'Trong terminal và các app không báo chữ cho bộ gõ: quay lại từ bằng Backspace rồi gõ số nay giữ nguyên dấu, cả VNI và Telex.',
+        source: 'Từ `việt` gõ tiếp `2026` ra `việt2026`, trước đây ra `viêt2026`. Xem thêm #1788.',
+        pr: 1784,
+      },
+      {
+        claim: 'Terminal: vừa chuyển sang cửa sổ terminal là xoá lùi về chữ trước rồi sửa dấu được ngay, kể cả khi vừa dùng Vim ở terminal khác.',
+        source: '',
+        pr: 1786,
+      },
+      {
+        claim: '“Sửa lỗi trượt phím”: quay lại từ `được`, gõ nhầm `f`, bấm Space rồi Backspace, gõ `j` nay luôn ra lại `được`.',
+        source: 'Trước đây trong app như Sublime Text có lúc ra `duocfj`.',
+        pr: 1785,
+      },
+      {
+        claim: 'Gõ Sen trong thanh địa chỉ Chrome, Brave trên GNOME: bỏ dấu nay phần lớn hiện ngay.',
+        source: 'Trước đây lần nào chữ cũng bị thiếu một thoáng.',
+        pr: 1792,
+      },
+      {
+        claim: '“Chữ của tôi”: tệp chữ bị sửa tay sai cách nay được giữ nguyên và báo rõ sai ở đâu.',
+        source: 'Trước đây lần thêm chữ kế tiếp xoá mất các chữ cũ.',
+        pr: 1787,
+      },
+      {
+        claim: '“Test một app” không còn báo sai khi chữ cuối còn gạch chân, và khi app gõ đúng thì báo lỗi không còn kèm chữ ở ô khác.',
+        source: '',
+        pr: 1787,
+      },
+      {
+        claim: 'Phím chuyển `Ctrl+Shift`: giữ Ctrl rồi bấm Shift nhiều lần để chuyển Anh/Việt qua lại, không cần nhả Ctrl.',
+        source: '',
+        pr: 1791,
+      },
+      {
+        claim: 'Hai mục dễ nhầm trong cài đặt có tên mới: “Sửa lỗi trượt phím” (trước là Sửa chữ gõ sai) và “Giữ nguyên từ không phải tiếng Việt” (trước là Tự khôi phục từ gõ sai).',
+        source: 'Cài đặt của bạn giữ nguyên.',
+        pr: 1770,
+      },
+    ],
+  },
+  {
+    version: '1.23.3-1',
+    date: '29/12/2026',
+    summary: 'Sửa tiếp được chữ trước sau khi xoá lùi trong terminal, và trong VS Code, Sublime Text trên GNOME Wayland; sửa lại được dấu khi lỡ bỏ nhầm.',
+    changes: [
+      {
+        claim: '“Sửa chữ gõ sai” trong Minecraft Java: bấm Backspace ngay sau khi chữ được sửa không còn xoá lố một chữ.',
+        source: 'Chỉ gặp khi bật đoán dấu trong terminal.',
+        pr: 1741,
+      },
+      {
+        claim: 'Gõ Sen trong Sublime Text trên GNOME Wayland: lỡ gõ thêm rồi xoá lùi về chữ trước thì nay sửa tiếp được, như trên X11.',
+        source: '',
+        pr: 1746,
+      },
+      {
+        claim: 'Gõ Sen trong VS Code trên GNOME Wayland: lỡ gõ thêm rồi xoá lùi về chữ trước thì nay sửa tiếp được, như trong Sublime Text.',
+        source: '',
+        pr: 1749,
+      },
+      {
+        claim: 'Gõ Sen trong terminal, ở dấu nhắc lệnh và khung chat của Claude Code, Codex: lỡ gõ thêm rồi xoá lùi về chữ trước thì nay sửa tiếp được: `banf b`, xoá hai lần, gõ `s` ra `bán`.',
+        source: 'Có trên X11 và GNOME Wayland khi bật extension; Vim vẫn như cũ.',
+        pr: 1754,
+      },
+      {
+        claim: 'Gõ mật khẩu trong “GNOME Terminal” trên GNOME Wayland, như khi chạy `sudo`, nay luôn giữ nguyên phím đã gõ như ở terminal khác.',
+        source: 'Trước đây `vieetj` thành `việt`.',
+        pr: 1754,
+      },
+      {
+        claim: 'Gõ Sen: khung `Ngó Sen (Telex)` không còn nằm lại trên màn hình khi bạn bấm chuột vào ô chữ ngay sau khi chuyển từ bộ gõ khác sang.',
+        source: '',
+        pr: 1757,
+      },
+      {
+        claim: 'Gõ Sen trên GNOME Wayland: xoá lùi về chữ trước rồi sửa tiếp trong kitty, Ptyxis, Konsole nay chạy cả khi tắt extension, trừ trên GNOME 50.0–50.3 và Ubuntu 24.04.',
+        source: '',
+        pr: 1760,
+      },
+      {
+        claim: 'Gõ Sen trên GNOME Wayland có màn hình cảm ứng: chạm sang chỗ khác rồi gõ tiếp nay không còn sửa nhầm chữ ở chỗ mới.',
+        source: 'Cần đăng nhập lại sau khi cập nhật.',
+        pr: 1759,
+      },
+      {
+        claim: 'Telex và VNI, bấm Backspace ngay sau dấu cách để sửa dấu: lỡ bỏ nhầm dấu thì nay bỏ lại được.',
+        source: 'Trước đây `được` sửa thành dấu huyền rồi sửa lại dấu nặng ra `duơcfj`. Xem thêm #1767.',
+        pr: 1764,
+      },
+      {
+        claim: 'Gõ Sen trên KDE Plasma 6 (Wayland): lỡ gõ thêm rồi xoá lùi về chữ trước thì nay sửa tiếp được trong terminal như Konsole, kitty.',
+        source: 'Cần đăng nhập lại sau khi cập nhật; máy có màn hình cảm ứng hoặc bút vẽ thì chưa có.',
+        pr: 1763,
+      },
+      {
+        claim: 'Xoá lùi về chữ trước rồi gõ phím dấu nay đổi được dấu cả khi tắt “Cứu dấu”: `banf b`, xoá hai lần, gõ `s` ra `bán`.',
+        source: 'Cảm ơn @os-hoanghv.',
+        pr: 1766,
+      },
+    ],
+  },
+  {
+    version: '1.23.2-1',
+    date: '28/12/2026',
+    summary: 'Sửa lỗi Gõ Sen trên X11 và trong Ghostty, lỗi gõ đường dẫn trong Nautilus, lỗi gõ dấu trong Minecraft Java, lỗi Backspace trong terminal và hai lỗi gõ tắt.',
+    changes: [
+      {
+        claim: '“Sửa chữ gõ sai” trong terminal như kitty, Konsole: bấm Backspace ngay sau khi bị sửa nay trả lại chữ đã gõ, như trong trình duyệt.',
+        source: 'Gõ `odc` ra `doc`, Backspace ra lại `odc`. kitty và Konsole trên GNOME Wayland thì chưa có.',
+        pr: 1717,
+      },
+      {
+        claim: 'Gõ Sen gõ đúng trong Ghostty khi Ghostty nối thẳng với fcitx5 (`GTK_IM_MODULE=fcitx`).',
+        source: 'Trước đây chữ có dấu ra lẫn phím thô, như `tie61ngếng`.',
+        pr: 1719,
+      },
+      {
+        claim: 'Khi tắt “Tự khôi phục từ gõ sai”, từ gõ tắt có phím dấu như `tysm` nay bung ngay.',
+        source: 'Trước đây ra `tým` và phải gõ `tyssm` mới bung. Chữ tiếng Việt vẫn gõ như cũ, `as` vẫn ra `á`.',
+        pr: 1723,
+      },
+      {
+        claim: 'Tên riêng và chữ tiếng Anh trong nội dung gõ tắt nay giữ nguyên khi bung.',
+        source: 'Trước đây khi bật “Sửa chữ gõ sai”, chữ như `tbong` có thể bị đổi thành `trong`.',
+        pr: 1725,
+      },
+      {
+        claim: 'Gõ Sen trên X11: lỡ gõ thêm rồi xoá lùi về chữ trước thì nay sửa tiếp được cả trong Teams, VS Code, Sublime Text: `banf b`, xoá hai lần, gõ `s` ra `bán`.',
+        source: '',
+        pr: 1729,
+      },
+      {
+        claim: 'Gõ đường dẫn trong thanh địa chỉ của Nautilus nay giữ nguyên như đã gõ.',
+        source: 'Trước đây `/us` ra `/uú`.',
+        pr: 1732,
+      },
+      {
+        claim: 'Gõ Sen trong Minecraft Java trên X11 nay gõ đúng dấu.',
+        source: 'Trước đây `trowif` ra `trơời`.',
+        pr: 1736,
+      },
+    ],
+  },
+  {
     version: '1.23.1-1',
     date: '28/12/2026',
     summary: 'Sửa lỗi gõ tắt trên trang web, nhất là mẫu nhiều dòng và từ gõ tắt bắt đầu bằng #.',
@@ -4040,7 +4255,8 @@ export const LEVELS_NOTE =
   ' Version 1.21.0-1 được test ngày 24/12/2026 với các gói do CI build từ lần đẩy “b370345d” của PR phát hành #1625. Lần đẩy sau chỉ thêm ghi chú test này và rút gọn một ví dụ ở trang Có gì mới. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây, mỗi vòng 14 dòng có từ nhiều dấu, chữ nhầm hỏi/ngã, từ và tên tiếng Anh, Backspace rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”) test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch) test KWrite, Firefox, kitty và Konsole trong phiên Wayland, KWrite, Firefox và kitty trong phiên X11. kitty trên X11 gõ được tiếng Việt sau khi đăng nhập lại. Không app nào mất chữ hay rối chữ. Ba điểm còn lại: Firefox trên KDE Wayland có lúc không trả lại chữ đã gõ khi bấm Backspace sau khi sửa hỏi/ngã (6/18 lần khi gõ lặp “ddi choor”, dấu cách, Backspace) và một lần không sửa “Choor”; chữ nhầm hỏi/ngã ngay trước Enter chưa được sửa ở phần lớn app (“mowf sawnr” rồi Enter ra “mờ sẳn”); “this” ở đầu dòng ra “thí” vì “thí” cũng là từ tiếng Việt. Nâng cấp từ version 1.20.2-1 trên cả hai máy giữ nguyên cài đặt, gõ tắt và luật theo app. Chưa test với gói này: game chạy qua Wine hoặc Proton, voz.vn, Helium, Naver Whale, Yandex Browser, VNI, bản IBus và “install.sh”.' +
   ' Version 1.22.0-1 được test ngày 25/12/2026 với các gói do CI build từ lần đẩy “e1f8a66e” của PR phát hành #1664. Lần đẩy sau chỉ thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây. Mỗi vòng có 21 dòng gồm từ nhiều dấu, chữ nhầm hỏi/ngã, từ và tên tiếng Anh, gõ tắt theo từng mức “Dùng khi” và xoá lùi rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”), test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch), test KWrite, Firefox, kitty và Konsole trên Wayland, cùng KWrite, Firefox và kitty trên X11. Các app trên đều cho kết quả đúng khi xoá lùi về chữ trước, đổi “ông” sang “ưng” và dùng các mức “Dùng khi”. Khi tắt tiếng Việt trong GNOME Text Editor và KWrite, từ đặt “Gõ tiếng Anh” bung, từ đặt “Gõ tiếng Việt” giữ nguyên. Từ gõ tắt có ký hiệu như “>=” vẫn không bung trong terminal. Nâng cấp từ version 1.21.0-1 giữ nguyên cài đặt, gõ tắt và luật theo app trên cả hai máy. Trên X11, Firefox đôi lúc mất dấu xuống dòng khi bấm Enter ngay sau chữ đang được sửa rồi gõ tiếp thật nhanh (2/9 lần, version 1.21.0-1 là 5/9). Phần lớn app chưa sửa chữ nhầm hỏi/ngã ngay trước Enter. Ở đầu dòng, “this” vẫn ra “thí” và “qq” vẫn ra “q”.' +
   ' Version 1.23.0-1 được test ngày 27/12/2026 bằng các gói do CI build từ PR phát hành #1699. Gói “4057aaa9” được dùng cho các lượt gõ, trừ kitty và Konsole trên Wayland. Hai app đó, phím chuyển mã, việc nâng cấp và mục “Ưu tiên từ tiếng Anh trùng phím” được test trên gói “b048d4b3”, trước khi sửa lỗi “NAT is enabled” ra “NAT í enabled”. Phần cho NixOS được thêm sau và không đổi cách gõ, nên các gói không được gõ lại. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây, mỗi vòng từ 20 đến 28 dòng có từ nhiều dấu, từ tiếng Anh trùng phím, mẫu nhiều dòng, chữ tắt bắt đầu bằng # hoặc ; và thao tác xoá lùi rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”), test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma 6.7, fcitx5 5.1.23, gói Arch), test KWrite, Firefox, kitty và Konsole trên Wayland, cùng KWrite, Firefox và kitty trên X11. Từ tiếng Anh trùng phím, “didn\'t”, “off” và mẫu nhiều dòng ra đúng trong các bài test. Trong terminal, mẫu nhiều dòng và chữ tắt có ký hiệu như “;tk” giữ nguyên. Khi bật “Ưu tiên từ tiếng Anh trùng phím” trong KWrite, “is”, “of”, “if” giữ nguyên. Phím chuyển mã trong GNOME Text Editor chuyển đúng đoạn 8.400 ký tự sau Ctrl+A. Cả hai máy giữ cài đặt, gõ tắt và luật theo app khi nâng cấp từ 1.22.0-1. Ở version này, sau tên người cũng là một chữ tiếng Việt như “Lan” trong “Lan is here”, “is” ra “í”. Có thể bật “Ưu tiên từ tiếng Anh trùng phím” nếu hay gõ tiếng Anh. Ba lỗi còn lại có từ 1.22.0. “of” sau một từ tiếng Việt vẫn ra “of” và chỉ ra “ò” khi đứng đầu câu. Trong Writer, chữ đầu câu do Writer tự viết hoa có lúc không sửa được khi xoá dấu cách rồi gõ tiếp. Trong Firefox trên KDE Wayland, “chổ” đã lấy lại bằng Backspace đôi lúc vẫn bị sửa thành “chỗ”. Chưa test máy NixOS thật, các desktop khác, Chrome và đoạn trên 4.000 byte trong Chrome với gói này.' +
-  ' Version 1.23.1-1 được test bằng cách gõ tự động trên máy ảo Ubuntu 24.04 (GNOME), dùng Telex ở chế độ Gõ Sen, với Chrome 156 và Firefox 159. Trên Wayland, mẫu nhiều dòng sau chữ có sẵn ra đúng trong Lexical (khung soạn Messenger dùng) trên cả hai trình duyệt, trong Tiptap trên Chrome và trong ô soạn thảo thường trên Firefox. “#dc” bung ở đầu ô trên cả hai trình duyệt và trong Google Docs trên Chrome. Chrome trên cả Wayland và X11 cho “keeep” ra “keep” và “queeem” ra “quê em”. Lỗi còn lại: Chrome trên X11 chỉ giữ dòng đầu của mẫu trong Lexical, còn trong Tiptap chữ gõ tiếp bị chèn vào giữa mẫu. Firefox trên X11 thỉnh thoảng chỉ giữ dòng đầu trong Lexical. Trong Lexical và Tiptap, Firefox chưa bung “#dc” khi xoá hết một từ rồi gõ; trong Tiptap, mẫu còn mất dòng trống ở giữa. Chưa test trực tiếp trên Messenger, KDE, các distro khác, máy ARM và lệnh cài trên NixOS.';
+  ' Version 1.23.1-1 được test bằng cách gõ tự động trên máy ảo Ubuntu 24.04 (GNOME), dùng Telex ở chế độ Gõ Sen, với Chrome 156 và Firefox 159. Trên Wayland, mẫu nhiều dòng sau chữ có sẵn ra đúng trong Lexical (khung soạn Messenger dùng) trên cả hai trình duyệt, trong Tiptap trên Chrome và trong ô soạn thảo thường trên Firefox. “#dc” bung ở đầu ô trên cả hai trình duyệt và trong Google Docs trên Chrome. Chrome trên cả Wayland và X11 cho “keeep” ra “keep” và “queeem” ra “quê em”. Lỗi còn lại: Chrome trên X11 chỉ giữ dòng đầu của mẫu trong Lexical, còn trong Tiptap chữ gõ tiếp bị chèn vào giữa mẫu. Firefox trên X11 thỉnh thoảng chỉ giữ dòng đầu trong Lexical. Trong Lexical và Tiptap, Firefox chưa bung “#dc” khi xoá hết một từ rồi gõ; trong Tiptap, mẫu còn mất dòng trống ở giữa. Chưa test trực tiếp trên Messenger, KDE, các distro khác, máy ARM và lệnh cài trên NixOS.' +
+  ' Version 1.23.6-1 được test bằng cách gõ tự động ở chế độ Gõ Sen trên Ubuntu 26.04 (GNOME 50.1, Wayland, bật extension). Trong Chrome, viết câu tiếng Việt ở ô tạo bài viết của Facebook: 42/44 lần bỏ dấu không nháy, hai lần còn lại là lần đầu của mỗi lượt gõ. GNOME Terminal, Konsole, kitty và Ptyxis gõ đúng Telex và VNI khi bật “Cả trong terminal, kèm sửa phím gõ nhầm”; tắt rồi bật lại tiếng Việt trong Neovim ở bốn terminal đó cũng đúng. Chưa gõ thử gói này trên X11, KDE, niri, GNOME 50.4 trở lên, các distro khác và máy ARM.';
 // Mirrors the "Máy ARM 64-bit" row of packaging/release-notes.md, which spans several distros and cores.
 export const ARM_NOTE = {
   packages:
@@ -4084,7 +4300,7 @@ export const DISTRIBUTIONS: Distribution[] = [
   {
     name: 'Ubuntu 26.04',
     level: 'daily',
-    basis: 'Kubuntu (KDE Plasma, Wayland). Trên máy ảo GNOME đã test 9 app với bản tự build. Version 1.20.2-1, 1.21.0-1, 1.22.0-1 và 1.23.0-1 được test trên GNOME 50 Wayland.',
+    basis: 'Kubuntu (KDE Plasma, Wayland). Trên máy ảo GNOME đã test 9 app với bản tự build. Version 1.20.2-1, 1.21.0-1, 1.22.0-1, 1.23.0-1 và 1.23.6-1 được test trên GNOME 50 Wayland.',
     file: 'fcitx5-ngosen_*_resolute_amd64.deb',
     core: 'Rust',
   },
@@ -4201,7 +4417,7 @@ export const HIGHLIGHTS: { title: string; text: string }[] = [
     text: 'dduowjcd + Space ra được, coongty + Space ra công ty, nhuwg + Space ra nhưng; bấm Backspace ngay sau đó thì trả lại đúng chữ đã gõ.',
   },
   {
-    title: 'Sửa chữ gõ sai',
+    title: 'Sửa lỗi trượt phím',
     text: 'Tắt sẵn khi cài mới, bật ở “Cài đặt Ngó Sen › Gõ chữ › Sửa lỗi gõ”. Sửa chữ gõ trượt phím và giữ đúng dấu bạn gõ: xem phmi ra xem phim, mọi mguoifw ra mọi người. Ở hầu hết app, Backspace ngay sau dấu cách trả lại chữ đã gõ.',
   },
   {
@@ -4326,7 +4542,7 @@ export const GUIDE = [
       {
         href: '/huong-dan/kiem-tra-chinh-ta/',
         label: 'Chữ không có trong từ điển',
-        summary: 'Tự khôi phục từ gõ sai so với từ điển, thêm chữ vào từ điển riêng.',
+        summary: 'Giữ nguyên từ không phải tiếng Việt, so với từ điển, thêm chữ vào từ điển riêng.',
       },
     ],
   },
