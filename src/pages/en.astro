@@ -73,7 +73,12 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
     “Chỉ Ngó Sen”. If you use “Kiểu UniKey” and your PC meets the requirements, Ngó Sen switches over once after the update and
     shows a notification. It also fixes the black X next to the Windows 11 clock at sign-in with “Chỉ Ngó Sen”, text jumping
     around when you type quickly in Firefox, macros not expanding in the Opencode desktop app and a PuTTY crash when it is
-    opened from WinSCP.
+    opened from WinSCP. Version 1.10.0 adds “Chuyển mã clipboard sang Unicode” to the menu of the icon next to the clock, which
+    detects whether copied text is TCVN3 (ABC), VNI Windows or Unicode and converts it. You can also stop <kbd>Space</kbd> from
+    removing extra letters and splitting joined words. Telegram shows search results as you type, and Ngó Sen no longer underlines
+    text as you type in Telegram or Zed. Version 1.10.1 fixes words losing their accents in Chrome and Firefox when you backspaced
+    to a finished word, pressed the wrong tone key and erased it. It also fixes letters getting mixed up in Zalo when you type
+    very fast.
     After updating, close and reopen any open apps or sign out and back in so those apps load the new version. See
     <a href={WIN_REPO}>its README</a> (in Vietnamese, with an English summary) and report bugs in
     <a href={`${WIN_REPO}/issues/new/choose`}>its issue tracker</a>. </p>

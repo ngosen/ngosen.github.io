@@ -90,7 +90,8 @@ const toc = [
       Trong terminal, <kbd>Enter</kbd> cũng khôi phục từ tiếng Anh. Ở ô gõ mà <kbd>Backspace</kbd> có thể lấy lại chữ,
       <kbd>Space</kbd> còn bỏ phím thừa trong <code>dduowjcd</code> để ra <code>được</code> và tách
       <code>coongty</code> thành <code>công ty</code>. Bấm <kbd>Backspace</kbd> ngay sau <kbd>Space</kbd>
-      để lấy lại từ như trước khi bấm dấu cách.
+      để lấy lại từ như trước khi bấm dấu cách. Muốn giữ nguyên <code>đượcd</code> và <code>côngty</code>, vào “Nâng cao › Sửa chữ”
+      rồi tắt “Tự bỏ phím thừa và thêm dấu cách”.
     </li>
     <li>
       “Sửa lỗi hỏi, ngã” bật sẵn. Khi bấm <kbd>Space</kbd>, Ngó Sen có thể sửa <code>chổ</code> thành <code>chỗ</code>
@@ -140,6 +141,9 @@ const toc = [
     <li>
       Trang “Chuyển mã” đổi đoạn chữ dán vào giữa Unicode và các bảng mã như TCVN3 (ABC), VNI Windows
       hay VISCII. Phím tắt chuyển mã đoạn chữ đang chọn trong app được tắt sẵn.
+      Với app không dùng được phím tắt này như AutoCAD, hãy sao chép đoạn chữ, click chuột phải vào biểu tượng Ngó Sen
+      cạnh đồng hồ, chọn “Chuyển mã clipboard sang Unicode” rồi dán. Mục này tự nhận TCVN3 (ABC), VNI Windows hoặc Unicode.
+      Kết quả chỉ còn chữ, mất định dạng.
     </li>
     <li>
       Chọn “Thoát Ngó Sen” ở cuối menu của biểu tượng để tắt chương trình nền và ẩn biểu tượng.
@@ -213,7 +217,17 @@ const toc = [
       Với TCVN3 (ABC) hoặc VNI Windows, nếu click để quay lại một từ đã gõ rồi bấm phím thêm dấu,
       phím đó sẽ ra chữ cái. Terminal trong VS Code dùng bảng mã đang chọn.
     </li>
-    <li>Trong Telegram, nếu click ngay sau một từ rồi bấm phím thêm dấu, dấu sẽ không ghép vào từ đó.</li>
+    <li>
+      Trong Telegram, nếu bấm phím thêm dấu trong khoảng 1/10 giây sau khi click hoặc bấm phím mũi tên, phím đó vẫn có thể gõ ra chữ cái.
+    </li>
+    <li>
+      Khi chuyển mã clipboard, đoạn chỉ có 2–3 từ thường quá ngắn để Ngó Sen tự nhận bảng mã, nên Ngó Sen dùng bảng mã
+      đã chọn ở trang “Chuyển mã”. Với VISCII, bạn cần chọn tay.
+    </li>
+    <li>
+      Nếu tắt “Tự bỏ phím thừa và thêm dấu cách” nhưng vẫn bật “Sửa lỗi trượt phím”, một phím thừa vẫn có thể bị bỏ.
+    </li>
+    <li>Trong Zalo, khi gõ nhanh, một từ vẫn có thể không lên dấu, nhưng rất hiếm. Lỗi này chỉ xuất hiện một lần khi test.</li>
     <li>Nếu chuyển sang bàn phím tiếng Anh của Windows trong khoảng 3 giây đầu sau khi mở khoá máy, Ngó Sen có thể tự chuyển lại sang tiếng Việt một lần.</li>
     <li>Trên trang web có định dạng chữ, đổi dấu giữa từ có thể làm mất định dạng riêng của một vài chữ cái cạnh con trỏ.</li>
     <li>
