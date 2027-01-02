@@ -77,7 +77,7 @@ is, they have it installed and typing without opening the source repository.
   tray icon, a lotus-root slice.
 - Voice: plain, first person where the maintainer speaks, specific about what was and was not tested.
   No hype, no claims of being the best or fastest.
-- Credit: one line in the footer naming fcitx5-lotus and VMK. Nowhere else on the site.
+- Credit: the footer names bamboo-core and links to the credits section of the main README, which names fcitx5-lotus and VMK.
 
 ## Evidence on Hand
 
