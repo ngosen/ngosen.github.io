@@ -11,8 +11,8 @@ const levels: Record<Level, string> = {
   built: 'Builds only',
 };
 
-const releaseNotes = `${REPO}/releases/tag/ngosen-1.23.6-1`;
-const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
+const releaseNotes = `${REPO}/releases/tag/ngosen-1.23.7-1`;
+const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.16.1-1`;
 ---
 
 <Page
@@ -166,13 +166,24 @@ const ibusReleaseNotes = `${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`;
   <p>
     Version 1.23.6 stops most of the flicker when you add marks in web text boxes such as Facebook's, in Chrome on GNOME;
     the first mark in a box can still flicker. In a terminal, the <code>`</code> menu can turn Vietnamese off for one
-    program, such as <code>nvim</code>. See the <a href={releaseNotes}>1.23.6 release notes</a>.
+    program, such as <code>nvim</code>. See the <a href={`${REPO}/releases/tag/ngosen-1.23.6-1`}>1.23.6 release notes</a>.
+  </p>
+  <p>
+    Version 1.23.7 stops Chrome on GNOME from dropping marks in boxes that redraw after each key, and stops the flicker in
+    Firefox, Konsole and kitty. Words typed quickly in Firefox are still corrected, and Backspace still gives back what you
+    typed. See the <a href={releaseNotes}>1.23.7 release notes</a>.
   </p>
   <p>
     IBus version 1.14.0-1 uses the 1.23.0-1 typing core. In Firefox, the first letter after Enter now stays on the
     new line when you type quickly. For long selections, Ngó Sen asks you to press the conversion shortcut again
     before converting when the app sends only part of the text, or after Ctrl+A in Text Editor. The IBus edition
-    can also be installed on NixOS using a flake and prebuilt packages. See the <a href={ibusReleaseNotes}>IBus release notes</a>.
+    can also be installed on NixOS using a flake and prebuilt packages. See the <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`}>IBus release notes</a>.
+  </p>
+  <p>
+    IBus versions 1.15.0 to 1.16.1 add multi-line message templates, a page for learned words, and a typing method and
+    charset for each app. In version 1.16.1-1, which uses the 1.23.7-1 typing core, Backspace right after a correction
+    gives back what you typed, and the <code>`</code> menu in a terminal can turn Vietnamese off for one program.
+    See the <a href={ibusReleaseNotes}>IBus release notes</a>.
   </p>
   <p>
     Version 1.21.0-1 added “Sửa lỗi hỏi, ngã” (Fix mixed-up hỏi and ngã) under “Gõ chữ › Sửa lỗi gõ”
@@ -1099,7 +1110,16 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     In Facebook's post box on Chrome, 42 of 44 marks went in without a flicker; the other two were the first of each run.
     Telex and VNI came out right in GNOME Terminal, Konsole, kitty and Ptyxis, as did turning Vietnamese off and on
     again in Neovim. X11, KDE, niri, GNOME 50.4 and later, other distributions and ARM machines were not tested with
-    this package. See the <a href={releaseNotes}>fcitx5 release notes</a>.
+    this package. See the <a href={`${REPO}/releases/tag/ngosen-1.23.6-1`}>fcitx5 release notes</a>.
+  </p>
+  <p>
+    Version 1.23.7-1 was tested the same way on the same system. Firefox pages, the Firefox address bar, Chrome, GNOME Text
+    Editor, LibreOffice Writer, Ptyxis and Konsole each got all 21 Telex lines right at normal and very fast speed.
+    Taking back a correction with Backspace worked in 47 of 48 lines in Kate and the Firefox and Chrome address bars; the
+    other line was left as typed. In the Froala editor on Chrome, typing at about 45 keys per second got 22 of 30 lines
+    wrong, the same as 1.23.6; normal speed got 10 of 10 right. Facebook, kitty, X11, KDE, niri, GNOME 50.4 and later,
+    other distributions and ARM machines were not tested with this package.
+    See the <a href={releaseNotes}>fcitx5 release notes</a>.
   </p>
   <p>
     Testing for IBus version 1.14.0-1 used a CI package on Ubuntu 26.04 with GNOME 50 Wayland, IBus 1.5.34 and
@@ -1109,6 +1129,14 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     typed eight times in Firefox at 140 ms per key, passed 96 of 112 on both 1.13.0-1 and 1.14.0-1.
     In GNOME Text Editor with Vietnamese off, the macro cases passed 6 of 6. The update kept existing settings.
     The test did not cover the conversion shortcut with this package, NixOS, other desktops or X11 sessions.
+    See the <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`}>IBus release notes</a>.
+  </p>
+  <p>
+    Testing for IBus version 1.16.1-1 used a package built just before the release, with the same typing code, on Ubuntu
+    26.04 with GNOME 50 Wayland, IBus 1.5.34 and the Ngó Sen extension on. The same seven places each got 21 of 21 runs
+    right; Froala on Chrome got 20 of 21. Taking back a correction with Backspace worked in 48 of 48 lines in Kate and the
+    Firefox and Chrome address bars. With the release package, Firefox got 7 of 7 and the update kept existing settings.
+    GNOME 46, X11, NixOS, KDE Plasma, Xfce and WPS were not tested with this version.
     See the <a href={ibusReleaseNotes}>IBus release notes</a>.
   </p>
   <p>
@@ -1153,7 +1181,7 @@ echo 'XMODIFIERS=@im=fcitx' > ~/.config/environment.d/90-ngosen.conf`}</code></p
     that start with <code>#</code> or <code>;</code>.
     With the GNOME extension off, backing into the previous word and adding a tone can give you
     <code>toans</code> in place of <code>toán</code>. See the
-    <a href={ibusReleaseNotes}>IBus 1.14.0-1 release notes</a>.
+    <a href={`${IBUS_REPO}/releases/tag/ibus-ngosen-1.14.0-1`}>IBus 1.14.0-1 release notes</a>.
   </p>
   <p>
     On Linux, Ngó Sen has two editions. The fcitx5 edition runs on GNOME, KDE Plasma, Xfce, Sway, Hyprland

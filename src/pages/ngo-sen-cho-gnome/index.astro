@@ -35,7 +35,15 @@ const toc = [
   <ul>
     <li>
       Menu phím <kbd>`</kbd> để chọn “Gõ Sen”, “Gạch chân” hay “Tắt” cho app đang dùng. Menu cũng có thể hiện
-      các mục Teencode, Vim mode và Ký hiệu LaTeX. Xem các lựa chọn đã lưu ở trang “Theo từng app” trong cột trái.
+      các mục Teencode, Vim mode và Ký hiệu LaTeX.
+    </li>
+    <li>
+      Trang “Theo từng app” cho mỗi app chế độ gõ, kiểu gõ và bảng mã riêng. Mục “Chỉnh riêng cho app này…” trong menu
+      V trên thanh trên cùng mở thẳng phần của app đang gõ.
+    </li>
+    <li>
+      Trong <code>nvim</code>, gõ vài phím rồi bấm <kbd>`</kbd> và chọn “Tắt tiếng Việt trong nvim”. Dấu nhắc lệnh và
+      chương trình khác trong cùng cửa sổ vẫn gõ tiếng Việt. Ngó Sen không nhận ra chương trình chạy qua SSH.
     </li>
     <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd> đổi Anh/Việt cho mọi app cùng lúc, hoặc riêng từng app.</li>
     <li>Cứu chữ và Cứu dấu. Với “Gõ Sen”, bạn có thể click ngay sau chữ rồi gõ phím dấu để sửa.</li>
@@ -50,7 +58,8 @@ const toc = [
       Gõ <code>noww</code> để ra <code>now</code> khi đứng riêng.
     </li>
     <li>
-      Cửa sổ cài đặt có “Đoán dấu”, “Sửa chữ gõ sai”, “Chữ viết tắt khi chat” và “Gõ ngắn”.
+      Cửa sổ cài đặt có “Đoán dấu”, “Sửa lỗi trượt phím”, “Chữ viết tắt khi chat” và “Gõ ngắn”.
+      Khi “Đoán dấu” hoặc “Sửa lỗi trượt phím” vừa đổi một chữ, bấm <kbd>Backspace</kbd> ngay sau đó để lấy lại chữ đã gõ.
       Trong “Gõ chữ”, click “Chữ đã học” để mở trang xem và quên chữ đã học.
     </li>
     <li>
@@ -75,9 +84,9 @@ const toc = [
     <li>Trang “Kiểm tra máy” kiểm tra IBus, nguồn nhập và biến môi trường.</li>
   </ul>
   <p>
-    Trang “Nâng cao” có ba nhóm mở khi cần là “Sửa chữ”, “Chế độ và menu `” và “Từ điển và sơ đồ phím”.
+    Trang “Nâng cao” có ba nhóm mở khi cần là “Sửa chữ”, “Chế độ và bảng mã” và “Từ điển và sơ đồ phím”.
     Trong nhóm cuối, click “Sơ đồ phím tuỳ chỉnh” để mở thẻ “Sơ đồ phím” của trang “Từ điển &amp; sơ đồ phím”.
-    Bên dưới là “Khác”, gồm “Bảng mã”, “Hai gạch nối ra gạch dài” và “Ngôn ngữ giao diện”.
+    Bên dưới là “Khác”, gồm “Hai gạch nối ra gạch dài” và “Ngôn ngữ giao diện”.
   </p>
   <p>
     Cứu dấu trên chữ bôi đen dùng được trong app GTK 4 và Chrome với cả “Gõ Sen” lẫn “Gạch chân”.
@@ -91,10 +100,8 @@ const toc = [
       kể cả LibreOffice chạy giao diện X11, ở cả hai chế độ gõ. IBus 1.5.35 đã sửa.
     </li>
     <li>
-      <kbd>Backspace</kbd> không lấy lại chữ đã gõ sau khi “Đoán dấu” hoặc “Sửa chữ gõ sai” đổi chữ.
-    </li>
-    <li>
-      Bản IBus bỏ qua bước sửa dấu cách bấm sớm hoặc trễ một phím.
+      Trong Firefox, gõ nhanh <code>xin chaof</code>, dấu cách, <kbd>Backspace</kbd>, <code>s</code>, dấu cách có lúc ra
+      <code>xin cáo</code>.
     </li>
     <li>
       Lỗi hỏi, ngã vẫn có thể sót ngay trước <kbd>Enter</kbd>. Gõ <code>this</code> ở đầu dòng vẫn ra <code>thí</code>.
@@ -104,7 +111,6 @@ const toc = [
       Trong Froala trên Chrome, gõ khoảng 21 mili giây mỗi phím có thể ra <code>to án</code>.
     </li>
     <li>Trong 30 lượt gõ <code>dduowcj</code> trên Firefox, một lượt ra <code>đươcj</code>. Chưa rõ nguyên nhân.</li>
-    <li>Chữ tắt bắt đầu bằng <code>#</code> hoặc <code>;</code> chưa dùng được trong bản IBus.</li>
     <li>
       Khi tắt tiện ích GNOME của Ngó Sen, xoá lùi vào chữ vừa gõ rồi thêm dấu có thể ra <code>toans</code> trong
       Firefox, Chrome, GNOME Text Editor và Writer. Bật tiện ích thì gõ ra <code>toán</code>.
