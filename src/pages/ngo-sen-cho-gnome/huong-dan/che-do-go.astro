@@ -13,7 +13,7 @@ const toc = [
 <Guide
   edition="gnome"
   title="Gõ Sen hay gạch chân cho từng app"
-  description="Dùng menu phím ` để chọn Gõ Sen, Gạch chân hoặc Tắt cho app đang dùng; xem cách trở về cách gõ chung và nhóm “Chế độ và menu `” trong Ngó Sen."
+  description="Dùng menu phím ` để chọn Gõ Sen, Gạch chân hoặc Tắt cho app đang dùng; xem cách trở về cách gõ chung và đổi phím mở menu trong Ngó Sen."
   toc={toc}
 >
   <p slot="lede">
@@ -36,12 +36,15 @@ const toc = [
   <p>
     Dòng đầu menu ghi tên app đang dùng. Mỗi mục có phím cố định: <kbd>1</kbd> “Gõ Sen”, <kbd>q</kbd> “Gạch chân”,
     <kbd>e</kbd> “Tắt”, rồi <kbd>t</kbd> “Teencode”, <kbd>v</kbd> “Vim mode” và <kbd>l</kbd> “Ký hiệu LaTeX”. Ba mục
-    cuối là công tắc riêng cho app đó. Để hiện chúng, vào “Ngó Sen › Nâng cao › Chế độ và menu `”.
-    Bật “Hiển thị Teencode”, “Hiển thị Vim mode” hoặc “Hiển thị Ký hiệu LaTeX”. Khi mới cài, cả ba đều tắt.
-    Mục đã bật cho app vẫn hiện trong menu của app đó. Teencode cần bật thêm “Tự khôi phục từ gõ sai” ở nhóm
-    “Sửa chữ”.
+    cuối là công tắc riêng cho app đó. Để hiện chúng, vào “Ngó Sen › Theo từng app”, tới nhóm
+    “Hiện thêm trong menu chế độ gõ” ở cuối trang. Bật “Hiển thị Teencode”, “Hiển thị Vim mode” hoặc “Hiển thị Ký hiệu LaTeX”. Khi mới cài, cả ba đều tắt.
+    Mục đã bật cho app vẫn hiện trong menu của app đó. Teencode cần bật thêm “Giữ nguyên từ không
+    phải tiếng Việt” ở “Nâng cao › Sửa chữ”.
   </p>
-  <p>Trang “Theo từng app” ở cột trái liệt kê những lựa chọn riêng đã lưu.</p>
+  <p>
+    Trang “Theo từng app” ở cột trái liệt kê những lựa chọn riêng đã lưu. Từ version 1.16.0-1, trang này còn cho mỗi app
+    kiểu gõ và bảng mã riêng. Bấm “Thêm app…” để chọn app bạn đã gõ chữ từ lúc mở Ngó Sen.
+  </p>
   <p>Bấm <kbd>`</kbd> hai lần thì gõ ra chính phím đó.</p>
 
   <h2 id="tat">Tắt tiếng Việt trong một app</h2>
@@ -60,12 +63,12 @@ const toc = [
 
   <h2 id="che-do-chung">Cách gõ chung và menu</h2>
   <p>
-    Vào “Ngó Sen › Nâng cao”, mở nhóm “Chế độ và menu `”. Hàng “Chế độ gõ” có hai nút, “Gõ Sen” và “Gạch chân”:
+    Vào “Ngó Sen › Nâng cao”, mở nhóm “Chế độ và bảng mã”. Hàng “Chế độ gõ” có hai nút, “Gõ Sen” và “Gạch chân”:
     nút được chọn là cách gõ của mọi app chưa chọn riêng trong menu. Cứu dấu kiểu click sau chữ cần Gõ Sen.
   </p>
   <p>
-    Cũng trong nhóm này, hàng “Phím tắt menu chế độ gõ” đổi phím mở menu, và hàng “Phím chuyển áp dụng cho” chọn
-    “Mọi app” hay “Từng app”. Từ version 1.11.0-1, phím của các mục trong menu và thứ tự của chúng không đổi được nữa.
+    Nhóm “Phím” ở cuối trang “Theo từng app” có hàng “Phím tắt menu chế độ gõ” để đổi phím mở menu, và hàng “Phím chuyển
+    áp dụng cho” để chọn “Mọi app” hay “Từng app”. Trước version 1.16.1-1, hai hàng này nằm ở trang “Nâng cao”. Từ version 1.11.0-1, phím của các mục trong menu và thứ tự của chúng không đổi được nữa.
   </p>
   <p>
     Khi một app gõ sai với Gõ Sen, chuyển app đó sang “Gạch chân” rồi

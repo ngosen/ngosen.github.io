@@ -36,6 +36,43 @@ export const RELEASES: {
   prRepo?: string;
 }[] = [
   {
+    version: '1.23.7-1',
+    date: '02/01/2027',
+    summary: 'Chrome trên GNOME không còn làm mất dấu ở ô tự vẽ lại; Firefox, Konsole và kitty không còn nháy chữ. Gõ nhanh trong Firefox vẫn được sửa chữ.',
+    changes: [
+      {
+        claim: 'Gõ Sen trong Chrome trên GNOME: ô tự vẽ lại sau mỗi phím không còn làm mất dấu của chữ đang gõ.',
+        source: 'Trước đây `tieengs` ra `tiêngs`.',
+        pr: 1828,
+      },
+      {
+        claim: 'Gõ Sen trong Konsole và kitty trên GNOME: bỏ dấu không còn nháy chữ. Ngó Sen vừa sửa một chữ mà bạn không muốn, bấm Backspace là trả lại chữ đã gõ.',
+        source: '',
+        pr: 1823,
+      },
+      {
+        claim: 'Gõ Sen trong app báo chữ chậm như Firefox, khi bật “Đoán dấu” hoặc “Sửa lỗi trượt phím”: gõ nhanh vẫn được sửa chữ, và Backspace vẫn lấy lại được chữ đã gõ.',
+        source: '',
+        pr: 1833,
+      },
+      {
+        claim: 'Gõ Sen trong Chrome trên GNOME: mở trang từ thanh địa chỉ, như Claude, rồi gõ ngay vào ô có sẵn con trỏ không còn nháy ở mọi dấu.',
+        source: '',
+        pr: 1827,
+      },
+      {
+        claim: 'Gõ Sen trong Firefox trên GNOME, khi cài gói bằng tay mà chưa thiết lập sau khi cài: bỏ dấu không còn nháy chữ, và gõ nhanh giữa câu không còn sai chữ.',
+        source: '',
+        pr: 1822,
+      },
+      {
+        claim: 'Cuối trang “Theo từng app” có lại ba công tắc “Hiển thị Teencode”, “Hiển thị Vim mode” và “Hiển thị Ký hiệu LaTeX”: bật thì menu phím dấu huyền ở mọi app có thêm mục đó để chọn.',
+        source: 'Vẫn tắt sẵn.',
+        pr: 1831,
+      },
+    ],
+  },
+  {
     version: '1.23.6-1',
     date: '01/01/2027',
     summary: 'Khi bỏ dấu trên Facebook bằng Chrome trên GNOME, chữ không còn nháy liên tục. Bạn có thể tắt tiếng Việt riêng cho từng chương trình trong terminal.',
@@ -4256,7 +4293,8 @@ export const LEVELS_NOTE =
   ' Version 1.22.0-1 được test ngày 25/12/2026 với các gói do CI build từ lần đẩy “e1f8a66e” của PR phát hành #1664. Lần đẩy sau chỉ thêm ghi chú test này. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây. Mỗi vòng có 21 dòng gồm từ nhiều dấu, chữ nhầm hỏi/ngã, từ và tên tiếng Anh, gõ tắt theo từng mức “Dùng khi” và xoá lùi rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”), test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma, fcitx5 5.1.23, gói Arch), test KWrite, Firefox, kitty và Konsole trên Wayland, cùng KWrite, Firefox và kitty trên X11. Các app trên đều cho kết quả đúng khi xoá lùi về chữ trước, đổi “ông” sang “ưng” và dùng các mức “Dùng khi”. Khi tắt tiếng Việt trong GNOME Text Editor và KWrite, từ đặt “Gõ tiếng Anh” bung, từ đặt “Gõ tiếng Việt” giữ nguyên. Từ gõ tắt có ký hiệu như “>=” vẫn không bung trong terminal. Nâng cấp từ version 1.21.0-1 giữ nguyên cài đặt, gõ tắt và luật theo app trên cả hai máy. Trên X11, Firefox đôi lúc mất dấu xuống dòng khi bấm Enter ngay sau chữ đang được sửa rồi gõ tiếp thật nhanh (2/9 lần, version 1.21.0-1 là 5/9). Phần lớn app chưa sửa chữ nhầm hỏi/ngã ngay trước Enter. Ở đầu dòng, “this” vẫn ra “thí” và “qq” vẫn ra “q”.' +
   ' Version 1.23.0-1 được test ngày 27/12/2026 bằng các gói do CI build từ PR phát hành #1699. Gói “4057aaa9” được dùng cho các lượt gõ, trừ kitty và Konsole trên Wayland. Hai app đó, phím chuyển mã, việc nâng cấp và mục “Ưu tiên từ tiếng Anh trùng phím” được test trên gói “b048d4b3”, trước khi sửa lỗi “NAT is enabled” ra “NAT í enabled”. Phần cho NixOS được thêm sau và không đổi cách gõ, nên các gói không được gõ lại. Test Gõ Sen với Telex, bấm phím thật cách nhau 70 mili giây, mỗi vòng từ 20 đến 28 dòng có từ nhiều dấu, từ tiếng Anh trùng phím, mẫu nhiều dòng, chữ tắt bắt đầu bằng # hoặc ; và thao tác xoá lùi rồi gõ tiếp. Trên Ubuntu 26.04 (GNOME 50 Wayland, fcitx5 5.1.19, gói deb “resolute”), test GNOME Text Editor, Firefox, LibreOffice Writer và Ptyxis. Trên CachyOS (KDE Plasma 6.7, fcitx5 5.1.23, gói Arch), test KWrite, Firefox, kitty và Konsole trên Wayland, cùng KWrite, Firefox và kitty trên X11. Từ tiếng Anh trùng phím, “didn\'t”, “off” và mẫu nhiều dòng ra đúng trong các bài test. Trong terminal, mẫu nhiều dòng và chữ tắt có ký hiệu như “;tk” giữ nguyên. Khi bật “Ưu tiên từ tiếng Anh trùng phím” trong KWrite, “is”, “of”, “if” giữ nguyên. Phím chuyển mã trong GNOME Text Editor chuyển đúng đoạn 8.400 ký tự sau Ctrl+A. Cả hai máy giữ cài đặt, gõ tắt và luật theo app khi nâng cấp từ 1.22.0-1. Ở version này, sau tên người cũng là một chữ tiếng Việt như “Lan” trong “Lan is here”, “is” ra “í”. Có thể bật “Ưu tiên từ tiếng Anh trùng phím” nếu hay gõ tiếng Anh. Ba lỗi còn lại có từ 1.22.0. “of” sau một từ tiếng Việt vẫn ra “of” và chỉ ra “ò” khi đứng đầu câu. Trong Writer, chữ đầu câu do Writer tự viết hoa có lúc không sửa được khi xoá dấu cách rồi gõ tiếp. Trong Firefox trên KDE Wayland, “chổ” đã lấy lại bằng Backspace đôi lúc vẫn bị sửa thành “chỗ”. Chưa test máy NixOS thật, các desktop khác, Chrome và đoạn trên 4.000 byte trong Chrome với gói này.' +
   ' Version 1.23.1-1 được test bằng cách gõ tự động trên máy ảo Ubuntu 24.04 (GNOME), dùng Telex ở chế độ Gõ Sen, với Chrome 156 và Firefox 159. Trên Wayland, mẫu nhiều dòng sau chữ có sẵn ra đúng trong Lexical (khung soạn Messenger dùng) trên cả hai trình duyệt, trong Tiptap trên Chrome và trong ô soạn thảo thường trên Firefox. “#dc” bung ở đầu ô trên cả hai trình duyệt và trong Google Docs trên Chrome. Chrome trên cả Wayland và X11 cho “keeep” ra “keep” và “queeem” ra “quê em”. Lỗi còn lại: Chrome trên X11 chỉ giữ dòng đầu của mẫu trong Lexical, còn trong Tiptap chữ gõ tiếp bị chèn vào giữa mẫu. Firefox trên X11 thỉnh thoảng chỉ giữ dòng đầu trong Lexical. Trong Lexical và Tiptap, Firefox chưa bung “#dc” khi xoá hết một từ rồi gõ; trong Tiptap, mẫu còn mất dòng trống ở giữa. Chưa test trực tiếp trên Messenger, KDE, các distro khác, máy ARM và lệnh cài trên NixOS.' +
-  ' Version 1.23.6-1 được test bằng cách gõ tự động ở chế độ Gõ Sen trên Ubuntu 26.04 (GNOME 50.1, Wayland, bật extension). Trong Chrome, viết câu tiếng Việt ở ô tạo bài viết của Facebook: 42/44 lần bỏ dấu không nháy, hai lần còn lại là lần đầu của mỗi lượt gõ. GNOME Terminal, Konsole, kitty và Ptyxis gõ đúng Telex và VNI khi bật “Cả trong terminal, kèm sửa phím gõ nhầm”; tắt rồi bật lại tiếng Việt trong Neovim ở bốn terminal đó cũng đúng. Chưa gõ thử gói này trên X11, KDE, niri, GNOME 50.4 trở lên, các distro khác và máy ARM.';
+  ' Version 1.23.6-1 được test bằng cách gõ tự động ở chế độ Gõ Sen trên Ubuntu 26.04 (GNOME 50.1, Wayland, bật extension). Trong Chrome, viết câu tiếng Việt ở ô tạo bài viết của Facebook: 42/44 lần bỏ dấu không nháy, hai lần còn lại là lần đầu của mỗi lượt gõ. GNOME Terminal, Konsole, kitty và Ptyxis gõ đúng Telex và VNI khi bật “Cả trong terminal, kèm sửa phím gõ nhầm”; tắt rồi bật lại tiếng Việt trong Neovim ở bốn terminal đó cũng đúng. Chưa gõ thử gói này trên X11, KDE, niri, GNOME 50.4 trở lên, các distro khác và máy ARM.' +
+  ' Version 1.23.7-1 được test bằng cách gõ tự động ở chế độ Gõ Sen trên Ubuntu 26.04 (GNOME 50.1, Wayland, bật extension). Firefox, thanh địa chỉ Firefox, Chrome, GNOME Text Editor, LibreOffice Writer, Ptyxis và Konsole đều đúng 21 câu Telex ở nhịp thường và nhịp rất nhanh. Khi bật “Đoán dấu” và “Sửa lỗi gõ”, sửa chữ rồi bấm Backspace để lấy lại chữ đã gõ đúng 47/48 câu trong Kate và thanh địa chỉ của Firefox, Chrome; câu còn lại giữ nguyên chữ đã gõ. Lỗi còn lại: trong ô soạn thảo Froala trên Chrome, gõ khoảng 45 phím mỗi giây sai 22/30 câu, bằng với 1.23.6; nhịp thường đúng 10/10. Chưa gõ thử gói này trên Facebook, kitty, X11, KDE, niri, GNOME 50.4 trở lên, các distro khác và máy ARM.';
 // Mirrors the "Máy ARM 64-bit" row of packaging/release-notes.md, which spans several distros and cores.
 export const ARM_NOTE = {
   packages:
@@ -4300,7 +4338,7 @@ export const DISTRIBUTIONS: Distribution[] = [
   {
     name: 'Ubuntu 26.04',
     level: 'daily',
-    basis: 'Kubuntu (KDE Plasma, Wayland). Trên máy ảo GNOME đã test 9 app với bản tự build. Version 1.20.2-1, 1.21.0-1, 1.22.0-1, 1.23.0-1 và 1.23.6-1 được test trên GNOME 50 Wayland.',
+    basis: 'Kubuntu (KDE Plasma, Wayland). Trên máy ảo GNOME đã test 9 app với bản tự build. Version 1.20.2-1, 1.21.0-1, 1.22.0-1, 1.23.0-1, 1.23.6-1 và 1.23.7-1 được test trên GNOME 50 Wayland.',
     file: 'fcitx5-ngosen_*_resolute_amd64.deb',
     core: 'Rust',
   },
@@ -4795,7 +4833,7 @@ export const GNOME_GUIDE = [
   {
     href: '/ngo-sen-cho-gnome/huong-dan/che-do-go/',
     label: 'Gõ Sen hay gạch chân cho từng app',
-    summary: 'Chọn chế độ cho app đang dùng trong menu `. Trang “Theo từng app” liệt kê các lựa chọn đã lưu. Chế độ gõ mặc định ở “Nâng cao › Chế độ và menu `”.',
+    summary: 'Chọn chế độ cho app đang dùng trong menu `. Trang “Theo từng app” liệt kê các lựa chọn đã lưu. Chế độ gõ mặc định ở “Nâng cao › Chế độ và bảng mã”.',
   },
   {
     href: '/ngo-sen-cho-gnome/huong-dan/sua-dau/',
@@ -4822,6 +4860,24 @@ export const GNOME_GUIDE = [
 // Releases of the IBus edition, newest first: the opening paragraph of each CHANGELOG.md entry in
 // ngosen/ibus-ngosen, without its download link. Add an entry here when that repository releases.
 export const IBUS_RELEASES: { version: string; date: string; summary: string }[] = [
+  {
+    version: '1.16.1-1',
+    date: '02/01/2027',
+    summary:
+      'Ngó Sen vừa sửa hay đoán dấu một chữ, bấm Backspace là lấy lại chữ đã gõ; bỏ dấu không còn nháy chữ trong Firefox, Konsole và kitty. Dùng lõi Ngó Sen `ngosen-1.23.7-1`.',
+  },
+  {
+    version: '1.16.0-1',
+    date: '01/01/2027',
+    summary:
+      'Mỗi app có thể có kiểu gõ và bảng mã riêng, chỉnh ở trang “Theo từng app” hoặc mở thẳng từ menu V. Dùng lõi Ngó Sen `ngosen-1.23.5-1`.',
+  },
+  {
+    version: '1.15.0-1',
+    date: '31/12/2026',
+    summary:
+      'Lưu được mẫu tin nhắn nhiều dòng trong gõ tắt, xem và quên từng chữ đã học, chỉnh Steam để gõ tiếng Việt. Dùng lõi Ngó Sen `ngosen-1.23.5-1`.',
+  },
   {
     version: '1.14.0-1',
     date: '27/12/2026',
