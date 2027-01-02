@@ -78,7 +78,8 @@ or unit-test runner; `npm run build` type-checks content frontmatter and fails o
   to report bugs or suggest improvements (maintainer-approved exception, 8 December 2026).
 - The site has no roadmap page (removed at the maintainer's request). Nothing on the site promises
   future work or shows a date for it.
-- fcitx5-lotus appears once, in the footer credit line. No comparison page, no "forked from" lines,
+- The footer credits bamboo-core and links to the credits section of the main README, which names fcitx5-lotus,
+  VMK and the other sources (maintainer's decision, 2 January 2027). No comparison page, no "forked from" lines,
   no instructions aimed at fcitx5-lotus users. Old `lotus` file names stay only where a command needs them.
 - Since 1.1.0 installed names are `ngosen` (`ngosen*.conf`, `fcitx5 --verbose ngosen=4`). Show `lotus`
   names only for versions before 1.1.0 and for moving off them.

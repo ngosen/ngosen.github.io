@@ -7,14 +7,14 @@ const english = Astro.url.pathname.startsWith('/en/');
 <footer class="site-footer" lang="vi">
   <div class="inner">
     <p class="origin">
-      Bản Linux dựa trên mã của <a href="https://github.com/LotusInputMethod/fcitx5-lotus">fcitx5-lotus</a> và
-      <a href="https://github.com/thanhpy2009/VMK">VMK</a>. Giấy phép GPL-3.0-or-later.
-      Lõi gõ là <a href="https://github.com/bamboo-vi/bamboo-core">bamboo-core</a> bản Rust của
-      <a href="https://github.com/nguyen10t2">@nguyen10t2</a>, port từ
-      <a href="https://github.com/BambooEngine/bamboo-core">bamboo-core</a> bản Go của
-      <a href="https://github.com/t1ld3x">@t1ld3x</a>, cả hai đều dùng giấy phép MIT. Bản Windows dùng chung lõi gõ đó,
-      giấy phép GPL-3.0-only. Bản Android dùng giấy phép
-      <a href={`${ANDROID_REPO}/blob/main/LICENSE`}>PolyForm Noncommercial 1.0.0</a>: dùng miễn phí, muốn bán phải xin phép.
+      Các bản Linux, Windows và Android dùng chung lõi gõ của Ngó Sen, xây dựng trên
+      <a href="https://github.com/bamboo-vi/bamboo-core">bamboo-core</a> của
+      <a href="https://github.com/nguyen10t2">@nguyen10t2</a>. Xem
+      <a href={`${REPO}#nguon-goc`}>nguồn gốc và ghi công</a>.
+    </p>
+    <p>
+      Giấy phép: bản Linux GPL-3.0-or-later, bản Windows GPL-3.0-only, bản Android
+      <a href={`${ANDROID_REPO}/blob/main/LICENSE`}>PolyForm Noncommercial 1.0.0</a> (dùng miễn phí, muốn bán phải xin phép).
     </p>
     <ul>
       <li><a href={REPO}>Source code</a></li>
